@@ -1,104 +1,111 @@
 """Uçuş bilgileri formu (log incelemeden önce) ve Ayarlar > Log soruları düzenleyicisi."""
 from __future__ import annotations
-from PySide6.QtCore import Qt, QRect, QSize, QPoint
-from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel, QComboBox, QLineEdit, QRadioButton,
-                               QButtonGroup, QCheckBox, QScrollArea, QWidget, QListWidget, QListWidgetItem, QGroupBox, QInputDialog,
-                               QLayout, QSizePolicy, QFrame)
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QStandardItemModel, QStandardItem, QFont, QFontMetrics, QColor
+from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel, QComboBox, QLineEdit, QCompleter, QToolButton,
+                               QCheckBox, QScrollArea, QWidget, QListWidget, QListWidgetItem, QGroupBox, QInputDialog,
+                               QSizePolicy, QFrame)
 from .i18n import t, lang
 from .common import button, label, run_bg, error
 from ..core import flightinfo as FI
 
-RADIO = {'crashed', 'power', 'stroke', 'airspeed', 'purpose'}   # (v1.1.18'den beri bütün seçmeli sorular liste olarak görünür)
 BADGE = {'log': '🔎', 'ai': '🤖', 'prev': '↺'}
+BLANK = '—'
 
 
-class FlowLayout(QLayout):
-    """Satır dolunca alta kayan düzen: seçeneklerin hepsi görünür, hiçbiri sağdan taşıp kesilmez."""
-    def __init__(self, parent=None, hs=14, vs=4):
-        super().__init__(parent); self._it = []; self._hs = hs; self._vs = vs
-        self.setContentsMargins(0, 0, 0, 0)
-
-    def addItem(self, item): self._it.append(item)
-    def count(self): return len(self._it)
-    def itemAt(self, i): return self._it[i] if 0 <= i < len(self._it) else None
-    def takeAt(self, i): return self._it.pop(i) if 0 <= i < len(self._it) else None
-    def expandingDirections(self): return Qt.Orientations()
-    def hasHeightForWidth(self): return False   # yükseklik OptionList.resizeEvent'te ayarlanır (ızgara düzeniyle güvenli)
-    def heightForWidth(self, w): return self._do(QRect(0, 0, w, 0), True)
-    def setGeometry(self, r): super().setGeometry(r); self._do(r, False)
-    def sizeHint(self): return self.minimumSize()
-
-    def minimumSize(self):
-        s = QSize()
-        for it in self._it: s = s.expandedTo(it.minimumSize())
-        return s
-
-    def _do(self, r, test):
-        rtl = self.parentWidget() is not None and self.parentWidget().layoutDirection() == Qt.RightToLeft
-        x, y, lh = r.x(), r.y(), 0
-        for it in self._it:
-            if it.widget() is not None and not it.widget().isVisibleTo(self.parentWidget()): continue
-            sh = it.sizeHint(); nx = x + sh.width() + self._hs
-            if nx - self._hs > r.right() + 1 and lh > 0:
-                x = r.x(); y += lh + self._vs; nx = x + sh.width() + self._hs; lh = 0
-            if not test:
-                px = (r.right() - (x - r.x()) - sh.width() + 1) if rtl else x
-                it.setGeometry(QRect(QPoint(px, y), sh))
-            x = nx; lh = max(lh, sh.height())
-        return y + lh - r.y()
-
-
-class OptionList(QWidget):
-    """Bir sorunun bütün seçenekleri aynı anda görünür (tek seçim). Yazılabilir sorularda sonda 'Diğer' kutusu.
-    Seçili seçeneğe yeniden tıklamak seçimi kaldırır."""
-    def __init__(self, opts, editable=False, on_change=None, parent=None):
+class ChoiceBox(QComboBox):
+    """Açılır liste: seçenekler başlıklar altında gruplu (gövde tipi, otopilot, GPS); en üstte '—' (boş) seçeneği.
+    Yazılabilir sorularda kutuya yazılır, yazdıkça içinde geçen seçenekler süzülür; listede olmayan değer de kabul edilir.
+    Açılan liste en uzun seçeneğe göre genişler, hiçbir metin kesilmez."""
+    def __init__(self, groups, editable=False, on_change=None, parent=None):
         super().__init__(parent)
-        self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
-        fl = FlowLayout(self); self.grp = QButtonGroup(self); self.grp.setExclusive(False); self._cb = on_change
-        self._extra = {}
-        for k, txt in opts:
-            rb = QRadioButton(txt); rb.setProperty('val', k); self.grp.addButton(rb); fl.addWidget(rb)
-        self.grp.buttonClicked.connect(self._clicked)
-        self.edit = None
+        self.setEditable(editable); self.setMaxVisibleItems(22); self.setInsertPolicy(QComboBox.NoInsert)
+        self.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon); self.setMinimumContentsLength(22)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed); self.setMinimumWidth(300); self.setMaximumWidth(520)
+        m = QStandardItemModel(self); self.setModel(m)
+        b = QStandardItem(BLANK); b.setData('', Qt.UserRole); m.appendRow(b)
+        hf = QFont(self.font()); hf.setBold(True)
+        try:
+            from fccore import style
+            acc = QColor(style.tok('accent'))
+        except Exception:
+            acc = None
+        fm = QFontMetrics(hf); wide = 0
+        for title, items in groups:
+            if title:
+                h = QStandardItem(title); h.setFlags(Qt.NoItemFlags); h.setFont(hf); h.setData(None, Qt.UserRole)
+                if acc is not None and acc.isValid(): h.setForeground(acc)
+                m.appendRow(h); wide = max(wide, fm.horizontalAdvance(title))
+            for k, txt in items:
+                it = QStandardItem(txt); it.setData(k, Qt.UserRole); m.appendRow(it); wide = max(wide, fm.horizontalAdvance(txt))
+        self.view().setMinimumWidth(wide + 60)
         if editable:
-            self.edit = QLineEdit(); self.edit.setPlaceholderText(t('fi_other')); self.edit.setMinimumWidth(200)
-            self.edit.textEdited.connect(self._typed); fl.addWidget(self.edit)
+            self.lineEdit().setPlaceholderText(t('fi_pick_type'))
+            c = self.completer(); c.setFilterMode(Qt.MatchContains); c.setCaseSensitivity(Qt.CaseInsensitive)
+            c.setCompletionMode(QCompleter.PopupCompletion)
+        self.setCurrentIndex(0)
+        if on_change:
+            self.currentIndexChanged.connect(lambda *_: on_change())
+            if editable: self.editTextChanged.connect(lambda *_: on_change())
 
-    def _clicked(self, b):
-        if b.isChecked():
-            for o in self.grp.buttons():
-                if o is not b: o.setChecked(False)
-            if self.edit is not None: self.edit.clear()
-        if self._cb: self._cb()
-
-    def _typed(self, txt):
-        if txt.strip():
-            for o in self.grp.buttons(): o.setChecked(False)
-        if self._cb: self._cb()
+    def _find(self, txt):
+        m = self.model()
+        for i in range(1, m.rowCount()):
+            it = m.item(i)
+            if it.isEnabled() and it.text().casefold() == txt.casefold(): return i
+        return -1
 
     def value(self):
-        for b in self.grp.buttons():
-            if b.isChecked(): return b.property('val')
-        return self.edit.text().strip() if self.edit is not None else ''
+        if self.isEditable():
+            txt = self.currentText().strip()
+            if not txt or txt == BLANK: return ''
+            i = self._find(txt)
+            return self.itemData(i, Qt.UserRole) if i >= 0 else txt
+        return self.currentData(Qt.UserRole) or ''
 
     def set_value(self, val):
-        hit = False
-        for b in self.grp.buttons():
-            on = val not in (None, '') and b.property('val') == val; b.setChecked(on); hit = hit or on
-        if self.edit is not None:
-            self.edit.setText('' if hit or val in (None, '') else str(val))
-        elif val not in (None, '') and not hit:                      # listede olmayan eski cevap (seçenek silinmiş): ekle
-            rb = QRadioButton(str(val)); rb.setProperty('val', val); self.grp.addButton(rb); self.layout().addWidget(rb); rb.setChecked(True)
+        if val in (None, ''): self.setCurrentIndex(0); return
+        m = self.model()
+        for i in range(1, m.rowCount()):
+            if m.item(i).isEnabled() and m.item(i).data(Qt.UserRole) == val: self.setCurrentIndex(i); return
+        if self.isEditable():
+            self.setCurrentIndex(-1); self.setEditText(str(val)); return
+        it = QStandardItem(str(val)); it.setData(val, Qt.UserRole); m.appendRow(it)   # listede olmayan eski cevap
+        self.setCurrentIndex(m.rowCount() - 1)
 
-    def _fit(self):
-        h = self.layout().heightForWidth(max(50, self.width()))
-        if h != self.minimumHeight(): self.setMinimumHeight(h)
 
-    def resizeEvent(self, e):
-        super().resizeEvent(e); self._fit()
+class Section(QFrame):
+    """Katlanabilir bölüm kartı: başlığa tıklayınca açılır/kapanır; sağda 'cevaplanan / toplam'."""
+    def __init__(self, sid, icon, title, on_toggle=None):
+        super().__init__(); self.setObjectName('card'); self.sid = sid
+        v = QVBoxLayout(self); v.setContentsMargins(12, 6, 12, 8); v.setSpacing(4)
+        hh = QHBoxLayout(); hh.setContentsMargins(0, 0, 0, 0)
+        self.head = QToolButton(); self.head.setCheckable(True); self.head.setChecked(True)
+        self.head.setToolButtonStyle(Qt.ToolButtonTextBesideIcon); self.head.setAutoRaise(True)
+        self.head.setText(f'{icon}  {title}'); self.head.setCursor(Qt.PointingHandCursor)
+        f = QFont(self.head.font()); f.setBold(True)
+        if f.pointSizeF() > 0: f.setPointSizeF(f.pointSizeF() * 1.08)
+        elif f.pixelSize() > 0: f.setPixelSize(round(f.pixelSize() * 1.08))
+        self.head.setFont(f)
+        self.head.setStyleSheet('QToolButton { border: 0; background: transparent; padding: 2px 0; }')
+        self.count = QLabel(''); self.count.setObjectName('muted')
+        hh.addWidget(self.head); hh.addStretch(1); hh.addWidget(self.count); v.addLayout(hh)
+        self.body = QWidget(); self.body.setObjectName('root'); self.grid = QGridLayout(self.body)
+        self.grid.setContentsMargins(4, 0, 0, 2); self.grid.setHorizontalSpacing(10); self.grid.setVerticalSpacing(3)
+        self.grid.setColumnMinimumWidth(0, 230); self.grid.setColumnMinimumWidth(1, 22); self.grid.setColumnStretch(3, 1)
+        v.addWidget(self.body)
+        self.head.toggled.connect(self._tog); self._cb = on_toggle; self._arrow()
 
-    def showEvent(self, e):
-        super().showEvent(e); self._fit()
+    def _arrow(self):
+        self.head.setArrowType(Qt.DownArrow if self.head.isChecked() else (Qt.LeftArrow if self.layoutDirection() == Qt.RightToLeft else Qt.RightArrow))
+
+    def _tog(self, on):
+        self.body.setVisible(on); self._arrow()
+        if self._cb: self._cb()
+
+    def is_open(self): return self.head.isChecked()
+
+    def set_open(self, on): self.head.setChecked(bool(on))
 
 
 class FlightInfoDialog(QDialog):
@@ -109,24 +116,34 @@ class FlightInfoDialog(QDialog):
         if lg == 'ar': self.setLayoutDirection(Qt.RightToLeft)
         v = QVBoxLayout(self)
         v.addWidget(label(t('fi_intro'), 'muted', wrap=True))
-        lg_note = label(t('fi_badges'), 'muted', wrap=True); v.addWidget(lg_note)
-        sa = QScrollArea(); sa.setWidgetResizable(True); sa.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); body = QWidget(); body.setObjectName('root'); self.grid = QGridLayout(body); sa.setWidget(body)
-        v.addWidget(sa, 1)
-        self.w = {}; self.rows = {}
-        r = 0
-        for q in FI.questions(self.s):
-            qid = q['id']
-            lab = QLabel(f"{q.get('icon', '')}  {FI.label(qid, lg)}"); lab.setObjectName('h2' if qid == 'crashed' else '')
-            badge = QLabel(''); badge.setObjectName('muted')
-            if q['kind'] in ('choice', 'edit'):
-                ol = OptionList(FI.options(qid, self.s, lg), editable=q['kind'] == 'edit', on_change=self._dep)
-                self.w[qid] = ('list', ol); wid = ol
-            else:
-                le = QLineEdit(); le.setPlaceholderText(q.get('ph', '')); self.w[qid] = ('line', le); wid = le
-            lab.setAlignment(Qt.AlignLeft | Qt.AlignTop); lab.setMinimumHeight(24)
-            self.grid.addWidget(lab, r, 0, Qt.AlignTop); self.grid.addWidget(wid, r, 1); self.grid.addWidget(badge, r, 2)
-            self.rows[qid] = (lab, wid, badge); r += 1
-        self.grid.setColumnStretch(1, 1); self.grid.setRowStretch(r, 1); self.grid.setVerticalSpacing(10)
+        tools = QHBoxLayout()
+        tools.addWidget(label(t('fi_badges'), 'muted', wrap=True), 1)
+        self.b_all = button('', self._toggle_all); tools.addWidget(self.b_all)
+        v.addLayout(tools)
+        sa = QScrollArea(); sa.setWidgetResizable(True); sa.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); sa.setFrameShape(QFrame.NoFrame)
+        body = QWidget(); body.setObjectName('root'); bv = QVBoxLayout(body); bv.setContentsMargins(0, 0, 6, 0); bv.setSpacing(8)
+        sa.setWidget(body); v.addWidget(sa, 1)
+        self.w = {}; self.rows = {}; self.secs = {}; self.sec_of = {}
+        shut = set(FI.conf(self.s).get('closed') or [])
+        for sid, icon, title, ids in FI.sections(self.s, lg):
+            sec = Section(sid, icon, title, on_toggle=self._sec_toggled); self.secs[sid] = sec; bv.addWidget(sec)
+            for r, qid in enumerate(ids):
+                q = FI.QBYID[qid]
+                lab = QLabel(f"{q.get('icon', '')}  {FI.label(qid, lg)}"); lab.setWordWrap(True)
+                if qid == 'crashed': f = QFont(lab.font()); f.setBold(True); lab.setFont(f)
+                badge = QLabel(''); badge.setObjectName('muted'); badge.setAlignment(Qt.AlignCenter)
+                if q['kind'] in ('choice', 'edit'):
+                    wid = ChoiceBox(FI.grouped(qid, self.s, lg), editable=q['kind'] == 'edit', on_change=self._dep)
+                    self.w[qid] = ('combo', wid)
+                else:
+                    wid = QLineEdit(); wid.setPlaceholderText(q.get('ph', '')); wid.setMinimumWidth(300)
+                    wid.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed); wid.setMaximumWidth(520 if qid != 'notes' else 16777215)
+                    wid.textChanged.connect(lambda *_: self._count()); self.w[qid] = ('line', wid)
+                sec.grid.addWidget(lab, r, 0, Qt.AlignVCenter); sec.grid.addWidget(badge, r, 1)
+                sec.grid.addWidget(wid, r, 2, 1, 2 if qid == 'notes' else 1)
+                self.rows[qid] = (lab, wid, badge); self.sec_of[qid] = sid
+            sec.set_open(sid not in shut)
+        bv.addStretch(1)
         self.set_values(info)
         bot = QHBoxLayout()
         self.ask = QCheckBox(t('fi_ask')); self.ask.setChecked(FI.conf(self.s)['ask']); bot.addWidget(self.ask)
@@ -139,45 +156,50 @@ class FlightInfoDialog(QDialog):
         bot.addWidget(button('✔ ' + t('fi_ok'), self.accept, primary=True))
         v.addLayout(bot)
         self.skipped = False
+        self._sec_toggled()
+
+    # ------------------------------------------------------------ bölümler
+    def _sec_toggled(self):
+        if not hasattr(self, 'b_all'): return
+        any_open = any(s.is_open() for s in self.secs.values())
+        self.b_all.setText(('▴ ' + t('fi_collapse_all')) if any_open else ('▾ ' + t('fi_expand_all')))
+
+    def _toggle_all(self):
+        on = not any(s.is_open() for s in self.secs.values())
+        for s in self.secs.values(): s.set_open(on)
+
+    def _count(self):
+        vals = self.values()
+        for sid, sec in self.secs.items():
+            vis = [q for q, s in self.sec_of.items() if s == sid and self.rows[q][1].isVisibleTo(sec)]
+            done = sum(1 for q in vis if vals.get(q) not in (None, '', 'unknown'))
+            sec.count.setText(f'{done} / {len(vis)}')
 
     # ------------------------------------------------------------ değerler
     def set_values(self, info):
         for qid, (kind, w) in self.w.items():
             val = (info or {}).get(qid)
-            if kind == 'list':
-                w.set_value(val)
-            elif kind == 'combo':
-                i = w.findData(val) if val not in (None, '') else 0
-                if i < 0 and val:
-                    w.addItem(str(val), str(val)); i = w.count() - 1
-                w.setCurrentIndex(max(0, i))
-            else:
-                w.setText(str(val or ''))
-            self.rows[qid][2].setText(BADGE.get(self.src.get(qid), ''))
+            if kind == 'combo': w.set_value(val)
+            else: w.setText(str(val or ''))
+            b = self.src.get(qid); self.rows[qid][2].setText(BADGE.get(b, ''))
+            self.rows[qid][2].setToolTip(t('fi_badges') if b else '')
         self._dep()
 
     def values(self):
         out = {}
         for qid, (kind, w) in self.w.items():
-            if kind == 'list':
-                v = w.value()
-            elif kind == 'combo':
-                v = w.currentData() if w.currentText() == w.itemText(w.currentIndex()) else ''
-                if w.isEditable():
-                    txt = w.currentText().strip()
-                    if txt and txt != '—' and (v in (None, '') or txt != w.itemText(w.currentIndex())): v = txt
-                    elif txt and txt != '—' and not v: v = txt
-            else:
-                v = w.text().strip()
+            v = w.value() if kind == 'combo' else w.text().strip()
             if v not in (None, ''): out[qid] = v
         return out
 
     def _dep(self):
+        if not hasattr(self, 'rows'): return
         vals = self.values()
         for qid, (lab, wid, badge) in self.rows.items():
             si = FI.QBYID[qid].get('show_if')
             on = (not si) or vals.get(si[0]) in si[1]
             for x in (lab, wid, badge): x.setVisible(on)
+        self._count()
 
     # ------------------------------------------------------------ YZ
     def _ai(self):
@@ -197,7 +219,8 @@ class FlightInfoDialog(QDialog):
         self.skipped = True; self.accept()
 
     def done(self, r):
-        c = FI.conf(self.s); c['ask'] = self.ask.isChecked(); self.s['fi'] = c
+        c = FI.conf(self.s); c['ask'] = self.ask.isChecked()
+        c['closed'] = [k for k, sec in self.secs.items() if not sec.is_open()]; self.s['fi'] = c
         try: self.win.settings.save()
         except Exception: pass
         super().done(r)

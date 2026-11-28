@@ -1,6 +1,16 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.23',
+     'tr': 'Uçuş bilgileri formu yeniden düzenlendi: sorular "Olay", "Güç sistemi", "Gövde ve donanım" ve "Pilot ve uçuş yeri" başlıklı katlanabilir bölümlerde; her bölümde kaç sorunun cevaplandığı görünür, açık/kapalı durumu hatırlanır, "Tümünü aç / kapat" düğmesi var\n'
+           'Çok seçenekli sorular artık düzenli açılır listeler: gövde tipi Sabit kanat / VTOL / Multikopter başlıkları altında, otopilot Pixhawk / CubePilot / Holybro / CUAV / mRo / Matek gruplarında, GPS modülleri üreticiye göre gruplu. Liste en uzun seçeneğe göre genişler, metin kesilmez\n'
+           'Otopilot, GPS, motor hacmi ve hücre sayısında kutuya yazınca içinde geçen seçenekler süzülür; listede olmayan değer de yazılabilir. Ayarlar\'da eklediğiniz seçenekler "Eklediğiniz seçenekler" başlığında görünür',
+     'en': 'The flight information form has been reorganised: questions sit in collapsible sections "Event", "Power system", "Airframe and avionics" and "Pilot and location"; each section shows how many questions are answered, its open/closed state is remembered, and there is an "Expand / Collapse all" button\n'
+           'Multiple-choice questions are now tidy drop-down lists: airframe type grouped under Fixed wing / VTOL / Multicopter, autopilot under Pixhawk / CubePilot / Holybro / CUAV / mRo / Matek, GPS modules grouped by manufacturer. The list widens to the longest option so no text is cut off\n'
+           'For autopilot, GPS, engine displacement and cell count, typing filters the options containing the text; a value not in the list can also be typed. Options you added in Settings appear under "Options you added"',
+     'ar': 'أُعيد تنظيم نموذج معلومات الرحلة: الأسئلة ضمن أقسام قابلة للطي "الحادثة" و"منظومة الدفع" و"الهيكل والإلكترونيات" و"الطيار وموقع الطيران"؛ يعرض كل قسم عدد الأسئلة المُجاب عنها، وتُحفظ حالة الفتح/الطي، مع زر "توسيع / طي الكل"\n'
+           'أصبحت الأسئلة متعددة الخيارات قوائم منسدلة مرتبة: نوع الهيكل مجمّع تحت جناح ثابت / VTOL / متعدد المراوح، والطيار الآلي تحت Pixhawk / CubePilot / Holybro / CUAV / mRo / Matek، ووحدات GPS حسب الشركة المصنعة. تتسع القائمة لأطول خيار فلا يُقطع أي نص\n'
+           'في الطيار الآلي وGPS وسعة المحرك وعدد الخلايا، تؤدي الكتابة إلى تصفية الخيارات التي تحتوي النص، ويمكن أيضاً كتابة قيمة غير موجودة في القائمة. تظهر الخيارات التي أضفتها في الإعدادات تحت "خيارات أضفتها"'},
     {'v': '1.1.22',
      'tr': 'Güncelleme indirmesi artık takılıp kalmaz: 30 saniye veri gelmezse bağlantı kendiliğinden yenilenir ve indirme kaldığı yerden devam eder (en çok 5 deneme), program kapanıp açılsa da yarım kalan dosya baştan inmez\n'
            'Yavaş bağlantıda pencerede "yeniden bağlanılıyor (2/5)" yazar; olmazsa açık bir hata gösterilir, %0\'da sonsuza dek beklemez. Her adım güncelleme klasöründeki updater.log dosyasına yazılır',
