@@ -88,6 +88,43 @@ QUESTIONS = [
     {'id': 'notes', 'kind': 'text', 'icon': '📝', 'label': ('Ne gözlemlediniz? (kısa not)', 'What did you observe? (short note)', 'ماذا لاحظت؟ (ملاحظة قصيرة)')},
 ]
 QBYID = {q['id']: q for q in QUESTIONS}
+
+# Formdaki bölümler (katlanabilir kartlar). Listede olmayan soru son bölüme düşer.
+SECTIONS = [
+    ('event', '💥', ('Olay', 'Event', 'الحادثة'), ['crashed', 'purpose', 'notes']),
+    ('power', '⛽', ('Güç sistemi', 'Power system', 'منظومة الدفع'), ['power', 'gas_cc', 'stroke', 'cells', 'prop']),
+    ('frame', '✈', ('Gövde ve donanım', 'Airframe and avionics', 'الهيكل والإلكترونيات'), ['airframe', 'weight', 'autopilot', 'gps', 'airspeed']),
+    ('crew', '👤', ('Pilot ve uçuş yeri', 'Pilot and location', 'الطيار وموقع الطيران'), ['pilot', 'location']),
+]
+OTHER_G = ('Diğer', 'Other', 'أخرى')
+ADDED_G = ('Eklediğiniz seçenekler', 'Options you added', 'خيارات أضفتها')
+# Uzun listeler açılır kutuda başlıklar altında gruplanır: qid -> [(grup etiketi, [seçenek id'leri])]
+GROUPS = {
+    'airframe': [
+        (('Sabit kanat', 'Fixed wing', 'جناح ثابت'), ['conventional', 'ttail', 'vtail', 'elevon', 'twinboom', 'glider']),
+        (('VTOL', 'VTOL', 'إقلاع وهبوط عمودي (VTOL)'), ['quadplane', 'tiltrotor', 'tailsitter']),
+        (('Multikopter / helikopter', 'Multicopter / helicopter', 'متعدد المراوح / مروحية'), ['quad', 'hexa', 'octa', 'x8', 'y6', 'tri', 'heli']),
+        (('Kara / deniz aracı', 'Ground / marine vehicle', 'مركبة برية / بحرية'), ['rover', 'boat', 'sub']),
+    ],
+    'autopilot': [
+        (('Pixhawk (3DR / Holybro / klon)', 'Pixhawk (3DR / Holybro / clone)', 'Pixhawk (3DR / Holybro / نسخة)'),
+         ['Pixhawk 1 (FMUv2)', 'Pixhawk 1 2MB (FMUv3)', 'Pixhawk 2.4.8 (klon / clone)', 'Pixhawk 4', 'Pixhawk 4 Mini', 'Pixhawk 5X',
+          'Pixhawk 6C', 'Pixhawk 6C Mini', 'Pixhawk 6X', 'Pixhawk 6X Pro']),
+        (('CubePilot (Cube)', 'CubePilot (Cube)', 'CubePilot (Cube)'),
+         ['Pixhawk 2.1 / Cube Black', 'Cube Purple', 'Cube Yellow', 'Cube Orange', 'Cube Orange+', 'Cube Blue', 'Cube Red']),
+        (('Holybro', 'Holybro', 'Holybro'), ['Holybro Durandal', 'Holybro Kakute H7']),
+        (('CUAV', 'CUAV', 'CUAV'), ['CUAV V5+', 'CUAV V5 Nano', 'CUAV X7 / X7+', 'CUAV Nora', 'CUAV Pixhack']),
+        (('mRo', 'mRo', 'mRo'), ['mRo Pixracer', 'mRo Control Zero']),
+        (('Matek / SpeedyBee / Omnibus', 'Matek / SpeedyBee / Omnibus', 'Matek / SpeedyBee / Omnibus'),
+         ['Matek H743 (Wing/Slim/Mini)', 'Matek F765-Wing', 'Matek F405-Wing', 'SpeedyBee F405 Wing', 'Omnibus F4']),
+    ],
+    'gps': [
+        (('CubePilot Here', 'CubePilot Here', 'CubePilot Here'), ['Here 2', 'Here 3', 'Here 3+', 'Here 4']),
+        (('Holybro', 'Holybro', 'Holybro'), ['Holybro M8N', 'Holybro M9N', 'Holybro M10', 'Holybro H-RTK F9P']),
+        (('CUAV', 'CUAV', 'CUAV'), ['CUAV NEO 3', 'CUAV NEO 3 Pro', 'CUAV C-RTK 2']),
+        (('Matek / Beitian', 'Matek / Beitian', 'Matek / Beitian'), ['Matek M10Q-5883', 'Beitian BN-880']),
+    ],
+}
 # Aynı uçakta genelde değişmeyen alanlar: bir sonraki logda öneri olarak gelir
 STICKY = {'power', 'gas_cc', 'stroke', 'cells', 'airframe', 'autopilot', 'gps', 'airspeed', 'prop', 'weight', 'pilot', 'location'}
 
@@ -112,6 +149,34 @@ def options(qid, settings, lang='tr'):
     for x in c['add'].get(qid, []):
         if x and x not in dele and all(x != k for k, _ in out): out.append((x, x))
     return out
+
+
+def grouped(qid, settings, lang='tr'):
+    """Açılır kutu için [(grup başlığı ya da None, [(id, etiket)])]. Grupsuz soruda tek grup (başlıksız);
+    hiçbir gruba girmeyenler 'Diğer', Ayarlar'da eklenenler 'Eklediğiniz seçenekler' altında. Boş grup atlanır."""
+    opts = options(qid, settings, lang)
+    if qid not in GROUPS: return [(None, opts)] if opts else []
+    by = dict(opts); used = set(); out = []
+    added = set(conf(settings)['add'].get(qid, [])) - {k for k, _ in QBYID[qid].get('opts', [])}
+    for g, keys in GROUPS[qid]:
+        items = [(k, by[k]) for k in keys if k in by]
+        used.update(k for k, _ in items)
+        if items: out.append((_l(g, lang), items))
+    rest = [(k, v) for k, v in opts if k not in used and k not in added]
+    if rest: out.append((_l(OTHER_G, lang), rest))
+    mine = [(k, v) for k, v in opts if k in added]
+    if mine: out.append((_l(ADDED_G, lang), mine))
+    return out
+
+
+def sections(settings, lang='tr'):
+    """Formdaki bölümler: [(id, simge, başlık, [açık soru id'leri])] — boş bölüm atlanır."""
+    on = [q['id'] for q in questions(settings)]; seen = set(); out = []
+    for sid, ic, lab, ids in SECTIONS:
+        got = [i for i in ids if i in on]; seen.update(ids)
+        out.append([sid, ic, _l(lab, lang), got])
+    out[-1][3] += [i for i in on if i not in seen]
+    return [tuple(x) for x in out if x[3]]
 
 
 def questions(settings):

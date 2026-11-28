@@ -49,20 +49,49 @@ def test_records_and_range(two):
     assert 0 <= a < b <= two.duration
 
 
-def test_flight_form_lists_all_options(win):
-    from app.ui.flightform import FlightInfoDialog, OptionList
-    d = FlightInfoDialog(win, {'gps': 'Here 3', 'autopilot': 'Benim kartım', 'crashed': 'no'}, {})
+def test_flight_form_dropdowns_and_sections(win):
+    from app.ui.flightform import FlightInfoDialog, ChoiceBox
+    from app.core import flightinfo as FI
+    d = FlightInfoDialog(win, {'gps': 'Here 3', 'autopilot': 'Benim kartım', 'crashed': 'no', 'power': 'electric', 'cells': '7'}, {'gps': 'log'})
     kinds = {q: k for q, (k, w) in d.w.items()}
-    assert kinds['gps'] == 'list' and kinds['autopilot'] == 'list' and kinds['airframe'] == 'list'
+    assert kinds['gps'] == 'combo' and kinds['autopilot'] == 'combo' and kinds['airframe'] == 'combo' and kinds['pilot'] == 'line'
     v = d.values()
-    assert v['gps'] == 'Here 3' and v['autopilot'] == 'Benim kartım' and v['crashed'] == 'no'
-    ol = d.w['gps'][1]
-    assert isinstance(ol, OptionList) and len(ol.grp.buttons()) >= 10      # bütün seçenekler aynı anda görünür
-    b = ol.grp.buttons()[0]; b.click()
-    assert d.values()['gps'] == b.property('val')
-    b.click()                                                            # seçili seçeneğe yeniden tıklamak seçimi kaldırır
-    assert 'gps' not in d.values()
-    d.reject(); d.deleteLater()
+    assert v['gps'] == 'Here 3' and v['autopilot'] == 'Benim kartım' and v['crashed'] == 'no' and v['cells'] == '7'
+    ap = d.w['autopilot'][1]
+    assert isinstance(ap, ChoiceBox) and ap.isEditable()
+    heads = [ap.model().item(i).text() for i in range(ap.count()) if not ap.model().item(i).isEnabled()]
+    assert 'CUAV' in heads and len(heads) >= 6                            # gruplu açılır liste
+    af = d.w['airframe'][1]; assert not af.isEditable()
+    i = af.findData('quadplane'); af.setCurrentIndex(i); assert d.values()['airframe'] == 'quadplane'
+    af.setCurrentIndex(0); assert 'airframe' not in d.values()            # '—' seçimi kaldırır
+    ap.setEditText('cube orange+'); assert d.values()['autopilot'] == 'Cube Orange+'   # büyük/küçük harf duyarsız eşleşme
+    # bölümler ve koşullu sorular
+    assert set(d.secs) == {'event', 'power', 'frame', 'crew'}
+    assert not d.rows['gas_cc'][1].isVisibleTo(d)
+    pw = d.w['power'][1]; pw.setCurrentIndex(pw.findData('gas'))
+    assert d.rows['gas_cc'][1].isVisibleTo(d) and not d.rows['cells'][1].isVisibleTo(d)
+    assert d.rows['gps'][2].text() == '🔎'
+    d.secs['power'].set_open(False); assert not d.secs['power'].body.isVisibleTo(d)
+    d._toggle_all(); assert not any(s.is_open() for s in d.secs.values())
+    d._toggle_all(); assert all(s.is_open() for s in d.secs.values())
+    d.secs['crew'].set_open(False); d.reject()
+    assert FI.conf(win.settings)['closed'] == ['crew']                     # katlama durumu hatırlanır
+    d.deleteLater()
+
+
+def test_flight_form_rtl_and_added_options(win, monkeypatch):
+    from app.ui import i18n
+    from app.ui.flightform import FlightInfoDialog
+    from app.core import flightinfo as FI
+    old = dict(win.settings.get('fi') or {})
+    win.settings['fi'] = {**FI.conf(win.settings), 'add': {'autopilot': ['Benim FC']}, 'off': ['pilot'], 'closed': []}
+    g = FI.grouped('autopilot', win.settings, 'ar')
+    assert g[-1][1] == [('Benim FC', 'Benim FC')] and g[-1][0] == FI.ADDED_G[2]
+    monkeypatch.setattr(i18n, 'lang', lambda: 'ar'); import app.ui.flightform as ff; monkeypatch.setattr(ff, 'lang', lambda: 'ar')
+    d = FlightInfoDialog(win, {'autopilot': 'Benim FC'}, {})
+    assert d.layoutDirection().name == 'RightToLeft' and 'pilot' not in d.w and d.values()['autopilot'] == 'Benim FC'
+    assert d.secs['event'].head.text().endswith('الحادثة')
+    d.reject(); d.deleteLater(); win.settings['fi'] = old
 
 
 def test_window_cut_and_restore(win, two, monkeypatch, qapp):
