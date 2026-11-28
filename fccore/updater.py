@@ -144,11 +144,13 @@ def error_text(code, lang=None):
 
 
 # ---------------------------------------------------------------- HTTP
-def default_open(url, timeout=30):
-    """urllib ile açar; yalnız GitHub alan adları (yönlendirmeler dahil)."""
+def default_open(url, timeout=30, headers=None):
+    """urllib ile açar; yalnız GitHub alan adları (yönlendirmeler dahil). headers: ek başlık (ör. Range)."""
     if not _HOSTS.match(url):
         raise UpdateError('BAD_HOST')
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Cache-Control': 'no-cache', 'Accept-Encoding': 'identity'})
+    h = {'User-Agent': UA, 'Cache-Control': 'no-cache', 'Accept-Encoding': 'identity'}
+    h.update(headers or {})
+    req = urllib.request.Request(url, headers=h)
     try:
         r = urllib.request.urlopen(req, timeout=timeout)
     except urllib.error.HTTPError as e:
@@ -248,43 +250,192 @@ class Updater:
             except Exception:
                 pass
 
+    # İndirme dayanıklılığı (v1.1.22): 1.1.19/1.1.20'de bazı bilgisayarlarda indirme %0'da kalıyordu. Artık:
+    # bağlanma ayrı iş parçacığında süre sınırlı (DNS dahil), STALL_S sn bayt gelmezse bağlantı koparılıp yeniden
+    # denenir, .part dosyasından Range ile kaldığı yerden devam edilir; her adım staging/updater.log'a yazılır.
+    STALL_S = 30
+    CONNECT_S = 45
+    TRIES = 5
+
+    def log(self, msg):
+        try:
+            os.makedirs(self.staging, exist_ok=True)
+            f = os.path.join(self.staging, 'updater.log')
+            if os.path.isfile(f) and os.path.getsize(f) > 512 * 1024:
+                os.replace(f, f + '.1')
+            with open(f, 'a', encoding='utf-8') as fh:
+                fh.write(time.strftime('%Y-%m-%d %H:%M:%S ') + str(msg) + '\n')
+        except Exception:
+            pass
+
+    def _open_timed(self, url, offset):
+        """opener'ı ayrı iş parçacığında çağırır; CONNECT_S içinde dönmezse UpdateError('TIMEOUT')."""
+        box = {}
+
+        def go():
+            try:
+                if offset:
+                    try:
+                        box['r'] = self.opener(url, headers={'Range': 'bytes=%d-' % offset})
+                    except TypeError:            # başlık almayan (eski/test) açıcı → baştan
+                        box['r'] = self.opener(url)
+                else:
+                    box['r'] = self.opener(url)
+            except BaseException as e:  # noqa: BLE001
+                box['e'] = e
+        th = threading.Thread(target=go, name='fc-update-open', daemon=True)
+        th.start()
+        th.join(self.CONNECT_S)
+        if th.is_alive():
+            def late():                         # geç gelen bağlantıyı kapat
+                th.join()
+                try:
+                    box['r'].close()
+                except Exception:
+                    pass
+            threading.Thread(target=late, daemon=True).start()
+            raise UpdateError('TIMEOUT')
+        if 'e' in box:
+            raise box['e']
+        return box['r']
+
+    @staticmethod
+    def _abort(r):
+        """Takılan okumayı başka iş parçacığından kır: soketi kapat."""
+        try:
+            fp = getattr(r, 'fp', None)
+            raw = getattr(fp, 'raw', None)
+            sock = getattr(raw, '_sock', None)
+            if sock is not None:
+                import socket
+                sock.shutdown(socket.SHUT_RDWR)
+        except Exception:
+            pass
+        try:
+            r.close()
+        except Exception:
+            pass
+
     def download(self, item, dest, mode):
-        """Akışlı indirme + ilerleme + boyut/SHA-256 denetimi. Hata → UpdateError."""
-        self._set(status='downloading', mode=mode, progress={'done': 0, 'total': item['size'], 'pct': 0, 'remaining': item['size'], 'speed': 0, 'finished': False})
-        tr = _progress.tracker(item['size'])
+        """Akışlı indirme + ilerleme + boyut/SHA-256 denetimi + takılma bekçisi + kaldığı yerden devam. Hata → UpdateError."""
+        total = item['size']
+        part = dest + '.part'
         os.makedirs(os.path.dirname(dest), exist_ok=True)
+        meta = part + '.sha'
         h = hashlib.sha256()
         n = 0
-        last = 0
-        r = self.opener(item['url'])
         try:
-            st = getattr(r, 'status', 200)
-            if st and st >= 400:
-                raise UpdateError('HTTP_%d' % st)
-            with open(dest + '.part', 'wb') as f:
-                while True:
-                    b = r.read(256 * 1024)
-                    if not b:
-                        break
-                    f.write(b)
-                    h.update(b)
-                    n += len(b)
-                    if n > item['size']:
-                        raise UpdateError('BAD_HASH')
-                    t = time.monotonic()
-                    if t - last > 0.15:
-                        last = t
-                        self._set(progress=tr.update(n))
-        finally:
+            same = open(meta, encoding='ascii').read().strip() == item['sha256']
+        except OSError:
+            same = False
+        if same and os.path.isfile(part) and 0 < os.path.getsize(part) <= total:
+            with open(part, 'rb') as f:              # aynı dosyanın önceki yarım indirmesi: hash'i sürdür
+                for blk in iter(lambda: f.read(1 << 20), b''):
+                    h.update(blk)
+                    n += len(blk)
+        else:
+            _rm(part)
+        try:
+            with open(meta, 'w', encoding='ascii') as f:
+                f.write(item['sha256'])
+        except OSError:
+            pass
+        st0 = {'n0': n, 'tr': _progress.tracker(max(1, total - n))}
+
+        def prog(k, fin=False):
+            d = st0['tr'].update(k - st0['n0'], fin)   # hız yalnız bu oturumda inen baytlardan
+            return {'done': k, 'total': total, 'pct': min(100, k / total * 100) if total else 0,
+                    'remaining': max(0, total - k), 'speed': d['speed'], 'finished': bool(fin)}
+        self._set(status='downloading', mode=mode, progress=prog(n))
+        self.log('download %s %s size=%d resume=%d url=%s' % (mode, os.path.basename(dest), total, n, item['url']))
+        last_err = None
+        for attempt in range(1, self.TRIES + 1):
+            if n >= total:
+                break
+            if attempt > 1:
+                self._set(retry=attempt)
+                time.sleep(min(10, 2 * attempt))
             try:
-                r.close()
-            except Exception:
-                pass
-        self._set(progress=tr.update(n, True), status='verifying')
-        if n != item['size'] or h.hexdigest() != item['sha256']:
-            _rm(dest + '.part')
+                r = self._open_timed(item['url'], n)
+            except UpdateError as e:
+                last_err = e
+                self.log('  try %d open failed: %s' % (attempt, e.code))
+                if e.code in ('BAD_HOST',) or (e.code.startswith('HTTP_4') and e.code not in ('HTTP_408', 'HTTP_429')):
+                    raise
+                continue
+            st = getattr(r, 'status', 200) or 200
+            if st >= 400:
+                self._abort(r)
+                last_err = UpdateError('HTTP_%d' % st)
+                self.log('  try %d http %d' % (attempt, st))
+                continue
+            if n and st != 206:                      # sunucu Range'i yok saydı → baştan
+                self.log('  try %d no range support (status %d), restart from 0' % (attempt, st))
+                h = hashlib.sha256()
+                n = 0
+                st0.update(n0=0, tr=_progress.tracker(total))
+            beat = {'t': time.monotonic(), 'stop': False, 'stalled': False}
+
+            def watch():
+                while not beat['stop']:
+                    time.sleep(1)
+                    if not beat['stop'] and time.monotonic() - beat['t'] > self.STALL_S:
+                        beat['stalled'] = True
+                        self._abort(r)
+                        return
+            wd = threading.Thread(target=watch, name='fc-update-watch', daemon=True)
+            wd.start()
+            last = 0
+            try:
+                with open(part, 'ab' if n else 'wb') as f:
+                    while True:
+                        try:
+                            b = r.read(64 * 1024)
+                        except Exception as e:  # noqa: BLE001 — zaman aşımı / kopma / bekçi kesmesi
+                            raise UpdateError('STALLED' if beat['stalled'] else 'OFFLINE', str(e))
+                        if not b:
+                            break
+                        beat['t'] = time.monotonic()
+                        f.write(b)
+                        h.update(b)
+                        n += len(b)
+                        if n > total:
+                            raise UpdateError('BAD_HASH')
+                        t = time.monotonic()
+                        if t - last > 0.15:
+                            last = t
+                            self._set(progress=prog(n))
+                if beat['stalled'] and n < total:
+                    raise UpdateError('STALLED')
+            except UpdateError as e:
+                last_err = e
+                self.log('  try %d stopped at %d/%d: %s' % (attempt, n, total, e.code))
+                if e.code == 'BAD_HASH':
+                    _rm(part)
+                    _rm(meta)
+                    raise
+                continue
+            finally:
+                beat['stop'] = True
+                try:
+                    r.close()
+                except Exception:
+                    pass
+            if n >= total:
+                break
+            last_err = UpdateError('OFFLINE', 'short read')
+            self.log('  try %d short read %d/%d' % (attempt, n, total))
+        self._set(retry=None)
+        if n < total:
+            raise last_err or UpdateError('OFFLINE')
+        self._set(progress=prog(n, True), status='verifying')
+        _rm(meta)
+        if n != total or h.hexdigest() != item['sha256']:
+            self.log('  hash mismatch -> delete part')
+            _rm(part)
             raise UpdateError('BAD_HASH')
-        os.replace(dest + '.part', dest)
+        os.replace(part, dest)
+        self.log('  ok %s' % os.path.basename(dest))
         return dest
 
     # -------- denetle
