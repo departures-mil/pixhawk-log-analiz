@@ -404,7 +404,7 @@ class TopBar(QFrame):
         elif self._busy(s):
             show = True
             if s == 'downloading' and us.get('progress'):
-                box.set_title(t('fc.update.fallback') if us.get('fallback') else t('fc.update.downloading') + (' v' + p['version'] if p else ''))
+                box.set_title(t('fc.update.retry', {'n': us['retry']}) if us.get('retry') else t('fc.update.fallback') if us.get('fallback') else t('fc.update.downloading') + (' v' + p['version'] if p else ''))
                 box.set(us['progress'], patch=us.get('mode') == 'patch')
             else:
                 box.busy(t('fc.update.' + s))

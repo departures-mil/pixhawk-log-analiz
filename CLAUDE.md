@@ -6,6 +6,8 @@ Arayüz `app/ui/*` (Türkçe/English/العربية, `app/ui/i18n*.py`), çekird
 ## Ortak çekirdek (v1.1.0'dan beri)
 - `fccore/` = `departures-mil/ortak-cekirdek` `qt/fccore` gömülü kopyası; commit `cekirdek/VERSION`'da. Çekirdek deposunu buradan
   değiştirme. Yerel düzeltme: `fccore/updater.py` takas betiğinin `:hata` dalı eski exe'yi `--fc-update-failed` ile yeniden açar.
+  `fccore/updater.py` `download()` (v1.1.22): bağlanma süre sınırlı, 30 sn bayt gelmezse bekçi bağlantıyı koparır, Range ile `.part`'tan
+  devam (+ `.part.sha`), 5 deneme, `staging/updater.log`; `window.py` `retry` durumunu gösterir.
 - Yapıştırıcı `app/ui/kabuk.py`: depo (`%APPDATA%\PixhawkLogAnaliz\fccore.json`), dil köprüsü (fccore `i18n.set` ↔ `settings['lang']`,
   dil değişince sayfalar yeniden kurulur), `klasik` şema (v1.0.x renkleri), uygulama QSS'i (`#primary`, `#h1/#h2/#muted`, `#statusbar`,
   `QProgressBar#appbar`), açık temada eski koyu HTML renk eşlemesi (`themed_html`), güncelleme (`Updater` + `UpdateController`; Inno

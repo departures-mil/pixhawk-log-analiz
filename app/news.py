@@ -1,6 +1,13 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.22',
+     'tr': 'Güncelleme indirmesi artık takılıp kalmaz: 30 saniye veri gelmezse bağlantı kendiliğinden yenilenir ve indirme kaldığı yerden devam eder (en çok 5 deneme), program kapanıp açılsa da yarım kalan dosya baştan inmez\n'
+           'Yavaş bağlantıda pencerede "yeniden bağlanılıyor (2/5)" yazar; olmazsa açık bir hata gösterilir, %0\'da sonsuza dek beklemez. Her adım güncelleme klasöründeki updater.log dosyasına yazılır',
+     'en': 'Update downloads no longer get stuck: if no data arrives for 30 seconds the connection is renewed and the download resumes where it stopped (up to 5 tries); a half-finished file is not downloaded again even after restarting the program\n'
+           'On a slow connection the window shows "reconnecting (2/5)"; if it still fails a clear error is shown instead of waiting at 0% forever. Every step is written to updater.log in the update folder',
+     'ar': 'لم يعد تنزيل التحديث يتوقف: إذا لم تصل بيانات لمدة 30 ثانية يُجدَّد الاتصال ويُستأنف التنزيل من حيث توقف (حتى 5 محاولات)، ولا يُعاد تنزيل الملف غير المكتمل حتى بعد إعادة تشغيل البرنامج\n'
+           'عند بطء الاتصال تعرض النافذة "جارٍ إعادة الاتصال (2/5)"؛ وإذا استمر الفشل تظهر رسالة خطأ واضحة بدلاً من الانتظار عند 0% إلى ما لا نهاية. تُسجَّل كل خطوة في ملف updater.log في مجلد التحديث'},
     {'v': '1.1.21',
      'tr': 'Yeni "Çeviri Merkezi": metin, Word, PDF, TXT, ekran görüntüsü ve taranmış bakım formlarını Türkçe, İngilizce ve Arapça arasında havacılık literatürüne uygun resmî dille çevirir\n'
            'Önce çevrimiçi en kaliteli motor (kendi Gemini/Claude anahtarınız; yoksa anahtarsız yapay zekâ ve Google), internet yoksa bilgisayarınızdaki çevrimdışı Meta NLLB-200 3.3B modeli. "Yalnız çevrimdışı" seçilirse gizli belge hiçbir sunucuya gönderilmez\n'
