@@ -23,7 +23,7 @@ CB = os.path.join(ROOT, 'tools_data', 'crashbench')
 
 def manifest():
     man = {}
-    for f in ('rover_manifest.json', 'rn_manifest.json'):
+    for f in ('rover_manifest.json', 'rn_manifest.json', 'rb_manifest.json', 'rbn_manifest.json'):
         p = os.path.join(CB, f)
         if os.path.exists(p):
             for k, v in json.load(open(p, encoding='utf-8')).items():

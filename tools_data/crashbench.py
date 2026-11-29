@@ -284,6 +284,10 @@ def _known():
     seen = set(labels())
     ex = ('threads.json.gz', 'holdout_threads.json.gz', 'more_threads.json.gz', 'plane_threads.json.gz', 'pn_threads.json.gz')
     if VEH != 'rover': ex += ('rover_threads.json.gz', 'rn_threads.json.gz')   # Rover yeniden taramasında loglar tekrar indirilir
+    if VEH == 'rover' and os.environ.get('BENCH_SKIP_MANIFEST') == '1':   # büyük log turu: önceki turlarda log alınan konular atlanır
+        for mf in ('rover_manifest.json', 'rn_manifest.json'):
+            try: seen |= set(json.load(open(os.path.join(ROOT, 'tools_data', 'crashbench', mf), encoding='utf-8')))
+            except Exception: pass
     for extra in ex:
         try: seen |= set(json.load(gzip.open(os.path.join(ROOT, 'tools_data', 'crashbench', extra), 'rt', encoding='utf-8')))
         except Exception: pass
