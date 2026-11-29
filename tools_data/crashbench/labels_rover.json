@@ -1,778 +1,833 @@
 {
-"_doc": "ArduRover uzman etiketleri: her konudaki deneyimli/ekip üyelerinin (rmackay9, Yuri_Rage, dkemxr, stephendade, geofrancis, rishabsingh3003, gmorph…) yanıtları elle okunarak yazıldı. crash = kaza/görev sürdürülemez arıza; incident = belirgin sorun (kurulum, ayar, sensör); normal = sorunsuz. exclude = SITL/simülasyon, tezgâh, başka araç.",
-"labels": {
-"105476": {
-"label": "incident",
-"cause": "compass",
-"alt": [
-"steering"
-],
-"note": "uzun rover, tek pusula kararsız"
-},
-"108155": {
-"label": "incident",
-"cause": "motor",
-"alt": [
-"power"
-],
-"note": "tekne ESC güç kaybı"
-},
-"111248": {
-"label": "incident",
-"cause": null,
-"alt": [
-"steering"
-],
-"note": "jetboard acro'dan atıyor"
-},
-"119908": {
-"label": "incident",
-"cause": "steering",
-"alt": [
-"nav",
-"control"
-],
-"note": "büyük sal ayarı"
-},
-"122759": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"motor"
-],
-"note": "FC çıkış vermiyor"
-},
-"129748": {
-"label": "incident",
-"cause": null,
-"alt": [
-"gps",
-"nav"
-],
-"note": "6X AUTO sorunları"
-},
-"132194": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "copter"
-},
-"132480": {
-"label": "incident",
-"cause": "ekf",
-"alt": [
-"gps",
-"setup"
-],
-"note": "biçme aracı kapı direğine sürtündü, EKF failsafe"
-},
-"133540": {
-"label": "incident",
-"cause": "gps",
-"alt": [],
-"note": "moving baseline unhealthy GPS"
-},
-"134010": {
-"label": "incident",
-"cause": "steering",
-"alt": [
-"nav",
-"control"
-],
-"note": "katamaran ayar"
-},
-"13957": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "copter"
-},
-"142397": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "akım sensörü tezgah testi"
-},
-"143425": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"steering"
-],
-"note": "tuhaf tank karışımı"
-},
-"38393": {
-"label": "incident",
-"cause": "steering",
-"alt": [
-"stuck"
-],
-"note": "FF çok düşük; dodge"
-},
-"42695": {
-"label": "incident",
-"cause": "steering",
-"alt": [
-"nav"
-],
-"note": "tekne AUTO'da zikzak (çözüldü)"
-},
-"44828": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"motor"
-],
-"note": "omni-x ters RC/servo, PILOT_STEER_TYPE"
-},
-"45423": {
-"label": "incident",
-"cause": "nav",
-"alt": [
-"steering"
-],
-"note": "şerit hız kontrolü hızı sıfıra düşürüyor"
-},
-"54672": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "sonar log sorusu"
-},
-"56305": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "copter loiter"
-},
-"58913": {
-"label": "incident",
-"cause": "radio",
-"alt": [],
-"note": "telemetri kopuyor"
-},
-"61253": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "hexacopter"
-},
-"70692": {
-"label": "incident",
-"cause": "stuck",
-"alt": [
-"setup"
-],
-"note": "engelde durmuyor; OA_TYPE kapalı"
-},
-"71410": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "görev gecikme komutu"
-},
-"73934": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"motor"
-],
-"note": "acro'da tek motor çıkış veriyor"
-},
-"75843": {
-"label": "incident",
-"cause": "steering",
-"alt": [
-"stuck"
-],
-"note": "engelden kaçınma + ayar yapılmamış"
-},
-"81565": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "L1 log sorusu"
-},
-"82466": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "iyi ayarlı tug (rmackay9)"
-},
-"83578": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"steering"
-],
-"note": "tekne LOITER; çıkışlar ters olabilir"
-},
-"96171": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "DPTH log sorusu"
-},
-"gh10136": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "copter"
-},
-"gh17475": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "SITL"
-},
-"gh21471": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "SITL"
-},
-"gh21804": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "RPi bağlantı, sürüş sorunu yok"
-},
-"gh7206": {
-"label": "incident",
-"cause": "compass",
-"alt": [
-"ekf"
-],
-"note": "ileri/geri yön farkı, EKF"
-},
-"gh29630": {
-"label": "incident",
-"cause": "stuck",
-"alt": [
-"setup"
-],
-"note": "proximity eski engeli tutuyor"
-},
-"10005": {
-"label": "incident",
-"cause": null,
-"alt": [
-"nav"
-],
-"note": "katamaran WP navigasyonu durdu"
-},
-"101507": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "küçük EKF salınımı, uzmanlar önemsiz dedi"
-},
-"108613": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"motor"
-],
-"note": "MOT_PWM_TYPE yanlış, çıkış yok"
-},
-"108949": {
-"label": "incident",
-"cause": "ekf",
-"alt": [
-"steering"
-],
-"note": "bathy tekne yön tutmuyor; uzman: belirgin sorun yok, EKF ayarı"
-},
-"110405": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "ATC_ACCEL_MAX düşük, ayar"
-},
-"111797": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"steering"
-],
-"note": "IMU/GPS konum ofsetleri, over steer"
-},
-"116768": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "tezgah, RC yok"
-},
-"116982": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"nav"
-],
-"note": "motor girişi yanlış, gaz çıkışı sıfır"
-},
-"118061": {
-"label": "incident",
-"cause": "setup",
-"alt": [],
-"note": "AKM kurulum"
-},
-"118206": {
-"label": "incident",
-"cause": "steering",
-"alt": [
-"nav"
-],
-"note": "direksiyon salınımı"
-},
-"119159": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "AHRS entegrasyon tezgah"
-},
-"119657": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "GPS kurulum sorusu"
-},
-"120165": {
-"label": "incident",
-"cause": "nav",
-"alt": [
-"control"
-],
-"note": "pivot dönüşte yavaşlayamıyor"
-},
-"120439": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"motor"
-],
-"note": "DShot ters"
-},
-"12242": {
-"label": "incident",
-"cause": "nav",
-"alt": [],
-"note": "tekne WP atlıyor"
-},
-"122938": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"steering",
-"compass"
-],
-"note": "direksiyon ters (geofrancis)"
-},
-"12302": {
-"label": "incident",
-"cause": "nav",
-"alt": [
-"setup"
-],
-"note": "tekne rotadan çıkıp iskeleye; bozuk SD/görev"
-},
-"126416": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"nav"
-],
-"note": "RC/MOT_PWM_TYPE yanlış, ters gidiyor"
-},
-"130978": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "copter"
-},
-"131650": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "disarm görev sıfırlama davranışı"
-},
-"134782": {
-"label": "incident",
-"cause": "ekf",
-"alt": [],
-"note": "lidar odometri AHRS unhealthy"
-},
-"13532": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"motor"
-],
-"note": "tek motor çalışıyor, yazılım hatası"
-},
-"135403": {
-"label": "incident",
-"cause": "setup",
-"alt": [],
-"note": "joystick ters, roboclaw"
-},
-"139610": {
-"label": "incident",
-"cause": "compass",
-"alt": [
-"gps"
-],
-"note": "tekne compass variance, GPS yaw"
-},
-"140884": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "GPS yok, kurulum"
-},
-"141115": {
-"label": "incident",
-"cause": "nav",
-"alt": [
-"gps"
-],
-"note": "RTK rover rotayı izlemiyor"
-},
-"141553": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "manual sürüş, soru"
-},
-"14544": {
-"label": "incident",
-"cause": "steering",
-"alt": [],
-"note": "STEER2SRV kazançları çok düşük"
-},
-"21132": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"steering"
-],
-"note": "skid_steer_in hatası (yazılım)"
-},
-"21892": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "RC girişi yok, tezgah"
-},
-"25627": {
-"label": "incident",
-"cause": "steering",
-"alt": [
-"nav"
-],
-"note": "I terimi salınımı"
-},
-"29285": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "GPS'siz ROS tezgah"
-},
-"30186": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "tezgah prearm"
-},
-"33061": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"motor"
-],
-"note": "tekne geri gitmiyor RC3_TRIM"
-},
-"36466": {
-"label": "incident",
-"cause": "setup",
-"alt": [],
-"note": "AUTO'ya girmiyor"
-},
-"38423": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"control"
-],
-"note": "ROS hız, MOT_STOP_SPEED"
-},
-"43286": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"steering"
-],
-"note": "vektör dümen AUTO'da çalışmıyor"
-},
-"43381": {
-"label": "incident",
-"cause": "stuck",
-"alt": [],
-"note": "yosuna takıldı"
-},
-"44372": {
-"label": "incident",
-"cause": "setup",
-"alt": [],
-"note": "RC3_TRIM 999"
-},
-"45275": {
-"label": "incident",
-"cause": "nav",
-"alt": [
-"steering"
-],
-"note": "pivot ve navigasyon"
-},
-"45907": {
-"label": "incident",
-"cause": "setup",
-"alt": [],
-"note": "RCMAP/ters kanal"
-},
-"53493": {
-"label": "incident",
-"cause": "ekf",
-"alt": [
-"gps"
-],
-"note": "GPS fail, AUTO'ya geçmiyor"
-},
-"55065": {
-"label": "incident",
-"cause": "ekf",
-"alt": [
-"gps"
-],
-"note": "EKF kırmızı"
-},
-"56900": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"nav",
-"compass"
-],
-"note": "AUTO'da dönüp duruyor, trim 950"
-},
-"64496": {
-"label": "incident",
-"cause": "compass",
-"alt": [
-"ekf"
-],
-"note": "EKF3 yaw inconsistent"
-},
-"66869": {
-"label": "incident",
-"cause": "ekf",
-"alt": [],
-"note": "harici konumlama guided bozuluyor"
-},
-"70383": {
-"label": "incident",
-"cause": "stuck",
-"alt": [
-"setup"
-],
-"note": "engelden kaçınma çalışmıyor"
-},
-"71448": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "SITL"
-},
-"73378": {
-"label": "incident",
-"cause": "gps",
-"alt": [],
-"note": "tekne GPS aralıklı"
-},
-"74486": {
-"label": "incident",
-"cause": "gps",
-"alt": [
-"ekf"
-],
-"note": "GPS yaw testi, kasıtlı kapatma"
-},
-"74600": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "SITL"
-},
-"75352": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "Gazebo"
-},
-"78864": {
-"label": "incident",
-"cause": "stuck",
-"alt": [
-"motor"
-],
-"note": "tork yetersiz, durdu (rmackay9: çerçeve sorunu)"
-},
-"79024": {
-"label": "incident",
-"cause": "setup",
-"alt": [],
-"note": "çıkış yok"
-},
-"79177": {
-"label": "incident",
-"cause": "steering",
-"alt": [
-"nav"
-],
-"note": "dönüşlerde aşırı düzeltme"
-},
-"80933": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "copter"
-},
-"81726": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "quadcopter"
-},
-"83175": {
-"label": "incident",
-"cause": "gps",
-"alt": [
-"compass"
-],
-"note": "GPS yaw uydu sayısı düşük"
-},
-"85163": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "copter"
-},
-"87543": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"nav"
-],
-"note": "skid AUTO'da çalışmıyor"
-},
-"90314": {
-"label": "incident",
-"cause": "motor",
-"alt": [
-"setup"
-],
-"note": "tek taraf güç kaybı, trim"
-},
-"90699": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"steering"
-],
-"note": "tekne kötü ayar/ters çıkış"
-},
-"91253": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"note": "RPi"
-},
-"93126": {
-"label": "normal",
-"cause": null,
-"alt": [],
-"exclude": true,
-"note": "copter/plane karışık"
-},
-"98420": {
-"label": "incident",
-"cause": "setup",
-"alt": [],
-"note": "RC karışım"
-},
-"r106080_10": {
-"label": "incident",
-"cause": "control",
-"alt": [
-"setup"
-],
-"note": "acro düşük gazda geri çıkış"
-},
-"r106080_11": {
-"label": "incident",
-"cause": "setup",
-"alt": [
-"control"
-],
-"note": "RCInScaled hatası"
-},
-"r106080_30": {
-"label": "incident",
-"cause": "stuck",
-"alt": [
-"setup"
-],
-"note": "acro'da engelde durmuyor"
-},
-"r110137_12": {
-"label": "incident",
-"cause": "setup",
-"alt": [],
-"note": "servo çıkışı yok"
-},
-"r110137_18": {
-"label": "incident",
-"cause": "ekf",
-"alt": [],
-"note": "EKF variance AHRS unhealthy"
-},
-"r126296_15": {
-"label": "incident",
-"cause": "gps",
-"alt": [],
-"note": "GPS ayarı"
-}
-}
+ "_doc": "ArduRover uzman etiketleri: her konudaki deneyimli/ekip üyelerinin (rmackay9, Yuri_Rage, dkemxr, stephendade, geofrancis, rishabsingh3003, gmorph…) yanıtları elle okunarak yazıldı. crash = kaza/görev sürdürülemez arıza; incident = belirgin sorun (kurulum, ayar, sensör); normal = sorunsuz. exclude = SITL/simülasyon, tezgâh, başka araç.",
+ "labels": {
+  "105476": {
+   "label": "incident",
+   "cause": "compass",
+   "alt": [
+    "steering"
+   ],
+   "note": "uzun rover, tek pusula kararsız"
+  },
+  "108155": {
+   "label": "incident",
+   "cause": "motor",
+   "alt": [
+    "power"
+   ],
+   "note": "tekne ESC güç kaybı"
+  },
+  "111248": {
+   "label": "incident",
+   "cause": null,
+   "alt": [
+    "steering"
+   ],
+   "note": "jetboard acro'dan atıyor"
+  },
+  "119908": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav",
+    "control"
+   ],
+   "note": "büyük sal ayarı"
+  },
+  "122759": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "motor"
+   ],
+   "note": "FC çıkış vermiyor"
+  },
+  "129748": {
+   "label": "incident",
+   "cause": null,
+   "alt": [
+    "gps",
+    "nav"
+   ],
+   "note": "6X AUTO sorunları"
+  },
+  "132194": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "copter"
+  },
+  "132480": {
+   "label": "incident",
+   "cause": "ekf",
+   "alt": [
+    "gps",
+    "setup"
+   ],
+   "note": "biçme aracı kapı direğine sürtündü, EKF failsafe"
+  },
+  "133540": {
+   "label": "incident",
+   "cause": "gps",
+   "alt": [],
+   "note": "moving baseline unhealthy GPS"
+  },
+  "134010": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav",
+    "control"
+   ],
+   "note": "katamaran ayar"
+  },
+  "13957": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "copter"
+  },
+  "142397": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "akım sensörü tezgah testi"
+  },
+  "143425": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "tuhaf tank karışımı"
+  },
+  "38393": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "stuck"
+   ],
+   "note": "FF çok düşük; dodge"
+  },
+  "42695": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav"
+   ],
+   "note": "tekne AUTO'da zikzak (çözüldü)"
+  },
+  "44828": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "motor"
+   ],
+   "note": "omni-x ters RC/servo, PILOT_STEER_TYPE"
+  },
+  "45423": {
+   "label": "incident",
+   "cause": "nav",
+   "alt": [
+    "steering"
+   ],
+   "note": "şerit hız kontrolü hızı sıfıra düşürüyor"
+  },
+  "54672": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "sonar log sorusu"
+  },
+  "56305": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "copter loiter"
+  },
+  "58913": {
+   "label": "incident",
+   "cause": "radio",
+   "alt": [],
+   "note": "telemetri kopuyor"
+  },
+  "61253": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "hexacopter"
+  },
+  "70692": {
+   "label": "incident",
+   "cause": "stuck",
+   "alt": [
+    "setup"
+   ],
+   "note": "engelde durmuyor; OA_TYPE kapalı"
+  },
+  "71410": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "görev gecikme komutu"
+  },
+  "73934": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "motor"
+   ],
+   "note": "acro'da tek motor çıkış veriyor"
+  },
+  "75843": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "stuck"
+   ],
+   "note": "engelden kaçınma + ayar yapılmamış"
+  },
+  "81565": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "L1 log sorusu"
+  },
+  "82466": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "iyi ayarlı tug (rmackay9)"
+  },
+  "83578": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "tekne LOITER; çıkışlar ters olabilir"
+  },
+  "96171": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "DPTH log sorusu"
+  },
+  "gh10136": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "copter"
+  },
+  "gh17475": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "SITL"
+  },
+  "gh21471": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "SITL"
+  },
+  "gh21804": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "RPi bağlantı, sürüş sorunu yok"
+  },
+  "gh7206": {
+   "label": "incident",
+   "cause": "compass",
+   "alt": [
+    "ekf"
+   ],
+   "note": "ileri/geri yön farkı, EKF"
+  },
+  "gh29630": {
+   "label": "incident",
+   "cause": "stuck",
+   "alt": [
+    "setup"
+   ],
+   "note": "proximity eski engeli tutuyor"
+  },
+  "10005": {
+   "label": "incident",
+   "cause": null,
+   "alt": [
+    "nav"
+   ],
+   "note": "katamaran WP navigasyonu durdu"
+  },
+  "101507": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "küçük EKF salınımı, uzmanlar önemsiz dedi"
+  },
+  "108613": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "motor"
+   ],
+   "note": "MOT_PWM_TYPE yanlış, çıkış yok"
+  },
+  "108949": {
+   "label": "incident",
+   "cause": "ekf",
+   "alt": [
+    "steering"
+   ],
+   "note": "bathy tekne yön tutmuyor; uzman: belirgin sorun yok, EKF ayarı"
+  },
+  "110405": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "ATC_ACCEL_MAX düşük, ayar"
+  },
+  "111797": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "IMU/GPS konum ofsetleri, over steer"
+  },
+  "116768": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "tezgah, RC yok"
+  },
+  "116982": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "nav"
+   ],
+   "note": "motor girişi yanlış, gaz çıkışı sıfır"
+  },
+  "118061": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [],
+   "note": "AKM kurulum"
+  },
+  "118206": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav"
+   ],
+   "note": "direksiyon salınımı"
+  },
+  "119159": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "AHRS entegrasyon tezgah"
+  },
+  "119657": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "GPS kurulum sorusu"
+  },
+  "120165": {
+   "label": "incident",
+   "cause": "nav",
+   "alt": [
+    "control"
+   ],
+   "note": "pivot dönüşte yavaşlayamıyor"
+  },
+  "120439": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "motor"
+   ],
+   "note": "DShot ters"
+  },
+  "12242": {
+   "label": "incident",
+   "cause": "nav",
+   "alt": [],
+   "note": "tekne WP atlıyor"
+  },
+  "122938": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering",
+    "compass"
+   ],
+   "note": "direksiyon ters (geofrancis)"
+  },
+  "12302": {
+   "label": "incident",
+   "cause": "nav",
+   "alt": [
+    "setup"
+   ],
+   "note": "tekne rotadan çıkıp iskeleye; bozuk SD/görev"
+  },
+  "126416": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "nav"
+   ],
+   "note": "RC/MOT_PWM_TYPE yanlış, ters gidiyor"
+  },
+  "130978": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "copter"
+  },
+  "131650": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "disarm görev sıfırlama davranışı"
+  },
+  "134782": {
+   "label": "incident",
+   "cause": "ekf",
+   "alt": [],
+   "note": "lidar odometri AHRS unhealthy"
+  },
+  "13532": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "motor"
+   ],
+   "note": "tek motor çalışıyor, yazılım hatası"
+  },
+  "135403": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [],
+   "note": "joystick ters, roboclaw"
+  },
+  "139610": {
+   "label": "incident",
+   "cause": "compass",
+   "alt": [
+    "gps"
+   ],
+   "note": "tekne compass variance, GPS yaw"
+  },
+  "140884": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "GPS yok, kurulum"
+  },
+  "141115": {
+   "label": "incident",
+   "cause": "nav",
+   "alt": [
+    "gps"
+   ],
+   "note": "RTK rover rotayı izlemiyor"
+  },
+  "141553": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "manual sürüş, soru"
+  },
+  "14544": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [],
+   "note": "STEER2SRV kazançları çok düşük"
+  },
+  "21132": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "skid_steer_in hatası (yazılım)"
+  },
+  "21892": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "RC girişi yok, tezgah"
+  },
+  "25627": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav"
+   ],
+   "note": "I terimi salınımı"
+  },
+  "29285": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "GPS'siz ROS tezgah"
+  },
+  "30186": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "tezgah prearm"
+  },
+  "33061": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "motor"
+   ],
+   "note": "tekne geri gitmiyor RC3_TRIM"
+  },
+  "36466": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [],
+   "note": "AUTO'ya girmiyor"
+  },
+  "38423": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "control"
+   ],
+   "note": "ROS hız, MOT_STOP_SPEED"
+  },
+  "43286": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "vektör dümen AUTO'da çalışmıyor"
+  },
+  "43381": {
+   "label": "incident",
+   "cause": "stuck",
+   "alt": [],
+   "note": "yosuna takıldı"
+  },
+  "44372": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [],
+   "note": "RC3_TRIM 999"
+  },
+  "45275": {
+   "label": "incident",
+   "cause": "nav",
+   "alt": [
+    "steering"
+   ],
+   "note": "pivot ve navigasyon"
+  },
+  "45907": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [],
+   "note": "RCMAP/ters kanal"
+  },
+  "53493": {
+   "label": "incident",
+   "cause": "ekf",
+   "alt": [
+    "gps"
+   ],
+   "note": "GPS fail, AUTO'ya geçmiyor"
+  },
+  "55065": {
+   "label": "incident",
+   "cause": "ekf",
+   "alt": [
+    "gps"
+   ],
+   "note": "EKF kırmızı"
+  },
+  "56900": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "nav",
+    "compass"
+   ],
+   "note": "AUTO'da dönüp duruyor, trim 950"
+  },
+  "64496": {
+   "label": "incident",
+   "cause": "compass",
+   "alt": [
+    "ekf"
+   ],
+   "note": "EKF3 yaw inconsistent"
+  },
+  "66869": {
+   "label": "incident",
+   "cause": "ekf",
+   "alt": [],
+   "note": "harici konumlama guided bozuluyor"
+  },
+  "70383": {
+   "label": "incident",
+   "cause": "stuck",
+   "alt": [
+    "setup"
+   ],
+   "note": "engelden kaçınma çalışmıyor"
+  },
+  "71448": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "SITL"
+  },
+  "73378": {
+   "label": "incident",
+   "cause": "gps",
+   "alt": [],
+   "note": "tekne GPS aralıklı"
+  },
+  "74486": {
+   "label": "incident",
+   "cause": "gps",
+   "alt": [
+    "ekf"
+   ],
+   "note": "GPS yaw testi, kasıtlı kapatma"
+  },
+  "74600": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "SITL"
+  },
+  "75352": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "Gazebo"
+  },
+  "78864": {
+   "label": "incident",
+   "cause": "stuck",
+   "alt": [
+    "motor"
+   ],
+   "note": "tork yetersiz, durdu (rmackay9: çerçeve sorunu)"
+  },
+  "79024": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [],
+   "note": "çıkış yok"
+  },
+  "79177": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav"
+   ],
+   "note": "dönüşlerde aşırı düzeltme"
+  },
+  "80933": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "copter"
+  },
+  "81726": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "quadcopter"
+  },
+  "83175": {
+   "label": "incident",
+   "cause": "gps",
+   "alt": [
+    "compass"
+   ],
+   "note": "GPS yaw uydu sayısı düşük"
+  },
+  "85163": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "copter"
+  },
+  "87543": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "nav"
+   ],
+   "note": "skid AUTO'da çalışmıyor"
+  },
+  "90314": {
+   "label": "incident",
+   "cause": "motor",
+   "alt": [
+    "setup"
+   ],
+   "note": "tek taraf güç kaybı, trim"
+  },
+  "90699": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "tekne kötü ayar/ters çıkış"
+  },
+  "91253": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "RPi"
+  },
+  "93126": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "copter/plane karışık"
+  },
+  "98420": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [],
+   "note": "RC karışım"
+  },
+  "r106080_10": {
+   "label": "incident",
+   "cause": "control",
+   "alt": [
+    "setup"
+   ],
+   "note": "acro düşük gazda geri çıkış"
+  },
+  "r106080_11": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "control"
+   ],
+   "note": "RCInScaled hatası"
+  },
+  "r106080_30": {
+   "label": "incident",
+   "cause": "stuck",
+   "alt": [
+    "setup"
+   ],
+   "note": "acro'da engelde durmuyor"
+  },
+  "r110137_12": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [],
+   "note": "servo çıkışı yok"
+  },
+  "r110137_18": {
+   "label": "incident",
+   "cause": "ekf",
+   "alt": [],
+   "note": "EKF variance AHRS unhealthy"
+  },
+  "r126296_15": {
+   "label": "incident",
+   "cause": "gps",
+   "alt": [],
+   "note": "GPS ayarı"
+  },
+  "r107743_3": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "control"
+   ],
+   "note": "beta8: RC3_TRIM = RC3_MIN, geri gidemiyor (rmackay9)"
+  },
+  "r107743_8": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "masa üstü iç mekân testi, GPS yok"
+  },
+  "r107743_11": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "masa üstü iç mekân testi"
+  },
+  "r107743_16": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "rmackay9 yardımıyla düzeldi; sorunsuz test sürüşü (video)"
+  },
+  "r113157_9": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "rmackay9: steering/throttle ayarı iyi, zikzak yok"
+  },
+  "r82462_10": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "engelden kaçınma sorusu, belirsiz"
+  },
+  "r77275_6": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "açılış logu, hareket yok"
+  },
+  "r99943_19": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "boş log"
+  }
+ }
 }

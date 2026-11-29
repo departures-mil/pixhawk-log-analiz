@@ -50,7 +50,7 @@ def _one(args):
         return {**m, 'vehicle': A.vehicle, 'frame': _frame(L), 'got': v.get('kind'), 'sev': v.get('severity'), 'got_cause': r.get('cause'),
                 'others': r.get('others'), 'overall': A.overall, 'dur': round(L.duration or 0), 'sec': round(time.time() - t0, 1),
                 'ev': [e['k'] for e in v.get('evidence', [])], 'bad': [k for k, h in A.health.items() if h.get('status') == 'bad'],
-                'warn': [k for k, h in A.health.items() if h.get('status') == 'warn'], 'rv': {k: x for k, x in (A.rv or {}).items()
+                'warn': [k for k, h in A.health.items() if h.get('status') == 'warn'], 'rv': {k: x for k, x in (getattr(A, 'rv', None) or {}).items()
                                                                                               if isinstance(x, (int, float, bool, str))}}
     except Exception as e:
         return {**m, 'got': 'error', 'err': repr(e)[:300]}

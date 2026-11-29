@@ -30,6 +30,9 @@ def test_verdicts(rv):
     assert 'rv_rollover' in {e['k'] for e in r.verdict['evidence']}
     x = rv['reversed']; assert x.verdict['kind'] in ('incident', 'crash') and x.root['cause'] == 'setup'
     assert x.rv.get('steer_rev')
+    # araç hiç hareket etmedi ama kuruluyken pilot gaz verdi ve çıkış yok → 'hareket yok' değil kurulum sorunu
+    n = rv['nooutput']; assert not n.flights and n.verdict['kind'] == 'incident' and n.verdict['severity'] == 'serious'
+    assert 'rv_nf_no_output' in {e['k'] for e in n.verdict['evidence']} and n.root['cause'] == 'setup'
 
 
 def test_texts_three_languages(rv):

@@ -1,12 +1,13 @@
 """Sentetik ArduRover DataFlash (.BIN) logu (eğitim ve test için; gerçek sürüş değildir).
 
 Senaryolar: normal (AUTO'da dikdörtgen görev), collision (engele çarpma + kırım kontrolü), reversed (ters direksiyon:
-araç AUTO'da daire çizer), rollover (keskin dönüşte devrilme)."""
+araç AUTO'da daire çizer), rollover (keskin dönüşte devrilme),
+nooutput (araç kurulu, pilot gaz veriyor ama çıkış yok: araç hiç hareket etmez)."""
 from __future__ import annotations
 import math, random
 from . import synth
 
-SCENARIOS = ['normal', 'collision', 'reversed', 'rollover']
+SCENARIOS = ['normal', 'collision', 'reversed', 'rollover', 'nooutput']
 
 RV_MSGS = dict(synth.MSGS)
 RV_MSGS.update({
@@ -60,12 +61,12 @@ def generate(path, scenario='normal', seed=11, duration=420.0):
     stopped = False; rolled = False; roll = 0.0
     W.w('EV', TimeUS=us(t_arm), Id=10)
     W.w('MODE', TimeUS=us(1.0), Mode=0, ModeNum=0, Rsn=26)
-    W.w('MODE', TimeUS=us(t_auto), Mode=10, ModeNum=10, Rsn=2)
+    if scenario != 'nooutput': W.w('MODE', TimeUS=us(t_auto), Mode=10, ModeNum=10, Rsn=2)
     dt = 0.1; t = 0.0; volt = 12.6; prev_v = 0.0
     while t < duration:
         t += dt
         armed = t_arm <= t < duration - 5 and not (stopped and t > crash_t + 8)
-        auto = t_auto <= t < t_end and not stopped
+        auto = t_auto <= t < t_end and not stopped and scenario != 'nooutput'
         # hedef
         tx_, ty_ = wps[wi % len(wps)]
         dx, dy = tx_ - x, ty_ - y
@@ -104,7 +105,8 @@ def generate(path, scenario='normal', seed=11, duration=420.0):
         acc = (v - prev_v) / dt; prev_v = v
         lat = lat0 + y / 111320.0; lng = lng0 + x / (111320.0 * math.cos(math.radians(lat0)))
         n = rnd.gauss
-        W.w('THR', TimeUS=us(t), ThrIn=0.0, ThrOut=thr + n(0, 0.5) if armed else 0.0, DesSpeed=des_spd, Speed=v + n(0, 0.03), AccX=acc)
+        thr_in = (60.0 if int(t) % 4 < 2 else 0.0) if scenario == 'nooutput' and armed else 0.0
+        W.w('THR', TimeUS=us(t), ThrIn=thr_in, ThrOut=thr + n(0, 0.5) if armed else 0.0, DesSpeed=des_spd, Speed=v + n(0, 0.03), AccX=acc)
         W.w('STER', TimeUS=us(t), SteerIn=0.0, SteerOut=(-steer if scenario == 'reversed' else steer), DesLatAcc=des_rate * v / 57.3,
             LatAcc=act_rate * v / 57.3, DesTurnRate=des_rate, TurnRate=act_rate + n(0, 1.0))
         W.w('ATT', TimeUS=us(t), DesRoll=0, Roll=(roll if rolled or (crash_t and t >= crash_t and scenario == 'rollover') else n(0, 0.4)),

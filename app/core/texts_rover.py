@@ -81,6 +81,16 @@ RS = {
                     'Circling at {t}: {n} full turns within 40 s without closing on the target (heading error, WP_RADIUS smaller than turn radius, or reversed steering).',
                     'دوران مستمر حول الهدف عند {t}: {n} دورات كاملة خلال 40 ث دون الاقتراب منه (خطأ اتجاه، أو WP_RADIUS أصغر من نصف قطر الدوران، أو توجيه معكوس).'),
     'rv_offtrack': ('Rotadan büyük sapma {t}: yanal hata {v} m.', 'Large path deviation at {t}: cross-track error {v} m.', 'انحراف كبير عن المسار عند {t}: خطأ عرضي {v} م.'),
+    # --- hareketsiz logda kurulum sorunu (v1.1.24)
+    'rv_nf_no_output': ('Araç kurulu, pilot {d} s boyunca gaz verdi ama otopilot gaz çıkışı üretmedi: çıkış görevi (SERVOn_FUNCTION 70/73/74), MOT_PWM_TYPE, RC kanal eşlemesi ya da RCn_TRIM/MIN/MAX yanlış.',
+                        'Vehicle armed and the pilot applied throttle for {d} s, but the autopilot produced no throttle output: output function (SERVOn_FUNCTION 70/73/74), MOT_PWM_TYPE, RC channel mapping or RCn_TRIM/MIN/MAX is wrong.',
+                        'المركبة مسلّحة وطبّق الطيار الخانق لمدة {d} ث لكن الطيار الآلي لم يُخرج أي خانق: وظيفة المخرج (SERVOn_FUNCTION 70/73/74) أو MOT_PWM_TYPE أو تعيين قنوات RC أو RCn_TRIM/MIN/MAX خاطئ.'),
+    'rv_nf_no_move': ('Araç kurulu ve gaz çıkışı %{v} iken {d} s hareket etmedi: motor/ESC beslemesi, ESC kalibrasyonu, tahrik bağlantısı ya da araç takılı.',
+                      'Vehicle armed with {v}% throttle output but did not move for {d} s: motor/ESC power, ESC calibration, drivetrain or the vehicle is stuck.',
+                      'المركبة مسلّحة وخرج الخانق {v}% لكنها لم تتحرك لمدة {d} ث: تغذية المحرك/ESC أو معايرة ESC أو نظام الدفع أو المركبة عالقة.'),
+    'rv_nf_ekf': ('Araç kuruluyken {t} anında EKF failsafe: konum kestirimi güvenilmez, otomatik modlara geçilemez (GPS, pusula, EK3_SRC kaynakları ya da harici konumlandırma).',
+                  'EKF failsafe at {t} while armed: the position estimate is unreliable and auto modes cannot be entered (GPS, compass, EK3_SRC sources or external positioning).',
+                  'تفعيل حماية EKF عند {t} والمركبة مسلّحة: تقدير الموقع غير موثوق ولا يمكن الدخول في الأوضاع الآلية (GPS أو البوصلة أو مصادر EK3_SRC أو تحديد الموقع الخارجي).'),
     # --- parametreler
     'rv_pa_fs_action': ('FS_ACTION = 0: failsafe\'te hiçbir eylem yok (araç son komutla gitmeye devam eder). RTL (1) ya da HOLD (2) seçin.',
                         'FS_ACTION = 0: no failsafe action (the vehicle keeps going on its last command). Choose RTL (1) or HOLD (2).',

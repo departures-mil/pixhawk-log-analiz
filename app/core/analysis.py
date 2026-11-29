@@ -789,7 +789,10 @@ class Analysis(ExtMixin):
         bad_dom = {k for k, h in self.health.items() if h.get('status') == 'bad'}
         fs = any(r in K.FAILSAFE_REASONS for _, _, _, r in L.modes)
         crit_err = any(s in (2, 5, 6, 7, 8, 9, 16, 17) and c != 0 for _, s, c in L.errors)
-        if not self.flights: kind = 'noflight'
+        gi = rover.ground_issues(self) if not self.flights else []
+        if gi:
+            ev += [g[0] for g in gi]; self.rv['ground'] = [(c, t) for _, c, t in gi]
+        if not self.flights: kind = 'incident' if gi else 'noflight'
         elif score >= 60: kind = 'crash'
         elif score >= 25 or bad_dom or fs or crit_err: kind = 'incident'
         else: kind = 'normal'
@@ -814,6 +817,18 @@ class Analysis(ExtMixin):
         """Kırım kanıtı olmayan, kök nedeni belirsiz (ya da yalnız pusula/batarya uyarısı) 'ciddi' olay → küçük uyarı.
         Ölçüm: uzman etiketli 453 gerçek logda bu grupta normal uçuşlar kırımlardan ~4 kat fazla (v1.1.12)."""
         v = self.verdict
+        # v1.1.24 Rover: somut bir kök neden bulunan olay (ayar, direksiyon, EKF, pusula, takılma…) ciddi sayılır. Ölçüm (78 uzman etiketli
+        # gerçek Rover logu): bu gruptaki 'küçük' olayların hepsi uzmanların sorunlu dediği sürüşlerdi; normal sürüşlerde neden bulunmadı.
+        if self.vehicle == 'Rover':
+            if v.get('kind') != 'incident' or self.info.get('crashed') in ('yes', 'hard', 'no'): return
+            vague = (self.root or {}).get('cause') in ('unknown', 'battery', None)
+            ev = {e.get('k') for e in v.get('evidence', [])}
+            if v.get('severity') == 'minor' and not vague:
+                v['severity'] = 'serious'; v['refined'] = True
+            elif v.get('severity') == 'serious' and vague and not ev and \
+                    not {k for k, h in self.health.items() if h.get('status') == 'bad'} & {'gps', 'ekf', 'steering', 'speed', 'rc'}:
+                v['severity'] = 'minor'; v['refined'] = True
+            return
         if v.get('kind') != 'incident' or v.get('severity') != 'serious' or self.info.get('crashed') in ('yes', 'hard'): return
         ev = {e.get('k') for e in v.get('evidence', [])} - {'cr_landed'}
         if not ev and (self.root or {}).get('cause') in ('unknown', 'compass', 'battery', None):

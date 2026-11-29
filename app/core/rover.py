@@ -456,8 +456,10 @@ def crash(A):
     col = None
     if len(ts) > 20:
         asp = np.abs(sp)
+        nxt = -1.0
         for i in np.flatnonzero(asp >= 1.5):
             t0 = ts[i]
+            if t0 < nxt: continue
             if not A.in_flight(np.array([t0]))[0]: continue
             w = (ts > t0) & (ts <= t0 + 1.0)
             if not w.any(): continue
@@ -468,6 +470,13 @@ def crash(A):
                 ds = float(np.interp(ts[k], th_['t'], th_['DesSpeed'])) if th_.has('DesSpeed') else asp[i]
                 md = int(mode_at(L, [ts[k]])[0])
                 wants = (md in PILOT_MODES and th1 > 15) or (md not in PILOT_MODES and ds > 0.5 * asp[i] and th1 > 15)
+                # v1.1.24 gerçek loglar: gaz yönü hız yönüyle aynı olmalı (ters gazla frenleme/geri vitese geçiş çarpma değildir) ve
+                # hız en az 1,5 s düşük kalmalı (tek örnekli GPS/hız sıçraması çarpma değildir)
+                if len(tt):
+                    s0 = float(np.interp(t0, tt, thr)); s1 = float(np.interp(ts[k], tt, thr))
+                    if np.sign(s0) != np.sign(sp[i]) or np.sign(s1) != np.sign(sp[i]): wants = False
+                w2 = (ts > ts[k]) & (ts <= ts[k] + 2.0)
+                if w2.sum() >= 2 and float(np.nanmedian(asp[w2])) > 0.4 * asp[i]: wants = False
                 if wants and th1 >= 0.5 * th0:
                     peak = None
                     if acc_f:
@@ -479,6 +488,8 @@ def crash(A):
                         if wi.any():
                             pk2 = float(np.nanmax(np.hypot(imu['AccX'][wi], imu['AccY'][wi])))
                             peak = max(peak or 0, pk2)
+                    # ivme ölçülebiliyorsa darbe olmalı (≥6 m/s² yatay); yoksa araç yalnız yavaşlamıştır (çekiş/hız ölçümü)
+                    if peak is not None and peak < 6.0: nxt = float(ts[k]) + 1.0; continue
                     col = {'t': float(ts[k]), 'v': float(asp[i]), 'acc': peak, 'mode': md}
                     break
     if col is not None:
@@ -540,10 +551,42 @@ def crash(A):
     return score, ev
 
 
+def ground_issues(A):
+    """Hareket yok ama araç kuruluyken açık bir sorun var mı? (forumdaki 'araç hareket etmiyor' loglarının çoğu)
+    → [(kanıt, neden, t)]. Kurulmamış tezgâh/kalibrasyon logları ve ön kontrol (PreArm) reddi sorun sayılmaz."""
+    L = A.L; out = []
+    if not A.armed: return out
+    th = L.s('THR')
+    if th.has('ThrIn') and th.has('ThrOut'):
+        t = th['t']; m = armed_mask(A, t) & (np.abs(th['ThrIn']) > 30) & (np.abs(th['ThrOut']) < 3)
+        rs = _runs(t, m, 0.3)                       # kısa gaz darbeleri de sayılır (pilot defalarca dener); toplam ≥2 s
+        if rs and sum(b - a for a, b in rs) >= 2.0:
+            out.append((F('rv_nf_no_output', t=rs[0][0], d=round(sum(b - a for a, b in rs), 1)), 'setup', rs[0][0]))
+    ts, sp = speed_series(A); tt, tho = thr_series(A)
+    if len(tt) and len(ts):
+        v = np.interp(tt, ts, np.abs(sp)); m = armed_mask(A, tt) & (np.abs(tho) > 20) & (v < 0.15)
+        rs = _runs(tt, m, 0.5)
+        if rs and sum(b - a for a, b in rs) >= 2.0:
+            mm = (tt >= rs[0][0]) & (tt <= rs[0][1])
+            out.append((F('rv_nf_no_move', t=rs[0][0], d=round(sum(b - a for a, b in rs), 1), v=round(float(np.nanmax(np.abs(tho[mm]))))),
+                        'stuck', rs[0][0]))
+    # EKF failsafe kurulu durumda ≥25 s sürdü (açılıştaki kısa failsafe sayılmaz)
+    fs = []; t_on = None
+    for t, s, c in sorted(L.errors):
+        if s != 17: continue
+        if c == 1 and t_on is None: t_on = t
+        elif c == 0 and t_on is not None: fs.append((t_on, t)); t_on = None
+    if t_on is not None: fs.append((t_on, L.duration))
+    tot = sum(max(0.0, min(b, d) - max(a, c)) for a, b in fs for c, d in A.armed)
+    if tot >= 25:
+        out.append((F('rv_nf_ekf', t=float(fs[0][0])), 'ekf', float(fs[0][0])))
+    return out
+
+
 def severity(A, score, ev):
     """Rover olay derecesi: kanıt yoksa ve yalnız tek bir sağlık uyarısı varsa küçük uyarı."""
     ks = {e['k'] for e in ev}
-    if ks & {'rv_collision', 'rv_rollover', 'rv_crashchk', 'rv_runaway', 'rv_circling', 'cr_log_cut'}: return 'serious'
+    if ks & {'rv_collision', 'rv_rollover', 'rv_crashchk', 'rv_runaway', 'rv_circling', 'cr_log_cut', 'rv_nf_no_output', 'rv_nf_no_move', 'rv_nf_ekf'}: return 'serious'
     bad = {k for k, h in A.health.items() if h.get('status') == 'bad'}
     if bad & {'gps', 'ekf', 'power', 'rc', 'steering', 'speed'} or len(bad) >= 2: return 'serious'
     if ks & {'rv_offtrack'} and bad: return 'serious'
@@ -593,6 +636,12 @@ def root_cause(A):
                 [t for t, x in L.texts if t >= win0 and 'failsafe' in x.lower() and any(k in x.lower() for k in ('throttle', 'radio', 'rc '))
                  and not any(k in x.lower() for k in (' off', 'clear', 'gcs'))])
     if trd is not None: cands.append(('radio', trd))
+    # hareketsiz logda kurulum / takılma / EKF sorunu
+    for c, t in rv.get('ground', []): cands.append((c, t))
+    # sağlık alanı 'kötü' ama hata mesajı yok: GPS / EKF sorunu sürüş boyunca
+    for dom in ('gps', 'ekf'):
+        if (A.health.get(dom) or {}).get('status') == 'bad' and not any(c[0] == dom for c in cands):
+            cands.append((dom, A.flights[0][0] if A.flights else win0))
     # güç kesintisi
     if any(e['k'] == 'cr_log_cut' for e in A.verdict.get('evidence', [])): cands.append(('power', end - 0.1))
     # direksiyon / dümen: doyma + dönüş takip etmiyor ya da zikzak
@@ -642,16 +691,25 @@ def root_cause(A):
     # 3) takılma/çarpışma: öncesinde gerçek bir neden yoksa aracın önündeki engel ya da çekiş kaybı
     # 4) EKF genelde GPS/pusulanın sonucudur
     if 'setup' in names: primary = next(c for c in pool if c[0] == 'setup')
-    elif 'power' in names and not [c for c in pool if c[0] != 'power' and c[1] >= end - 20]:
+    elif 'power' in names and not [c for c in cands if c[0] != 'power']:
+        # v1.1.24 gerçek loglar: Rover logu hareket hâlinde kesildiğinde (kullanıcı bataryayı söktü/log indirdi) başka bir neden
+        # varsa asıl sorun odur; güç kesintisi yalnız tek bulgu ise ana neden sayılır
         primary = next(c for c in pool if c[0] == 'power')
     else:
-        pool2 = [c for c in pool if c[0] != 'power'] or pool
+        pool2 = [c for c in pool if c[0] != 'power'] or [c for c in cands if c[0] != 'power'] or pool
         primary = pool2[0]
         if primary[0] == 'ekf':
             primary = next((c for c in pool2 if c[0] in ('gps', 'compass')), next((c for c in pool2 if c[0] != 'ekf'), primary))
-        if primary[0] in ('nav', 'stuck', 'control', 'steering') and any(c[0] in ('compass', 'gps', 'ekf') for c in pool2):
-            primary = next(c for c in pool2 if c[0] in ('compass', 'gps', 'ekf'))
+        # pusula yalnız 'manyetik girişim' bulgusuyla geldiyse (yön–rota uyuşmazlığı/mesaj yok) direksiyon bulgusunu ezmez
+        weak_cmp = tcmp is not None and rv.get('yaw_mis') is None and not any(
+            win0 - 30 <= t <= end + 1 and any(k in x.lower() for k in ('mag anomaly', 'compass error', 'compass variance', 'mag inconsistent', 'yaw reset', 'emergency yaw'))
+            for t, x in L.texts)
+        strong = [c for c in pool2 if c[0] in ('gps', 'ekf') or (c[0] == 'compass' and not (weak_cmp and primary[0] == 'steering'))]
+        if primary[0] in ('nav', 'stuck', 'control', 'steering') and strong:
+            primary = strong[0]
             if primary[0] == 'ekf': primary = next((c for c in pool2 if c[0] in ('gps', 'compass')), primary)
+        if primary[0] == 'compass' and weak_cmp and any(c[0] == 'steering' for c in pool2):
+            primary = next(c for c in pool2 if c[0] == 'steering')
         if primary[0] == 'steering' and 'nav' in names and A.rv.get('weave') is None:
             primary = next(c for c in pool2 if c[0] == 'nav')
         if primary[0] == 'stuck' and tro is not None:
