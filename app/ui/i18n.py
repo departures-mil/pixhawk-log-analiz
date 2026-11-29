@@ -286,3 +286,5 @@ from .i18n15 import U15 as _U15  # noqa: E402
 U.update(_U15)
 from .i18n16 import U16 as _U16  # noqa: E402
 U.update(_U16)
+from .i18n17 import U17 as _U17  # noqa: E402
+U.update(_U17)

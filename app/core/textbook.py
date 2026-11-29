@@ -9,7 +9,7 @@ from . import report as RP, texts, pcritical as CR
 from .paths import res
 
 LI = {'tr': 0, 'en': 1, 'ar': 2}
-SECTIONS = ['intro', 'causes', 'experts', 'scen', 'params', 'msgs', 'quiz', 'crash']
+SECTIONS = ['intro', 'causes', 'experts', 'rover', 'scen', 'params', 'msgs', 'quiz', 'crash']
 
 TX = {
     'book': ('Pixhawk / ArduPilot Uçuş Logu Analizi', 'Pixhawk / ArduPilot Flight Log Analysis', 'تحليل سجلات طيران Pixhawk و ArduPilot'),
@@ -22,6 +22,12 @@ TX = {
     'x_rule': ('Uzmanların kuralı:', 'The experts\' rule:', 'قاعدة الخبراء:'), 'x_look': ('Logda nereye bakılır:', 'Where to look in the log:', 'أين تنظر في السجل:'),
     'x_fix': ('Ne yapılmalı:', 'What to do:', 'ماذا تفعل:'), 'x_gold': ('Altın kurallar', 'Golden rules', 'القواعد الذهبية'),
     'x_seen': ('({n} gerçek konuda)', '({n} real threads)', '(في {n} موضوعاً حقيقياً)'),
+    'ch_rover': ('ArduRover: kara aracı ve tekne logları', 'ArduRover: ground vehicle and boat logs', 'ArduRover: سجلات المركبات البرية والقوارب'),
+    'rv_frames': ('Çerçeve tipleri ve çıkış atamaları', 'Frame types and output assignments', 'أنواع الإطارات وتعيينات المخارج'),
+    'rv_msgs': ('Rover\'a özgü log mesajları', 'Rover-specific log messages', 'رسائل السجل الخاصة بـ Rover'),
+    'rv_causes': ('Rover kök nedenleri', 'Rover root causes', 'الأسباب الجذرية في Rover'),
+    'rv_gold': ('Rover altın kuralları', 'Rover golden rules', 'القواعد الذهبية لـ Rover'),
+    'rv_lessons': ('Rover uzman tecrübeleri', 'Rover expert experience', 'خبرة الخبراء في Rover'),
     'ch_scen': ('Örnek senaryolar', 'Example scenarios', 'سيناريوهات نموذجية'),
     'ch_params': ('Bilinmesi gereken kritik parametreler', 'Must-know critical parameters', 'المعاملات الحرجة الواجب معرفتها'),
     'ch_msgs': ('Log mesajları sözlüğü', 'Log messages glossary', 'مسرد رسائل السجل'),
@@ -56,6 +62,39 @@ INTRO = [
      'لكل فصل ما يقابله في البرنامج: الرسوم والدروس، والخريطة والإعادة ثلاثية الأبعاد (دليل درس خطوة بخطوة وفيديو MP4)، والخط الزمني للأحداث، والمستشار الذكي، والتدريب، والاختبار والشهادة، ومركز المعاملات (القائمة الكاملة لكل فئات المركبات)، وسجلات الحوادث الحقيقية.'),
 ]
 CAUSES = ['gps', 'ekf', 'battery', 'radio', 'stall', 'vibration', 'compass', 'power', 'control', 'motor', 'pilot']
+RV_CAUSES = ['setup', 'steering', 'stuck', 'nav', 'compass', 'gps', 'power', 'motor', 'control', 'pilot']
+RV_INTRO = [
+    ('ArduRover; kara araçlarını (Ackermann direksiyonlu, skid/tank tipi, omni tekerlekli), tekneleri, yelkenlileri ve balancebot\'ları yöneten ArduPilot yazılımıdır. '
+     'Kara aracında "kırım" havadan düşme değil; çarpma, devrilme, takılma, kontrolden çıkma (runaway) ya da rotadan çıkıp daire çizmedir. Program Rover logunu tanıdığında '
+     'uçuş yerine sürüş bölümlerini, irtifa yerine hız ve gazı, uçuş kontrolü yerine direksiyon, hız, navigasyon ve tahrik alanlarını değerlendirir.',
+     'ArduRover is the ArduPilot firmware for ground vehicles (Ackermann-steered, skid/tank-type, omni-wheel), boats, sailboats and balancebots. '
+     'For a ground vehicle a "crash" is not falling from the sky but a collision, rollover, getting stuck, a runaway or leaving the track and circling. When the program recognises a Rover log '
+     'it evaluates drive segments instead of flights, speed and throttle instead of altitude, and steering, speed, navigation and drive domains instead of flight control.',
+     'ArduRover هو برنامج ArduPilot للمركبات البرية (بتوجيه Ackermann أو انزلاقي/نوع الدبابة أو بعجلات Omni) والقوارب والقوارب الشراعية وروبوتات التوازن. '
+     'و"الحادث" في المركبة البرية ليس سقوطاً من الجو بل اصطدام أو انقلاب أو علوق أو انفلات (Runaway) أو خروج عن المسار ودوران. وعندما يتعرف البرنامج على سجل Rover '
+     'يقيّم مقاطع القيادة بدل الرحلات، والسرعة والخانق بدل الارتفاع، ومجالات التوجيه والسرعة والملاحة والدفع بدل التحكم بالطيران.'),
+    ('Rover analizinin sırası: (1) Kurulum: çerçeve tipi, SERVOn_FUNCTION atamaları, direksiyon/gaz yönü ve enkoder işareti. (2) Hız döngüsü: THR.DesSpeed–Speed ve CRUISE_* ileri beslemesi. '
+     '(3) Direksiyon döngüsü: STER.DesTurnRate–TurnRate, doygunluk ve salınım. (4) Navigasyon: NTUN.XTrack, yön (ATT.Yaw–GPS.GCrs), daire çizme. (5) Olaylar: kırım kontrolü (ERR 12), '
+     'çarpma, devrilme, failsafe. Alt katmandaki hata düzelmeden üst katman ayarlanmaz.',
+     'The order of a Rover analysis: (1) Setup: frame type, SERVOn_FUNCTION assignments, steering/throttle direction and encoder sign. (2) Speed loop: THR.DesSpeed–Speed and the CRUISE_* feed-forward. '
+     '(3) Steering loop: STER.DesTurnRate–TurnRate, saturation and oscillation. (4) Navigation: NTUN.XTrack, heading (ATT.Yaw–GPS.GCrs), circling. (5) Events: crash check (ERR 12), '
+     'collision, rollover, failsafe. An upper layer is not tuned until the error in the lower layer is fixed.',
+     'ترتيب تحليل Rover: (1) التركيب: نوع الإطار وتعيينات SERVOn_FUNCTION واتجاه التوجيه/الخانق وإشارة المشفّر. (2) حلقة السرعة: THR.DesSpeed–Speed والتغذية الأمامية CRUISE_*. '
+     '(3) حلقة التوجيه: STER.DesTurnRate–TurnRate والتشبع والتذبذب. (4) الملاحة: NTUN.XTrack والاتجاه (ATT.Yaw–GPS.GCrs) والدوران في دوائر. (5) الأحداث: فحص التصادم (ERR 12) '
+     'والاصطدام والانقلاب والأمان. ولا تُضبط طبقة عليا قبل إصلاح خطأ الطبقة الأدنى.'),
+]
+RV_FRAMES = [
+    ('Ackermann', 'SERVO1_FUNCTION=26 (GroundSteering), SERVO3_FUNCTION=70 (Throttle)'),
+    ('Skid / tank', 'SERVO1_FUNCTION=73 (ThrottleLeft), SERVO3_FUNCTION=74 (ThrottleRight)'),
+    ('Boat (rudder)', 'FRAME_CLASS=2, 26 (rudder), 70 (motor)'),
+    ('Boat (twin motor)', 'FRAME_CLASS=2, 73 / 74'),
+    ('Sailboat', 'SAIL_ENABLE=1, 89 (MainSail), 26 (rudder), WNDVN_TYPE'),
+    ('Omni3 / OmniX / OmniPlus', 'FRAME_TYPE=1/2/3, Motor1… (33+)'),
+    ('Balancebot', 'FRAME_CLASS=3, 73 / 74, BAL_PITCH_MAX'),
+]
+RV_MSGS = [('STER', 'SteerIn, SteerOut, DesLatAcc, LatAcc, DesTurnRate, TurnRate'), ('THR', 'ThrIn, ThrOut, DesSpeed, Speed, AccX'),
+           ('NTUN', 'WpDist, WpBrg, DesYaw, Yaw, XTrack'), ('PIDS', 'Tar, Act, P, I, D, FF (steering rate)'), ('PIDA', 'Tar, Act, P, I, D, FF (speed)'),
+           ('WENC', 'Dist0, RPM0, Dist1, RPM1'), ('SRTL', 'Active, NumPts, MaxPts, Action'), ('ERR', 'Subsys 12 / ECode 1 = crash check')]
 
 
 def _x(k, lg, **a):
@@ -141,11 +180,31 @@ def build_book(path, lang='tr', lh=None, sections=None, progress=None):
                 from . import expert as EXP
                 st += [P(_x('x_gold', lg), H2)] + [P(f'{i}. ' + g) for i, g in enumerate(EXP.golden(lg), 1)] + [Spacer(1, 8)]
                 sts = EXP.stats()
-                for k in sorted(EXP.L, key=lambda k_: -sts.get(k_, 0)):
+                for k in sorted((k_ for k_ in EXP.L if not EXP.veh(k_)), key=lambda k_: -sts.get(k_, 0)):
                     ttl = EXP.txt(k, 'title', lg) + (' ' + _x('x_seen', lg, n=sts[k]) if sts.get(k) else '')
                     st.append(KeepTogether([P(ttl, H2), P(_x('x_rule', lg) + ' ' + EXP.txt(k, 'rule', lg)), Spacer(1, 2),
                                             P(_x('x_look', lg) + ' ' + EXP.txt(k, 'look', lg)), Spacer(1, 2),
                                             P(_x('x_fix', lg) + ' ' + EXP.txt(k, 'fix', lg)), Spacer(1, 6)]))
+            elif s == 'rover':
+                from . import expert as EXP
+                for para in RV_INTRO: st += [P(para[LI[lg]]), Spacer(1, 5)]
+                st += [P(_x('rv_frames', lg), H2), tbl([list(r) for r in RV_FRAMES], None, [W_ * 0.3, W_ * 0.7], fs=8.5), Spacer(1, 6),
+                       P(_x('rv_msgs', lg), H2), tbl([list(r) for r in RV_MSGS], None, [W_ * 0.15, W_ * 0.85], fs=8.5), Spacer(1, 6),
+                       P(_x('rv_causes', lg), H2)]
+                old_v = texts.vehicle(); texts.set_vehicle('Rover')
+                try:
+                    for c in RV_CAUSES:
+                        st.append(KeepTogether([P('<b>' + texts.T('cause_' + c, lg) + '</b>'), P(_x('why', lg) + ' ' + texts.T('why_' + c, lg)),
+                                                Spacer(1, 2), P(_x('prev', lg) + ' ' + texts.T('prevent_' + c, lg)), Spacer(1, 5)]))
+                finally:
+                    texts.set_vehicle(old_v)
+                st += [P(_x('rv_gold', lg), H2)] + [P(f'{i}. ' + g) for i, g in enumerate(EXP.golden(lg, 'Rover'), 1)] + [Spacer(1, 8),
+                       P(_x('rv_lessons', lg), H2)]
+                for k in (k_ for k_ in EXP.L if EXP.veh(k_) == 'Rover'):
+                    st.append(KeepTogether([P('<b>' + EXP.L[k]['icon'] + ' ' + EXP.txt(k, 'title', lg) + '</b>'), P(_x('x_rule', lg) + ' ' + EXP.txt(k, 'rule', lg)), Spacer(1, 2),
+                                            P(_x('x_look', lg) + ' ' + EXP.txt(k, 'look', lg)), Spacer(1, 2),
+                                            P(_x('x_fix', lg) + ' ' + EXP.txt(k, 'fix', lg)),
+                                            P('⚙ ' + ', '.join(EXP.L[k]['params']), small), Spacer(1, 6)]))
             elif s == 'scen':
                 for j, sc in enumerate(data, 1):
                     A = sc['A']; v = A.verdict.get('kind', 'normal'); cause = (A.root or {}).get('cause')

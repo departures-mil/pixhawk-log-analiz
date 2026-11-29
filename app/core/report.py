@@ -16,6 +16,9 @@ DEFAULT_LH = {'org': '', 'sub': '', 'logo': '', 'bg': '', 'color': '#1E3A8A', 'w
 
 
 def R(key, lang):
+    if texts.vehicle() == 'Rover':
+        from .texts_rover import RT_OVR
+        if key in RT_OVR: return RT_OVR[key][('tr', 'en', 'ar').index(lang)]
     return RT[key][('tr', 'en', 'ar').index(lang)]
 
 
@@ -77,6 +80,7 @@ class ReportData:
     """Rapor için hazırlanmış, dile göre çevrilmiş içerik."""
     def __init__(self, A: Analysis, lang='tr', ai_text=None, online_map=True, map_src='osm', charts_on=None, sections=None, mode='long'):
         self.A = A; self.lang = lang; self.ai_text = ai_text
+        texts.set_vehicle(A.vehicle)
         self.mode = mode
         if sections and isinstance(sections[0], (list, tuple)): sections = resolve_sections(sections, mode)   # şablon düzenleyici biçimi
         elif sections and mode == 'short': sections = [k for k in sections if k in SHORT]

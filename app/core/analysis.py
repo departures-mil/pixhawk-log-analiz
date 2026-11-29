@@ -79,6 +79,10 @@ class Analysis(ExtMixin):
     # ------------------------------------------------------------------ temel
     def run(self):
         L = self.L
+        try:
+            from . import texts as _tx
+            _tx.set_vehicle(self.vehicle)
+        except Exception: pass
         self._track()
         self._armed()
         self._flying()
@@ -168,6 +172,10 @@ class Analysis(ExtMixin):
 
     def _flying(self):
         L = self.L
+        if self.vehicle == 'Rover':
+            from . import rover
+            self.flip = None; self.esc_stop = None; self.yaw_loss = None; self.motor_fault = None
+            self.flights = rover.drives(self); return
         st = L.s('STAT')
         flights = []
         if st.has('isFlying') and len(st['t']) > 5:
@@ -346,6 +354,9 @@ class Analysis(ExtMixin):
 
     # -------------------------------------------------------------- aşamalar
     def _phases(self):
+        if self.vehicle == 'Rover':
+            from . import rover
+            self.phases = rover.phases(self); return
         tr = self.track
         if tr is None or not self.flights:
             return
@@ -616,10 +627,15 @@ class Analysis(ExtMixin):
             sc = 100 - max(0, load - 60) * 1.5
             fnd = [F('cpu_high', v=round(load))] if load > 80 else []
             self._dom('cpu', sc, {'load_max': load, 'long_loops': nl}, fnd)
+        if self.vehicle == 'Rover':
+            from . import rover
+            rover.health(self)
     def _overall(self):
         # Genel puan: zayıf alanlar ağır bassın
         if self.health:
-            ws = {'gps': 1.2, 'vibration': 1.0, 'power': 1.3, 'ekf': 1.2, 'control': 1.0, 'servo': 0.8, 'rc': 1.0, 'airspeed': 1.0, 'cpu': 0.5}
+            ws = {'gps': 1.2, 'vibration': 1.0, 'power': 1.3, 'ekf': 1.2, 'control': 1.0, 'servo': 0.8, 'rc': 1.0, 'airspeed': 1.0, 'cpu': 0.5,
+                  'steering': 1.0, 'speed': 0.9, 'nav': 1.0, 'drive': 0.8, 'attitude': 0.6}
+            if self.vehicle == 'Rover': ws['vibration'] = 0.5
             tot = sum(ws.get(k, 1) for k in self.health)
             avg = sum(v['score'] * ws.get(k, 1) for k, v in self.health.items()) / tot
             worst = min(v['score'] for v in self.health.values())
@@ -627,6 +643,8 @@ class Analysis(ExtMixin):
 
     # --------------------------------------------------------- kırım tespiti
     def _crash(self):
+        if self.vehicle == 'Rover':
+            return self._crash_rover()
         L = self.L; ev = []; score = 0
         st = L.s('STAT')
         if st.has('Crash') and np.nanmax(st['Crash']) > 0:
@@ -763,6 +781,35 @@ class Analysis(ExtMixin):
         except Exception:
             pass
 
+    def _crash_rover(self):
+        from . import rover
+        L = self.L
+        score, ev = rover.crash(self)
+        self.fall = None; self.ml_p = None
+        bad_dom = {k for k, h in self.health.items() if h.get('status') == 'bad'}
+        fs = any(r in K.FAILSAFE_REASONS for _, _, _, r in L.modes)
+        crit_err = any(s in (2, 5, 6, 7, 8, 9, 16, 17) and c != 0 for _, s, c in L.errors)
+        if not self.flights: kind = 'noflight'
+        elif score >= 60: kind = 'crash'
+        elif score >= 25 or bad_dom or fs or crit_err: kind = 'incident'
+        else: kind = 'normal'
+        uc = self.info.get('crashed')
+        hard_ev = any(x.get('k') in ('rv_collision', 'rv_rollover') for x in ev)
+        if uc == 'yes':
+            ev.append(F('cr_user'))
+            if kind != 'crash': kind = 'crash'; score = max(score, 60)
+            if not hard_ev and score < 60: ev.append(F('cr_user_weak'))
+        elif uc == 'hard':
+            ev.append(F('cr_user_hard'))
+            if kind in ('normal', 'noflight') and self.flights: kind = 'incident'
+        elif uc == 'no' and kind == 'crash':
+            if hard_ev: ev.append(F('cr_user_conflict'))
+            else: kind = 'incident'; ev.append(F('cr_user_no'))
+        sev = None
+        if kind == 'incident':
+            sev = 'serious' if uc == 'hard' else rover.severity(self, score, ev)
+        self.verdict = {'kind': kind, 'score': max(0, min(100, score)), 'evidence': ev, 'severity': sev}
+
     def _refine_severity(self):
         """Kırım kanıtı olmayan, kök nedeni belirsiz (ya da yalnız pusula/batarya uyarısı) 'ciddi' olay → küçük uyarı.
         Ölçüm: uzman etiketli 453 gerçek logda bu grupta normal uçuşlar kırımlardan ~4 kat fazla (v1.1.12)."""
@@ -811,6 +858,9 @@ class Analysis(ExtMixin):
         L = self.L; P = L.params
         if self.verdict.get('kind') not in ('crash', 'incident'):
             self.root = {}; return
+        if self.vehicle == 'Rover':
+            from . import rover
+            return rover.root_cause(self)
         end = self.flights[-1][1] if self.flights else L.duration
         # Kırım anı: otopilotun kendi kırım kaydı uçuş bitişinden sonra ise (uçuş algılanamadıysa) onu esas al
         hard_t = [e['a'].get('t') for e in self.verdict.get('evidence', []) if e['k'] in ('cr_stat', 'cr_err', 'cr_msg', 'cr_flip')
@@ -1261,6 +1311,9 @@ class Analysis(ExtMixin):
             if amin is not None and amin < 9: add(1, 'pa_as_min_low', p='AIRSPEED_MIN', v=amin)
             if P.get('STALL_PREVENTION', 1) == 0: add(1, 'pa_stall_prev', p='STALL_PREVENTION')
             if P.get('THR_MAX', 100) < 70: add(1, 'pa_thr_max', p='THR_MAX', v=P['THR_MAX'])
+        elif self.vehicle == 'Rover':
+            from . import rover
+            rover.params(self, add)
         else:
             if P.get('FS_THR_ENABLE', 1) == 0: add(2, 'pa_thr_fs_off', p='FS_THR_ENABLE')
             if P.get('FS_EKF_ACTION', 1) == 0: add(1, 'pa_ekf_fs_off', p='FS_EKF_ACTION')

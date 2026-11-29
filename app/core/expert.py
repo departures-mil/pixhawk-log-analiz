@@ -452,7 +452,18 @@ GOLDEN = [
     ('Teşhis için .BIN kaydı, ESC telemetrisi ve ham IMU kaydı en iyi kanıttır.', 'A .BIN log, ESC telemetry and raw IMU logging are the best evidence.', 'سجل ‎.BIN وقياسات ESC وتسجيل IMU الخام أفضل الأدلة.'),
 ]
 
-CAUSE_ORDER = ['motor', 'control', 'vibration', 'power', 'battery', 'compass', 'ekf', 'gps', 'radio', 'stall', 'pilot', None]
+CAUSE_ORDER = ['motor', 'control', 'vibration', 'power', 'battery', 'compass', 'ekf', 'gps', 'radio', 'stall', 'pilot',
+               'setup', 'steering', 'nav', 'stuck', None]
+
+# ArduRover dersleri (v1.1.24): ayrı dosyada, her birinde veh='Rover'
+from . import expert_rover as _RV
+L.update(_RV.L)
+GOLDEN_RV = _RV.GOLDEN
+
+
+def veh(code):
+    """Dersin araç sınıfı: 'Rover' ya da None (Plane/Copter ortak)."""
+    return L[code].get('veh')
 
 
 def txt(code, field, lg='tr'):
@@ -460,12 +471,22 @@ def txt(code, field, lg='tr'):
     return v[LI.get(lg, 1)] if isinstance(v, tuple) else v
 
 
-def golden(lg='tr'):
-    return [g[LI.get(lg, 1)] for g in GOLDEN]
+def golden(lg='tr', vehicle=None):
+    return [g[LI.get(lg, 1)] for g in (GOLDEN_RV if vehicle == 'Rover' else GOLDEN)]
 
 
-def for_cause(cause):
-    """Bir kök nedenle ilgili dersler (en ilgili önce)."""
+def _cur_vehicle():
+    try:
+        from . import texts
+        return texts.vehicle()
+    except Exception:
+        return None
+
+
+def for_cause(cause, vehicle='auto'):
+    """Bir kök nedenle ilgili dersler (en ilgili önce). Rover analizinde yalnız Rover dersleri, diğerlerinde Rover dersleri hariç."""
+    if vehicle == 'auto': vehicle = _cur_vehicle()
+    if vehicle == 'Rover': return _rv_for_cause(cause)
     if cause == 'battery': extra = ['brownout']
     elif cause == 'power': extra = ['battery_sag', 'brownout']
     elif cause in ('compass', 'gps'): extra = ['ekf']
@@ -473,8 +494,20 @@ def for_cause(cause):
     elif cause == 'control': extra = ['vibe']
     elif cause == 'motor': extra = ['esc_telem']
     else: extra = []
-    out = [k for k, v in L.items() if v['cause'] == cause]
-    return out + [k for k in extra if k not in out]
+    out = [k for k, v in L.items() if v['cause'] == cause and not v.get('veh')]
+    out = out + [k for k in extra if k not in out]
+    return out or _rv_for_cause(cause)   # yalnız Rover'a özgü nedenler (setup/steering/nav/stuck)
+
+
+_RV_EXTRA = {'battery': ['rv_power_rough'], 'power': ['rv_brushed'], 'gps': ['rv_gps_yaw'], 'compass': ['rv_gps_yaw', 'rv_rtk'],
+             'ekf': ['rv_compass_motor', 'rv_rtk'], 'control': ['rv_weave', 'rv_rollover'], 'steering': ['rv_tune_order', 'rv_reversed'],
+             'nav': ['rv_tune_order', 'rv_gps_yaw'], 'stuck': ['rv_avoid'], 'motor': ['rv_reversed'], 'setup': ['rv_wheel_enc'],
+             'pilot': ['rv_crash_check'], 'radio': [], 'vibration': ['rv_compass_motor']}
+
+
+def _rv_for_cause(cause):
+    out = [k for k, v in L.items() if v.get('veh') == 'Rover' and v['cause'] == cause]
+    return out + [k for k in _RV_EXTRA.get(cause, []) if k in L and k not in out]
 
 
 _CASES = None

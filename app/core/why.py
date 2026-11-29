@@ -6,7 +6,8 @@ from . import texts
 
 LI = {'tr': 0, 'en': 1, 'ar': 2}
 CAUSE_DOM = {'gps': 'gps', 'ekf': 'ekf', 'battery': 'power', 'radio': 'rc', 'stall': 'airspeed', 'vibration': 'vibration',
-             'compass': 'ekf', 'power': 'power', 'control': 'control', 'motor': 'motors', 'pilot': 'rc'}
+             'compass': 'ekf', 'power': 'power', 'control': 'control', 'motor': 'motors', 'pilot': 'rc',
+             'setup': 'steering', 'steering': 'steering', 'nav': 'nav', 'stuck': 'speed'}
 HARD = ('cr_stat', 'cr_err', 'cr_msg', 'cr_flip')
 
 W = {
@@ -121,8 +122,33 @@ W = {
 }
 
 
+# ArduRover: kara aracı / tekne için "düştü / uçuş" yerine kaza / sürüş
+W_RV = {
+    'title_crash': ('Neden kaza yaptı?', 'Why did the accident happen?', 'لماذا وقع الحادث؟'),
+    'sent_crash': ('{veh} {te} anında kaza yaptı. Ana neden: {cause}; ilk belirti {tc} anında görüldü.',
+                   'The {veh} had an accident at {te}. Main cause: {cause}; the first sign appeared at {tc}.',
+                   'وقع حادث لـ {veh} عند {te}. السبب الرئيسي: {cause}؛ ظهرت أول علامة عند {tc}.'),
+    'sent_inc': ('{veh} sürüşünde sorun yaşandı. Ana neden: {cause}; ilk belirti {tc} anında görüldü.',
+                 'The {veh} had a problem while driving. Main cause: {cause}; the first sign appeared at {tc}.',
+                 'واجهت {veh} مشكلة أثناء القيادة. السبب الرئيسي: {cause}؛ ظهرت أول علامة عند {tc}.'),
+    'sent_unknown': ('{veh} {te} anında kaza yaptı, ancak logdaki veriler tek bir nedeni kesin göstermiyor.',
+                     'The {veh} had an accident at {te}, but the log data does not point to a single cause with certainty.',
+                     'وقع حادث لـ {veh} عند {te}، لكن بيانات السجل لا تشير إلى سبب واحد بشكل قاطع.'),
+    'n_maiden': ('İlk sürüş: kazaların çoğu kurulum hatasından gelir (ters direksiyon/motor, yanlış SERVOn_FUNCTION, kalibrasyon). Tekerlekler havadayken MANUAL\'da yönleri doğrulayın.',
+                 'First drive: most accidents come from setup errors (reversed steering/motor, wrong SERVOn_FUNCTION, calibration). Verify directions in MANUAL with the wheels off the ground.',
+                 'القيادة الأولى: معظم الحوادث تأتي من أخطاء التركيب (توجيه/محرك معكوس، SERVOn_FUNCTION خاطئ، المعايرة). تحقّق من الاتجاهات في MANUAL والعجلات مرفوعة.'),
+}
+
+
 def w(key, lang, **a):
-    s = W[key][LI.get(lang, 0)]
+    d = W
+    if key in W_RV:
+        try:
+            from . import texts as _tx
+            if _tx.vehicle() == 'Rover': d = W_RV
+        except Exception:
+            pass
+    s = d[key][LI.get(lang, 0)]
     try: return s.format(**a)
     except Exception: return s
 

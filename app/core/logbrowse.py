@@ -498,9 +498,63 @@ PRESETS = [
 ]
 
 
+# ArduRover (v1.1.24): kara aracı / tekne hazır görünümleri
+RV_PRESETS = [
+    {'id': 'overview', 'rover': True, 'name': ('Genel bakış: hız, gaz, direksiyon', 'Overview: speed, throttle, steering', 'نظرة عامة: السرعة والخانق والتوجيه'),
+     'L': ['THR.Speed|GPS.Spd', 'THR.DesSpeed'], 'R': ['THR.ThrOut', 'STER.SteerOut'],
+     'look': ('Önce bütün sürüşü görün: mod değişimleri, hızın aniden düştüğü yerler (çarpma/takılma), gazın tavana dayandığı ve direksiyonun sınırda kaldığı anlar.',
+              'See the whole drive first: mode changes, sudden speed drops (collision/stuck), where throttle hits its ceiling and steering sits at its limit.',
+              'شاهد القيادة كاملة أولاً: تغييرات الأوضاع، والانخفاض المفاجئ للسرعة (اصطدام/علوق)، وأين يصل الخانق إلى سقفه ويبقى التوجيه عند حده.')},
+    {'id': 'rv_steer', 'rover': True, 'name': ('Direksiyon: istenen / gerçek dönüş hızı', 'Steering: desired / actual turn rate', 'التوجيه: معدل الدوران المطلوب / الفعلي'),
+     'L': ['STER.DesTurnRate', 'STER.TurnRate'], 'R': ['STER.SteerOut', 'STER.SteerIn'],
+     'look': ('TurnRate DesTurnRate\'i aynı işaretle izlemeli. Ters işaret = ters direksiyon (SERVOn_REVERSED / 73-74 yer değiştirmiş). SteerOut ±1\'e dayanıp hız gelmiyorsa '
+              'direksiyon doymuştur (ATC_STR_RAT_MAX fazla). Düzenli işaret değiştiren TurnRate zikzaktır: FF/P düşürülür.',
+              'TurnRate should follow DesTurnRate with the same sign. Opposite sign = reversed steering (SERVOn_REVERSED / 73-74 swapped). If SteerOut sits at ±1 and the rate does not come, '
+              'steering is saturated (ATC_STR_RAT_MAX too high). A TurnRate that regularly changes sign is weaving: reduce FF/P.',
+              'يجب أن يتبع TurnRate قيمة DesTurnRate بالإشارة نفسها. الإشارة المعاكسة = توجيه معكوس (SERVOn_REVERSED أو تبادل 73-74). وإذا بقي SteerOut عند ±1 دون تحقق المعدل '
+              'فالتوجيه مشبع (ATC_STR_RAT_MAX مرتفع). وTurnRate الذي يغيّر إشارته بانتظام تعرّج: خفّض FF/P.')},
+    {'id': 'rv_speed', 'rover': True, 'name': ('Hız kontrolü ve gaz', 'Speed control and throttle', 'التحكم بالسرعة والخانق'),
+     'L': ['THR.DesSpeed', 'THR.Speed|GPS.Spd'], 'R': ['THR.ThrOut', 'THR.ThrIn'],
+     'look': ('Speed DesSpeed\'i izlemeli. Gaz %100\'deyken hız sıfırsa araç takılmıştır; DesSpeed pozitifken Speed negatifse gaz/enkoder terstir. '
+              'Gaz CRUISE_THROTTLE\'dan çok farklıysa CRUISE_* yeniden ölçülmelidir.',
+              'Speed should follow DesSpeed. Throttle at 100 % with zero speed means the vehicle is stuck; Speed negative while DesSpeed is positive means throttle/encoder is reversed. '
+              'If throttle is far from CRUISE_THROTTLE, re-measure CRUISE_*.',
+              'يجب أن يتبع Speed قيمة DesSpeed. الخانق عند 100% مع سرعة صفرية يعني علوق المركبة؛ وSpeed سالب مع DesSpeed موجب يعني خانقاً/مشفّراً معكوساً. '
+              'وإذا ابتعد الخانق كثيراً عن CRUISE_THROTTLE فأعد قياس CRUISE_*.')},
+    {'id': 'rv_nav', 'rover': True, 'name': ('Navigasyon: rota sapması ve yön', 'Navigation: cross-track and heading', 'الملاحة: الانحراف العرضي والاتجاه'),
+     'L': ['NTUN.XTrack', 'NTUN.WpDist'], 'R': ['NTUN.DesYaw', 'NTUN.Yaw|ATT.Yaw', 'GPS.GCrs'],
+     'look': ('XTrack sıfır çevresinde kalmalı. WpDist azalmıyor ve yön sürekli dönüyorsa araç daire çiziyor. Yaw ile GPS.GCrs (yer rotası) düz sürüşte aynı olmalı; '
+              'kalıcı fark pusula hatasıdır.',
+              'XTrack should stay near zero. If WpDist is not decreasing and heading keeps rotating the vehicle is circling. Yaw and GPS.GCrs (ground course) should match when driving straight; '
+              'a persistent gap is a compass error.',
+              'يجب أن يبقى XTrack قرب الصفر. وإذا لم ينخفض WpDist واستمر الاتجاه بالدوران فالمركبة تدور في دوائر. ويجب أن يتطابق Yaw مع GPS.GCrs (المسار الأرضي) عند السير المستقيم؛ '
+              'والفرق الدائم خطأ في البوصلة.')},
+    {'id': 'rv_drive', 'rover': True, 'name': ('Tahrik çıkışları ve tekerlek enkoderi', 'Drive outputs and wheel encoder', 'مخارج الدفع ومشفّر العجلات'),
+     'L': ['RCOU@thr'], 'R': ['WENC.RPM0', 'WENC.RPM1'],
+     'look': ('Skid araçta düz giderken sol/sağ çıkış yaklaşık eşit olmalı; kalıcı fark bir taraftaki sürtünme ya da zayıf motordur. Enkoder devri çıkışla aynı işarette olmalı.',
+              'On a skid vehicle, left/right outputs should be roughly equal when driving straight; a persistent gap is drag or a weak motor on one side. Encoder RPM should have the same sign as the output.',
+              'في المركبة الانزلاقية يجب أن يتساوى خرجا اليسار واليمين تقريباً عند السير المستقيم؛ والفرق الدائم احتكاك أو محرك ضعيف في جهة. ويجب أن تكون إشارة دوران المشفّر مثل إشارة الخرج.')},
+    {'id': 'rv_pid', 'rover': True, 'name': ('Direksiyon ve hız PID payları', 'Steering and speed PID terms', 'حدود PID للتوجيه والسرعة'),
+     'L': ['PIDS.Tar', 'PIDS.Act'], 'R': ['PIDS.FF', 'PIDS.P', 'PIDS.I'],
+     'look': ('Çıkışın büyük kısmı FF\'ten gelmeli; I sürekli büyüyorsa ileri besleme (ATC_STR_RAT_FF ya da CRUISE_*) yanlış. Hız döngüsü için aynı alanlar PIDA\'dadır.',
+              'Most of the output should come from FF; if I keeps growing the feed-forward (ATC_STR_RAT_FF or CRUISE_*) is wrong. The same fields for the speed loop are in PIDA.',
+              'يجب أن يأتي معظم الخرج من FF؛ وإذا استمر I بالنمو فالتغذية الأمامية (ATC_STR_RAT_FF أو CRUISE_*) خاطئة. والحقول نفسها لحلقة السرعة موجودة في PIDA.')},
+]
+RV_CAUSE_PRESETS = {'setup': ['rv_steer', 'rv_speed', 'rv_drive'], 'steering': ['rv_steer', 'rv_pid'], 'nav': ['rv_nav', 'gps'],
+                    'stuck': ['rv_speed', 'rv_drive'], 'control': ['rv_speed', 'rv_pid', 'att'], 'motor': ['rv_drive', 'battery'],
+                    'compass': ['rv_nav', 'gps'], 'gps': ['gps', 'rv_nav'], 'ekf': ['gps', 'vibe'], 'power': ['battery'], 'battery': ['battery'],
+                    'radio': ['rc'], 'pilot': ['rc', 'rv_speed'], 'vibration': ['vibe']}
+
+
 def presets(A):
     vt = bool(A.L.params.get('Q_ENABLE')) or getattr(A, 'profile', '') == 'vtol'
     out = []
+    if A.vehicle == 'Rover':
+        out = list(RV_PRESETS)
+        for p in PRESETS:
+            if p['id'] == 'overview' or p.get('plane') or p.get('vtol'): continue
+            out.append(p)
+        return out
     for p in PRESETS:
         if p.get('vtol') and not p.get('plane') and not vt: continue
         if p.get('plane') and A.vehicle != 'Plane': continue
@@ -598,8 +652,9 @@ def expert_steps(A, lg='tr'):
     steps = [{'title': tx(pr['overview']['name'], lg), 'preset': 'overview', 'zoom': 'all', 'text': tx(STEP_T['all'], lg)}]
     if crash_t(A) is not None:
         steps.append({'title': tx(('Olay anı ±30 sn', 'Event ±30 s', 'لحظة الحدث ±30 ث'), lg), 'preset': 'overview', 'zoom': 'crash', 'text': tx(STEP_T['zoom'], lg)})
-    order = CAUSE_PRESETS.get(cause, [])
+    order = (RV_CAUSE_PRESETS if A.vehicle == 'Rover' else CAUSE_PRESETS).get(cause, [])
     base = ['att', 'stall', 'tecs', 'servo', 'transition', 'vtol_motor', 'battery', 'vibe', 'gps', 'rc'] if A.vehicle == 'Plane' else \
+        ['rv_steer', 'rv_speed', 'rv_nav', 'rv_drive', 'rv_pid', 'battery', 'gps', 'vibe', 'rc'] if A.vehicle == 'Rover' else \
         ['att', 'vibe', 'battery', 'gps', 'rc']
     les = expert.for_cause(cause)[:2] if cause else []
     for pid in order + [b for b in base if b not in order]:
@@ -748,6 +803,8 @@ def problem_at(info, t):
 
 # ====================================================================== alıştırma
 def practice_causes(A):
+    if getattr(A, 'vehicle', '') == 'Rover':
+        return ['normal', 'setup', 'steering', 'stuck', 'nav', 'compass', 'gps', 'ekf', 'battery', 'power', 'radio', 'control', 'motor', 'pilot']
     return ['normal', 'stall', 'battery', 'power', 'gps', 'ekf', 'compass', 'radio', 'vibration', 'control', 'motor', 'pilot']
 
 

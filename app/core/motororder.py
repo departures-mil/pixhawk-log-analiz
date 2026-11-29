@@ -38,9 +38,15 @@ TYPE_TX = {
     'CW_X_COR': ('X8 – aynı yönde dönen, saat yönü sırası', 'X8 – co-rotating, clockwise order', 'X8 – دوران بنفس الاتجاه، ترتيب عقارب الساعة'),
     'DUAL': ('İki motor (sol/sağ)', 'Two motors (left/right)', 'محركان (أيسر/أيمن)'),
     'STD': ('Standart', 'Standard', 'قياسي'),
+    'ACKERMANN': ('Ackermann (direksiyonlu)', 'Ackermann (steered)', 'أكرمان (بتوجيه)'),
+    'OMNI3': ('Omni 3 tekerlek', 'Omni 3-wheel', 'أومني 3 عجلات'), 'OMNIX': ('Omni X (4 tekerlek)', 'Omni X (4-wheel)', 'أومني X (4 عجلات)'),
+    'OMNIPLUS': ('Omni + (4 tekerlek)', 'Omni + (4-wheel)', 'أومني + (4 عجلات)'), 'BALANCE': ('Denge robotu', 'Balance bot', 'روبوت التوازن'),
+    'RUDDER': ('Tek motor + dümen', 'Single motor + rudder', 'محرك واحد + دفّة'), 'SAIL': ('Yelkenli', 'Sailboat', 'قارب شراعي'),
+    'VECTORED': ('Yönlendirilebilir itki (dıştan takma)', 'Vectored thrust (outboard)', 'دفع موجّه (محرك خارجي)'),
 }
 GROUPS = [('qp', ('QuadPlane / VTOL (ArduPlane)', 'QuadPlane / VTOL (ArduPlane)', 'QuadPlane / VTOL (ArduPlane)')),
           ('mc', ('Multikopter (ArduCopter)', 'Multicopter (ArduCopter)', 'متعدد المراوح (ArduCopter)')),
+          ('rover', ('Kara / deniz aracı (ArduRover)', 'Ground / marine vehicle (ArduRover)', 'مركبة أرضية / بحرية (ArduRover)')),
           ('other', ('Uçak ve diğer araçlar', 'Plane and other vehicles', 'الطائرة والمركبات الأخرى'))]
 # QuadPlane'de sık kullanılan çerçeveler (Q_FRAME_CLASS / Q_FRAME_TYPE), bu sırayla
 QP_PICK = [('QUAD', 'X'), ('QUAD', 'PLUS'), ('QUAD', 'H'), ('QUAD', 'NYT_X'), ('QUAD', 'NYT_PLUS'), ('QUAD', 'V'),
@@ -77,6 +83,7 @@ def build_bank(frames):
         if c == 'QUAD': pass
     out.append(_tri('mc'))
     out += _others()
+    out += _rovers()
     return {'source': 'ArduPilot libraries/AP_Motors/AP_MotorsMatrix.cpp (master)', 'frames': out}
 
 
@@ -142,14 +149,107 @@ def _others():
          'note': ('Sol ThrottleLeft (73), sağ ThrottleRight (74); RUDD_DT_GAIN ile dümen motor farkına karışır. Pervaneler çoğunlukla zıt yönde döner.',
                   'Left ThrottleLeft (73), right ThrottleRight (74); RUDD_DT_GAIN mixes rudder into the motor difference. Props usually counter-rotate.',
                   'الأيسر ThrottleLeft (73) والأيمن ThrottleRight (74)؛ RUDD_DT_GAIN يمزج الدفة في فرق المحركين. المراوح عادة متعاكسة.')},
-        {'id': 'rv_skid', 'group': 'other', 'kind': 'rover', 'body': 'rover', 'cls': -1, 'cls_name': 'ROVER', 'type': -1, 'type_name': 'DUAL',
+    ]
+
+
+def _rovers():
+    """ArduRover çerçeveleri (v1.1.24). Servo/dümen ('fn' 26/89) disk değil sarı dikdörtgen olarak çizilir.
+    Kaynak: ArduPilot Rover belgeleri (Motor and Servo Configuration, Omni/Balance Bot/Sailboat/Boat) ve AP_MotorsUGV."""
+    S, T, L_, R_ = 26, 70, 73, 74
+    return [
+        {'id': 'rv_ackermann', 'group': 'rover', 'kind': 'rover', 'body': 'car', 'cls': 1, 'cls_name': 'ROVER', 'type': 0, 'type_name': 'ACKERMANN',
+         'ap_string': 'Rover', 'motors': [{'n': 'S', 'x': 0.0, 'y': 0.85, 'yaw': 0, 'order': 0, 'fn': S},
+                                          {'n': 'T', 'x': 0.0, 'y': -0.55, 'yaw': 0, 'order': 0, 'fn': T}],
+         'params': 'FRAME_CLASS=1 · SERVO1_FUNCTION=26 (GroundSteering) · SERVO3_FUNCTION=70 (Throttle)',
+         'title': ('Kara aracı – Ackermann (direksiyon servosu + gaz)', 'Rover – Ackermann (steering servo + throttle)', 'مركبة أرضية – أكرمان (سيرفو توجيه + خانق)'),
+         'note': ('Direksiyon servosu GroundSteering (26), sürüş motoru/ESC Throttle (70). Tam sağ komutta tekerlekler sağa dönmeli; ters ise SERVO1_REVERSED=1. '
+                  'Ileri komutta araç ileri gitmeli; ters ise SERVO3_REVERSED=1 (ya da fırçalı motorda kabloları değiştirin).',
+                  'Steering servo is GroundSteering (26), drive motor/ESC is Throttle (70). Full right must turn the wheels right; if not, SERVO1_REVERSED=1. '
+                  'A forward command must drive forward; if not, SERVO3_REVERSED=1 (or swap the wires on a brushed motor).',
+                  'سيرفو التوجيه GroundSteering (26) ومحرك الدفع/ESC هو Throttle (70). يجب أن تنعطف العجلات يميناً عند الأمر يميناً وإلا SERVO1_REVERSED=1. '
+                  'ويجب أن تتقدم المركبة عند أمر الأمام وإلا SERVO3_REVERSED=1 (أو بدّل الأسلاك في المحرك ذي الفرش).')},
+        {'id': 'rv_skid', 'group': 'rover', 'kind': 'rover', 'body': 'rover', 'cls': 1, 'cls_name': 'ROVER', 'type': 0, 'type_name': 'DUAL',
          'ap_string': 'Rover', 'motors': [{'n': 'L', 'x': -0.6, 'y': 0.0, 'yaw': 0, 'order': 2, 'fn': 73},
                                           {'n': 'R', 'x': 0.6, 'y': 0.0, 'yaw': 0, 'order': 1, 'fn': 74}],
          'params': 'SERVO1_FUNCTION=73 (ThrottleLeft) · SERVO3_FUNCTION=74 (ThrottleRight)',
-         'title': ('Kara aracı / tekne – paletli (skid steering)', 'Rover / boat – skid steering', 'مركبة أرضية / قارب – توجيه انزلاقي'),
+         'title': ('Kara aracı – paletli / kayarak dönüş (skid steering)', 'Rover – skid steering / tracked', 'مركبة أرضية – توجيه انزلاقي / مجنزرة'),
          'note': ('Sol taraf ThrottleLeft (73), sağ taraf ThrottleRight (74). İleri komutta iki taraf da ileri dönmeli; ters dönen tarafı SERVOx_REVERSED ile düzeltin.',
                   'Left side ThrottleLeft (73), right side ThrottleRight (74). Both sides must drive forward on a forward command; fix a reversed side with SERVOx_REVERSED.',
                   'الجانب الأيسر ThrottleLeft (73) والأيمن ThrottleRight (74). يجب أن يدفع الجانبان للأمام عند أمر الأمام؛ صحّح الجانب المعكوس بـ SERVOx_REVERSED.')},
+        {'id': 'rv_boat_rudder', 'group': 'rover', 'kind': 'rover', 'body': 'boat', 'cls': 2, 'cls_name': 'BOAT', 'type': 0, 'type_name': 'RUDDER',
+         'ap_string': 'Rover', 'motors': [{'n': 'S', 'x': 0.0, 'y': -1.2, 'yaw': 0, 'order': 0, 'fn': S},
+                                          {'n': 'T', 'x': 0.0, 'y': -0.85, 'yaw': 0, 'order': 0, 'fn': T}],
+         'params': 'FRAME_CLASS=2 (Boat) · SERVO1_FUNCTION=26 (dümen) · SERVO3_FUNCTION=70 (Throttle)',
+         'title': ('Tekne – tek motor + dümen', 'Boat – single motor + rudder', 'قارب – محرك واحد + دفّة'),
+         'note': ('FRAME_CLASS=2 tekne kipini açar (yerinde durma LOITER, ters akıntı). Dümen GroundSteering (26), motor Throttle (70). '
+                  'Teknede FS_CRASH_CHECK kapalı tutulur; dalgada yanlış "takıldı" kararı verir.',
+                  'FRAME_CLASS=2 enables boat behaviour (station-keeping LOITER, drift handling). Rudder is GroundSteering (26), motor is Throttle (70). '
+                  'Keep FS_CRASH_CHECK off on boats; waves cause false "stuck" detections.',
+                  'FRAME_CLASS=2 يفعّل سلوك القارب (تثبيت الموقع LOITER ومعالجة الانجراف). الدفّة GroundSteering (26) والمحرك Throttle (70). '
+                  'أبقِ FS_CRASH_CHECK معطلاً في القوارب؛ فالأمواج تسبب اكتشاف "تعلّق" خاطئاً.')},
+        {'id': 'rv_boat_twin', 'group': 'rover', 'kind': 'rover', 'body': 'boat', 'cls': 2, 'cls_name': 'BOAT', 'type': 0, 'type_name': 'DUAL',
+         'ap_string': 'Rover', 'motors': [{'n': 'L', 'x': -0.4, 'y': -0.95, 'yaw': 0, 'order': 2, 'fn': L_},
+                                          {'n': 'R', 'x': 0.4, 'y': -0.95, 'yaw': 0, 'order': 1, 'fn': R_}],
+         'params': 'FRAME_CLASS=2 · SERVO1_FUNCTION=73 (ThrottleLeft) · SERVO3_FUNCTION=74 (ThrottleRight)',
+         'title': ('Tekne / katamaran – çift motor (diferansiyel itki)', 'Boat / catamaran – twin motor (differential thrust)', 'قارب / طوف مزدوج – محركان (دفع تفاضلي)'),
+         'note': ('Yön, iki motorun itki farkıyla verilir (skid steering gibi). Pervaneler zıt yönde döner; geri itki için çift yönlü ESC gerekir (MOT_PWM_TYPE ve ESC ayarı).',
+                  'Steering comes from the thrust difference between the motors (like skid steering). Props counter-rotate; reverse thrust needs bidirectional ESCs (MOT_PWM_TYPE and ESC set-up).',
+                  'يأتي التوجيه من فرق الدفع بين المحركين (مثل التوجيه الانزلاقي). المراوح متعاكسة؛ والدفع العكسي يتطلب ESC ثنائي الاتجاه (MOT_PWM_TYPE وإعداد ESC).')},
+        {'id': 'rv_boat_vectored', 'group': 'rover', 'kind': 'rover', 'body': 'boat', 'cls': 2, 'cls_name': 'BOAT', 'type': 0, 'type_name': 'VECTORED',
+         'ap_string': 'Rover', 'motors': [{'n': 'S', 'x': 0.0, 'y': -1.25, 'yaw': 0, 'order': 0, 'fn': S},
+                                          {'n': 'T', 'x': 0.0, 'y': -1.0, 'yaw': 0, 'order': 0, 'fn': T}],
+         'params': 'FRAME_CLASS=2 · SERVO1_FUNCTION=26 · SERVO3_FUNCTION=70 · MOT_VEC_ANGLEMAX',
+         'title': ('Tekne – yönlendirilebilir motor (dıştan takma)', 'Boat – vectored thrust (outboard)', 'قارب – محرك موجّه (خارجي)'),
+         'note': ('Motorun kendisi döndürülür: MOT_VEC_ANGLEMAX motorun en büyük dönme açısıdır (derece). Düşük hızda dönüş, motor açısı ile gazın birlikte verilmesiyle yapılır.',
+                  'The motor itself is turned: MOT_VEC_ANGLEMAX is its maximum swing angle (degrees). At low speed turning uses motor angle and throttle together.',
+                  'يُدار المحرك نفسه: MOT_VEC_ANGLEMAX هي أقصى زاوية لدورانه (درجات). عند السرعة المنخفضة يتم الانعطاف بزاوية المحرك والخانق معاً.')},
+        {'id': 'rv_sail', 'group': 'rover', 'kind': 'rover', 'body': 'sail', 'cls': 2, 'cls_name': 'BOAT', 'type': 0, 'type_name': 'SAIL',
+         'ap_string': 'Rover', 'motors': [{'n': 'S', 'x': 0.0, 'y': -1.25, 'yaw': 0, 'order': 0, 'fn': S},
+                                          {'n': 'M', 'x': 0.0, 'y': 0.25, 'yaw': 0, 'order': 0, 'fn': 89}],
+         'params': 'SAIL_ENABLE=1 · SERVOn_FUNCTION=89 (MainSail) · 26 (dümen) · WNDVN_TYPE',
+         'title': ('Yelkenli (ana yelken + dümen)', 'Sailboat (mainsail + rudder)', 'قارب شراعي (شراع رئيسي + دفّة)'),
+         'note': ('Ana yelken servosu MainSail (89), dümen GroundSteering (26); rüzgâr gülü (WNDVN_TYPE) zorunludur. Logda WNDD (rüzgâr) ve SAIL mesajları yelken açısını gösterir. '
+                  'Yardımcı motor varsa Throttle (70).',
+                  'Mainsail servo is MainSail (89), rudder is GroundSteering (26); a wind vane (WNDVN_TYPE) is required. The WNDD (wind) and SAIL log messages show sail angle. '
+                  'An auxiliary motor, if fitted, is Throttle (70).',
+                  'سيرفو الشراع الرئيسي MainSail (89) والدفّة GroundSteering (26)؛ ودوّارة الرياح (WNDVN_TYPE) إلزامية. تُظهر رسائل WNDD (الرياح) وSAIL في السجل زاوية الشراع. '
+                  'والمحرك المساعد إن وُجد هو Throttle (70).')},
+        {'id': 'rv_omni3', 'group': 'rover', 'kind': 'omni', 'body': 'omni', 'cls': 1, 'cls_name': 'ROVER', 'type': 1, 'type_name': 'OMNI3',
+         'ap_string': 'Rover', 'motors': [{'n': 1, 'x': 0.0, 'y': 1.0, 'yaw': 0, 'order': 1, 'fn': 33, 'wheel': 90},
+                                          {'n': 2, 'x': 0.87, 'y': -0.5, 'yaw': 0, 'order': 2, 'fn': 34, 'wheel': -30},
+                                          {'n': 3, 'x': -0.87, 'y': -0.5, 'yaw': 0, 'order': 3, 'fn': 35, 'wheel': 30}],
+         'params': 'FRAME_TYPE=1 (Omni3) · SERVOn_FUNCTION=33/34/35 (Motor1–3)',
+         'title': ('Omni – 3 tekerlek', 'Omni – 3 wheels', 'أومني – 3 عجلات'),
+         'note': ('Çok yönlü tekerlekli araç her yöne kayabilir (yanal hareket). Motorlar Motor1–3 (33–35); SERVOn_FUNCTION sırası resimdekiyle aynı olmalı.',
+                  'An omni-wheel vehicle can move in any direction (lateral motion). Motors are Motor1–3 (33–35); the SERVOn_FUNCTION order must match the picture.',
+                  'تستطيع المركبة ذات العجلات متعددة الاتجاهات التحرك بأي اتجاه (حركة جانبية). المحركات Motor1–3 (33–35)؛ ويجب أن يطابق ترتيب SERVOn_FUNCTION الصورة.')},
+        {'id': 'rv_omnix', 'group': 'rover', 'kind': 'omni', 'body': 'omni', 'cls': 1, 'cls_name': 'ROVER', 'type': 2, 'type_name': 'OMNIX',
+         'ap_string': 'Rover', 'motors': [{'n': 1, 'x': 0.75, 'y': 0.75, 'yaw': 0, 'order': 1, 'fn': 33, 'wheel': -45},
+                                          {'n': 2, 'x': 0.75, 'y': -0.75, 'yaw': 0, 'order': 2, 'fn': 34, 'wheel': 45},
+                                          {'n': 3, 'x': -0.75, 'y': -0.75, 'yaw': 0, 'order': 3, 'fn': 35, 'wheel': -45},
+                                          {'n': 4, 'x': -0.75, 'y': 0.75, 'yaw': 0, 'order': 4, 'fn': 36, 'wheel': 45}],
+         'params': 'FRAME_TYPE=2 (OmniX) · SERVOn_FUNCTION=33…36 (Motor1–4)',
+         'title': ('Omni X – 4 tekerlek (mecanum dahil)', 'Omni X – 4 wheels (incl. mecanum)', 'أومني X – 4 عجلات (يشمل ميكانوم)'),
+         'note': ('Dört tekerlek köşelerde 45° açıyla. Mecanum tekerlekli araçlar da bu düzeni kullanır; makaraların çapraz yönü önemlidir.',
+                  'Four wheels at the corners at 45°. Mecanum-wheel vehicles use this layout too; the diagonal direction of the rollers matters.',
+                  'أربع عجلات في الزوايا بزاوية 45°. تستخدم مركبات عجلات ميكانوم هذا الترتيب أيضاً؛ واتجاه البكرات القطري مهم.')},
+        {'id': 'rv_omniplus', 'group': 'rover', 'kind': 'omni', 'body': 'omni', 'cls': 1, 'cls_name': 'ROVER', 'type': 3, 'type_name': 'OMNIPLUS',
+         'ap_string': 'Rover', 'motors': [{'n': 1, 'x': 0.0, 'y': 1.0, 'yaw': 0, 'order': 1, 'fn': 33, 'wheel': 90},
+                                          {'n': 2, 'x': 1.0, 'y': 0.0, 'yaw': 0, 'order': 2, 'fn': 34, 'wheel': 0},
+                                          {'n': 3, 'x': 0.0, 'y': -1.0, 'yaw': 0, 'order': 3, 'fn': 35, 'wheel': 90},
+                                          {'n': 4, 'x': -1.0, 'y': 0.0, 'yaw': 0, 'order': 4, 'fn': 36, 'wheel': 0}],
+         'params': 'FRAME_TYPE=3 (OmniPlus) · SERVOn_FUNCTION=33…36 (Motor1–4)',
+         'title': ('Omni + – 4 tekerlek', 'Omni + – 4 wheels', 'أومني + – 4 عجلات'),
+         'note': ('Tekerlekler ön, sağ, arka ve solda. Motor Test ile 1→4 sırasını doğrulayın.', 'Wheels at front, right, rear and left. Verify the 1→4 order with Motor Test.',
+                  'العجلات في الأمام واليمين والخلف واليسار. تحقق من الترتيب 1→4 عبر Motor Test.')},
+        {'id': 'rv_balance', 'group': 'rover', 'kind': 'rover', 'body': 'balance', 'cls': 3, 'cls_name': 'BALANCEBOT', 'type': 0, 'type_name': 'BALANCE',
+         'ap_string': 'Rover', 'motors': [{'n': 'L', 'x': -0.75, 'y': 0.0, 'yaw': 0, 'order': 2, 'fn': L_},
+                                          {'n': 'R', 'x': 0.75, 'y': 0.0, 'yaw': 0, 'order': 1, 'fn': R_}],
+         'params': 'FRAME_CLASS=3 (BalanceBot) · SERVOn_FUNCTION=73/74 · BAL_PITCH_MAX · ATC_BAL_*',
+         'title': ('Denge robotu (iki tekerlek)', 'Balance bot (two wheels)', 'روبوت التوازن (عجلتان)'),
+         'note': ('Araç yunuslama ekseninde kendini dengeler (ATC_BAL_P/I/D). Logda ATT.Pitch ve PIDP (denge) ile sürüş hızı birlikte okunur; BAL_PITCH_MAX en büyük öne eğilmedir.',
+                  'The vehicle balances itself in pitch (ATC_BAL_P/I/D). Read ATT.Pitch and the balance PID with the speed in the log; BAL_PITCH_MAX is the maximum lean.',
+                  'تحافظ المركبة على توازنها في محور الميلان (ATC_BAL_P/I/D). اقرأ ATT.Pitch وPID التوازن مع السرعة في السجل؛ وBAL_PITCH_MAX هو أقصى ميل.')},
     ]
 
 
@@ -193,7 +293,8 @@ def rows(fr, lg):
     for m in sorted(fr['motors'], key=lambda z: (isinstance(z['n'], str), z['n'] if isinstance(z['n'], int) else 0, str(z['n']))):
         d = D[0] if m['yaw'] > 0 else D[1] if m['yaw'] < 0 else D[2]
         fn = m.get('fn') or (32 + m['n'] if isinstance(m['n'], int) else '')
-        nm = f"Motor {m['n']}" if isinstance(m['n'], int) else {'L': 'Sol / Left / أيسر', 'R': 'Sağ / Right / أيمن', 'T': 'Throttle'}.get(m['n'], m['n'])
+        nm = f"Motor {m['n']}" if isinstance(m['n'], int) else {'L': 'Sol / Left / أيسر', 'R': 'Sağ / Right / أيمن', 'T': 'Throttle',
+                                                                 'S': 'GroundSteering', 'M': 'MainSail'}.get(m['n'], m['n'])
         out.append((nm, pos_text(m, lg), d, letter(m.get('order')), str(fn)))
     return out
 
@@ -231,7 +332,17 @@ def find_for_params(P, vehicle='Plane'):
     if vehicle == 'Plane':
         return next((f for f in B if f['id'] == ('pl_twin' if any(P.get(f'SERVO{i}_FUNCTION') == 73 for i in range(1, 17)) else 'pl_single')), None)
     if vehicle == 'Rover':
-        return next((f for f in B if f['id'] == 'rv_skid'), None)
+        fc = int(P.get('FRAME_CLASS', 1) or 1); ft = int(P.get('FRAME_TYPE', 0) or 0)
+        fn = {int(P.get(f'SERVO{i}_FUNCTION', 0) or 0) for i in range(1, 17)}
+        if fc == 3: fid = 'rv_balance'
+        elif fc == 2:
+            fid = 'rv_sail' if (P.get('SAIL_ENABLE', 0) or 0) >= 1 or 89 in fn else ('rv_boat_twin' if {73, 74} & fn else
+                                                                                   ('rv_boat_vectored' if P.get('MOT_VEC_ANGLEMAX', 0) else 'rv_boat_rudder'))
+        elif ft in (1, 4): fid = 'rv_omni3'
+        elif ft == 2: fid = 'rv_omnix'
+        elif ft == 3: fid = 'rv_omniplus'
+        else: fid = 'rv_skid' if {73, 74} & fn else 'rv_ackermann'
+        return next((f for f in B if f['id'] == fid), None)
     return None
 
 
@@ -289,6 +400,30 @@ def render(fr, path=None, size=4.2, dpi=110):
         ax.add_patch(FancyBboxPatch((-0.55, -1.0), 1.1, 2.0, boxstyle='round,pad=0,rounding_size=0.15', fc=FRAME_COL, ec='#2B6F8E', lw=1.2, zorder=z + 1))
         for sx in (-0.75, 0.75):
             ax.add_patch(FancyBboxPatch((sx - 0.15, -1.05), 0.3, 2.1, boxstyle='round,pad=0,rounding_size=0.12', fc='#475569', ec='#1E293B', lw=1, zorder=z + 1))
+    elif body == 'car':
+        ax.add_patch(FancyBboxPatch((-0.5, -1.15), 1.0, 2.3, boxstyle='round,pad=0,rounding_size=0.2', fc=FRAME_COL, ec='#2B6F8E', lw=1.2, zorder=z + 1))
+        from matplotlib.transforms import Affine2D
+        for wx, wy, ang in ((-0.72, 0.8, 18), (0.72, 0.8, 18), (-0.72, -0.8, 0), (0.72, -0.8, 0)):
+            r_ = Rectangle((wx - 0.13, wy - 0.3), 0.26, 0.6, fc='#334155', ec='#0F172A', lw=1, zorder=z + 2)
+            r_.set_transform(Affine2D().rotate_deg_around(wx, wy, ang) + ax.transData); ax.add_patch(r_)
+        ax.plot([-0.72, 0.72], [0.8, 0.8], color=ARM_COL, lw=3, zorder=z); ax.plot([-0.72, 0.72], [-0.8, -0.8], color=ARM_COL, lw=3, zorder=z)
+    elif body in ('boat', 'sail'):
+        ax.add_patch(Polygon([(0, 1.55), (0.55, 0.75), (0.6, -1.3), (-0.6, -1.3), (-0.55, 0.75)], closed=True, fc=FRAME_COL, ec='#2B6F8E', lw=1.4, zorder=z + 1))
+        if body == 'sail':
+            ax.add_patch(Circle((0, 0.25), 0.07, fc='#0F172A', zorder=z + 3))
+            ax.plot([0, 0.25], [0.25, -0.95], color='#B45309', lw=3, zorder=z + 3)
+            ax.add_patch(Polygon([(0, 0.25), (0.25, -0.95), (0.55, -0.2)], closed=True, fc='#FDE68A', ec='#B45309', lw=1, alpha=0.8, zorder=z + 2))
+    elif body == 'omni':
+        ax.add_patch(Circle((0, 0), 0.95, fc=FRAME_COL, ec='#2B6F8E', lw=1.2, zorder=z + 1))
+        from matplotlib.transforms import Affine2D
+        for m in mots:
+            wx, wy = m['x'] * sc, m['y'] * sc
+            r_ = Rectangle((wx - 0.32, wy - 0.12), 0.64, 0.24, fc='#334155', ec='#0F172A', lw=1, zorder=z + 2)
+            r_.set_transform(Affine2D().rotate_deg_around(wx, wy, m.get('wheel', 0)) + ax.transData); ax.add_patch(r_)
+    elif body == 'balance':
+        ax.add_patch(FancyBboxPatch((-0.45, -0.35), 0.9, 0.7, boxstyle='round,pad=0,rounding_size=0.1', fc=FRAME_COL, ec='#2B6F8E', lw=1.2, zorder=z + 1))
+        for sx in (-0.75, 0.75):
+            ax.add_patch(FancyBboxPatch((sx - 0.12, -0.7), 0.24, 1.4, boxstyle='round,pad=0,rounding_size=0.1', fc='#334155', ec='#0F172A', lw=1, zorder=z + 1))
     else:  # copter
         for m in mots:
             ax.plot([0, m['x'] * sc], [0, m['y'] * sc], color=ARM_COL, lw=6, solid_capstyle='round', zorder=z)
@@ -299,6 +434,12 @@ def render(fr, path=None, size=4.2, dpi=110):
         sx, sy = fr['servo']['x'] * sc, fr['servo']['y'] * sc
         ax.add_patch(Rectangle((sx - 0.12, sy + R + 0.02), 0.24, 0.14, fc='#F59E0B', ec='#92400E', lw=1, zorder=8))
         ax.text(sx + 0.17, sy + R + 0.09, '7', fontsize=9, fontweight='bold', color='#92400E', va='center', zorder=9)
+    # Rover servo/dümen/yelken çıkışları: sarı dikdörtgen + harf (S = GroundSteering 26, M = MainSail 89)
+    for m in [m for m in mots if m.get('fn') in (26, 89)]:
+        x, y = m['_x'], m['_y']
+        ax.add_patch(FancyBboxPatch((x - 0.26, y - 0.12), 0.52, 0.24, boxstyle='round,pad=0,rounding_size=0.05', fc='#F59E0B', ec='#92400E', lw=1.2, zorder=8))
+        ax.text(x, y, str(m['n']), ha='center', va='center', fontsize=11, fontweight='bold', color='#78350F', zorder=9)
+    mots = [m for m in mots if m.get('fn') not in (26, 89)]
     # diskler: alt motorlar önce (üst motor üstte görünsün)
     for m in sorted(mots, key=lambda z: 0 if m_level(z) == 'bottom' else 1):
         x, y = m['_x'], m['_y']

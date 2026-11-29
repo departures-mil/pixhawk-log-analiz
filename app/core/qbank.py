@@ -36,6 +36,7 @@ TOPICS = {
     'library': ('Log mesajları ve alanlar', 'Log messages and fields', 'رسائل السجل وحقولها'),
     'params': ('Kritik parametreler', 'Critical parameters', 'المعاملات الحرجة'),
     'experts': ('Uzman tecrübeleri (gerçek kırımlar)', 'Expert experience (real crashes)', 'خبرة الخبراء (حوادث حقيقية)'),
+    'rover': ('Kara aracı ve tekne (Rover)', 'Ground vehicle and boat (Rover)', 'المركبة البرية والقارب (Rover)'),
 }
 LEVELS = {1: ('Temel', 'Basic', 'أساسي'), 2: ('Orta', 'Intermediate', 'متوسط'), 3: ('İleri', 'Advanced', 'متقدم')}
 ORIGINS = {'builtin': ('Hazır (öğretici)', 'Built-in (tutorial)', 'جاهز (تعليمي)'), 'auto': ('Kütüphaneden', 'From library', 'من المكتبة'),
@@ -83,9 +84,9 @@ _CACHE = {}
 
 
 def _handwritten():
-    from . import qbank_d1, qbank_d2, qbank_d3, qbank_d4
+    from . import qbank_d1, qbank_d2, qbank_d3, qbank_d4, qbank_rv
     out = []
-    for qid, top, lvl, src, q, opts, exp in qbank_d1.Q + qbank_d2.Q + qbank_d3.Q + qbank_d4.Q:
+    for qid, top, lvl, src, q, opts, exp in qbank_d1.Q + qbank_d2.Q + qbank_d3.Q + qbank_d4.Q + qbank_rv.Q:
         out.append({'id': qid, 'topic': top, 'level': lvl, 'src': src, 'q': tri(q), 'opts': [tri(o) for o in opts], 'ans': 0,
                     'exp': tri(exp), 'wexp': None, 'origin': 'builtin'})
     return out
@@ -186,10 +187,10 @@ def _expert():
         L_ = EX.L[k]
         for kind, lvl in (('look', 2), ('fix', 2), ('rule', 3)):
             r = random.Random('ex' + kind + k)
-            oth = r.sample([x for x in keys if x != k and EX.L[x]['cause'] != L_['cause']], 3)
+            oth = r.sample([x for x in keys if x != k and EX.L[x]['cause'] != L_['cause'] and EX.L[x].get('veh') == L_.get('veh')], 3)
             fld = 'title' if kind == 'rule' else kind
             q = {lg: _EQ[kind][i].format(t=L_['title'][i], d=_cut(L_['fix'][i], 200)) for i, lg in enumerate(LANGS)}
-            out.append({'id': f'X-{kind}-{k}', 'topic': 'experts', 'level': lvl, 'src': 'discuss.ardupilot.org', 'origin': 'builtin',
+            out.append({'id': f'X-{kind}-{k}', 'topic': 'rover' if L_.get('veh') == 'Rover' else 'experts', 'level': lvl, 'src': 'discuss.ardupilot.org', 'origin': 'builtin',
                         'q': q, 'opts': [tri(EX.L[x][fld]) for x in [k] + oth], 'ans': 0,
                         'exp': tri(tuple(f'{L_["title"][i]}: {L_["rule"][i]}' for i in range(3))),
                         'wexp': [None] + [tri(tuple(f'{EX.L[x]["title"][i]}: {_cut(EX.L[x]["rule"][i], 220)}' for i in range(3))) for x in oth]})

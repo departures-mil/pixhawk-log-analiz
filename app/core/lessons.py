@@ -29,22 +29,42 @@ S = {
               ('İzle: logun bittiği an; irtifa, tutum ve titreşimdeki son değişimler kırımı doğruluyor.', 'Watch: the end of the log; the last changes in altitude, attitude and vibration confirm the impact.', 'راقب: نهاية السجل؛ التغيرات الأخيرة في الارتفاع والوضعية والاهتزاز تؤكد التحطم.')),
 }
 CAUSE_CHART = {'gps': 'c_gps', 'ekf': 'c_ekf', 'battery': 'c_bat', 'radio': 'c_sticks', 'stall': 'c_alt', 'vibration': 'c_vibe',
-               'compass': 'c_mag', 'power': 'c_bat', 'control': 'c_att', 'motor': 'c_motors', 'pilot': 'c_sticks'}
+               'compass': 'c_mag', 'power': 'c_bat', 'control': 'c_att', 'motor': 'c_motors', 'pilot': 'c_sticks',
+               'setup': 'c_rv_steer', 'steering': 'c_rv_steer', 'nav': 'c_rv_nav', 'stuck': 'c_rv_speed'}
+
+
+# ArduRover: kalkış/iniş yerine hareket başlangıcı ve sürüş sonu
+S_RV = {
+    'takeoff': (('Hareket başladı', 'Vehicle started moving', 'بدأت المركبة الحركة'),
+                ('İzle: hız istenen hızı (THR.DesSpeed) düzgünce izlemeli, direksiyon sakin kalmalı. Gazın ani sıçraması patinaj ya da ters bağlı motor işaretidir.',
+                 'Watch: speed should follow the desired speed (THR.DesSpeed) smoothly and steering should stay calm. A sudden throttle jump means wheel spin or a reversed motor.',
+                 'راقب: يجب أن تتبع السرعة السرعة المطلوبة (THR.DesSpeed) بسلاسة وأن يبقى التوجيه هادئاً. القفزة المفاجئة في الخانق تعني انزلاق العجلات أو محركاً معكوساً.')),
+    'landing': (('Sürüş sonu', 'End of drive', 'نهاية القيادة'),
+                ('İzle: araç kontrollü yavaşlayıp durmalı; gaz düşmeden hızın çökmesi çarpma, gaz yüksekken hızın sıfır kalması takılmadır.',
+                 'Watch: the vehicle should slow down and stop in a controlled way; speed collapsing before throttle drops is a collision, zero speed with high throttle means stuck.',
+                 'راقب: يجب أن تبطئ المركبة وتتوقف بشكل مضبوط؛ انهيار السرعة قبل انخفاض الخانق اصطدام، والسرعة الصفرية مع خانق مرتفع تعني العلوق.')),
+    'crash': (('Kaza anı', 'Accident moment', 'لحظة الحادث'),
+              ('İzle: hızdaki ani düşüş, ivmedeki darbe, eğimin büyümesi (devrilme) ve kırım kontrolü (ERR 12) kaydı kazayı doğrular.',
+               'Watch: the sudden speed drop, the acceleration spike, growing tilt (rollover) and the crash-check (ERR 12) record confirm the accident.',
+               'راقب: الانخفاض المفاجئ في السرعة وصدمة التسارع وازدياد الميل (انقلاب) وسجل فحص التصادم (ERR 12) تؤكد الحادث.')),
+}
 
 
 def _s(k, lang, i, **a):
-    return S[k][i][LI.get(lang, 0)].format(**a)
+    d = S_RV if k in S_RV and texts.vehicle() == 'Rover' else S
+    return d[k][i][LI.get(lang, 0)].format(**a)
 
 
 def build(A, lang='tr', max_steps=24):
     st = []
     f = A.facts
     if A.armed: st.append({'t': A.armed[0][0], 'k': 'arm', 'chart': 'c_timeline'})
-    if 'takeoff_t' in f: st.append({'t': f['takeoff_t'], 'k': 'takeoff', 'chart': 'c_alt'})
-    if 'max_alt_t' in f: st.append({'t': f['max_alt_t'], 'k': 'maxalt', 'chart': 'c_alt'})
+    rv = A.vehicle == 'Rover'
+    if 'takeoff_t' in f: st.append({'t': f['takeoff_t'], 'k': 'takeoff', 'chart': 'c_rv_speed' if rv else 'c_alt'})
+    if 'max_alt_t' in f and not rv: st.append({'t': f['max_alt_t'], 'k': 'maxalt', 'chart': 'c_alt'})
     for t, n, _, r in A.L.modes[:10]:
         rs = K.MODE_REASON.get(r)
-        st.append({'t': t, 'k': 'mode', 'chart': 'c_alt', 'a': {'m': K.mode_name(A.vehicle, n), 'r': K.tr3(rs, lang) if rs else ''}})
+        st.append({'t': t, 'k': 'mode', 'chart': 'c_overview' if rv else 'c_alt', 'a': {'m': K.mode_name(A.vehicle, n), 'r': K.tr3(rs, lang) if rs else ''}})
     n_w = 0
     for e in A.events:
         if e['sev'] >= 2 or (e['sev'] == 1 and e['cat'] == 'msg' and n_w < 4):
@@ -62,7 +82,7 @@ def build(A, lang='tr', max_steps=24):
         st.append({'t': A.root.get('t', 0), 'k': 'root', 'chart': CAUSE_CHART.get(c, 'c_timeline'),
                    'a': {'c': texts.T('cause_' + c, lang), 'w': texts.T('why_' + c, lang)[:220]}})
     if A.flights:
-        st.append({'t': A.flights[-1][1], 'k': 'crash' if A.verdict.get('kind') == 'crash' else 'landing', 'chart': 'c_alt'})
+        st.append({'t': A.flights[-1][1], 'k': 'crash' if A.verdict.get('kind') == 'crash' else 'landing', 'chart': 'c_rv_speed' if rv else 'c_alt'})
     st.sort(key=lambda x: x['t'])
     # aynı ana çok yakın tekrarları ayıkla
     out = []

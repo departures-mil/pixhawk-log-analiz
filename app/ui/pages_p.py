@@ -896,12 +896,15 @@ class CrashLibPage(Page):
         # --- sekme 2: uzman tecrübeleri
         w2 = QWidget(); v2 = QVBoxLayout(w2); v2.setContentsMargins(0, 6, 0, 0)
         gold = QTextBrowser(); gold.setMaximumHeight(170)
-        gold.setHtml(self._dir() + f"<b>⭐ {E(t('ex_golden'))}</b><ol>" + ''.join(f'<li>{E(g)}</li>' for g in EX.golden(lang())) + '</ol></div>')
+        _rvh = ('Kara aracı ve tekne (Rover)', 'Ground vehicle and boat (Rover)', 'المركبة البرية والقارب (Rover)')[LI.get(lang(), 0)]
+        gold.setHtml(self._dir() + f"<b>⭐ {E(t('ex_golden'))}</b><ol>" + ''.join(f'<li>{E(g)}</li>' for g in EX.golden(lang())) + '</ol>'
+                     + f"<b>🚙 {E(_rvh)}</b><ol>" + ''.join(f'<li>{E(g)}</li>' for g in EX.golden(lang(), 'Rover')) + '</ol></div>')
         v2.addWidget(gold)
         b2 = QHBoxLayout()
         self.f_cause = QComboBox(); self.f_cause.addItem(t('ex_all_causes'), '*')
         for c in EX.CAUSE_ORDER:
             if any(L_['cause'] == c for L_ in EX.L.values()): self.f_cause.addItem(self._cz(c) if c else t('ex_general'), c)
+        self.f_cause.addItem('🚙 ' + _rvh, 'veh:Rover')
         self.f_cause.currentIndexChanged.connect(self.fill_lessons); b2.addWidget(self.f_cause)
         b2.addStretch(1)
         self.b_ex = button('📂 ' + t('ex_show_cases'), self.show_examples); b2.addWidget(self.b_ex)
@@ -1030,7 +1033,8 @@ class CrashLibPage(Page):
     # ---------------------------------------------------------------- sekme 2
     def fill_lessons(self, *_):
         EX = self.EX; c = self.f_cause.currentData(); st = EX.stats()
-        self.lkeys = [k for k in self._lesson_keys() if c == '*' or EX.L[k]['cause'] == c]
+        self.lkeys = [k for k in self._lesson_keys() if c == '*' or EX.L[k]['cause'] == c
+                      or (isinstance(c, str) and c.startswith('veh:') and EX.L[k].get('veh') == c[4:])]
         self.ls.clear()
         for k in self.lkeys:
             n = st.get(k)
