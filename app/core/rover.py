@@ -565,6 +565,8 @@ def root_cause(A):
         return min(xs) if xs else None
     # yapılandırma: ters direksiyon / ters gaz — en başta gelir
     tsu = first([rv.get('steer_rev'), rv.get('thr_rev')])
+    if tsu is None and kind in ('crash', 'incident') and any(sev >= 2 for sev, _, _ in setup_issues(P, rv.get('frame') or frame(L))):
+        tsu = A.flights[0][0] if A.flights else win0          # yapılandırma hatası baştan beri var
     if tsu is not None: cands.append(('setup', max(win0, tsu)))
     # GPS / EKF
     tg = first([t for t, s, c in L.errors if s in (7, 11) and c != 0 and t >= win0] +
@@ -670,10 +672,49 @@ def root_cause(A):
 
 
 # ----------------------------------------------------------------------------- parametreler
+def setup_issues(P, fr):
+    """Uzmanların Rover forumunda en sık bulduğu yapılandırma hataları: [(önem, anahtar, kw)]. Önem 2 = aracı yanlış sürdürür."""
+    out = []
+    if not P: return out
+    fns = {int(v): k[5:k.index('_FUNCTION')] for k, v in P.items() if k.startswith('SERVO') and k.endswith('_FUNCTION') and v}
+    has_thr = any(f in fns for f in (70, 73, 74)) or any(33 <= f <= 40 for f in fns)
+    has_str = 26 in fns or (73 in fns and 74 in fns) or any(33 <= f <= 40 for f in fns) or 89 in fns
+    if fns and not has_thr: out.append((2, 'rv_pa_no_thr', {'p': 'SERVOn_FUNCTION'}))
+    if fns and not has_str: out.append((2, 'rv_pa_no_steer', {'p': 'SERVOn_FUNCTION'}))
+    # RC giriş trimi: gaz/direksiyon kanalı ortası 1500 civarı olmalı (kalibrasyonda çubuk altta kalırsa trim=min olur → araç sürekli ileri)
+    for role, mp, dflt in (('thr', 'RCMAP_THROTTLE', 3), ('str', 'RCMAP_ROLL', 1)):
+        ch = int(P.get(mp, dflt) or dflt)
+        tr, mn, mx = P.get(f'RC{ch}_TRIM'), P.get(f'RC{ch}_MIN'), P.get(f'RC{ch}_MAX')
+        if tr is None or mn is None or mx is None or mx - mn < 200: continue
+        mid = (mn + mx) / 2
+        if tr < mn - 5 or tr > mx + 5:            # trim aralığın dışında: kalibrasyon bozuk (ör. 999) → araç kendi kendine gider
+            out.append((2, 'rv_pa_rc_trim', {'p': f'RC{ch}_TRIM', 'v': int(tr), 'm': int(mid)}))
+        elif abs(tr - mid) > 0.3 * (mx - mn):     # uçta: geri vites yok kabul edilmiş olabilir (tekne) → bilgi
+            out.append((1 if role == 'thr' else 2, 'rv_pa_rc_trim', {'p': f'RC{ch}_TRIM', 'v': int(tr), 'm': int(mid)}))
+    # çıkış trimi: normal (PWM) ESC'de gaz çıkışlarının trimi ortada olmalı (ileri/geri); 950 gibi değer = sürekli tek yön
+    if int(P.get('MOT_PWM_TYPE', 0) or 0) == 0:
+        for f in (70, 73, 74):
+            n = fns.get(f)
+            if not n: continue
+            tr, mn, mx = P.get(f'SERVO{n}_TRIM'), P.get(f'SERVO{n}_MIN'), P.get(f'SERVO{n}_MAX')
+            if tr is None or mn is None or mx is None: continue
+            if tr < mn - 1 or tr > mx + 1 or (mx - mn > 200 and abs(tr - (mn + mx) / 2) > 0.35 * (mx - mn) and abs(tr - mn) > 30):
+                out.append((1, 'rv_pa_servo_trim', {'p': f'SERVO{n}_TRIM', 'v': int(tr)}))
+    if int(P.get('MOT_PWM_TYPE', 0) or 0) in (3, 4):
+        out.append((0, 'rv_pa_pwm_brushed', {'p': 'MOT_PWM_TYPE', 'v': int(P.get('MOT_PWM_TYPE'))}))
+    prx = any(P.get(k, 0) for k in ('PRX_TYPE', 'PRX1_TYPE', 'PRX2_TYPE'))
+    if prx and not P.get('AVOID_ENABLE', 0) and not P.get('OA_TYPE', 0):
+        out.append((1, 'rv_pa_avoid_off', {'p': 'AVOID_ENABLE'}))
+    wr = P.get('WP_RADIUS')
+    if wr is not None and 0 < wr < 0.3: out.append((1, 'rv_pa_wp_tiny', {'p': 'WP_RADIUS', 'v': round(wr, 2)}))
+    return out
+
+
 def params(A, add):
     P = A.L.params
     if not P: return
     fr = (getattr(A, 'rv', None) or {}).get('frame') or frame(A.L)
+    for sev, k, kw in setup_issues(P, fr): add(sev, k, **kw)
     if P.get('FS_ACTION', 1) == 0: add(2, 'rv_pa_fs_action', p='FS_ACTION')
     if P.get('FS_THR_ENABLE', 1) == 0: add(2, 'pa_thr_fs_off', p='FS_THR_ENABLE')
     if P.get('FS_CRASH_CHECK', 0) == 0 and fr not in ('boat', 'sailboat'): add(1, 'rv_pa_crash_off', p='FS_CRASH_CHECK')
