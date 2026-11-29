@@ -1,0 +1,1523 @@
+{
+ "gr8ef1bff625": {
+  "id": "gr8ef1bff625",
+  "title": "simoesusp/ArduRover: Experiment_Logs/2015-09-18 17-22-51.bin",
+  "url": "https://github.com/simoesusp/ArduRover/blob/HEAD/Experiment_Logs/2015-09-18 17-22-51.bin",
+  "log_url": "https://raw.githubusercontent.com/simoesusp/ArduRover/HEAD/Experiment_Logs/2015-09-18%2017-22-51.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.5
+ },
+ "gr88068528cf": {
+  "id": "gr88068528cf",
+  "title": "simoesusp/ArduRover: Experiment_Logs/2015-09-18 17-41-08.bin",
+  "url": "https://github.com/simoesusp/ArduRover/blob/HEAD/Experiment_Logs/2015-09-18 17-41-08.bin",
+  "log_url": "https://raw.githubusercontent.com/simoesusp/ArduRover/HEAD/Experiment_Logs/2015-09-18%2017-41-08.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.6
+ },
+ "gr9508d4bd4a": {
+  "id": "gr9508d4bd4a",
+  "title": "ab31mohit/autosky_pkg: scripts/logs/00000001.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/scripts/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/scripts/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 17.9
+ },
+ "grfdd6b048f4": {
+  "id": "grfdd6b048f4",
+  "title": "ab31mohit/autosky_pkg: scripts/logs/00000002.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/scripts/logs/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/scripts/logs/00000002.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.1
+ },
+ "gr091d5b52e0": {
+  "id": "gr091d5b52e0",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000001.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 5.1
+ },
+ "grf3fd938747": {
+  "id": "grf3fd938747",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000002.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000002.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 3.0
+ },
+ "gr35653beac7": {
+  "id": "gr35653beac7",
+  "title": "pryamcem/go-dataflash: testdata/testlog.bin",
+  "url": "https://github.com/pryamcem/go-dataflash/blob/HEAD/testdata/testlog.bin",
+  "log_url": "https://raw.githubusercontent.com/pryamcem/go-dataflash/HEAD/testdata/testlog.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 5.9
+ },
+ "grc84fe8e3de": {
+  "id": "grc84fe8e3de",
+  "title": "joeydouglas/dataflash_logs: 2014-10-18 20-04-24.bin",
+  "url": "https://github.com/joeydouglas/dataflash_logs/blob/HEAD/2014-10-18 20-04-24.bin",
+  "log_url": "https://raw.githubusercontent.com/joeydouglas/dataflash_logs/HEAD/2014-10-18%2020-04-24.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.4
+ },
+ "gr40c6d0db58": {
+  "id": "gr40c6d0db58",
+  "title": "joeydouglas/dataflash_logs: 2014-10-18 20-44-05.bin",
+  "url": "https://github.com/joeydouglas/dataflash_logs/blob/HEAD/2014-10-18 20-44-05.bin",
+  "log_url": "https://raw.githubusercontent.com/joeydouglas/dataflash_logs/HEAD/2014-10-18%2020-44-05.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.3
+ },
+ "gr00c1161889": {
+  "id": "gr00c1161889",
+  "title": "joeydouglas/dataflash_logs: 2014-10-18 21-19-07.bin",
+  "url": "https://github.com/joeydouglas/dataflash_logs/blob/HEAD/2014-10-18 21-19-07.bin",
+  "log_url": "https://raw.githubusercontent.com/joeydouglas/dataflash_logs/HEAD/2014-10-18%2021-19-07.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.3
+ },
+ "gr3aa03a2ee7": {
+  "id": "gr3aa03a2ee7",
+  "title": "peterbarker/dataflash-logs: 1.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/1.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/1.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 3.1
+ },
+ "grcd554621c1": {
+  "id": "grcd554621c1",
+  "title": "peterbarker/dataflash-logs: 2.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/2.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/2.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 11.9
+ },
+ "gra9d50a7472": {
+  "id": "gra9d50a7472",
+  "title": "peterbarker/dataflash-logs: 3.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/3.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/3.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.0
+ },
+ "graae5aacfc6": {
+  "id": "graae5aacfc6",
+  "title": "peterbarker/dataflash-logs: 4.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/4.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/4.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 15.2
+ },
+ "gr56db62f90f": {
+  "id": "gr56db62f90f",
+  "title": "SanderLeliveldGH/dronelogshare: 2 1-1-1980 01-00-00.bin",
+  "url": "https://github.com/SanderLeliveldGH/dronelogshare/blob/HEAD/2 1-1-1980 01-00-00.bin",
+  "log_url": "https://raw.githubusercontent.com/SanderLeliveldGH/dronelogshare/HEAD/2%201-1-1980%2001-00-00.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.4
+ },
+ "grb9f03587bd": {
+  "id": "grb9f03587bd",
+  "title": "SanderLeliveldGH/dronelogshare: 28 1-1-1980 01-00-00.bin",
+  "url": "https://github.com/SanderLeliveldGH/dronelogshare/blob/HEAD/28 1-1-1980 01-00-00.bin",
+  "log_url": "https://raw.githubusercontent.com/SanderLeliveldGH/dronelogshare/HEAD/28%201-1-1980%2001-00-00.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.7
+ },
+ "gr33bb7b67c1": {
+  "id": "gr33bb7b67c1",
+  "title": "SanderLeliveldGH/dronelogshare: 33 1-1-1980 01-00-00.bin",
+  "url": "https://github.com/SanderLeliveldGH/dronelogshare/blob/HEAD/33 1-1-1980 01-00-00.bin",
+  "log_url": "https://raw.githubusercontent.com/SanderLeliveldGH/dronelogshare/HEAD/33%201-1-1980%2001-00-00.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 3.8
+ },
+ "gr7173dc00ee": {
+  "id": "gr7173dc00ee",
+  "title": "SanderLeliveldGH/dronelogshare: testvlucht_2020-01-07.bin",
+  "url": "https://github.com/SanderLeliveldGH/dronelogshare/blob/HEAD/testvlucht_2020-01-07.bin",
+  "log_url": "https://raw.githubusercontent.com/SanderLeliveldGH/dronelogshare/HEAD/testvlucht_2020-01-07.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 6.2
+ },
+ "grfba2b0f73e": {
+  "id": "grfba2b0f73e",
+  "title": "Poholos/dflog: testdata/copter-isbd.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/copter-isbd.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/copter-isbd.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.8
+ },
+ "gr0c95b91828": {
+  "id": "gr0c95b91828",
+  "title": "Poholos/dflog: testdata/copter.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/copter.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/copter.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.3
+ },
+ "grd9f92a49c6": {
+  "id": "grd9f92a49c6",
+  "title": "Poholos/dflog: testdata/plane.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/plane.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/plane.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.8
+ },
+ "grec07fa181d": {
+  "id": "grec07fa181d",
+  "title": "Poholos/dflog: testdata/rover.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/rover.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/rover.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.2
+ },
+ "gr0a64ab681c": {
+  "id": "gr0a64ab681c",
+  "title": "BenJooMA/PastFlightLogCheckGyroVcc: Flight_Logs_from_Nick/2022-10-26 12-01-30_Jelly_Roll_Pitch_oscillation.bin",
+  "url": "https://github.com/BenJooMA/PastFlightLogCheckGyroVcc/blob/HEAD/Flight_Logs_from_Nick/2022-10-26 12-01-30_Jelly_Roll_Pitch_oscillation.bin",
+  "log_url": "https://raw.githubusercontent.com/BenJooMA/PastFlightLogCheckGyroVcc/HEAD/Flight_Logs_from_Nick/2022-10-26%2012-01-30_Jelly_Roll_Pitch_oscillation.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.4
+ },
+ "gre3aef14740": {
+  "id": "gre3aef14740",
+  "title": "BenJooMA/PastFlightLogCheckGyroVcc: Flight_Logs_from_Nick/2022-12-02 12-57-39_C12-T150b_050_FS_Land_Roll_Left.bin",
+  "url": "https://github.com/BenJooMA/PastFlightLogCheckGyroVcc/blob/HEAD/Flight_Logs_from_Nick/2022-12-02 12-57-39_C12-T150b_050_FS_Land_Roll_Left.bin",
+  "log_url": "https://raw.githubusercontent.com/BenJooMA/PastFlightLogCheckGyroVcc/HEAD/Flight_Logs_from_Nick/2022-12-02%2012-57-39_C12-T150b_050_FS_Land_Roll_Left.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 29.8
+ },
+ "gr6811a715b0": {
+  "id": "gr6811a715b0",
+  "title": "geoffreyheller/ardupilot-log-tools: tests/fixtures/largeprop-quad.bin",
+  "url": "https://github.com/geoffreyheller/ardupilot-log-tools/blob/HEAD/tests/fixtures/largeprop-quad.bin",
+  "log_url": "https://raw.githubusercontent.com/geoffreyheller/ardupilot-log-tools/HEAD/tests/fixtures/largeprop-quad.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.7
+ },
+ "gr9127db5d9f": {
+  "id": "gr9127db5d9f",
+  "title": "oznotes/DroneFlightViewer: Resources/1.BIN",
+  "url": "https://github.com/oznotes/DroneFlightViewer/blob/HEAD/Resources/1.BIN",
+  "log_url": "https://raw.githubusercontent.com/oznotes/DroneFlightViewer/HEAD/Resources/1.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.5
+ },
+ "gr2a8f3152b6": {
+  "id": "gr2a8f3152b6",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0036_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0036_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0036_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.8
+ },
+ "gr3a1f23923d": {
+  "id": "gr3a1f23923d",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0042_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0042_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0042_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 49.2
+ },
+ "gr6ed56ffe7b": {
+  "id": "gr6ed56ffe7b",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0043_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0043_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0043_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 44.5
+ },
+ "gr8ae0dd4a9d": {
+  "id": "gr8ae0dd4a9d",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0044_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0044_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0044_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 9.6
+ },
+ "gra4c2334d2b": {
+  "id": "gra4c2334d2b",
+  "title": "YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task: 00000001.BIN",
+  "url": "https://github.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/blob/HEAD/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/HEAD/00000001.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.4
+ },
+ "gr0913aa759b": {
+  "id": "gr0913aa759b",
+  "title": "YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task: 00000019.BIN",
+  "url": "https://github.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/blob/HEAD/00000019.BIN",
+  "log_url": "https://raw.githubusercontent.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/HEAD/00000019.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.9
+ },
+ "grb789f1681c": {
+  "id": "grb789f1681c",
+  "title": "smitty9218/mavlog-explorer: samples/copter_synthetic_DEMO.bin",
+  "url": "https://github.com/smitty9218/mavlog-explorer/blob/HEAD/samples/copter_synthetic_DEMO.bin",
+  "log_url": "https://raw.githubusercontent.com/smitty9218/mavlog-explorer/HEAD/samples/copter_synthetic_DEMO.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.2
+ },
+ "grfa15475211": {
+  "id": "grfa15475211",
+  "title": "M4ndUwU/FLARE: sample_test/original/Ardupilot/logs/a.BIN",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/original/Ardupilot/logs/a.BIN",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/original/Ardupilot/logs/a.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 12.0
+ },
+ "gr17ea8f5950": {
+  "id": "gr17ea8f5950",
+  "title": "M4ndUwU/FLARE: sample_test/original/Ardupilot/logs/b.BIN",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/original/Ardupilot/logs/b.BIN",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/original/Ardupilot/logs/b.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 9.6
+ },
+ "gracd397b6be": {
+  "id": "gracd397b6be",
+  "title": "M4ndUwU/FLARE: sample_test/original/Ardupilot/logs/c.BIN",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/original/Ardupilot/logs/c.BIN",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/original/Ardupilot/logs/c.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 12.1
+ },
+ "gra507325e4f": {
+  "id": "gra507325e4f",
+  "title": "M4ndUwU/FLARE: sample_test/test/Ardupilot/Header50_c.bin",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/test/Ardupilot/Header50_c.bin",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/test/Ardupilot/Header50_c.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 12.1
+ },
+ "gr55dedc0c63": {
+  "id": "gr55dedc0c63",
+  "title": "nischay25/first-pr: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0045_mechanical_failure.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0045_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0045_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 34.3
+ },
+ "grad9f651e56": {
+  "id": "grad9f651e56",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/00f51c1d50__2022-07-27_16-20-44__GPS_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/00f51c1d50__2022-07-27_16-20-44__GPS_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/00f51c1d50__2022-07-27_16-20-44__GPS_Failure_.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 14.6
+ },
+ "gr137aa2dc50": {
+  "id": "gr137aa2dc50",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/08b8043a9e__2022-07-26_17-02-53__Accelerometer_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/08b8043a9e__2022-07-26_17-02-53__Accelerometer_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/08b8043a9e__2022-07-26_17-02-53__Accelerometer_Failure_.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 21.4
+ },
+ "gr0fe11585fb": {
+  "id": "gr0fe11585fb",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/0b59f56c0c__2022-07-26_06-25-08__RC_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/0b59f56c0c__2022-07-26_06-25-08__RC_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/0b59f56c0c__2022-07-26_06-25-08__RC_Failure_.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 15.2
+ },
+ "grcb50385a90": {
+  "id": "grcb50385a90",
+  "title": "tornidomaroc-web/uas-sustainment-workbench: tests/fixtures/alfa/2018-07-30_17-28-50.bin",
+  "url": "https://github.com/tornidomaroc-web/uas-sustainment-workbench/blob/HEAD/tests/fixtures/alfa/2018-07-30_17-28-50.bin",
+  "log_url": "https://raw.githubusercontent.com/tornidomaroc-web/uas-sustainment-workbench/HEAD/tests/fixtures/alfa/2018-07-30_17-28-50.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.5
+ },
+ "gr72d1acf7fa": {
+  "id": "gr72d1acf7fa",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_1.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_1.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_1.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 15.8
+ },
+ "gr5268af0b57": {
+  "id": "gr5268af0b57",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_2.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_2.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_2.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 16.4
+ },
+ "gr4dc1630485": {
+  "id": "gr4dc1630485",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_3.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_3.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_3.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 16.1
+ },
+ "gr71b991ce86": {
+  "id": "gr71b991ce86",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_4.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_4.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_4.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 14.3
+ },
+ "gr10a2055474": {
+  "id": "gr10a2055474",
+  "title": "tzi4/Multicopter_Battery_and_Range_Calculations: data/calibration/2026-07-03/00000076.BIN",
+  "url": "https://github.com/tzi4/Multicopter_Battery_and_Range_Calculations/blob/HEAD/data/calibration/2026-07-03/00000076.BIN",
+  "log_url": "https://raw.githubusercontent.com/tzi4/Multicopter_Battery_and_Range_Calculations/HEAD/data/calibration/2026-07-03/00000076.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 83.4
+ },
+ "gr343963d15f": {
+  "id": "gr343963d15f",
+  "title": "tzi4/Multicopter_Battery_and_Range_Calculations: data/calibration/2026-07-03/00000077.BIN",
+  "url": "https://github.com/tzi4/Multicopter_Battery_and_Range_Calculations/blob/HEAD/data/calibration/2026-07-03/00000077.BIN",
+  "log_url": "https://raw.githubusercontent.com/tzi4/Multicopter_Battery_and_Range_Calculations/HEAD/data/calibration/2026-07-03/00000077.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 22.1
+ },
+ "grcfcf5a259f": {
+  "id": "grcfcf5a259f",
+  "title": "shashwatagrawal0407-code/uav-flight-log-analyzer: logs/00000008.BIN",
+  "url": "https://github.com/shashwatagrawal0407-code/uav-flight-log-analyzer/blob/HEAD/logs/00000008.BIN",
+  "log_url": "https://raw.githubusercontent.com/shashwatagrawal0407-code/uav-flight-log-analyzer/HEAD/logs/00000008.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.0
+ },
+ "grd3da8d67a9": {
+  "id": "grd3da8d67a9",
+  "title": "Prateek-elec/rc-plane-speedybee-wing405: logs/2025-12-09_17-05-20.bin",
+  "url": "https://github.com/Prateek-elec/rc-plane-speedybee-wing405/blob/HEAD/logs/2025-12-09_17-05-20.bin",
+  "log_url": "https://raw.githubusercontent.com/Prateek-elec/rc-plane-speedybee-wing405/HEAD/logs/2025-12-09_17-05-20.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 9.5
+ },
+ "grb09d16ddae": {
+  "id": "grb09d16ddae",
+  "title": "MiftahulSN/pixhawk-log-parsing: log/circle_1.bin",
+  "url": "https://github.com/MiftahulSN/pixhawk-log-parsing/blob/HEAD/log/circle_1.bin",
+  "log_url": "https://raw.githubusercontent.com/MiftahulSN/pixhawk-log-parsing/HEAD/log/circle_1.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 4.9
+ },
+ "gr53760cf2e9": {
+  "id": "gr53760cf2e9",
+  "title": "MiftahulSN/pixhawk-log-parsing: log/lemni_1.bin",
+  "url": "https://github.com/MiftahulSN/pixhawk-log-parsing/blob/HEAD/log/lemni_1.bin",
+  "log_url": "https://raw.githubusercontent.com/MiftahulSN/pixhawk-log-parsing/HEAD/log/lemni_1.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 6.0
+ },
+ "grf196fe6e89": {
+  "id": "grf196fe6e89",
+  "title": "MiftahulSN/pixhawk-log-parsing: log/log_1.bin",
+  "url": "https://github.com/MiftahulSN/pixhawk-log-parsing/blob/HEAD/log/log_1.bin",
+  "log_url": "https://raw.githubusercontent.com/MiftahulSN/pixhawk-log-parsing/HEAD/log/log_1.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 24.4
+ },
+ "gra42417e9d2": {
+  "id": "gra42417e9d2",
+  "title": "x41lakazam/hawk: data/25_07.bin",
+  "url": "https://github.com/x41lakazam/hawk/blob/HEAD/data/25_07.bin",
+  "log_url": "https://raw.githubusercontent.com/x41lakazam/hawk/HEAD/data/25_07.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 4.7
+ },
+ "gr90bf844766": {
+  "id": "gr90bf844766",
+  "title": "x41lakazam/hawk: data/pixhawk_log_example_2.bin",
+  "url": "https://github.com/x41lakazam/hawk/blob/HEAD/data/pixhawk_log_example_2.bin",
+  "log_url": "https://raw.githubusercontent.com/x41lakazam/hawk/HEAD/data/pixhawk_log_example_2.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 2.0
+ },
+ "gree884e20f6": {
+  "id": "gree884e20f6",
+  "title": "CMomesso/analise-espectral-uav: ComFiltroCarga3_Certo_final.BIN",
+  "url": "https://github.com/CMomesso/analise-espectral-uav/blob/HEAD/ComFiltroCarga3_Certo_final.BIN",
+  "log_url": "https://raw.githubusercontent.com/CMomesso/analise-espectral-uav/HEAD/ComFiltroCarga3_Certo_final.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 13.5
+ },
+ "grccd14f4296": {
+  "id": "grccd14f4296",
+  "title": "CMomesso/analise-espectral-uav: ComFiltroSemCarga_Certo_final.BIN",
+  "url": "https://github.com/CMomesso/analise-espectral-uav/blob/HEAD/ComFiltroSemCarga_Certo_final.BIN",
+  "log_url": "https://raw.githubusercontent.com/CMomesso/analise-espectral-uav/HEAD/ComFiltroSemCarga_Certo_final.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 13.8
+ },
+ "gr49195b0d69": {
+  "id": "gr49195b0d69",
+  "title": "CMomesso/analise-espectral-uav: SemFiltroCarga3.BIN",
+  "url": "https://github.com/CMomesso/analise-espectral-uav/blob/HEAD/SemFiltroCarga3.BIN",
+  "log_url": "https://raw.githubusercontent.com/CMomesso/analise-espectral-uav/HEAD/SemFiltroCarga3.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 14.7
+ },
+ "gr49334bb97e": {
+  "id": "gr49334bb97e",
+  "title": "CMomesso/analise-espectral-uav: SemFiltroCarga3Certo.BIN",
+  "url": "https://github.com/CMomesso/analise-espectral-uav/blob/HEAD/SemFiltroCarga3Certo.BIN",
+  "log_url": "https://raw.githubusercontent.com/CMomesso/analise-espectral-uav/HEAD/SemFiltroCarga3Certo.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 11.8
+ },
+ "gr8b7b503c12": {
+  "id": "gr8b7b503c12",
+  "title": "exs783/Log_Reader: log-dashboard/uploads/00000005.BIN",
+  "url": "https://github.com/exs783/Log_Reader/blob/HEAD/log-dashboard/uploads/00000005.BIN",
+  "log_url": "https://raw.githubusercontent.com/exs783/Log_Reader/HEAD/log-dashboard/uploads/00000005.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 6.1
+ },
+ "gr2b3ccd6b56": {
+  "id": "gr2b3ccd6b56",
+  "title": "alinetimm/BIN-File-Viewer: 00000178.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000178.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000178.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 4.1
+ },
+ "grf1cac177a3": {
+  "id": "grf1cac177a3",
+  "title": "alinetimm/BIN-File-Viewer: 00000179.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000179.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000179.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 2.7
+ },
+ "gr2de5f85b64": {
+  "id": "gr2de5f85b64",
+  "title": "alinetimm/BIN-File-Viewer: 00000180.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000180.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000180.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 8.4
+ },
+ "gr28ef832d61": {
+  "id": "gr28ef832d61",
+  "title": "alinetimm/BIN-File-Viewer: 00000181.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000181.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000181.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 2.8
+ },
+ "r126296_15": {
+  "id": "r126296_15",
+  "title": "Rover-4.6.0-beta1 is available for beta testing! #15",
+  "url": "https://discuss.ardupilot.org/t/rover-4-6-0-beta1-is-available-for-beta-testing/126296/15",
+  "log_url": "https://www.dropbox.com/scl/fi/zd299juuwm1al31ja93rk/2024-12-09-09-09-34.bin?rlkey=9wrzbfn8bum13348ov87xgwuc&st=po17n79c&dl=0",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 1.6
+ },
+ "r110137_12": {
+  "id": "r110137_12",
+  "title": "Rover-4.4.0-beta11 available for beta testing -- perhaps the last beta before a stable release #12",
+  "url": "https://discuss.ardupilot.org/t/rover-4-4-0-beta11-available-for-beta-testing-perhaps-the-last-beta-before-a-stable-release/110137/12",
+  "log_url": "https://drive.google.com/file/d/1268pBEhLb3nwC-iGxYB8YWYv1YPJJQFK/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 17.4
+ },
+ "r110137_18": {
+  "id": "r110137_18",
+  "title": "Rover-4.4.0-beta11 available for beta testing -- perhaps the last beta before a stable release #18",
+  "url": "https://discuss.ardupilot.org/t/rover-4-4-0-beta11-available-for-beta-testing-perhaps-the-last-beta-before-a-stable-release/110137/18",
+  "log_url": "https://drive.google.com/file/d/1xLaLlxkaElURBMCJv3AaoJyHqjRTmoBv/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 8.1
+ },
+ "r106080_10": {
+  "id": "r106080_10",
+  "title": "Release Rover-4.4 as stable OK? #10",
+  "url": "https://discuss.ardupilot.org/t/release-rover-4-4-as-stable-ok/106080/10",
+  "log_url": "https://drive.google.com/file/d/132OaY2WvfzURlUQblV-uJaTcp8AXTQp_/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 8.2
+ },
+ "r106080_11": {
+  "id": "r106080_11",
+  "title": "Release Rover-4.4 as stable OK? #11",
+  "url": "https://discuss.ardupilot.org/t/release-rover-4-4-as-stable-ok/106080/11",
+  "log_url": "https://drive.google.com/file/d/13F7Vs4WDTndONHn9co8Jyis2UvJIizka/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 11.6
+ },
+ "r106080_30": {
+  "id": "r106080_30",
+  "title": "Release Rover-4.4 as stable OK? #30",
+  "url": "https://discuss.ardupilot.org/t/release-rover-4-4-as-stable-ok/106080/30",
+  "log_url": "https://drive.google.com/file/d/13WIYSPM7hOMugiJw2Snnv-ESGer2nbJb/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 6.7
+ },
+ "82466": {
+  "id": "82466",
+  "title": "Rover \"Tug\" - Fine Tuning Steering Parameters",
+  "url": "https://discuss.ardupilot.org/t/rover-tug-fine-tuning-steering-parameters/82466",
+  "log_url": "https://drive.google.com/file/d/1ONJKhaCnajj9lGIzRkTGJV4qaEuqVU9i/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 14.0,
+  "category_id": 158,
+  "created": "2022-03-01"
+ },
+ "90699": {
+  "id": "90699",
+  "title": "Mission commands are not executed",
+  "url": "https://discuss.ardupilot.org/t/mission-commands-are-not-executed/90699",
+  "log_url": "https://drive.google.com/file/d/1I02PuAEIO5wH0ZzAaqXbUQ8aWy2h7WCo/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 6.9,
+  "category_id": 158,
+  "created": "2022-09-11"
+ },
+ "71410": {
+  "id": "71410",
+  "title": "Delay time issue at a waypoint",
+  "url": "https://discuss.ardupilot.org/t/delay-time-issue-at-a-waypoint/71410",
+  "log_url": "https://drive.google.com/file/d/16qgQf2EX4Wk8d1Ff3BmFG5EyJ3wAkh1r/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 2.1,
+  "category_id": 158,
+  "created": "2021-05-18"
+ },
+ "66869": {
+  "id": "66869",
+  "title": "Guided mode goes wrong after running for a while",
+  "url": "https://discuss.ardupilot.org/t/guided-mode-goes-wrong-after-running-for-a-while/66869",
+  "log_url": "https://drive.google.com/file/d/1Y-FCFSEEFiFOztU_xMehAO1FeRVSFU2s/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 12.2,
+  "category_id": 154,
+  "created": "2021-01-29"
+ },
+ "93126": {
+  "id": "93126",
+  "title": "Internal errors 0x100000 I:921 flow_of_ctr Twitching motion in loiter during forward flight",
+  "url": "https://discuss.ardupilot.org/t/internal-errors-0x100000-i-921-flow-of-ctr-twitching-motion-in-loiter-during-forward-flight/93126",
+  "log_url": "https://drive.google.com/file/d/1ExF5mPTyC_zrijPFb-obLBTroC7ZP8Q9/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 9.5,
+  "category_id": 167,
+  "created": "2022-11-15"
+ },
+ "131650": {
+  "id": "131650",
+  "title": "What could be causing ardurover to lose track of next waypoint and reset to first waypoint",
+  "url": "https://discuss.ardupilot.org/t/what-could-be-causing-ardurover-to-lose-track-of-next-waypoint-and-reset-to-first-waypoint/131650",
+  "log_url": "https://drive.google.com/file/d/1AoetIup4h1O60RrXNHFcxUfCx3xIpuZ3/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 98.9,
+  "category_id": 180,
+  "created": "2025-03-12"
+ },
+ "78864": {
+  "id": "78864",
+  "title": "ArduRover stops randomly in middle of mission with 32 waypoints",
+  "url": "https://discuss.ardupilot.org/t/ardurover-stops-randomly-in-middle-of-mission-with-32-waypoints/78864",
+  "log_url": "https://drive.google.com/file/d/1t3sAONLuI4et_X0Bf6ObNpDaCpTt6bdH/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 3.1,
+  "category_id": 158,
+  "created": "2021-11-24"
+ },
+ "98420": {
+  "id": "98420",
+  "title": "Mixed Inputs with Roll/Throttle on steering",
+  "url": "https://discuss.ardupilot.org/t/mixed-inputs-with-roll-throttle-on-steering/98420",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/lR0LJVVbAKMnG4QLhNpjgYE36yb.bin",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 0.7,
+  "category_id": 154,
+  "created": "2023-03-19"
+ },
+ "75352": {
+  "id": "75352",
+  "title": "Bendy Ruler Avoidance Gazebo Simulation",
+  "url": "https://discuss.ardupilot.org/t/bendy-ruler-avoidance-gazebo-simulation/75352",
+  "log_url": "https://www.dropbox.com/s/r5vdbwunwcp2ok1/00000049.BIN?dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 5.3,
+  "category_id": 158,
+  "created": "2021-08-29"
+ },
+ "14544": {
+  "id": "14544",
+  "title": "Can't turn in Auto?",
+  "url": "https://discuss.ardupilot.org/t/cant-turn-in-auto/14544",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/2X/2/2ece6b57f006acb7a9d9ac82b35bc3c1fc5b3b00.bin",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.6,
+  "category_id": 102,
+  "created": "2017-02-01"
+ },
+ "110405": {
+  "id": "110405",
+  "title": "Boat takes a while to slow down in Acro mode",
+  "url": "https://discuss.ardupilot.org/t/boat-takes-a-while-to-slow-down-in-acro-mode/110405",
+  "log_url": "https://drive.google.com/file/d/18nOdbtcj50ruU9zJmznEhP4pEwJhaTaE/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 61.3,
+  "category_id": 170,
+  "created": "2023-12-12"
+ },
+ "119908": {
+  "id": "119908",
+  "title": "Rover 4.5.2 Large Raft tuning help",
+  "url": "https://discuss.ardupilot.org/t/rover-4-5-2-large-raft-tuning-help/119908",
+  "log_url": "https://www.dropbox.com/scl/fi/w55f6xqggsbjzvdbw7tf8/00000105.BIN?rlkey=48ecm37awghnl5v5t3g146hpk&st=urc5as0v&dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 70.2,
+  "category_id": 175,
+  "created": "2024-06-26"
+ },
+ "45907": {
+  "id": "45907",
+  "title": "Reversing the roll channel disables throttle control",
+  "url": "https://discuss.ardupilot.org/t/reversing-the-roll-channel-disables-throttle-control/45907",
+  "log_url": "https://drive.google.com/file/d/1gRhGB6msVLjjRzItiR9GYFRbiKtlH_PV/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 26.3,
+  "category_id": 145,
+  "created": "2019-08-11"
+ },
+ "83578": {
+  "id": "83578",
+  "title": "Arduboat problem LOITER",
+  "url": "https://discuss.ardupilot.org/t/arduboat-problem-loiter/83578",
+  "log_url": "https://drive.google.com/file/d/1O3QrzNpwiM-wfO2-4AiE1xMwvjNJZQb_/view?usp=drivesdk",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 32.3,
+  "category_id": 158,
+  "created": "2022-03-30"
+ },
+ "43286": {
+  "id": "43286",
+  "title": "Boat vector steering not working in auto mode",
+  "url": "https://discuss.ardupilot.org/t/boat-vector-steering-not-working-in-auto-mode/43286",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/3X/8/6/86b84fe9c58001d722566b887211cb87dddbc0ce.BIN",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 0.8,
+  "category_id": 54,
+  "created": "2019-06-05"
+ },
+ "141553": {
+  "id": "141553",
+  "title": "EKF position estimation from DroneCAN ESC telemetry",
+  "url": "https://discuss.ardupilot.org/t/ekf-position-estimation-from-dronecan-esc-telemetry/141553",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/gfMvSlMSCs1Z1roBV8SeuxZqxhR.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 2.8,
+  "category_id": 180,
+  "created": "2025-12-20"
+ },
+ "53493": {
+  "id": "53493",
+  "title": "Flight mode change failed - GPS fail",
+  "url": "https://discuss.ardupilot.org/t/flight-mode-change-failed-gps-fail/53493",
+  "log_url": "https://drive.google.com/file/d/1wZUvX3W-burO4gm1sU584sbEV6lv6jqr/view?usp=drive_open",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 62.4,
+  "category_id": 8,
+  "created": "2020-03-11"
+ },
+ "126416": {
+  "id": "126416",
+  "title": "Mower Rover Drives Opposite / Eratically?",
+  "url": "https://discuss.ardupilot.org/t/mower-rover-drives-opposite-eratically/126416",
+  "log_url": "https://drive.google.com/file/d/1fGE5u2aLZB2W-RuXAG2ewHNlAVoEsqEu/view?usp=drive_link",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 3.7,
+  "category_id": 8,
+  "created": "2024-11-16"
+ },
+ "25627": {
+  "id": "25627",
+  "title": "Rover Cross Tracker error",
+  "url": "https://discuss.ardupilot.org/t/rover-cross-tracker-error/25627",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/2X/0/0c874515e6348e13569c0c4256497ff4675d3443.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 7.6,
+  "category_id": 134,
+  "created": "2018-02-07"
+ },
+ "108949": {
+  "id": "108949",
+  "title": "Drunk sailor error",
+  "url": "https://discuss.ardupilot.org/t/drunk-sailor-error/108949",
+  "log_url": "https://www.dropbox.com/scl/fi/aly7z7rpy3lxi9sx6p0ru/2023-11-08-09-56-52.bin?rlkey=ujoxe69ckj315jbb1dj7jhsoh&dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 18.7,
+  "category_id": 54,
+  "created": "2023-11-09"
+ },
+ "120165": {
+  "id": "120165",
+  "title": "Rover 4.5.4 WP_RADIUS",
+  "url": "https://discuss.ardupilot.org/t/rover-4-5-4-wp-radius/120165",
+  "log_url": "https://drive.google.com/file/d/1o7-A1vm0l48uaMqYEETJ2cM1iHv6H3lo/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 45.5,
+  "category_id": 175,
+  "created": "2024-07-03"
+ },
+ "79024": {
+  "id": "79024",
+  "title": "No motor / servo output on Pixhawk 4 w/ PM07 board",
+  "url": "https://discuss.ardupilot.org/t/no-motor-servo-output-on-pixhawk-4-w-pm07-board/79024",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/9TS3dufZq3665RmqEHo4YETEN6d.bin",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 0.7,
+  "category_id": 158,
+  "created": "2021-11-29"
+ },
+ "70692": {
+  "id": "70692",
+  "title": "Why doesn't my rover stop? (log included 4.0 and 4.1) the PRX data seem to have disappeared in the beta 4.1 data flash log",
+  "url": "https://discuss.ardupilot.org/t/why-doesnt-my-rover-stop-log-included-4-0-and-4-1-the-prx-data-seem-to-have-disappeared-in-the-beta-4-1-data-flash-log/70692",
+  "log_url": "https://drive.google.com/file/d/1V92kDpyarv6ykedgxhHXqzZ96jw-FYZx/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 3.1,
+  "category_id": 158,
+  "created": "2021-05-01"
+ },
+ "81565": {
+  "id": "81565",
+  "title": "L1 Controller and dataflash logs",
+  "url": "https://discuss.ardupilot.org/t/l1-controller-and-dataflash-logs/81565",
+  "log_url": "https://drive.google.com/file/d/19lQmmwWNu7B-4xqo0hkY6HNK0hZO9Lme/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 20.0,
+  "category_id": 154,
+  "created": "2022-02-06"
+ },
+ "54672": {
+  "id": "54672",
+  "title": "RFND and DPTH log do not work with ArduRover 4.0",
+  "url": "https://discuss.ardupilot.org/t/rfnd-and-dpth-log-do-not-work-with-ardurover-4-0/54672",
+  "log_url": "https://drive.google.com/open?id=1ZH9_jvIXnvNZHPnm0uq0wenMIaIxoS20",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 4.4,
+  "category_id": 154,
+  "created": "2020-04-09"
+ },
+ "87543": {
+  "id": "87543",
+  "title": "ArduRover-4.2 doesn't do skid steer in Auto mode",
+  "url": "https://discuss.ardupilot.org/t/ardurover-4-2-doesnt-do-skid-steer-in-auto-mode/87543",
+  "log_url": "https://drive.google.com/file/d/1LScVVqG0CYMHzFqCF4Yl8bkRdARTNP7V/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 65.0,
+  "category_id": 162,
+  "created": "2022-06-30"
+ },
+ "139610": {
+  "id": "139610",
+  "title": "Error compass variance with surface boat",
+  "url": "https://discuss.ardupilot.org/t/error-compass-variance-with-surface-boat/139610",
+  "log_url": "https://drive.google.com/file/d/1ZU3uiVKNVWOG3xXN33eaeMwGUS9A4AL3/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 12.1,
+  "category_id": 180,
+  "created": "2025-10-02"
+ },
+ "116982": {
+  "id": "116982",
+  "title": "Large rover Not Following Track in Auto and Guided Mode",
+  "url": "https://discuss.ardupilot.org/t/large-rover-not-following-track-in-auto-and-guided-mode/116982",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/pTrHo5ZMjscUOxQiOHgZyENpChz.bin",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.0,
+  "category_id": 175,
+  "created": "2024-04-28"
+ },
+ "130978": {
+  "id": "130978",
+  "title": "[SOLVED] ArduCopter disregards GPS position, even though GPS reports RTK-Fixed",
+  "url": "https://discuss.ardupilot.org/t/solved-arducopter-disregards-gps-position-even-though-gps-reports-rtk-fixed/130978",
+  "log_url": "https://drive.google.com/file/d/1Qr-EsF0pznWxyK7LzpKu3VjxTEQzHAjA/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 45.5,
+  "category_id": 174,
+  "created": "2025-02-27"
+ },
+ "134782": {
+  "id": "134782",
+  "title": "Unhealthy AHRS keeps happenning and got clear repeatedly",
+  "url": "https://discuss.ardupilot.org/t/unhealthy-ahrs-keeps-happenning-and-got-clear-repeatedly/134782",
+  "log_url": "https://drive.google.com/file/d/1ucLQW-Y6ETuxCVfs7EP59nYRhEH_VHLE/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 41.8,
+  "category_id": 175,
+  "created": "2025-05-26"
+ },
+ "116768": {
+  "id": "116768",
+  "title": "Flight mode change fail -Rover",
+  "url": "https://discuss.ardupilot.org/t/flight-mode-change-fail-rover/116768",
+  "log_url": "https://drive.google.com/file/d/1ikgwzT2ViWKS5hPhk0i95RALLxOSEv_i/view?usp=drive_link",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 8.6,
+  "category_id": 175,
+  "created": "2024-04-23"
+ },
+ "56900": {
+  "id": "56900",
+  "title": "Skid-steering rover spins (toiletbowling) in auto, works great in manual",
+  "url": "https://discuss.ardupilot.org/t/skid-steering-rover-spins-toiletbowling-in-auto-works-great-in-manual/56900",
+  "log_url": "https://drive.google.com/file/d/1ydDiieWsfrSK-tuaSktaRZFScOnzA9lc/view?usp=drive_open",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 25.3,
+  "category_id": 154,
+  "created": "2020-05-25"
+ },
+ "80933": {
+  "id": "80933",
+  "title": "EKF3 IMU core unhealthy, stopped aiding (esp. after landing)",
+  "url": "https://discuss.ardupilot.org/t/ekf3-imu-core-unhealthy-stopped-aiding-esp-after-landing/80933",
+  "log_url": "https://drive.google.com/file/d/1IZT4ZNBtyS14NbBA2i-ouLhT3P88i-D4/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 3.3,
+  "category_id": 159,
+  "created": "2022-01-22"
+ },
+ "75843": {
+  "id": "75843",
+  "title": "SF45/B LIDAR Problems",
+  "url": "https://discuss.ardupilot.org/t/sf45-b-lidar-problems/75843",
+  "log_url": "https://drive.google.com/file/d/1i4Ans8LdOdlNWNHwMGETa5XimhVYRAE-/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 45.4,
+  "category_id": 158,
+  "created": "2021-09-09"
+ },
+ "108613": {
+  "id": "108613",
+  "title": "No Servo Output on Skid Steer Rover",
+  "url": "https://discuss.ardupilot.org/t/no-servo-output-on-skid-steer-rover/108613",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/A86UnrsErWUQsbaCWxy3b2NJeo3.bin",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 0.4,
+  "category_id": 162,
+  "created": "2023-11-01"
+ },
+ "12302": {
+  "id": "12302",
+  "title": "ArduBoat Troubleshooting - not quite following mission path",
+  "url": "https://discuss.ardupilot.org/t/arduboat-troubleshooting-not-quite-following-mission-path/12302",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/2X/2/2be9ecf60df44168a839d8c4007761df3ef57507.bin",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 2.0,
+  "category_id": 54,
+  "created": "2016-10-21"
+ },
+ "71448": {
+  "id": "71448",
+  "title": "Deviated path with skid steer",
+  "url": "https://discuss.ardupilot.org/t/deviated-path-with-skid-steer/71448",
+  "log_url": "https://drive.google.com/file/d/1ncB4IYCimlkqZUDAEbgWyulBPQeHL0Pl/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 25.9,
+  "category_id": 158,
+  "created": "2021-05-19"
+ },
+ "36466": {
+  "id": "36466",
+  "title": "Rover did not enter in auto mode",
+  "url": "https://discuss.ardupilot.org/t/rover-did-not-enter-in-auto-mode/36466",
+  "log_url": "https://www.dropbox.com/s/fuovl956xnei05j/00000003.BIN?dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 12.9,
+  "category_id": 141,
+  "created": "2018-12-19"
+ },
+ "29285": {
+  "id": "29285",
+  "title": "Driving Rover with WayPoints without GPS",
+  "url": "https://discuss.ardupilot.org/t/driving-rover-with-waypoints-without-gps/29285",
+  "log_url": "https://drive.google.com/file/d/1rPLMVsDlza2j2HOYoKoVJecMAPZRKtRy/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 7.1,
+  "category_id": 8,
+  "created": "2018-05-21"
+ },
+ "111797": {
+  "id": "111797",
+  "title": "Large Rover 4.4 Over Steer",
+  "url": "https://discuss.ardupilot.org/t/large-rover-4-4-over-steer/111797",
+  "log_url": "https://www.dropbox.com/scl/fi/f70peb02u2084caylifyh/00000010.BIN?rlkey=5dswvmlxnos8kuiyxxs7h7l4g&dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 24.9,
+  "category_id": 170,
+  "created": "2024-01-16"
+ },
+ "141115": {
+  "id": "141115",
+  "title": "The rover uses RTK*2. When in autonomous mode, it cannot follow the preset route",
+  "url": "https://discuss.ardupilot.org/t/the-rover-uses-rtk-2-when-in-autonomous-mode-it-cannot-follow-the-preset-route/141115",
+  "log_url": "https://drive.google.com/file/d/1cVf9-HqTSV0nZth4nBg1UvrCcNBbIaJ5/view?usp=drive_link",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 96.6,
+  "category_id": 8,
+  "created": "2025-11-25"
+ },
+ "38393": {
+  "id": "38393",
+  "title": "Help Object Avoidance TF02",
+  "url": "https://discuss.ardupilot.org/t/help-object-avoidance-tf02/38393",
+  "log_url": "https://www.dropbox.com/s/98aueznz6cx7hdr/00000084.BIN?dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 12.6,
+  "category_id": 145,
+  "created": "2019-02-11"
+ },
+ "140884": {
+  "id": "140884",
+  "title": "GPS for Yaw (aka Moving Baseline) \u2014 Rover  documentation",
+  "url": "https://discuss.ardupilot.org/t/gps-for-yaw-aka-moving-baseline-rover-documentation/140884",
+  "log_url": "https://drive.google.com/file/d/1cVf9-HqTSV0nZth4nBg1UvrCcNBbIaJ5/view?usp=drive_link",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 96.6,
+  "category_id": 154,
+  "created": "2025-11-14"
+ },
+ "55065": {
+  "id": "55065",
+  "title": "Can't Set into Auto with GPS lock",
+  "url": "https://discuss.ardupilot.org/t/cant-set-into-auto-with-gps-lock/55065",
+  "log_url": "https://drive.google.com/file/d/1bmjJ4t4Hat8e3DSVv5I8_HqPmhTgYv39/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 17.5,
+  "category_id": 154,
+  "created": "2020-04-16"
+ },
+ "79177": {
+  "id": "79177",
+  "title": "Project: Rough terrain navigation using Deep Reinforcement Learning Part 4 - Auto Navigation",
+  "url": "https://discuss.ardupilot.org/t/project-rough-terrain-navigation-using-deep-reinforcement-learning-part-4-auto-navigation/79177",
+  "log_url": "https://drive.google.com/file/d/1YDMmv0nFBMZv5665ol2RP_GkZ1vE-m8X/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.2,
+  "category_id": 158,
+  "created": "2021-12-03"
+ },
+ "122938": {
+  "id": "122938",
+  "title": "Rover 3 weeks into failing to get the rover to follow track",
+  "url": "https://discuss.ardupilot.org/t/rover-3-weeks-into-failing-to-get-the-rover-to-follow-track/122938",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/n6G0jJkThqam0cPbSBZKg9IgkPX.BIN",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 0.8,
+  "category_id": 54,
+  "created": "2024-08-26"
+ },
+ "134010": {
+  "id": "134010",
+  "title": "PID tuning of a skid steering catamaran autonomous boat",
+  "url": "https://discuss.ardupilot.org/t/pid-tuning-of-a-skid-steering-catamaran-autonomous-boat/134010",
+  "log_url": "https://drive.google.com/file/d/19bBFp1Gq68DADdvcaYZVWh6yKfggaIQx/view?usp=drive_link",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 49.0,
+  "category_id": 54,
+  "created": "2025-05-07"
+ },
+ "43381": {
+  "id": "43381",
+  "title": "Blade Boat support",
+  "url": "https://discuss.ardupilot.org/t/blade-boat-support/43381",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/3X/3/c/3c146b9d53be358727c0d4d7871da1456fdaf615.BIN",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.0,
+  "category_id": 54,
+  "created": "2019-06-08"
+ },
+ "58913": {
+  "id": "58913",
+  "title": "Log parameters and Sik radio Issues",
+  "url": "https://discuss.ardupilot.org/t/log-parameters-and-sik-radio-issues/58913",
+  "log_url": "https://drive.google.com/file/d/1ivU5pZFvMv-CkVToeaQiHQ4HuYchNWvD/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 14.0,
+  "category_id": 154,
+  "created": "2020-07-10"
+ },
+ "73378": {
+  "id": "73378",
+  "title": "Rover only intermittently accepting GPS data",
+  "url": "https://discuss.ardupilot.org/t/rover-only-intermittently-accepting-gps-data/73378",
+  "log_url": "https://drive.google.com/file/d/1RYo3qZPkrwb3vKwU3kK6cu708mOoHatI/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 88.9,
+  "category_id": 154,
+  "created": "2021-07-06"
+ },
+ "74600": {
+  "id": "74600",
+  "title": "Loiter mode behavior",
+  "url": "https://discuss.ardupilot.org/t/loiter-mode-behavior/74600",
+  "log_url": "https://drive.google.com/file/d/1TtqhB9fYr4rn-FNF9OPn1ujRrAcghxD0/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 16.1,
+  "category_id": 158,
+  "created": "2021-08-10"
+ },
+ "101507": {
+  "id": "101507",
+  "title": "Oscillation in ekf estimates",
+  "url": "https://discuss.ardupilot.org/t/oscillation-in-ekf-estimates/101507",
+  "log_url": "https://drive.google.com/file/d/1ewrvGklTxQUQF3VNQ8OsC-8Ry1NWW9ew/view?usp=share_link",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 2.4,
+  "category_id": 162,
+  "created": "2023-05-26"
+ },
+ "45423": {
+  "id": "45423",
+  "title": "Tuning Issue with Standard (non-pivot) Steering",
+  "url": "https://discuss.ardupilot.org/t/tuning-issue-with-standard-non-pivot-steering/45423",
+  "log_url": "https://www.dropbox.com/s/2x39gnyjktwfa32/00000076.BIN?dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 10.3,
+  "category_id": 8,
+  "created": "2019-07-30"
+ },
+ "10005": {
+  "id": "10005",
+  "title": "Waypoint navigation suddenly stopped",
+  "url": "https://discuss.ardupilot.org/t/waypoint-navigation-suddenly-stopped/10005",
+  "log_url": "https://www.dropbox.com/s/um1zgq9pfy3sd5s/84%206-28-2016%2010-46-36%20AM.bin?dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 45.5,
+  "category_id": 54,
+  "created": "2016-06-29"
+ },
+ "143425": {
+  "id": "143425",
+  "title": "Ardurover steering issues",
+  "url": "https://discuss.ardupilot.org/t/ardurover-steering-issues/143425",
+  "log_url": "https://drive.google.com/file/d/1SjXtHxDra4cUPm7aflJQV9Fh9Fq7pxCw/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 9.7,
+  "category_id": 180,
+  "created": "2026-04-16"
+ },
+ "111248": {
+  "id": "111248",
+  "title": "Got kicked out of Acro Mode during turn rate tuning. Need help",
+  "url": "https://discuss.ardupilot.org/t/got-kicked-out-of-acro-mode-during-turn-rate-tuning-need-help/111248",
+  "log_url": "https://drive.google.com/file/d/1LwR4aBCKU_ALnff6_ffql5LsjhXQ_20R/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 78.0,
+  "category_id": 170,
+  "created": "2024-01-02"
+ },
+ "45275": {
+  "id": "45275",
+  "title": "About PIVOT turn to reverse direction then turn to next WP",
+  "url": "https://discuss.ardupilot.org/t/about-pivot-turn-to-reverse-direction-then-turn-to-next-wp/45275",
+  "log_url": "https://drive.google.com/file/d/1XXmw5Hat5scGcSrljUxHQD3mX0hZasyh/view?usp=drive_open",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 11.2,
+  "category_id": 54,
+  "created": "2019-07-26"
+ },
+ "21892": {
+  "id": "21892",
+  "title": "Throttle failsafe error",
+  "url": "https://discuss.ardupilot.org/t/throttle-failsafe-error/21892",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/2X/8/815e0b73428b0212650543f3354cda9c33a7482f.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.1,
+  "category_id": 8,
+  "created": "2017-10-08"
+ },
+ "70383": {
+  "id": "70383",
+  "title": "Obstacle avoidance not working properly",
+  "url": "https://discuss.ardupilot.org/t/obstacle-avoidance-not-working-properly/70383",
+  "log_url": "https://drive.google.com/file/d/1V92kDpyarv6ykedgxhHXqzZ96jw-FYZx/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 3.1,
+  "category_id": 154,
+  "created": "2021-04-23"
+ },
+ "13532": {
+  "id": "13532",
+  "title": "Ardurover don't run both engines",
+  "url": "https://discuss.ardupilot.org/t/ardurover-dont-run-both-engines/13532",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/2X/4/43fdf3b41dd91540f6e055789ec1237174001a83.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 5.5,
+  "category_id": 54,
+  "created": "2016-12-15"
+ },
+ "83175": {
+  "id": "83175",
+  "title": "GPS_YAW cannot be used",
+  "url": "https://discuss.ardupilot.org/t/gps-yaw-cannot-be-used/83175",
+  "log_url": "https://drive.google.com/file/d/15pl08rc88TD914qaA_Rhz5T9RpwuX3w9/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 3.5,
+  "category_id": 162,
+  "created": "2022-03-19"
+ },
+ "135403": {
+  "id": "135403",
+  "title": "Unusual manual behavior",
+  "url": "https://discuss.ardupilot.org/t/unusual-manual-behavior/135403",
+  "log_url": "https://drive.google.com/file/d/1sYZZaK6XN8critY73hWdBRHvWXqMUZLW/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 50.7,
+  "category_id": 54,
+  "created": "2025-06-11"
+ },
+ "44372": {
+  "id": "44372",
+  "title": "Servos constantly moving forwards, even when stopped",
+  "url": "https://discuss.ardupilot.org/t/servos-constantly-moving-forwards-even-when-stopped/44372",
+  "log_url": "https://drive.google.com/file/d/1B5_SDZu_4vO-13bNVCfYvSMyGSicRrqk/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.4,
+  "category_id": 145,
+  "created": "2019-07-03"
+ },
+ "12242": {
+  "id": "12242",
+  "title": "ArduBoat (ArduRover) Skips WP passing nearby but without entering",
+  "url": "https://discuss.ardupilot.org/t/arduboat-ardurover-skips-wp-passing-nearby-but-without-entering/12242",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/2X/4/4eacec8f4a82a99a7ccf194da8cff7e64ebab982.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 4.8,
+  "category_id": 54,
+  "created": "2016-10-19"
+ },
+ "91253": {
+  "id": "91253",
+  "title": "Raspberry Pi Cannot Obtain GPS Information from Pixhawk 6C + DroneKit + ArduRover stable-4.2.3",
+  "url": "https://discuss.ardupilot.org/t/raspberry-pi-cannot-obtain-gps-information-from-pixhawk-6c-dronekit-ardurover-stable-4-2-3/91253",
+  "log_url": "https://drive.google.com/file/d/1MATgTFCmkF_j4VDdLHi9faw6CzzSPPUV/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.2,
+  "category_id": 162,
+  "created": "2022-09-26"
+ },
+ "118061": {
+  "id": "118061",
+  "title": "Does ArduRover support AKM Rover and how to configure\uff1f",
+  "url": "https://discuss.ardupilot.org/t/does-ardurover-support-akm-rover-and-how-to-configure/118061",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/3JTlZFyGPs1mc9ha20XdSdJPTQa.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.7,
+  "category_id": 175,
+  "created": "2024-05-19"
+ },
+ "64496": {
+  "id": "64496",
+  "title": "Rover EKF3 yaw inconsistent",
+  "url": "https://discuss.ardupilot.org/t/rover-ekf3-yaw-inconsistent/64496",
+  "log_url": "https://drive.google.com/file/d/1C_X59w7qot6rgC40k5Ls-ykOPQqLOF0k/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 10.0,
+  "category_id": 8,
+  "created": "2020-11-23"
+ },
+ "119159": {
+  "id": "119159",
+  "title": "External AHRS Integration (VectorNAV 300T)",
+  "url": "https://discuss.ardupilot.org/t/external-ahrs-integration-vectornav-300t/119159",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/qlf4BYBjQLQQaFIrihjXYZhoRhu.BIN",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 0.3,
+  "category_id": 175,
+  "created": "2024-06-11"
+ },
+ "129748": {
+  "id": "129748",
+  "title": "Problem with mission and auto mode",
+  "url": "https://discuss.ardupilot.org/t/problem-with-mission-and-auto-mode/129748",
+  "log_url": "https://drive.google.com/file/d/12tZWZdQfaWDMvPKXN16_slVNnYC6Gdps/view?usp=drive_link",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 8.7,
+  "category_id": 175,
+  "created": "2025-02-02"
+ },
+ "74486": {
+  "id": "74486",
+  "title": "GPS glitching when we have two GPS for yaw and make fail the rover one",
+  "url": "https://discuss.ardupilot.org/t/gps-glitching-when-we-have-two-gps-for-yaw-and-make-fail-the-rover-one/74486",
+  "log_url": "https://www.dropbox.com/s/63ubwfkgqgsb8yf/21-08-06_11-15-10.bin?dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 52.8,
+  "category_id": 159,
+  "created": "2021-08-06"
+ },
+ "119657": {
+  "id": "119657",
+  "title": "Dual GPS RTK Fix + RTK GPS for Yaw Setup",
+  "url": "https://discuss.ardupilot.org/t/dual-gps-rtk-fix-rtk-gps-for-yaw-setup/119657",
+  "log_url": "https://drive.google.com/file/d/1HYQl068HfPIWG527FOxX-GO_zesz31xr/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 13.8,
+  "category_id": 174,
+  "created": "2024-06-22"
+ },
+ "81726": {
+  "id": "81726",
+  "title": "GPS for Yaw (aka Moving Baseline) - GPS interruption phenomenon",
+  "url": "https://discuss.ardupilot.org/t/gps-for-yaw-aka-moving-baseline-gps-interruption-phenomenon/81726",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/qxU8aKnmHV1O33iGsDbX54IGrD5.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.4,
+  "category_id": 159,
+  "created": "2022-02-10"
+ },
+ "85163": {
+  "id": "85163",
+  "title": "ArduCopter for GPS YAW?",
+  "url": "https://discuss.ardupilot.org/t/arducopter-for-gps-yaw/85163",
+  "log_url": "https://drive.google.com/file/d/1bxfgB4Sp_8XuMbKwI84IZjtD5n5KRxfG/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 77.5,
+  "category_id": 159,
+  "created": "2022-05-08"
+ },
+ "33061": {
+  "id": "33061",
+  "title": "Can the ship reverse in manual mode?",
+  "url": "https://discuss.ardupilot.org/t/can-the-ship-reverse-in-manual-mode/33061",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/3X/a/1/a1d7eb23c517f2991757c33f7ff6fb7b0cb02ae9.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.6,
+  "category_id": 54,
+  "created": "2018-09-15"
+ },
+ "142397": {
+  "id": "142397",
+  "title": "Current sensor issue Mini Carrier Board PRO v2",
+  "url": "https://discuss.ardupilot.org/t/current-sensor-issue-mini-carrier-board-pro-v2/142397",
+  "log_url": "https://drive.google.com/file/d/1nPxKq35sViWe-0J0J4aUw7p8Yqh56beb/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 7.5,
+  "category_id": 94,
+  "created": "2026-02-17"
+ },
+ "38423": {
+  "id": "38423",
+  "title": "ROS cmd_vel not keeping Rover at Constant Velocity",
+  "url": "https://discuss.ardupilot.org/t/ros-cmd-vel-not-keeping-rover-at-constant-velocity/38423",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/3X/1/a/1a309d8dc5f8d37102cb74bce8630d0b3f1eada1.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 2.5,
+  "category_id": 141,
+  "created": "2019-02-11"
+ },
+ "90314": {
+  "id": "90314",
+  "title": "One side motor can't climb, it loses power",
+  "url": "https://discuss.ardupilot.org/t/one-side-motor-cant-climb-it-loses-power/90314",
+  "log_url": "https://drive.google.com/file/d/1d89e05A7aFDFfmL2Atqcl50dFLiCMov8/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 44.5,
+  "category_id": 158,
+  "created": "2022-08-31"
+ },
+ "30186": {
+  "id": "30186",
+  "title": "Ardurover 3.4.0 Boat Frame Prearm badGPSposition",
+  "url": "https://discuss.ardupilot.org/t/ardurover-3-4-0-boat-frame-prearm-badgpsposition/30186",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/3X/e/f/ef2ea5418206769e4aeecb02b9350e939b279f9c.BIN",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 0.3,
+  "category_id": 141,
+  "created": "2018-06-21"
+ },
+ "118206": {
+  "id": "118206",
+  "title": "Rover 4.5.3 Beta1 Large Rover Boat Testing",
+  "url": "https://discuss.ardupilot.org/t/rover-4-5-3-beta1-large-rover-boat-testing/118206",
+  "log_url": "https://www.dropbox.com/scl/fi/6abw6wg01s0iew6tj53th/00000007.BIN?rlkey=lwcqpdiq3xh5wta91h3yh8yns&st=doe016cf&dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 81.4,
+  "category_id": 175,
+  "created": "2024-05-22"
+ },
+ "21132": {
+  "id": "21132",
+  "title": "Skidsteering is behaving strange",
+  "url": "https://discuss.ardupilot.org/t/skidsteering-is-behaving-strange/21132",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/2X/0/0efeb0256499fb95802abf01403d67590f784d9a.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 2.8,
+  "category_id": 134,
+  "created": "2017-09-14"
+ },
+ "120439": {
+  "id": "120439",
+  "title": "DShot reverse inverted",
+  "url": "https://discuss.ardupilot.org/t/dshot-reverse-inverted/120439",
+  "log_url": "https://drive.google.com/file/d/1hgIn6UeE0JUoq4Vqb6yms1HL4_ay03ll/view?usp=drive_link",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 3.5,
+  "category_id": 175,
+  "created": "2024-07-09"
+ }
+}
