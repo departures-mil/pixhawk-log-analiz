@@ -1,26 +1,26 @@
 {
  "score": {
-  "n": 81,
+  "n": 93,
   "n_crash": 0,
-  "n_incident": 68,
-  "n_normal": 13,
-  "tp": 41,
+  "n_incident": 79,
+  "n_normal": 14,
+  "tp": 52,
   "fn": 27,
   "fp": 0,
-  "tn": 13,
-  "accuracy": 0.667,
-  "recall": 0.603,
+  "tn": 14,
+  "accuracy": 0.71,
+  "recall": 0.658,
   "specificity": 1.0,
   "crash_caught": 0,
   "crash_verdict": 0,
   "false_crash": 0,
-  "cause_n": 65,
-  "cause_match": 14,
-  "cause_acc": 0.215,
-  "cause_any": 18,
-  "cause_any_acc": 0.277,
+  "cause_n": 76,
+  "cause_match": 18,
+  "cause_acc": 0.237,
+  "cause_any": 24,
+  "cause_any_acc": 0.316,
   "errors": 0,
-  "not_rover": 144
+  "not_rover": 145
  },
  "history": [
   {
@@ -72,6 +72,56 @@
    "cause_any_acc": 0.277,
    "errors": 0,
    "not_rover": 144
+  },
+  {
+   "date": "2026-11-29 21:02",
+   "tag": "blind",
+   "n": 82,
+   "n_crash": 0,
+   "n_incident": 68,
+   "n_normal": 14,
+   "tp": 41,
+   "fn": 27,
+   "fp": 1,
+   "tn": 13,
+   "accuracy": 0.659,
+   "recall": 0.603,
+   "specificity": 0.929,
+   "crash_caught": 0,
+   "crash_verdict": 0,
+   "false_crash": 0,
+   "cause_n": 65,
+   "cause_match": 14,
+   "cause_acc": 0.215,
+   "cause_any": 18,
+   "cause_any_acc": 0.277,
+   "errors": 0,
+   "not_rover": 145
+  },
+  {
+   "date": "2026-11-29 21:02",
+   "tag": "blind",
+   "n": 93,
+   "n_crash": 0,
+   "n_incident": 79,
+   "n_normal": 14,
+   "tp": 52,
+   "fn": 27,
+   "fp": 0,
+   "tn": 14,
+   "accuracy": 0.71,
+   "recall": 0.658,
+   "specificity": 1.0,
+   "crash_caught": 0,
+   "crash_verdict": 0,
+   "false_crash": 0,
+   "cause_n": 76,
+   "cause_match": 18,
+   "cause_acc": 0.237,
+   "cause_any": 24,
+   "cause_any_acc": 0.316,
+   "errors": 0,
+   "not_rover": 145
   }
  ],
  "results": [
@@ -104,7 +154,7 @@
    ],
    "overall": 80,
    "dur": 7579,
-   "sec": 1.3,
+   "sec": 5.6,
    "ev": [
     "rv_collision"
    ],
@@ -142,7 +192,7 @@
    "others": null,
    "overall": 93,
    "dur": 44,
-   "sec": 0.2,
+   "sec": 2.9,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -181,7 +231,7 @@
    ],
    "overall": 62,
    "dur": 420,
-   "sec": 0.4,
+   "sec": 3.4,
    "ev": [],
    "bad": [
     "ekf",
@@ -222,7 +272,7 @@
    "others": null,
    "overall": 87,
    "dur": 327,
-   "sec": 0.4,
+   "sec": 2.9,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -257,7 +307,7 @@
    "others": null,
    "overall": 39,
    "dur": 32,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [
     "gps",
@@ -295,7 +345,7 @@
    "others": null,
    "overall": 97,
    "dur": 747,
-   "sec": 0.2,
+   "sec": 1.7,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -328,7 +378,7 @@
    "others": null,
    "overall": 96,
    "dur": 1817,
-   "sec": 1.0,
+   "sec": 4.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -365,7 +415,7 @@
    ],
    "overall": 88,
    "dur": 1074,
-   "sec": 0.8,
+   "sec": 3.4,
    "ev": [
     "cr_log_cut"
    ],
@@ -402,7 +452,7 @@
    "others": null,
    "overall": 91,
    "dur": 418,
-   "sec": 0.2,
+   "sec": 1.7,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -435,7 +485,7 @@
    "others": [],
    "overall": 92,
    "dur": 190,
-   "sec": 0.1,
+   "sec": 0.7,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -470,7 +520,7 @@
    "others": [],
    "overall": 89,
    "dur": 45,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "rv_nf_ekf"
    ],
@@ -505,7 +555,7 @@
    "others": null,
    "overall": 89,
    "dur": 71,
-   "sec": 0.0,
+   "sec": 0.4,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -542,7 +592,7 @@
    ],
    "overall": 74,
    "dur": 1264,
-   "sec": 0.9,
+   "sec": 3.3,
    "ev": [],
    "bad": [],
    "warn": [
@@ -578,7 +628,7 @@
    "others": null,
    "overall": 42,
    "dur": 14,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "gps"
@@ -588,6 +638,52 @@
     "vmin": 0.3,
     "frame": "boat"
    }
+  },
+  {
+   "id": "119647",
+   "title": "Waterjet boat behaving strangely when in auto mode",
+   "url": "https://discuss.ardupilot.org/t/waterjet-boat-behaving-strangely-when-in-auto-mode/119647",
+   "log_url": "https://drive.google.com/file/d/1vpOPq69RtR88c_FGj-qrmKT7Igzv0k4k/view?usp=sharing",
+   "label": "incident",
+   "src": "rbn",
+   "mb": 156.3,
+   "category_id": 175,
+   "created": "2024-06-22",
+   "vehicle": "Rover",
+   "frame": "boat",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "setup",
+   "others": [
+    "steering",
+    "pilot",
+    "nav",
+    "stuck"
+   ],
+   "overall": 53,
+   "dur": 5568,
+   "sec": 3.9,
+   "ev": [
+    "rv_offtrack"
+   ],
+   "bad": [
+    "steering"
+   ],
+   "warn": [
+    "nav"
+   ],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "boat",
+    "steer_rev": 995.800532,
+    "offtrack": 3690.00061
+   },
+   "cause_hint": "setup",
+   "cause_alt": [
+    "steering",
+    "compass"
+   ],
+   "exclude": false
   },
   {
    "id": "119657",
@@ -613,7 +709,7 @@
    "others": null,
    "overall": 49,
    "dur": 689,
-   "sec": 0.2,
+   "sec": 1.1,
    "ev": [],
    "bad": [
     "power",
@@ -649,7 +745,7 @@
    "others": null,
    "overall": 92,
    "dur": 1189,
-   "sec": 0.7,
+   "sec": 2.7,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -684,7 +780,7 @@
    "others": null,
    "overall": 92,
    "dur": 2334,
-   "sec": 0.4,
+   "sec": 1.7,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -719,7 +815,7 @@
    "others": null,
    "overall": 100,
    "dur": 56,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -727,6 +823,80 @@
     "vmin": 0.3,
     "frame": "boat"
    }
+  },
+  {
+   "id": "120496",
+   "title": "Large Slow boat, need help understanding DesLatAcc",
+   "url": "https://discuss.ardupilot.org/t/large-slow-boat-need-help-understanding-deslatacc/120496",
+   "log_url": "https://drive.google.com/file/d/1qhHOd2D4T00TJidsxMpC3YYl-OcMY73E/view?usp=drive_link",
+   "label": "incident",
+   "cause_hint": "steering",
+   "mb": 178.6,
+   "category_id": 54,
+   "created": "2024-07-10",
+   "src": "rb",
+   "vehicle": "Rover",
+   "frame": "boat",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "ekf",
+   "others": [],
+   "overall": 86,
+   "dur": 4457,
+   "sec": 2.2,
+   "ev": [],
+   "bad": [],
+   "warn": [
+    "power"
+   ],
+   "rv": {
+    "vmin": 0.25,
+    "frame": "boat"
+   },
+   "cause_alt": [
+    "nav"
+   ],
+   "exclude": false
+  },
+  {
+   "id": "121599",
+   "title": "Mission navigation exhibits strange behavior at waypoints",
+   "url": "https://discuss.ardupilot.org/t/mission-navigation-exhibits-strange-behavior-at-waypoints/121599",
+   "log_url": "https://drive.google.com/file/d/1up3PkNmE6omeLtjM1jK-JEFWOtDVUjP5/view?usp=sharing",
+   "label": "incident",
+   "src": "rbn",
+   "mb": 252.1,
+   "category_id": 175,
+   "created": "2024-07-31",
+   "vehicle": "Rover",
+   "frame": "skid",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "ekf",
+   "others": [
+    "control",
+    "stuck",
+    "pilot"
+   ],
+   "overall": 64,
+   "dur": 4670,
+   "sec": 2.8,
+   "ev": [],
+   "bad": [
+    "speed"
+   ],
+   "warn": [
+    "power"
+   ],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "skid"
+   },
+   "cause_hint": "nav",
+   "cause_alt": [
+    "steering"
+   ],
+   "exclude": false
   },
   {
    "id": "12242",
@@ -752,7 +922,7 @@
    "others": null,
    "overall": 64,
    "dur": 766,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "power"
@@ -789,7 +959,7 @@
    "others": [],
    "overall": 93,
    "dur": 197,
-   "sec": 0.1,
+   "sec": 0.5,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -899,7 +1069,7 @@
    ],
    "overall": 54,
    "dur": 58,
-   "sec": 0.0,
+   "sec": 0.4,
    "ev": [],
    "bad": [
     "steering",
@@ -943,7 +1113,7 @@
    "others": [],
    "overall": 92,
    "dur": 140,
-   "sec": 0.1,
+   "sec": 0.7,
    "ev": [
     "rv_nf_ekf"
    ],
@@ -978,7 +1148,7 @@
    "others": null,
    "overall": 53,
    "dur": 474,
-   "sec": 0.3,
+   "sec": 2.2,
    "ev": [],
    "bad": [
     "servo"
@@ -1010,7 +1180,7 @@
    "others": null,
    "overall": 64,
    "dur": 1615,
-   "sec": 0.8,
+   "sec": 4.6,
    "ev": [],
    "bad": [
     "power"
@@ -1045,7 +1215,7 @@
    "others": null,
    "overall": 50,
    "dur": 652,
-   "sec": 0.2,
+   "sec": 1.3,
    "ev": [
     "cr_landed"
    ],
@@ -1086,7 +1256,7 @@
    ],
    "overall": 74,
    "dur": 334,
-   "sec": 0.2,
+   "sec": 1.5,
    "ev": [],
    "bad": [
     "ekf"
@@ -1121,7 +1291,7 @@
    "others": null,
    "overall": 51,
    "dur": 69,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "servo"
@@ -1156,7 +1326,7 @@
    "others": [],
    "overall": 73,
    "dur": 2847,
-   "sec": 0.5,
+   "sec": 2.3,
    "ev": [],
    "bad": [
     "ekf"
@@ -1193,7 +1363,7 @@
    "others": [],
    "overall": 88,
    "dur": 1050,
-   "sec": 0.4,
+   "sec": 1.9,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -1201,6 +1371,46 @@
     "vmin": 0.3,
     "frame": "skid"
    }
+  },
+  {
+   "id": "134912",
+   "title": "Copter flipped and crashed - EKF3 innovations high - seeking help for analysis",
+   "url": "https://discuss.ardupilot.org/t/copter-flipped-and-crashed-ekf3-innovations-high-seeking-help-for-analysis/134912",
+   "log_url": "https://drive.google.com/file/d/111tuIpvOFUXL0wIIUM3ErecjMEexYezk/view?usp=sharing",
+   "label": "crash",
+   "cause_hint": "vibration",
+   "mb": 202.7,
+   "category_id": 179,
+   "created": "2025-05-28",
+   "src": "rb",
+   "vehicle": "Copter",
+   "frame": "omni",
+   "got": "crash",
+   "sev": null,
+   "got_cause": "motor",
+   "others": [
+    "control",
+    "ekf",
+    "gps"
+   ],
+   "overall": 46,
+   "dur": 867,
+   "sec": 1.7,
+   "ev": [
+    "cr_err",
+    "cr_msg",
+    "cr_attitude",
+    "cr_flip"
+   ],
+   "bad": [
+    "servo"
+   ],
+   "warn": [
+    "gps",
+    "ekf",
+    "control"
+   ],
+   "rv": {}
   },
   {
    "id": "13532",
@@ -1228,7 +1438,7 @@
    "others": null,
    "overall": 100,
    "dur": 260,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -1263,7 +1473,7 @@
    ],
    "overall": 61,
    "dur": 4451,
-   "sec": 0.4,
+   "sec": 2.0,
    "ev": [],
    "bad": [
     "ekf"
@@ -1274,6 +1484,51 @@
     "frame": "boat",
     "yaw_mis": 3987.522557
    }
+  },
+  {
+   "id": "137070",
+   "title": "Rover Can't Find Waypoints Easily- It Wanders Toward Each One",
+   "url": "https://discuss.ardupilot.org/t/rover-cant-find-waypoints-easily-it-wanders-toward-each-one/137070",
+   "log_url": "https://drive.google.com/file/d/18T6TNfg34AW-MNOOtRuUghodtob6TFrf/view?usp=sharing",
+   "label": "incident",
+   "src": "rbn",
+   "mb": 523.1,
+   "category_id": 175,
+   "created": "2025-07-24",
+   "vehicle": "Rover",
+   "frame": "ackermann",
+   "got": "crash",
+   "sev": null,
+   "got_cause": "steering",
+   "others": [
+    "pilot"
+   ],
+   "overall": 60,
+   "dur": 8631,
+   "sec": 5.4,
+   "ev": [
+    "rv_rollover",
+    "rv_offtrack"
+   ],
+   "bad": [
+    "ekf"
+   ],
+   "warn": [
+    "steering",
+    "nav"
+   ],
+   "rv": {
+    "vmin": 0.25,
+    "frame": "ackermann",
+    "yaw_mis": 1196.939044,
+    "rollover": 135.917287,
+    "offtrack": 564.83901
+   },
+   "cause_hint": "steering",
+   "cause_alt": [
+    "nav"
+   ],
+   "exclude": false
   },
   {
    "id": "13957",
@@ -1301,7 +1556,7 @@
    ],
    "overall": 36,
    "dur": 20,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "cr_err",
     "cr_msg",
@@ -1343,7 +1598,7 @@
    "others": [],
    "overall": 46,
    "dur": 405,
-   "sec": 0.1,
+   "sec": 0.7,
    "ev": [
     "cr_log_cut"
    ],
@@ -1382,7 +1637,7 @@
    ],
    "overall": 63,
    "dur": 1930,
-   "sec": 0.8,
+   "sec": 3.5,
    "ev": [],
    "bad": [
     "speed"
@@ -1426,7 +1681,7 @@
    ],
    "overall": 63,
    "dur": 1930,
-   "sec": 0.8,
+   "sec": 3.0,
    "ev": [],
    "bad": [
     "speed"
@@ -1465,7 +1720,7 @@
    "others": null,
    "overall": 92,
    "dur": 37,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -1501,7 +1756,7 @@
    ],
    "overall": 71,
    "dur": 116,
-   "sec": 0.1,
+   "sec": 0.2,
    "ev": [],
    "bad": [
     "ekf"
@@ -1538,7 +1793,7 @@
    "others": null,
    "overall": 88,
    "dur": 221,
-   "sec": 0.1,
+   "sec": 0.4,
    "ev": [],
    "bad": [],
    "warn": [
@@ -1567,7 +1822,7 @@
    "others": null,
    "overall": 75,
    "dur": 216,
-   "sec": 0.0,
+   "sec": 0.4,
    "ev": [
     "cr_landed"
    ],
@@ -1638,7 +1893,7 @@
    "others": null,
    "overall": 40,
    "dur": 122,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "gps"
@@ -1710,7 +1965,7 @@
    "others": null,
    "overall": 91,
    "dur": 197,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -1743,7 +1998,7 @@
    "others": null,
    "overall": 87,
    "dur": 171,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -1784,6 +2039,51 @@
     "vmin": 0.3,
     "frame": "boat"
    }
+  },
+  {
+   "id": "32956",
+   "title": "Waypoint navigation problem, what’s causing this?",
+   "url": "https://discuss.ardupilot.org/t/waypoint-navigation-problem-what-s-causing-this/32956",
+   "log_url": "https://drive.google.com/file/d/1uOIDLhWvugLAQfsIuuaylqDQPR8moeIZ/view?usp=sharing",
+   "label": "incident",
+   "cause_hint": "steering",
+   "mb": 152.0,
+   "category_id": 141,
+   "created": "2018-09-12",
+   "src": "rb",
+   "vehicle": "Rover",
+   "frame": "skid",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "compass",
+   "others": [
+    "ekf",
+    "steering",
+    "control",
+    "stuck"
+   ],
+   "overall": 53,
+   "dur": 4029,
+   "sec": 1.7,
+   "ev": [],
+   "bad": [
+    "ekf",
+    "speed"
+   ],
+   "warn": [
+    "gps",
+    "power",
+    "steering"
+   ],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "skid",
+    "yaw_mis": 710.480153
+   },
+   "cause_alt": [
+    "nav"
+   ],
+   "exclude": false
   },
   {
    "id": "33061",
@@ -1886,7 +2186,7 @@
    "others": null,
    "overall": 66,
    "dur": 313,
-   "sec": 0.1,
+   "sec": 0.7,
    "ev": [],
    "bad": [
     "power"
@@ -1923,7 +2223,7 @@
    "others": [],
    "overall": 68,
    "dur": 292,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [],
    "bad": [
     "power"
@@ -1964,7 +2264,7 @@
    ],
    "overall": 68,
    "dur": 76,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "speed"
@@ -2005,7 +2305,7 @@
    ],
    "overall": 74,
    "dur": 1952,
-   "sec": 0.6,
+   "sec": 2.6,
    "ev": [
     "rv_circling",
     "rv_offtrack"
@@ -2051,7 +2351,7 @@
    ],
    "overall": 75,
    "dur": 18,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "speed"
@@ -2158,7 +2458,7 @@
    "others": null,
    "overall": 100,
    "dur": 72,
-   "sec": 0.0,
+   "sec": 0.4,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -2195,7 +2495,7 @@
    ],
    "overall": 83,
    "dur": 290,
-   "sec": 0.1,
+   "sec": 0.5,
    "ev": [
     "cr_log_cut"
    ],
@@ -2235,7 +2535,7 @@
    "others": null,
    "overall": 94,
    "dur": 266,
-   "sec": 0.1,
+   "sec": 0.4,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -2270,7 +2570,7 @@
    ],
    "overall": 73,
    "dur": 681,
-   "sec": 0.2,
+   "sec": 1.0,
    "ev": [],
    "bad": [
     "speed"
@@ -2283,6 +2583,51 @@
     "vmin": 0.20000000298023224,
     "frame": "skid"
    }
+  },
+  {
+   "id": "52855",
+   "title": "Big OmniX boat spins in circles in auto mode",
+   "url": "https://discuss.ardupilot.org/t/big-omnix-boat-spins-in-circles-in-auto-mode/52855",
+   "log_url": "https://www.dropbox.com/s/inza5vghut003yb/2020-02-25%2014-58-08.bin?dl=0",
+   "label": "incident",
+   "src": "rbn",
+   "mb": 207.0,
+   "category_id": 154,
+   "created": "2020-02-26",
+   "vehicle": "Rover",
+   "frame": "boat",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "setup",
+   "others": [
+    "steering",
+    "control",
+    "stuck",
+    "nav"
+   ],
+   "overall": 54,
+   "dur": 4915,
+   "sec": 1.8,
+   "ev": [
+    "rv_offtrack"
+   ],
+   "bad": [
+    "steering",
+    "speed"
+   ],
+   "warn": [],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "boat",
+    "steer_rev": 590.678862,
+    "offtrack": 668.67888
+   },
+   "cause_hint": "steering",
+   "cause_alt": [
+    "compass",
+    "setup"
+   ],
+   "exclude": false
   },
   {
    "id": "53493",
@@ -2310,7 +2655,7 @@
    "others": null,
    "overall": 90,
    "dur": 3107,
-   "sec": 0.5,
+   "sec": 1.8,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -2318,6 +2663,49 @@
     "vmin": 0.25,
     "frame": "ackermann"
    }
+  },
+  {
+   "id": "54177",
+   "title": "Frequent telemetry radio dropouts",
+   "url": "https://discuss.ardupilot.org/t/frequent-telemetry-radio-dropouts/54177",
+   "log_url": "https://drive.google.com/open?id=161EsfjDhbl2O_sTbiYkhIosRjyYillnr",
+   "label": "normal",
+   "src": "rbn",
+   "mb": 480.4,
+   "category_id": 101,
+   "created": "2020-03-29",
+   "vehicle": "Rover",
+   "frame": "sailboat",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "compass",
+   "others": [
+    "steering",
+    "stuck",
+    "control"
+   ],
+   "overall": 73,
+   "dur": 3034,
+   "sec": 4.3,
+   "ev": [
+    "rv_runaway"
+   ],
+   "bad": [
+    "speed"
+   ],
+   "warn": [
+    "steering",
+    "nav",
+    "attitude"
+   ],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "sailboat",
+    "runaway": 860.765563
+   },
+   "cause_hint": null,
+   "cause_alt": [],
+   "exclude": true
   },
   {
    "id": "54672",
@@ -2343,7 +2731,7 @@
    "others": null,
    "overall": 64,
    "dur": 121,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [
     "power"
@@ -2383,7 +2771,7 @@
    ],
    "overall": 73,
    "dur": 979,
-   "sec": 0.2,
+   "sec": 0.4,
    "ev": [
     "cr_log_cut"
    ],
@@ -2448,7 +2836,7 @@
    "others": null,
    "overall": 91,
    "dur": 659,
-   "sec": 0.1,
+   "sec": 0.3,
    "ev": [],
    "bad": [],
    "warn": [
@@ -2485,7 +2873,7 @@
    ],
    "overall": 76,
    "dur": 655,
-   "sec": 0.2,
+   "sec": 1.1,
    "ev": [
     "rv_circling"
    ],
@@ -2526,7 +2914,7 @@
    ],
    "overall": 58,
    "dur": 456,
-   "sec": 0.1,
+   "sec": 0.8,
    "ev": [
     "rv_circling"
    ],
@@ -2569,7 +2957,7 @@
    ],
    "overall": 41,
    "dur": 57,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [
     "cr_err",
     "cr_msg",
@@ -2614,7 +3002,7 @@
    ],
    "overall": 82,
    "dur": 113,
-   "sec": 0.1,
+   "sec": 0.4,
    "ev": [],
    "bad": [],
    "warn": [
@@ -2652,7 +3040,7 @@
    ],
    "overall": 69,
    "dur": 659,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [],
    "bad": [
     "speed"
@@ -2689,7 +3077,7 @@
    "others": [],
    "overall": 48,
    "dur": 133,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "gps"
@@ -2728,7 +3116,7 @@
    "others": [],
    "overall": 48,
    "dur": 133,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "gps"
@@ -2740,6 +3128,43 @@
     "vmin": 0.3,
     "frame": "skid"
    }
+  },
+  {
+   "id": "71297",
+   "title": "Boat - Long Range Trip",
+   "url": "https://discuss.ardupilot.org/t/boat-long-range-trip/71297",
+   "log_url": "https://drive.google.com/file/d/1CplFA0vCTRVWRoEPPJCjFEWnv_XNDNdw/view?usp=sharing",
+   "label": "incident",
+   "src": "rbn",
+   "mb": 187.9,
+   "category_id": 154,
+   "created": "2021-05-15",
+   "vehicle": "Rover",
+   "frame": "boat",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "compass",
+   "others": [
+    "ekf"
+   ],
+   "overall": 75,
+   "dur": 5049,
+   "sec": 1.8,
+   "ev": [],
+   "bad": [
+    "ekf"
+   ],
+   "warn": [],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "boat",
+    "yaw_mis": 2613.011445
+   },
+   "cause_hint": "control",
+   "cause_alt": [
+    "gps"
+   ],
+   "exclude": false
   },
   {
    "id": "71410",
@@ -2765,7 +3190,7 @@
    "others": null,
    "overall": 100,
    "dur": 32,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -2802,7 +3227,7 @@
    ],
    "overall": 80,
    "dur": 399,
-   "sec": 0.2,
+   "sec": 0.6,
    "ev": [
     "rv_collision",
     "rv_runaway",
@@ -2821,6 +3246,42 @@
     "circling": 218.160201,
     "offtrack": 223.499731
    }
+  },
+  {
+   "id": "72305",
+   "title": "Dataflash log partial missing / EKF2 IMU mag ground anomaly, yaw realigned",
+   "url": "https://discuss.ardupilot.org/t/dataflash-log-partial-missing-ekf2-imu-mag-ground-anomaly-yaw-realigned/72305",
+   "log_url": "https://drive.google.com/file/d/15BugEz8l3rZF-JtP3RQrmvcFDDfCCqYM/view?usp=sharing",
+   "label": "incident",
+   "cause_hint": "compass",
+   "mb": 223.2,
+   "category_id": 154,
+   "created": "2021-06-10",
+   "src": "rb",
+   "vehicle": "Rover",
+   "frame": "boat",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "compass",
+   "others": [
+    "ekf"
+   ],
+   "overall": 72,
+   "dur": 6670,
+   "sec": 3.7,
+   "ev": [],
+   "bad": [
+    "ekf"
+   ],
+   "warn": [],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "boat"
+   },
+   "cause_alt": [
+    "ekf"
+   ],
+   "exclude": false
   },
   {
    "id": "73378",
@@ -2849,7 +3310,7 @@
    ],
    "overall": 39,
    "dur": 2282,
-   "sec": 1.2,
+   "sec": 3.9,
    "ev": [
     "cr_log_cut"
    ],
@@ -2892,7 +3353,7 @@
    ],
    "overall": 46,
    "dur": 391,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [
     "rv_nf_no_output"
    ],
@@ -2931,7 +3392,7 @@
    "others": null,
    "overall": 47,
    "dur": 696,
-   "sec": 0.4,
+   "sec": 2.9,
    "ev": [],
    "bad": [
     "gps",
@@ -2964,7 +3425,7 @@
    "others": null,
    "overall": 92,
    "dur": 221,
-   "sec": 0.1,
+   "sec": 1.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -2972,6 +3433,36 @@
     "vmin": 0.3,
     "frame": "sailboat"
    }
+  },
+  {
+   "id": "74844",
+   "title": "Issues in Balance Bot",
+   "url": "https://discuss.ardupilot.org/t/issues-in-balance-bot/74844",
+   "log_url": "https://drive.google.com/file/d/1Cdd0kj9fMIuc6_yMCTEGLk_FCp6Su4yK/view?usp=sharing",
+   "label": "normal",
+   "cause_hint": null,
+   "mb": 188.5,
+   "category_id": 158,
+   "created": "2021-08-16",
+   "src": "rb",
+   "vehicle": "Rover",
+   "frame": "balancebot",
+   "got": "normal",
+   "sev": null,
+   "got_cause": null,
+   "others": null,
+   "overall": 100,
+   "dur": 2674,
+   "sec": 1.6,
+   "ev": [],
+   "bad": [],
+   "warn": [],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "balancebot"
+   },
+   "cause_alt": [],
+   "exclude": true
   },
   {
    "id": "75352",
@@ -2997,7 +3488,7 @@
    "others": null,
    "overall": 92,
    "dur": 83,
-   "sec": 0.0,
+   "sec": 0.4,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -3034,7 +3525,7 @@
    ],
    "overall": 82,
    "dur": 876,
-   "sec": 0.4,
+   "sec": 1.2,
    "ev": [
     "rv_circling"
    ],
@@ -3047,6 +3538,47 @@
     "frame": "ackermann",
     "circling": 77.213741
    }
+  },
+  {
+   "id": "76388",
+   "title": "Rover Overshoots Waypoints Before Reversing in Auto Mode",
+   "url": "https://discuss.ardupilot.org/t/rover-overshoots-waypoints-before-reversing-in-auto-mode/76388",
+   "log_url": "https://drive.google.com/file/d/10HjNIiFPbairAdt2mXKmGWy0SVrcHizR/view",
+   "label": "incident",
+   "src": "rbn",
+   "mb": 253.9,
+   "category_id": 54,
+   "created": "2021-09-24",
+   "vehicle": "Rover",
+   "frame": "boat",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "control",
+   "others": [
+    "nav"
+   ],
+   "overall": 81,
+   "dur": 6494,
+   "sec": 3.1,
+   "ev": [
+    "rv_runaway",
+    "rv_offtrack"
+   ],
+   "bad": [],
+   "warn": [
+    "power"
+   ],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "boat",
+    "runaway": 573.190672,
+    "offtrack": 4544.750206
+   },
+   "cause_hint": "setup",
+   "cause_alt": [
+    "steering"
+   ],
+   "exclude": false
   },
   {
    "id": "78864",
@@ -3077,7 +3609,7 @@
    ],
    "overall": 73,
    "dur": 64,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "speed"
@@ -3114,7 +3646,7 @@
    "others": [],
    "overall": 92,
    "dur": 15,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "rv_nf_no_output"
    ],
@@ -3156,7 +3688,7 @@
    ],
    "overall": 43,
    "dur": 108,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "cr_sink",
     "cr_attitude",
@@ -3170,6 +3702,37 @@
     "ekf"
    ],
    "rv": {}
+  },
+  {
+   "id": "79558",
+   "title": "Project: Rough terrain navigation using Deep Reinforcement Learning Part 4 - Auto Navigation (Fixed)",
+   "url": "https://discuss.ardupilot.org/t/project-rough-terrain-navigation-using-deep-reinforcement-learning-part-4-auto-navigation-fixed/79558",
+   "log_url": "https://drive.google.com/file/d/1U3l5VDCSp7gm0hC8Av3UwgP2Ewq-i3Ua/view?usp=sharing",
+   "label": "normal",
+   "src": "rbn",
+   "mb": 367.9,
+   "category_id": 110,
+   "created": "2021-12-13",
+   "vehicle": "Rover",
+   "frame": "ackermann",
+   "got": "normal",
+   "sev": null,
+   "got_cause": null,
+   "others": null,
+   "overall": 89,
+   "dur": 6836,
+   "sec": 3.7,
+   "ev": [],
+   "bad": [],
+   "warn": [],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "ackermann",
+    "yaw_mis": 659.574872
+   },
+   "cause_hint": null,
+   "cause_alt": [],
+   "exclude": false
   },
   {
    "id": "80933",
@@ -3195,7 +3758,7 @@
    "others": [],
    "overall": 92,
    "dur": 182,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [
     "cr_landed"
    ],
@@ -3227,7 +3790,7 @@
    "others": null,
    "overall": 93,
    "dur": 305,
-   "sec": 0.2,
+   "sec": 0.3,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -3292,7 +3855,7 @@
    "others": null,
    "overall": 85,
    "dur": 249,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [],
    "bad": [],
    "warn": [
@@ -3329,7 +3892,7 @@
    "others": null,
    "overall": 63,
    "dur": 65,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "power"
@@ -3372,7 +3935,7 @@
    ],
    "overall": 58,
    "dur": 919,
-   "sec": 0.3,
+   "sec": 1.6,
    "ev": [
     "rv_rollover",
     "rv_circling",
@@ -3419,7 +3982,7 @@
    "others": null,
    "overall": 48,
    "dur": 177,
-   "sec": 0.5,
+   "sec": 2.1,
    "ev": [],
    "bad": [
     "power",
@@ -3459,7 +4022,7 @@
    ],
    "overall": 55,
    "dur": 1216,
-   "sec": 0.6,
+   "sec": 1.6,
    "ev": [
     "rv_collision"
    ],
@@ -3476,6 +4039,45 @@
     "frame": "skid",
     "yaw_mis": 517.350737
    }
+  },
+  {
+   "id": "89839",
+   "title": "Rover 4.2 can't go forward after U-turn",
+   "url": "https://discuss.ardupilot.org/t/rover-4-2-cant-go-forward-after-u-turn/89839",
+   "log_url": "https://drive.google.com/file/d/1H4Xgr8Dwsd_Xdq-K1y_EU4ba5k_vqEK9/view?usp=sharing",
+   "label": "incident",
+   "src": "rbn",
+   "mb": 870.1,
+   "category_id": 162,
+   "created": "2022-08-20",
+   "vehicle": "Rover",
+   "frame": "skid",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "compass",
+   "others": [
+    "ekf"
+   ],
+   "overall": 67,
+   "dur": 14314,
+   "sec": 10.9,
+   "ev": [],
+   "bad": [
+    "ekf"
+   ],
+   "warn": [
+    "power"
+   ],
+   "rv": {
+    "vmin": 0.05,
+    "frame": "skid",
+    "yaw_mis": 178.281605
+   },
+   "cause_hint": "nav",
+   "cause_alt": [
+    "control"
+   ],
+   "exclude": false
   },
   {
    "id": "90314",
@@ -3503,7 +4105,7 @@
    "others": [],
    "overall": 76,
    "dur": 746,
-   "sec": 0.4,
+   "sec": 1.6,
    "ev": [],
    "bad": [],
    "warn": [
@@ -3542,7 +4144,7 @@
    "others": null,
    "overall": 78,
    "dur": 531,
-   "sec": 0.1,
+   "sec": 0.5,
    "ev": [
     "rv_offtrack"
    ],
@@ -3582,7 +4184,7 @@
    "others": null,
    "overall": 100,
    "dur": 22,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -3615,7 +4217,7 @@
    "others": null,
    "overall": 53,
    "dur": 244,
-   "sec": 0.1,
+   "sec": 0.4,
    "ev": [],
    "bad": [
     "servo"
@@ -3694,6 +4296,52 @@
    }
   },
   {
+   "id": "99309",
+   "title": "Waypoint tuning help needed for Skid Steering Boat",
+   "url": "https://discuss.ardupilot.org/t/waypoint-tuning-help-needed-for-skid-steering-boat/99309",
+   "log_url": "https://drive.google.com/file/d/1SwO2f7TqSCXLMOPZb2YinOsYcyzbf_9B/view?usp=share_link",
+   "label": "incident",
+   "cause_hint": "steering",
+   "mb": 768.0,
+   "category_id": 162,
+   "created": "2023-04-07",
+   "src": "rb",
+   "vehicle": "Rover",
+   "frame": "boat",
+   "got": "incident",
+   "sev": "serious",
+   "got_cause": "compass",
+   "others": [
+    "stuck",
+    "battery",
+    "nav"
+   ],
+   "overall": 64,
+   "dur": 23398,
+   "sec": 10.8,
+   "ev": [
+    "rv_offtrack"
+   ],
+   "bad": [
+    "power"
+   ],
+   "warn": [
+    "ekf",
+    "speed",
+    "nav"
+   ],
+   "rv": {
+    "vmin": 0.3,
+    "frame": "boat",
+    "yaw_mis": 1295.723479,
+    "offtrack": 4957.423868
+   },
+   "cause_alt": [
+    "nav"
+   ],
+   "exclude": false
+  },
+  {
    "id": "gh10136",
    "title": "chibios system halt ",
    "url": "https://github.com/ArduPilot/ardupilot/issues/10136",
@@ -3717,7 +4365,7 @@
    "others": null,
    "overall": 51,
    "dur": 798,
-   "sec": 0.1,
+   "sec": 0.5,
    "ev": [],
    "bad": [
     "gps"
@@ -3744,7 +4392,7 @@
    "others": [],
    "overall": 45,
    "dur": 1067,
-   "sec": 0.3,
+   "sec": 1.5,
    "ev": [],
    "bad": [
     "vibration",
@@ -3773,7 +4421,7 @@
    "others": null,
    "overall": 46,
    "dur": 107,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [
     "control",
@@ -3803,7 +4451,7 @@
    "others": null,
    "overall": 49,
    "dur": 1367,
-   "sec": 0.4,
+   "sec": 1.6,
    "ev": [],
    "bad": [
     "control"
@@ -3830,7 +4478,7 @@
    "others": null,
    "overall": 96,
    "dur": 1134,
-   "sec": 0.1,
+   "sec": 0.3,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -3883,7 +4531,7 @@
    "others": null,
    "overall": 88,
    "dur": 340,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -3908,7 +4556,7 @@
    "others": [],
    "overall": 80,
    "dur": 292,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [],
    "warn": [
@@ -3935,7 +4583,7 @@
    "others": null,
    "overall": 46,
    "dur": 77,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "gps",
@@ -3963,7 +4611,7 @@
    "others": null,
    "overall": 88,
    "dur": 2122,
-   "sec": 0.2,
+   "sec": 0.6,
    "ev": [],
    "bad": [],
    "warn": [
@@ -3992,7 +4640,7 @@
    ],
    "overall": 71,
    "dur": 2144,
-   "sec": 1.0,
+   "sec": 4.1,
    "ev": [
     "cr_log_end"
    ],
@@ -4058,7 +4706,7 @@
    "others": [],
    "overall": 83,
    "dur": 740,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [
     "cr_log_end"
    ],
@@ -4123,7 +4771,7 @@
    ],
    "overall": 71,
    "dur": 212,
-   "sec": 0.1,
+   "sec": 0.3,
    "ev": [
     "cr_log_end"
    ],
@@ -4154,7 +4802,7 @@
    "others": null,
    "overall": 52,
    "dur": 198,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [],
    "bad": [
     "airspeed"
@@ -4181,7 +4829,7 @@
    "others": [],
    "overall": 41,
    "dur": 110,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_attitude"
    ],
@@ -4268,7 +4916,7 @@
    "others": [],
    "overall": 44,
    "dur": 903,
-   "sec": 0.2,
+   "sec": 0.8,
    "ev": [],
    "bad": [
     "control",
@@ -4301,7 +4949,7 @@
    ],
    "overall": 46,
    "dur": 516,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [
     "cr_attitude"
    ],
@@ -4335,7 +4983,7 @@
    ],
    "overall": 49,
    "dur": 592,
-   "sec": 0.3,
+   "sec": 1.2,
    "ev": [],
    "bad": [
     "gps"
@@ -4368,7 +5016,7 @@
    ],
    "overall": 59,
    "dur": 196,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_sink",
     "cr_attitude",
@@ -4425,7 +5073,7 @@
    "others": null,
    "overall": 47,
    "dur": 80,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "gps",
@@ -4521,7 +5169,7 @@
    ],
    "overall": 43,
    "dur": 320,
-   "sec": 0.2,
+   "sec": 1.0,
    "ev": [
     "cr_attitude"
    ],
@@ -4554,7 +5202,7 @@
    "others": null,
    "overall": 100,
    "dur": 44,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -4579,7 +5227,7 @@
    "others": [],
    "overall": 47,
    "dur": 508,
-   "sec": 0.3,
+   "sec": 1.4,
    "ev": [],
    "bad": [
     "servo",
@@ -4607,7 +5255,7 @@
    "others": [],
    "overall": 43,
    "dur": 387,
-   "sec": 0.2,
+   "sec": 1.5,
    "ev": [
     "cr_attitude"
    ],
@@ -4638,7 +5286,7 @@
    "others": null,
    "overall": 45,
    "dur": 586,
-   "sec": 0.1,
+   "sec": 0.8,
    "ev": [],
    "bad": [
     "servo"
@@ -4673,7 +5321,7 @@
    ],
    "overall": 47,
    "dur": 58,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "cr_landed"
    ],
@@ -4707,7 +5355,7 @@
    "others": null,
    "overall": 76,
    "dur": 1183,
-   "sec": 0.2,
+   "sec": 0.9,
    "ev": [
     "cr_landed"
    ],
@@ -4742,7 +5390,7 @@
    "others": null,
    "overall": 93,
    "dur": 91,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -4831,7 +5479,7 @@
    "others": null,
    "overall": 96,
    "dur": 477,
-   "sec": 0.1,
+   "sec": 0.4,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -4859,7 +5507,7 @@
    ],
    "overall": 70,
    "dur": 217,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_flip",
     "cr_log_cut"
@@ -4889,7 +5537,7 @@
    "others": null,
    "overall": 43,
    "dur": 194,
-   "sec": 0.1,
+   "sec": 1.1,
    "ev": [],
    "bad": [
     "gps",
@@ -4917,7 +5565,7 @@
    "others": null,
    "overall": 32,
    "dur": 83,
-   "sec": 0.0,
+   "sec": 0.5,
    "ev": [],
    "bad": [
     "gps",
@@ -4949,7 +5597,7 @@
    "others": [],
    "overall": 90,
    "dur": 249,
-   "sec": 0.1,
+   "sec": 0.9,
    "ev": [
     "cr_log_cut"
    ],
@@ -4976,7 +5624,7 @@
    "others": null,
    "overall": 42,
    "dur": 93,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "gps",
@@ -5007,7 +5655,7 @@
    "others": null,
    "overall": 51,
    "dur": 75,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "servo"
@@ -5036,7 +5684,7 @@
    "others": null,
    "overall": 74,
    "dur": 105,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "cpu"
@@ -5063,7 +5711,7 @@
    "others": null,
    "overall": 51,
    "dur": 15,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "servo"
@@ -5090,7 +5738,7 @@
    "others": [],
    "overall": 41,
    "dur": 55,
-   "sec": 0.0,
+   "sec": 0.4,
    "ev": [
     "cr_sink",
     "cr_attitude",
@@ -5132,7 +5780,7 @@
    "others": null,
    "overall": 45,
    "dur": 60,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "control",
@@ -5163,7 +5811,7 @@
    ],
    "overall": 78,
    "dur": 187,
-   "sec": 0.1,
+   "sec": 1.1,
    "ev": [
     "cr_log_end"
    ],
@@ -5195,7 +5843,7 @@
    ],
    "overall": 66,
    "dur": 130,
-   "sec": 0.1,
+   "sec": 1.0,
    "ev": [
     "cr_log_end"
    ],
@@ -5227,7 +5875,7 @@
    "others": null,
    "overall": 100,
    "dur": 80,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -5252,7 +5900,7 @@
    "others": null,
    "overall": 78,
    "dur": 839,
-   "sec": 0.2,
+   "sec": 2.1,
    "ev": [],
    "bad": [],
    "warn": [
@@ -5282,7 +5930,7 @@
    ],
    "overall": 86,
    "dur": 138,
-   "sec": 0.1,
+   "sec": 1.0,
    "ev": [
     "cr_log_cut"
    ],
@@ -5317,7 +5965,7 @@
    ],
    "overall": 40,
    "dur": 1599,
-   "sec": 1.9,
+   "sec": 14.8,
    "ev": [],
    "bad": [
     "power",
@@ -5374,7 +6022,7 @@
    "others": null,
    "overall": 76,
    "dur": 738,
-   "sec": 0.6,
+   "sec": 4.7,
    "ev": [],
    "bad": [],
    "warn": [
@@ -5402,7 +6050,7 @@
    "others": [],
    "overall": 100,
    "dur": 47,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_log_end"
    ],
@@ -5429,7 +6077,7 @@
    "others": null,
    "overall": 47,
    "dur": 1023,
-   "sec": 0.2,
+   "sec": 1.5,
    "ev": [],
    "bad": [
     "vibration",
@@ -5461,7 +6109,7 @@
    ],
    "overall": 70,
    "dur": 2104,
-   "sec": 0.8,
+   "sec": 5.1,
    "ev": [],
    "bad": [
     "ekf"
@@ -5490,7 +6138,7 @@
    "others": null,
    "overall": 89,
    "dur": 24,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_landed"
    ],
@@ -5519,7 +6167,7 @@
    "others": [],
    "overall": 87,
    "dur": 84,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "cr_log_end"
    ],
@@ -5550,7 +6198,7 @@
    ],
    "overall": 53,
    "dur": 105,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [
     "cr_log_cut"
    ],
@@ -5582,7 +6230,7 @@
    ],
    "overall": 39,
    "dur": 463,
-   "sec": 0.1,
+   "sec": 1.4,
    "ev": [
     "cr_sink",
     "cr_attitude",
@@ -5617,7 +6265,7 @@
    "others": null,
    "overall": 75,
    "dur": 462,
-   "sec": 0.4,
+   "sec": 2.4,
    "ev": [],
    "bad": [
     "motors"
@@ -5647,7 +6295,7 @@
    ],
    "overall": 63,
    "dur": 3371,
-   "sec": 0.2,
+   "sec": 1.2,
    "ev": [
     "cr_err",
     "cr_msg",
@@ -5713,7 +6361,7 @@
    ],
    "overall": 49,
    "dur": 382,
-   "sec": 0.1,
+   "sec": 0.5,
    "ev": [],
    "bad": [
     "control",
@@ -5750,7 +6398,7 @@
    ],
    "overall": 42,
    "dur": 164,
-   "sec": 0.1,
+   "sec": 0.2,
    "ev": [],
    "bad": [
     "gps"
@@ -5784,7 +6432,7 @@
    "others": null,
    "overall": 78,
    "dur": 573,
-   "sec": 0.1,
+   "sec": 0.5,
    "ev": [],
    "bad": [],
    "warn": [
@@ -5813,7 +6461,7 @@
    ],
    "overall": 44,
    "dur": 211,
-   "sec": 0.1,
+   "sec": 0.3,
    "ev": [
     "cr_fall",
     "cr_attitude"
@@ -5846,7 +6494,7 @@
    "others": null,
    "overall": 39,
    "dur": 188,
-   "sec": 0.1,
+   "sec": 1.1,
    "ev": [],
    "bad": [
     "power",
@@ -5875,7 +6523,7 @@
    "others": null,
    "overall": 100,
    "dur": 1273,
-   "sec": 0.1,
+   "sec": 1.0,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -5904,7 +6552,7 @@
    ],
    "overall": 32,
    "dur": 32,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_log_end"
    ],
@@ -5936,7 +6584,7 @@
    "others": [],
    "overall": 77,
    "dur": 613,
-   "sec": 0.4,
+   "sec": 4.1,
    "ev": [],
    "bad": [],
    "warn": [
@@ -5961,7 +6609,7 @@
    "others": [],
    "overall": 97,
    "dur": 8438,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "cr_log_end"
    ],
@@ -5985,7 +6633,7 @@
    "others": [],
    "overall": 47,
    "dur": 31,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_sink",
     "cr_attitude"
@@ -6012,7 +6660,7 @@
    "others": null,
    "overall": 100,
    "dur": 122,
-   "sec": 0.0,
+   "sec": 0.4,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -6034,7 +6682,7 @@
    "others": null,
    "overall": 66,
    "dur": 46,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "control"
@@ -6082,7 +6730,7 @@
    "others": [],
    "overall": 81,
    "dur": 299,
-   "sec": 0.1,
+   "sec": 0.8,
    "ev": [],
    "bad": [],
    "warn": [
@@ -6106,7 +6754,7 @@
    "others": [],
    "overall": 75,
    "dur": 3395,
-   "sec": 0.7,
+   "sec": 4.0,
    "ev": [
     "cr_landed"
    ],
@@ -6135,7 +6783,7 @@
    "others": null,
    "overall": 81,
    "dur": 400,
-   "sec": 0.1,
+   "sec": 1.3,
    "ev": [],
    "bad": [],
    "warn": [
@@ -6159,7 +6807,7 @@
    "others": null,
    "overall": 93,
    "dur": 225,
-   "sec": 0.1,
+   "sec": 0.4,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -6181,7 +6829,7 @@
    "others": null,
    "overall": 100,
    "dur": 47,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -6208,7 +6856,7 @@
    ],
    "overall": 75,
    "dur": 151,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "cr_attitude",
     "cr_flip"
@@ -6240,7 +6888,7 @@
    ],
    "overall": 45,
    "dur": 78,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [
     "rv_nf_ekf"
    ],
@@ -6269,7 +6917,7 @@
    "others": [],
    "overall": 87,
    "dur": 161,
-   "sec": 0.1,
+   "sec": 0.4,
    "ev": [
     "rv_nf_ekf"
    ],
@@ -6296,7 +6944,7 @@
    "others": null,
    "overall": 91,
    "dur": 274,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_landed"
    ],
@@ -6320,7 +6968,7 @@
    "others": null,
    "overall": 83,
    "dur": 591,
-   "sec": 0.2,
+   "sec": 0.6,
    "ev": [],
    "bad": [],
    "warn": [
@@ -6345,7 +6993,7 @@
    "others": [],
    "overall": 50,
    "dur": 108,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_log_end"
    ],
@@ -6372,7 +7020,7 @@
    "others": null,
    "overall": 61,
    "dur": 1081,
-   "sec": 0.5,
+   "sec": 2.5,
    "ev": [],
    "bad": [
     "power"
@@ -6396,7 +7044,7 @@
    "others": null,
    "overall": 31,
    "dur": 109846,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [
     "gps",
@@ -6422,7 +7070,7 @@
    "others": null,
    "overall": 91,
    "dur": 6564,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -6444,7 +7092,7 @@
    "others": null,
    "overall": 47,
    "dur": 71,
-   "sec": 0.1,
+   "sec": 0.7,
    "ev": [],
    "bad": [
     "gps",
@@ -6469,7 +7117,7 @@
    "others": null,
    "overall": 73,
    "dur": 57,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [
     "cr_landed"
    ],
@@ -6495,7 +7143,7 @@
    "others": null,
    "overall": 86,
    "dur": 619,
-   "sec": 0.2,
+   "sec": 1.3,
    "ev": [],
    "bad": [],
    "warn": [
@@ -6519,7 +7167,7 @@
    "others": null,
    "overall": 86,
    "dur": 636,
-   "sec": 0.2,
+   "sec": 1.2,
    "ev": [],
    "bad": [],
    "warn": [
@@ -6544,7 +7192,7 @@
    "others": null,
    "overall": 94,
    "dur": 108,
-   "sec": 0.0,
+   "sec": 0.8,
    "ev": [
     "cr_landed"
    ],
@@ -6568,7 +7216,7 @@
    "others": null,
    "overall": 72,
    "dur": 788,
-   "sec": 0.3,
+   "sec": 2.8,
    "ev": [],
    "bad": [
     "airspeed"
@@ -6592,7 +7240,7 @@
    "others": null,
    "overall": 83,
    "dur": 125,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "cr_landed"
    ],
@@ -6618,7 +7266,7 @@
    "others": null,
    "overall": 89,
    "dur": 330,
-   "sec": 0.0,
+   "sec": 0.5,
    "ev": [
     "cr_landed"
    ],
@@ -6642,7 +7290,7 @@
    "others": [],
    "overall": 60,
    "dur": 980,
-   "sec": 0.4,
+   "sec": 2.7,
    "ev": [],
    "bad": [
     "power"
@@ -6666,7 +7314,7 @@
    "others": null,
    "overall": 80,
    "dur": 479,
-   "sec": 0.1,
+   "sec": 0.9,
    "ev": [],
    "bad": [],
    "warn": [
@@ -6690,7 +7338,7 @@
    "others": null,
    "overall": 72,
    "dur": 553,
-   "sec": 0.1,
+   "sec": 1.3,
    "ev": [
     "cr_landed"
    ],
@@ -6716,7 +7364,7 @@
    "others": null,
    "overall": 72,
    "dur": 612,
-   "sec": 0.2,
+   "sec": 0.6,
    "ev": [
     "cr_landed"
    ],
@@ -6744,7 +7392,7 @@
    "others": null,
    "overall": 35,
    "dur": 146,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "gps",
@@ -6772,7 +7420,7 @@
    "others": null,
    "overall": 51,
    "dur": 220,
-   "sec": 0.1,
+   "sec": 0.4,
    "ev": [],
    "bad": [
     "airspeed"
@@ -6796,7 +7444,7 @@
    "others": null,
    "overall": 100,
    "dur": 569,
-   "sec": 0.1,
+   "sec": 0.2,
    "ev": [
     "cr_landed"
    ],
@@ -6893,7 +7541,7 @@
    "others": [],
    "overall": 93,
    "dur": 436,
-   "sec": 0.1,
+   "sec": 1.3,
    "ev": [
     "cr_log_end"
    ],
@@ -6917,7 +7565,7 @@
    "others": [],
    "overall": 92,
    "dur": 371711,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -6968,7 +7616,7 @@
    "others": null,
    "overall": 93,
    "dur": 279,
-   "sec": 0.1,
+   "sec": 1.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -6990,7 +7638,7 @@
    "others": [],
    "overall": 40,
    "dur": 19312,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "cr_sink",
     "cr_log_end"
@@ -7018,7 +7666,7 @@
    "others": null,
    "overall": 60,
    "dur": 1129,
-   "sec": 0.1,
+   "sec": 1.4,
    "ev": [],
    "bad": [
     "power"
@@ -7045,7 +7693,7 @@
    "others": null,
    "overall": 93,
    "dur": 279,
-   "sec": 0.1,
+   "sec": 1.0,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -7067,7 +7715,7 @@
    "others": [],
    "overall": 91,
    "dur": 266,
-   "sec": 0.1,
+   "sec": 0.7,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -7089,7 +7737,7 @@
    "others": null,
    "overall": 94,
    "dur": 105,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_landed"
    ],
@@ -7113,7 +7761,7 @@
    "others": [],
    "overall": 88,
    "dur": 2444,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -7137,7 +7785,7 @@
    ],
    "overall": 88,
    "dur": 53,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "cr_log_cut"
    ],
@@ -7163,7 +7811,7 @@
    "others": null,
    "overall": 41,
    "dur": 4214,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "gps"
@@ -7214,7 +7862,7 @@
    "others": null,
    "overall": 100,
    "dur": 57,
-   "sec": 0.1,
+   "sec": 1.4,
    "ev": [
     "cr_landed"
    ],
@@ -7238,7 +7886,7 @@
    "others": null,
    "overall": 48,
    "dur": 9588,
-   "sec": 0.1,
+   "sec": 1.4,
    "ev": [],
    "bad": [
     "airspeed"
@@ -7265,7 +7913,7 @@
    ],
    "overall": 51,
    "dur": 40,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [
     "cr_log_cut"
    ],
@@ -7291,7 +7939,7 @@
    "others": null,
    "overall": 79,
    "dur": 446,
-   "sec": 0.1,
+   "sec": 1.2,
    "ev": [],
    "bad": [],
    "warn": [
@@ -7315,7 +7963,7 @@
    "others": null,
    "overall": 52,
    "dur": 19,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "airspeed"
@@ -7343,7 +7991,7 @@
    ],
    "overall": 59,
    "dur": 1381,
-   "sec": 0.2,
+   "sec": 2.9,
    "ev": [
     "cr_err",
     "cr_msg"
@@ -7375,7 +8023,7 @@
    "others": null,
    "overall": 92,
    "dur": 20,
-   "sec": 0.0,
+   "sec": 0.9,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -7400,7 +8048,7 @@
    "others": null,
    "overall": 72,
    "dur": 56,
-   "sec": 0.1,
+   "sec": 1.6,
    "ev": [
     "cr_landed"
    ],
@@ -7426,7 +8074,7 @@
    "others": null,
    "overall": 93,
    "dur": 94,
-   "sec": 0.1,
+   "sec": 1.8,
    "ev": [
     "cr_landed"
    ],
@@ -7450,7 +8098,7 @@
    "others": [],
    "overall": 83,
    "dur": 50,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [
     "rv_nf_ekf"
    ],
@@ -7479,7 +8127,7 @@
    "others": null,
    "overall": 100,
    "dur": 71,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -7501,7 +8149,7 @@
    "others": null,
    "overall": 93,
    "dur": 257,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -7523,7 +8171,7 @@
    "others": null,
    "overall": 53,
    "dur": 25,
-   "sec": 0.0,
+   "sec": 0.1,
    "ev": [],
    "bad": [
     "servo"
@@ -7581,7 +8229,7 @@
    ],
    "overall": 86,
    "dur": 409,
-   "sec": 0.1,
+   "sec": 0.3,
    "ev": [
     "rv_collision"
    ],
@@ -7620,7 +8268,7 @@
    ],
    "overall": 83,
    "dur": 580,
-   "sec": 0.1,
+   "sec": 0.6,
    "ev": [
     "rv_collision"
    ],
@@ -7657,7 +8305,7 @@
    "others": null,
    "overall": 71,
    "dur": 345,
-   "sec": 0.1,
+   "sec": 0.2,
    "ev": [],
    "bad": [],
    "warn": [
@@ -7694,7 +8342,7 @@
    "others": [],
    "overall": 50,
    "dur": 1361,
-   "sec": 0.0,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "gps"
@@ -7727,7 +8375,7 @@
    "others": null,
    "overall": 89,
    "dur": 1255,
-   "sec": 0.5,
+   "sec": 1.1,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -7760,7 +8408,7 @@
    "others": [],
    "overall": 52,
    "dur": 220,
-   "sec": 0.1,
+   "sec": 0.3,
    "ev": [],
    "bad": [
     "gps"
@@ -7796,7 +8444,7 @@
    ],
    "overall": 49,
    "dur": 525,
-   "sec": 0.1,
+   "sec": 0.4,
    "ev": [],
    "bad": [
     "gps"
@@ -7832,7 +8480,7 @@
    "others": null,
    "overall": 90,
    "dur": 247,
-   "sec": 0.1,
+   "sec": 0.5,
    "ev": [],
    "bad": [],
    "warn": [],
@@ -7863,7 +8511,7 @@
    "others": [],
    "overall": 90,
    "dur": 129,
-   "sec": 0.1,
+   "sec": 0.3,
    "ev": [
     "rv_nf_ekf"
    ],
@@ -7896,7 +8544,7 @@
    "others": null,
    "overall": 77,
    "dur": 75,
-   "sec": 0.0,
+   "sec": 0.2,
    "ev": [],
    "bad": [],
    "warn": [

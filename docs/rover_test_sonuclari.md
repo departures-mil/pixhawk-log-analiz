@@ -1,18 +1,18 @@
 # ArduRover gerçek log ölçümü
 
-Kaynak: discuss.ardupilot.org Rover/Boat konuları, ArduPilot GitHub issue'ları, açık GitHub depoları ve Zenodo veri setleri · Tarih: 2026-11-29 18:04 · Ölçülen Rover logu: 81 (kaza 0, sorunlu 68, normal 13); okunamayan 0, Rover olmayan 144.
+Kaynak: discuss.ardupilot.org Rover/Boat konuları, ArduPilot GitHub issue'ları, açık GitHub depoları ve Zenodo veri setleri · Tarih: 2026-11-29 21:02 · Ölçülen Rover logu: 93 (kaza 0, sorunlu 79, normal 14); okunamayan 0, Rover olmayan 145.
 
 Etiketler uzman yanıtları elle okunarak yazıldı (tools_data/crashbench/labels_rover.json). SITL/simülasyon ve tezgâh logları ölçüm dışıdır.
 
 | Ölçüt | Değer |
 |---|---|
-| Genel doğruluk (sorunlu ↔ normal) | %67 |
-| Sorunlu sürüşü yakalama (duyarlılık) | %60 (41/68) |
-| Normal sürüşü doğru tanıma (özgüllük) | %100 (13/13) |
+| Genel doğruluk (sorunlu ↔ normal) | %71 |
+| Sorunlu sürüşü yakalama (duyarlılık) | %66 (52/79) |
+| Normal sürüşü doğru tanıma (özgüllük) | %100 (14/14) |
 | Kaza loglarında yakalama | 0/0 (kesin 'kaza' kararı 0) |
 | Normal logda yanlış 'kaza' kararı | 0 |
-| Kök neden uyumu (ana neden) | %22 (14/65) |
-| Kök neden uyumu (ana veya ikincil) | %28 (18/65) |
+| Kök neden uyumu (ana neden) | %24 (18/76) |
+| Kök neden uyumu (ana veya ikincil) | %32 (24/76) |
 
 ## Ölçüm geçmişi
 
@@ -20,11 +20,14 @@ Etiketler uzman yanıtları elle okunarak yazıldı (tools_data/crashbench/label
 |---|---|---|---|---|---|---|
 | 2026-11-29 17:52 | blind | 78 | %49 | %40 | %100 | %16 |
 | 2026-11-29 18:04 | v1.1.24 | 81 | %67 | %60 | %100 | %22 |
+| 2026-11-29 21:02 | blind | 82 | %66 | %60 | %93 | %22 |
+| 2026-11-29 21:02 | blind | 93 | %71 | %66 | %100 | %24 |
 
 ## Log listesi
 
 | Konu | Çerçeve | Etiket | Program | Kök neden (program) | Kök neden (uzman) | Süre |
 |---|---|---|---|---|---|---|
+| [Rover Can't Find Waypoints Easily- It Wanders Toward Each One](https://discuss.ardupilot.org/t/rover-cant-find-waypoints-easily-it-wanders-toward-each-one/137070) | ackermann | incident | ✅ crash | steering | steering | 8631 sn |
 | [Arduboat problem LOITER](https://discuss.ardupilot.org/t/arduboat-problem-loiter/83578) | boat | incident | ✅ crash | setup | setup | 919 sn |
 | [Waypoint navigation suddenly stopped](https://discuss.ardupilot.org/t/waypoint-navigation-suddenly-stopped/10005) | ackermann | incident | ✅ incident | compass | - | 7579 sn |
 | [Help to adjust the PIDs of a long Rover](https://discuss.ardupilot.org/t/help-to-adjust-the-pids-of-a-long-rover/105476) | ackermann | incident | ✅ incident | compass | compass | 420 sn |
@@ -32,6 +35,9 @@ Etiketler uzman yanıtları elle okunarak yazıldı (tools_data/crashbench/label
 | [Large Rover 4.4 Over Steer](https://discuss.ardupilot.org/t/large-rover-4-4-over-steer/111797) | boat | incident | ❌ incident | unknown | setup | 418 sn |
 | [Large rover Not Following Track in Auto and Guided Mode](https://discuss.ardupilot.org/t/large-rover-not-following-track-in-auto-and-guided-mode/116982) | skid | incident | ✅ incident | ekf | setup | 45 sn |
 | [Rover 4.5.3 Beta1 Large Rover Boat Testing](https://discuss.ardupilot.org/t/rover-4-5-3-beta1-large-rover-boat-testing/118206) | boat | incident | ✅ incident | compass | steering | 1264 sn |
+| [Waterjet boat behaving strangely when in auto mode](https://discuss.ardupilot.org/t/waterjet-boat-behaving-strangely-when-in-auto-mode/119647) | boat | incident | ✅ incident | setup | setup | 5568 sn |
+| [Large Slow boat, need help understanding DesLatAcc](https://discuss.ardupilot.org/t/large-slow-boat-need-help-understanding-deslatacc/120496) | boat | incident | ✅ incident | ekf | steering | 4457 sn |
+| [Mission navigation exhibits strange behavior at waypoints](https://discuss.ardupilot.org/t/mission-navigation-exhibits-strange-behavior-at-waypoints/121599) | skid | incident | ✅ incident | ekf | nav | 4670 sn |
 | [FC output issue](https://discuss.ardupilot.org/t/fc-output-issue/122759) | skid | incident | ✅ incident | ekf | setup | 197 sn |
 | [Mower Rover Drives Opposite / Eratically?](https://discuss.ardupilot.org/t/mower-rover-drives-opposite-eratically/126416) | skid | incident | ✅ incident | setup | setup | 58 sn |
 | [Problem with mission and auto mode](https://discuss.ardupilot.org/t/problem-with-mission-and-auto-mode/129748) | skid | incident | ✅ incident | ekf | - | 140 sn |
@@ -40,6 +46,7 @@ Etiketler uzman yanıtları elle okunarak yazıldı (tools_data/crashbench/label
 | [Unhealthy AHRS keeps happenning and got clear repeatedly](https://discuss.ardupilot.org/t/unhealthy-ahrs-keeps-happenning-and-got-clear-repeatedly/134782) | skid | incident | ✅ incident | ekf | ekf | 1050 sn |
 | [Unusual manual behavior](https://discuss.ardupilot.org/t/unusual-manual-behavior/135403) | boat | incident | ✅ incident | compass | setup | 4451 sn |
 | [The rover uses RTK*2. When in autonomous mode, it cannot follow the pr](https://discuss.ardupilot.org/t/the-rover-uses-rtk-2-when-in-autonomous-mode-it-cannot-follow-the-preset-route/141115) | skid | incident | ✅ incident | setup | nav | 1930 sn |
+| [Waypoint navigation problem, what’s causing this?](https://discuss.ardupilot.org/t/waypoint-navigation-problem-what-s-causing-this/32956) | skid | incident | ✅ incident | compass | steering | 4029 sn |
 | [Can the ship reverse in manual mode?](https://discuss.ardupilot.org/t/can-the-ship-reverse-in-manual-mode/33061) | skid | incident | ✅ incident | stuck | setup | 65 sn |
 | [Help Object Avoidance TF02](https://discuss.ardupilot.org/t/help-object-avoidance-tf02/38393) | ackermann | incident | ✅ incident | steering | steering | 292 sn |
 | [ROS cmd_vel not keeping Rover at Constant Velocity](https://discuss.ardupilot.org/t/ros-cmd-vel-not-keeping-rover-at-constant-velocity/38423) | ackermann | incident | ✅ incident | setup | setup | 76 sn |
@@ -49,6 +56,7 @@ Etiketler uzman yanıtları elle okunarak yazıldı (tools_data/crashbench/label
 | [About PIVOT turn to reverse direction then turn to next WP](https://discuss.ardupilot.org/t/about-pivot-turn-to-reverse-direction-then-turn-to-next-wp/45275) | skid | incident | ✅ incident | stuck | nav | 290 sn |
 | [Tuning Issue with Standard (non-pivot) Steering](https://discuss.ardupilot.org/t/tuning-issue-with-standard-non-pivot-steering/45423) | skid | incident | ❌ incident | unknown | nav | 266 sn |
 | [Reversing the roll channel disables throttle control](https://discuss.ardupilot.org/t/reversing-the-roll-channel-disables-throttle-control/45907) | skid | incident | ✅ incident | control | setup | 681 sn |
+| [Big OmniX boat spins in circles in auto mode](https://discuss.ardupilot.org/t/big-omnix-boat-spins-in-circles-in-auto-mode/52855) | boat | incident | ✅ incident | setup | steering | 4915 sn |
 | [Can't Set into Auto with GPS lock](https://discuss.ardupilot.org/t/cant-set-into-auto-with-gps-lock/55065) | ackermann | incident | ✅ incident | compass | ekf | 979 sn |
 | [Skid-steering rover spins (toiletbowling) in auto, works great in manu](https://discuss.ardupilot.org/t/skid-steering-rover-spins-toiletbowling-in-auto-works-great-in-manual/56900) | skid | incident | ✅ incident | nav | setup | 655 sn |
 | [Log parameters and Sik radio Issues](https://discuss.ardupilot.org/t/log-parameters-and-sik-radio-issues/58913) | boat | incident | ✅ incident | nav | radio | 456 sn |
@@ -56,13 +64,18 @@ Etiketler uzman yanıtları elle okunarak yazıldı (tools_data/crashbench/label
 | [Guided mode goes wrong after running for a while](https://discuss.ardupilot.org/t/guided-mode-goes-wrong-after-running-for-a-while/66869) | skid | incident | ✅ incident | control | ekf | 659 sn |
 | [Obstacle avoidance not working properly](https://discuss.ardupilot.org/t/obstacle-avoidance-not-working-properly/70383) | skid | incident | ✅ incident | gps | stuck | 133 sn |
 | [Why doesn't my rover stop? (log included 4.0 and 4.1) the PRX data see](https://discuss.ardupilot.org/t/why-doesnt-my-rover-stop-log-included-4-0-and-4-1-the-prx-data-seem-to-have-disappeared-in-the-beta-4-1-data-flash-log/70692) | skid | incident | ✅ incident | gps | stuck | 133 sn |
+| [Boat - Long Range Trip](https://discuss.ardupilot.org/t/boat-long-range-trip/71297) | boat | incident | ✅ incident | compass | control | 5049 sn |
+| [Dataflash log partial missing / EKF2 IMU mag ground anomaly, yaw reali](https://discuss.ardupilot.org/t/dataflash-log-partial-missing-ekf2-imu-mag-ground-anomaly-yaw-realigned/72305) | boat | incident | ✅ incident | compass | compass | 6670 sn |
 | [Rover only intermittently accepting GPS data](https://discuss.ardupilot.org/t/rover-only-intermittently-accepting-gps-data/73378) | boat | incident | ✅ incident | gps | gps | 2282 sn |
 | [Rc channel output does not match rc channel in (acro mode problem)](https://discuss.ardupilot.org/t/rc-channel-output-does-not-match-rc-channel-in-acro-mode-problem/73934) | boat | incident | ✅ incident | setup | setup | 391 sn |
 | [SF45/B LIDAR Problems](https://discuss.ardupilot.org/t/sf45-b-lidar-problems/75843) | ackermann | incident | ✅ incident | compass | steering | 876 sn |
+| [Rover Overshoots Waypoints Before Reversing in Auto Mode](https://discuss.ardupilot.org/t/rover-overshoots-waypoints-before-reversing-in-auto-mode/76388) | boat | incident | ✅ incident | control | setup | 6494 sn |
 | [ArduRover stops randomly in middle of mission with 32 waypoints](https://discuss.ardupilot.org/t/ardurover-stops-randomly-in-middle-of-mission-with-32-waypoints/78864) | skid | incident | ✅ incident | steering | stuck | 64 sn |
 | [No motor / servo output on Pixhawk 4 w/ PM07 board](https://discuss.ardupilot.org/t/no-motor-servo-output-on-pixhawk-4-w-pm07-board/79024) | ackermann | incident | ✅ incident | setup | setup | 15 sn |
 | [ArduRover-4.2 doesn't do skid steer in Auto mode](https://discuss.ardupilot.org/t/ardurover-4-2-doesnt-do-skid-steer-in-auto-mode/87543) | skid | incident | ✅ incident | ekf | setup | 1216 sn |
+| [Rover 4.2 can't go forward after U-turn](https://discuss.ardupilot.org/t/rover-4-2-cant-go-forward-after-u-turn/89839) | skid | incident | ✅ incident | compass | nav | 14314 sn |
 | [One side motor can't climb, it loses power](https://discuss.ardupilot.org/t/one-side-motor-cant-climb-it-loses-power/90314) | skid | incident | ✅ incident | compass | motor | 746 sn |
+| [Waypoint tuning help needed for Skid Steering Boat](https://discuss.ardupilot.org/t/waypoint-tuning-help-needed-for-skid-steering-boat/99309) | boat | incident | ✅ incident | compass | steering | 23398 sn |
 | [Rover: Different heading for throttle forward\reverse and arm\dearm.](https://github.com/ArduPilot/ardupilot/issues/7206) | skid | incident | ✅ incident | compass | compass | 164 sn |
 | [Release Rover-4.4 as stable OK? #10](https://discuss.ardupilot.org/t/release-rover-4-4-as-stable-ok/106080/10) | ackermann | incident | ✅ incident | pilot | control | 409 sn |
 | [Release Rover-4.4 as stable OK? #11](https://discuss.ardupilot.org/t/release-rover-4-4-as-stable-ok/106080/11) | ackermann | incident | ✅ incident | pilot | setup | 580 sn |
@@ -103,6 +116,7 @@ Etiketler uzman yanıtları elle okunarak yazıldı (tools_data/crashbench/label
 | [Oscillation in ekf estimates](https://discuss.ardupilot.org/t/oscillation-in-ekf-estimates/101507) | skid | normal | ✅ normal | - | - | 44 sn |
 | [Boat takes a while to slow down in Acro mode](https://discuss.ardupilot.org/t/boat-takes-a-while-to-slow-down-in-acro-mode/110405) | boat | normal | ✅ normal | - | - | 1817 sn |
 | [Delay time issue at a waypoint](https://discuss.ardupilot.org/t/delay-time-issue-at-a-waypoint/71410) | ackermann | normal | ✅ normal | - | - | 32 sn |
+| [Project: Rough terrain navigation using Deep Reinforcement Learning Pa](https://discuss.ardupilot.org/t/project-rough-terrain-navigation-using-deep-reinforcement-learning-part-4-auto-navigation-fixed/79558) | ackermann | normal | ✅ normal | - | - | 6836 sn |
 | [L1 Controller and dataflash logs](https://discuss.ardupilot.org/t/l1-controller-and-dataflash-logs/81565) | skid | normal | ✅ normal | - | - | 305 sn |
 | [Rover "Tug" - Fine Tuning Steering Parameters](https://discuss.ardupilot.org/t/rover-tug-fine-tuning-steering-parameters/82466) | skid | normal | ✅ normal | - | - | 249 sn |
 | [Rover-4.4.0-beta8 release #16](https://discuss.ardupilot.org/t/rover-4-4-0-beta8-release/107743/16) | ackermann | normal | ✅ normal | - | - | 1255 sn |
