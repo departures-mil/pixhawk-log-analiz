@@ -584,6 +584,15 @@
   "src": "rel",
   "mb": 1.6
  },
+ "r113157_9": {
+  "id": "r113157_9",
+  "title": "Rover-4.5.0-beta2 available for beta testing! #9",
+  "url": "https://discuss.ardupilot.org/t/rover-4-5-0-beta2-available-for-beta-testing/113157/9",
+  "log_url": "https://drive.google.com/file/d/15mOJMzEmBVJsQVswpCEKARKGMt02LKdH/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 4.4
+ },
  "r110137_12": {
   "id": "r110137_12",
   "title": "Rover-4.4.0-beta11 available for beta testing -- perhaps the last beta before a stable release #12",
@@ -601,6 +610,42 @@
   "label": "unknown",
   "src": "rel",
   "mb": 8.1
+ },
+ "r107743_3": {
+  "id": "r107743_3",
+  "title": "Rover-4.4.0-beta8 release #3",
+  "url": "https://discuss.ardupilot.org/t/rover-4-4-0-beta8-release/107743/3",
+  "log_url": "https://drive.google.com/file/d/13IAU4736dNQpaVleLde96cnb_bPLXd6u/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 4.0
+ },
+ "r107743_8": {
+  "id": "r107743_8",
+  "title": "Rover-4.4.0-beta8 release #8",
+  "url": "https://discuss.ardupilot.org/t/rover-4-4-0-beta8-release/107743/8",
+  "log_url": "https://drive.google.com/file/d/13JunZWtGuMxRvcLotvNA7l7UDBdpZTAx/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 6.6
+ },
+ "r107743_11": {
+  "id": "r107743_11",
+  "title": "Rover-4.4.0-beta8 release #11",
+  "url": "https://discuss.ardupilot.org/t/rover-4-4-0-beta8-release/107743/11",
+  "log_url": "https://drive.google.com/file/d/13RgCne3Nw1_tx-NkBXFamFSx2DOvLJM5/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 3.5
+ },
+ "r107743_16": {
+  "id": "r107743_16",
+  "title": "Rover-4.4.0-beta8 release #16",
+  "url": "https://discuss.ardupilot.org/t/rover-4-4-0-beta8-release/107743/16",
+  "log_url": "https://drive.google.com/file/d/13Vab3JcOMID7Yx8wnARRkn2kn-PCU-4G/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 24.6
  },
  "r106080_10": {
   "id": "r106080_10",
@@ -628,6 +673,33 @@
   "label": "unknown",
   "src": "rel",
   "mb": 6.7
+ },
+ "r99943_19": {
+  "id": "r99943_19",
+  "title": "Rover-4.4.0-beta1 available for beta testing #19",
+  "url": "https://discuss.ardupilot.org/t/rover-4-4-0-beta1-available-for-beta-testing/99943/19",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/sPfrs1sh5hbsYLBbig2o081i4t9.zip",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 0.7
+ },
+ "r82462_10": {
+  "id": "r82462_10",
+  "title": "Rover-4.2.0-beta1 available for beta testing! #10",
+  "url": "https://discuss.ardupilot.org/t/rover-4-2-0-beta1-available-for-beta-testing/82462/10",
+  "log_url": "https://drive.google.com/file/d/1V92kDpyarv6ykedgxhHXqzZ96jw-FYZx/view?usp=sharing",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 3.1
+ },
+ "r77275_6": {
+  "id": "r77275_6",
+  "title": "Rover-4.1.1-rc1 available for beta testing #6",
+  "url": "https://discuss.ardupilot.org/t/rover-4-1-1-rc1-available-for-beta-testing/77275/6",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/lNJH95k4bIwp5Dd3f0UZ6mpTGXP.zip",
+  "label": "unknown",
+  "src": "rel",
+  "mb": 1.1
  },
  "82466": {
   "id": "82466",
@@ -739,6 +811,83 @@
   "category_id": 102,
   "created": "2017-02-01"
  },
+ "81565": {
+  "id": "81565",
+  "title": "L1 Controller and dataflash logs",
+  "url": "https://discuss.ardupilot.org/t/l1-controller-and-dataflash-logs/81565",
+  "log_url": "https://drive.google.com/file/d/19lQmmwWNu7B-4xqo0hkY6HNK0hZO9Lme/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 20.0,
+  "category_id": 154,
+  "created": "2022-02-06"
+ },
+ "70692": {
+  "id": "70692",
+  "title": "Why doesn't my rover stop? (log included 4.0 and 4.1) the PRX data seem to have disappeared in the beta 4.1 data flash log",
+  "url": "https://discuss.ardupilot.org/t/why-doesnt-my-rover-stop-log-included-4-0-and-4-1-the-prx-data-seem-to-have-disappeared-in-the-beta-4-1-data-flash-log/70692",
+  "log_url": "https://drive.google.com/file/d/1V92kDpyarv6ykedgxhHXqzZ96jw-FYZx/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 3.1,
+  "category_id": 158,
+  "created": "2021-05-01"
+ },
+ "108949": {
+  "id": "108949",
+  "title": "Drunk sailor error",
+  "url": "https://discuss.ardupilot.org/t/drunk-sailor-error/108949",
+  "log_url": "https://www.dropbox.com/scl/fi/aly7z7rpy3lxi9sx6p0ru/2023-11-08-09-56-52.bin?rlkey=ujoxe69ckj315jbb1dj7jhsoh&dl=0",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 18.7,
+  "category_id": 54,
+  "created": "2023-11-09"
+ },
+ "25627": {
+  "id": "25627",
+  "title": "Rover Cross Tracker error",
+  "url": "https://discuss.ardupilot.org/t/rover-cross-tracker-error/25627",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/2X/0/0c874515e6348e13569c0c4256497ff4675d3443.zip",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 7.6,
+  "category_id": 134,
+  "created": "2018-02-07"
+ },
+ "120165": {
+  "id": "120165",
+  "title": "Rover 4.5.4 WP_RADIUS",
+  "url": "https://discuss.ardupilot.org/t/rover-4-5-4-wp-radius/120165",
+  "log_url": "https://drive.google.com/file/d/1o7-A1vm0l48uaMqYEETJ2cM1iHv6H3lo/view?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 45.5,
+  "category_id": 175,
+  "created": "2024-07-03"
+ },
+ "116768": {
+  "id": "116768",
+  "title": "Flight mode change fail -Rover",
+  "url": "https://discuss.ardupilot.org/t/flight-mode-change-fail-rover/116768",
+  "log_url": "https://drive.google.com/file/d/1ikgwzT2ViWKS5hPhk0i95RALLxOSEv_i/view?usp=drive_link",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 8.6,
+  "category_id": 175,
+  "created": "2024-04-23"
+ },
+ "116982": {
+  "id": "116982",
+  "title": "Large rover Not Following Track in Auto and Guided Mode",
+  "url": "https://discuss.ardupilot.org/t/large-rover-not-following-track-in-auto-and-guided-mode/116982",
+  "log_url": "https://discuss.ardupilot.org/uploads/short-url/pTrHo5ZMjscUOxQiOHgZyENpChz.bin",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.0,
+  "category_id": 175,
+  "created": "2024-04-28"
+ },
  "110405": {
   "id": "110405",
   "title": "Boat takes a while to slow down in Acro mode",
@@ -827,39 +976,6 @@
   "category_id": 8,
   "created": "2024-11-16"
  },
- "25627": {
-  "id": "25627",
-  "title": "Rover Cross Tracker error",
-  "url": "https://discuss.ardupilot.org/t/rover-cross-tracker-error/25627",
-  "log_url": "https://discuss.ardupilot.org/uploads/default/original/2X/0/0c874515e6348e13569c0c4256497ff4675d3443.zip",
-  "label": "unknown",
-  "src": "srch",
-  "mb": 7.6,
-  "category_id": 134,
-  "created": "2018-02-07"
- },
- "108949": {
-  "id": "108949",
-  "title": "Drunk sailor error",
-  "url": "https://discuss.ardupilot.org/t/drunk-sailor-error/108949",
-  "log_url": "https://www.dropbox.com/scl/fi/aly7z7rpy3lxi9sx6p0ru/2023-11-08-09-56-52.bin?rlkey=ujoxe69ckj315jbb1dj7jhsoh&dl=0",
-  "label": "unknown",
-  "src": "srch",
-  "mb": 18.7,
-  "category_id": 54,
-  "created": "2023-11-09"
- },
- "120165": {
-  "id": "120165",
-  "title": "Rover 4.5.4 WP_RADIUS",
-  "url": "https://discuss.ardupilot.org/t/rover-4-5-4-wp-radius/120165",
-  "log_url": "https://drive.google.com/file/d/1o7-A1vm0l48uaMqYEETJ2cM1iHv6H3lo/view?usp=sharing",
-  "label": "unknown",
-  "src": "srch",
-  "mb": 45.5,
-  "category_id": 175,
-  "created": "2024-07-03"
- },
  "79024": {
   "id": "79024",
   "title": "No motor / servo output on Pixhawk 4 w/ PM07 board",
@@ -870,28 +986,6 @@
   "mb": 0.7,
   "category_id": 158,
   "created": "2021-11-29"
- },
- "70692": {
-  "id": "70692",
-  "title": "Why doesn't my rover stop? (log included 4.0 and 4.1) the PRX data seem to have disappeared in the beta 4.1 data flash log",
-  "url": "https://discuss.ardupilot.org/t/why-doesnt-my-rover-stop-log-included-4-0-and-4-1-the-prx-data-seem-to-have-disappeared-in-the-beta-4-1-data-flash-log/70692",
-  "log_url": "https://drive.google.com/file/d/1V92kDpyarv6ykedgxhHXqzZ96jw-FYZx/view?usp=sharing",
-  "label": "unknown",
-  "src": "srch",
-  "mb": 3.1,
-  "category_id": 158,
-  "created": "2021-05-01"
- },
- "81565": {
-  "id": "81565",
-  "title": "L1 Controller and dataflash logs",
-  "url": "https://discuss.ardupilot.org/t/l1-controller-and-dataflash-logs/81565",
-  "log_url": "https://drive.google.com/file/d/19lQmmwWNu7B-4xqo0hkY6HNK0hZO9Lme/view?usp=sharing",
-  "label": "unknown",
-  "src": "srch",
-  "mb": 20.0,
-  "category_id": 154,
-  "created": "2022-02-06"
  },
  "54672": {
   "id": "54672",
@@ -926,17 +1020,6 @@
   "category_id": 180,
   "created": "2025-10-02"
  },
- "116982": {
-  "id": "116982",
-  "title": "Large rover Not Following Track in Auto and Guided Mode",
-  "url": "https://discuss.ardupilot.org/t/large-rover-not-following-track-in-auto-and-guided-mode/116982",
-  "log_url": "https://discuss.ardupilot.org/uploads/short-url/pTrHo5ZMjscUOxQiOHgZyENpChz.bin",
-  "label": "unknown",
-  "src": "srch",
-  "mb": 1.0,
-  "category_id": 175,
-  "created": "2024-04-28"
- },
  "130978": {
   "id": "130978",
   "title": "[SOLVED] ArduCopter disregards GPS position, even though GPS reports RTK-Fixed",
@@ -958,17 +1041,6 @@
   "mb": 41.8,
   "category_id": 175,
   "created": "2025-05-26"
- },
- "116768": {
-  "id": "116768",
-  "title": "Flight mode change fail -Rover",
-  "url": "https://discuss.ardupilot.org/t/flight-mode-change-fail-rover/116768",
-  "log_url": "https://drive.google.com/file/d/1ikgwzT2ViWKS5hPhk0i95RALLxOSEv_i/view?usp=drive_link",
-  "label": "unknown",
-  "src": "srch",
-  "mb": 8.6,
-  "category_id": 175,
-  "created": "2024-04-23"
  },
  "56900": {
   "id": "56900",
@@ -1519,5 +1591,16 @@
   "mb": 3.5,
   "category_id": 175,
   "created": "2024-07-09"
+ },
+ "14490": {
+  "id": "14490",
+  "title": "3.4.4 Uncommanded Roll/Yaw",
+  "url": "https://discuss.ardupilot.org/t/3-4-4-uncommanded-roll-yaw/14490",
+  "log_url": "https://drive.google.com/open?id=0B7_EPNItEeLdY1R6bngyZHpRT00",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 1.0,
+  "category_id": 109,
+  "created": "2017-01-30"
  }
 }
