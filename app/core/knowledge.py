@@ -8,13 +8,15 @@ COPTER_MODES = {0: 'STABILIZE', 1: 'ACRO', 2: 'ALT_HOLD', 3: 'AUTO', 4: 'GUIDED'
                 9: 'LAND', 11: 'DRIFT', 13: 'SPORT', 14: 'FLIP', 15: 'AUTOTUNE', 16: 'POSHOLD', 17: 'BRAKE', 18: 'THROW',
                 19: 'AVOID_ADSB', 20: 'GUIDED_NOGPS', 21: 'SMART_RTL', 22: 'FLOWHOLD', 23: 'FOLLOW', 24: 'ZIGZAG',
                 25: 'SYSTEMID', 26: 'AUTOROTATE', 27: 'AUTO_RTL', 28: 'TURTLE'}
-AUTO_MODES = {'Plane': {10, 11, 12, 13, 15, 1, 21, 20, 26}, 'Copter': {3, 4, 6, 9, 21, 27, 5, 16}}
-RTL_MODES = {'Plane': {11, 21}, 'Copter': {6, 21, 27}}
-LAND_MODES = {'Plane': {20, 26}, 'Copter': {9}}
+ROVER_MODES = {0: 'MANUAL', 1: 'ACRO', 3: 'STEERING', 4: 'HOLD', 5: 'LOITER', 6: 'FOLLOW', 7: 'SIMPLE', 8: 'DOCK', 9: 'CIRCLE',
+               10: 'AUTO', 11: 'RTL', 12: 'SMART_RTL', 15: 'GUIDED', 16: 'INITIALISING'}
+AUTO_MODES = {'Plane': {10, 11, 12, 13, 15, 1, 21, 20, 26}, 'Copter': {3, 4, 6, 9, 21, 27, 5, 16}, 'Rover': {10, 11, 12, 15, 5, 6, 8, 9}}
+RTL_MODES = {'Plane': {11, 21}, 'Copter': {6, 21, 27}, 'Rover': {11, 12}}
+LAND_MODES = {'Plane': {20, 26}, 'Copter': {9}, 'Rover': set()}
 
 
 def mode_name(vehicle, num):
-    tbl = COPTER_MODES if vehicle == 'Copter' else PLANE_MODES
+    tbl = COPTER_MODES if vehicle == 'Copter' else (ROVER_MODES if vehicle in ('Rover', 'Boat') else PLANE_MODES)
     return tbl.get(int(num), f'MODE{int(num)}')
 
 
@@ -30,10 +32,24 @@ MODE_REASON = {
     17: ('Uçuşu sonlandırma', 'Terminate', 'إنهاء الطيران'), 18: ('Oyuncak modu', 'Toy mode', 'وضع اللعبة'),
     19: ('Kırım failsafe', 'Crash failsafe', 'طوارئ التحطم'), 20: ('Süzülme (motor çalışıyor)', 'Soaring (motor running)', 'التحليق (المحرك يعمل)'),
     21: ('Termik algılandı', 'Thermal detected', 'تم اكتشاف تيار حراري'), 22: ('Termik bitti', 'Thermal ended', 'انتهى التيار الحراري'),
-    23: ('VTOL hata', 'VTOL failed transition', 'فشل انتقال VTOL'), 24: ('VTOL iniş', 'VTOL failsafe', 'طوارئ VTOL'),
-    25: ('Görev komutu', 'Mission command', 'أمر المهمة'), 26: ('Kalkış tamamlandı', 'Takeoff complete', 'اكتمل الإقلاع'),
-    27: ('Kalkış başladı', 'Takeoff', 'الإقلاع'), 32: ('Betik (script)', 'Scripting', 'السكربت'),
-    40: ('Hava hızı yok (QuadPlane)', 'Airspeed failure', 'فشل السرعة الجوية'), 45: ('Kalkış tamam', 'Auto takeoff complete', 'اكتمل الإقلاع الآلي'),
+    23: ('VTOL geçişi başarısız', 'VTOL failed transition', 'فشل انتقال VTOL'), 24: ('VTOL kalkışı başarısız', 'VTOL failed takeoff', 'فشل إقلاع VTOL'),
+    25: ('Genel failsafe', 'Failsafe', 'إجراء أمان عام'), 26: ('Açılışta başlangıç modu', 'Initialised (boot)', 'الوضع الابتدائي عند التشغيل'),
+    27: ('Yüzeye çıkış tamamlandı', 'Surface complete', 'اكتمل الصعود إلى السطح'), 28: ('Hatalı derinlik', 'Bad depth', 'عمق غير صالح'),
+    29: ('Sızıntı failsafe', 'Leak failsafe', 'أمان التسرب'), 30: ('Servo testi', 'Servo test', 'اختبار السيرفو'), 31: ('Açılış', 'Startup', 'بدء التشغيل'),
+    32: ('Betik (script)', 'Scripting', 'السكربت'), 33: ('Mod kullanılamıyor', 'Mode unavailable', 'الوضع غير متاح'),
+    34: ('Otorotasyon başladı', 'Autorotation start', 'بدء الدوران الذاتي'), 35: ('Otorotasyondan çıkış', 'Autorotation bailout', 'الخروج من الدوران الذاتي'),
+    36: ('Süzülme: irtifa çok yüksek', 'Soaring: altitude too high', 'التحليق: الارتفاع مرتفع جداً'), 37: ('Süzülme: irtifa çok düşük', 'Soaring: altitude too low', 'التحليق: الارتفاع منخفض جداً'),
+    38: ('Süzülme: sürüklenme aşıldı', 'Soaring: drift exceeded', 'التحليق: تجاوز الانجراف'),
+    39: ('RTL bitti, VTOL inişe geçiş', 'RTL complete, switching to VTOL land', 'اكتمل RTL والتحول إلى هبوط VTOL'),
+    40: ('RTL bitti, sabit kanat otomatik inişe geçiş', 'RTL complete, switching to fixed-wing autoland', 'اكتمل RTL والتحول إلى الهبوط الآلي للجناح الثابت'),
+    41: ('Görev komutu', 'Mission command', 'أمر المهمة'), 42: ('FrSky komutu', 'FrSky command', 'أمر FrSky'),
+    43: ('Sınırdan önceki moda dönüş', 'Fence return to previous mode', 'العودة إلى الوضع السابق بعد السياج'),
+    44: ('RTL yerine QRTL', 'QRTL instead of RTL', 'QRTL بدلاً من RTL'), 45: ('Otomatik RTL çıkışı', 'Auto RTL exit', 'الخروج من RTL الآلي'),
+    46: ('Loiter irtifasında QLAND', 'Loiter altitude reached, QLAND', 'بلوغ ارتفاع التحويم ثم QLAND'), 47: ('VTOL\'da loiter irtifası', 'Loiter altitude in VTOL', 'ارتفاع التحويم في VTOL'),
+    48: ('Radyo failsafe sona erdi', 'Radio failsafe recovery', 'التعافي من أمان الراديو'), 49: ('RTL yerine QLAND', 'QLAND instead of RTL', 'QLAND بدلاً من RTL'),
+    50: ('Ölü hesap failsafe', 'Dead-reckoning failsafe', 'أمان الملاحة التقديرية'), 51: ('TAKEOFF modu failsafe', 'Takeoff mode failsafe', 'أمان وضع الإقلاع'),
+    52: ('DDS komutu', 'DDS command', 'أمر DDS'), 53: ('Yardımcı fonksiyon (anahtar)', 'Aux function (switch)', 'وظيفة مساعدة (مفتاح)'),
+    54: ('Sabit kanat otomatik iniş', 'Fixed-wing autoland', 'الهبوط الآلي للجناح الثابت'), 55: ('Sınır yeniden etkin', 'Fence re-enabled', 'إعادة تفعيل السياج'),
 }
 FAILSAFE_REASONS = {3, 4, 5, 6, 7, 10, 11, 19, 24}
 

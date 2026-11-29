@@ -110,8 +110,51 @@ PX = {
 }
 
 
+RVX = {
+    'FRAME_CLASS': ('Araç sınıfı: 1 kara aracı, 2 tekne, 3 denge robotu.', 'Vehicle class: 1 rover, 2 boat, 3 balance bot.', 'فئة المركبة: 1 أرضية، 2 قارب، 3 روبوت توازن.'),
+    'FRAME_TYPE': ('Omni tipi: 0 yok, 1 Omni3, 2 OmniX, 3 OmniPlus, 4 Omni3 mecanum.', 'Omni type: 0 none, 1 Omni3, 2 OmniX, 3 OmniPlus, 4 Omni3 mecanum.', 'نوع أومني: 0 لا، 1 Omni3، 2 OmniX، 3 OmniPlus، 4 Omni3 ميكانوم.'),
+    'STEER': ('Direksiyon servosu / dümen = GroundSteering (26).', 'Steering servo / rudder = GroundSteering (26).', 'سيرفو التوجيه / الدفّة = GroundSteering (26).'),
+    'THR': ('Sürüş motoru ESC\'si = Throttle (70).', 'Drive motor ESC = Throttle (70).', 'ESC محرك الدفع = Throttle (70).'),
+    'LR': ('Sol taraf ThrottleLeft (73), sağ taraf ThrottleRight (74).', 'Left side ThrottleLeft (73), right side ThrottleRight (74).', 'الجانب الأيسر ThrottleLeft (73) والأيمن ThrottleRight (74).'),
+    'PWM': ('ESC türü: 0 normal PWM; fırçalı motor sürücüsünde 3 (BrushedWithRelay) ya da 4 (BrushedBiPolar).', 'ESC type: 0 normal PWM; with a brushed driver 3 (BrushedWithRelay) or 4 (BrushedBiPolar).', 'نوع ESC: 0 PWM عادي؛ مع مشغل محرك ذي فرش 3 (BrushedWithRelay) أو 4 (BrushedBiPolar).'),
+    'THR_MIN': ('Ölü bölgeyi aşmak için en küçük gaz (%). Araç %10\'da hâlâ kımıldamıyorsa artırın.', 'Minimum throttle (%) to overcome the dead band. Raise it if the vehicle does not creep at 10%.', 'أدنى خانق (%) لتجاوز المنطقة الميتة. ارفعه إذا لم تتحرك المركبة عند 10%.'),
+    'SLEW': ('Gazın saniyedeki en büyük değişimi (%); şanzımanı ve çekişi korur.', 'Maximum throttle change per second (%); protects the drivetrain and traction.', 'أقصى تغيّر للخانق في الثانية (%)؛ يحمي ناقل الحركة والتماسك.'),
+    'CRUISE': ('Seyir hızı (m/s) ve o hızdaki gaz (%): MANUAL\'da sabit gazla ölçüp girin; hız denetimi buna dayanır.', 'Cruise speed (m/s) and the throttle (%) at that speed: measure at steady throttle in MANUAL; speed control is built on them.', 'سرعة التجوال (م/ث) والخانق (%) عندها: قِسها بخانق ثابت في MANUAL؛ ويُبنى عليها التحكم بالسرعة.'),
+    'STR_FF': ('Direksiyon ileri besleme kazancı; ayarın ilk adımı (ACRO\'da tam dönüşte ölçülen dönüş hızından).', 'Steering feed-forward; the first tuning step (from the turn rate measured at full steering in ACRO).', 'تغذية أمامية للتوجيه؛ الخطوة الأولى في الضبط (من معدل الدوران المقاس عند التوجيه الكامل في ACRO).'),
+    'TURN': ('Aracın en küçük dönüş yarıçapı (m). WP_RADIUS bundan küçük olmamalı.', 'Vehicle\'s minimum turn radius (m). WP_RADIUS should not be smaller.', 'أصغر نصف قطر دوران للمركبة (م). يجب ألا يكون WP_RADIUS أصغر منه.'),
+    'PIVOT': ('Paletli araçta bu açıdan büyük yön farkında yerinde dönülür (derece).', 'On a skid-steer vehicle, heading errors larger than this are turned on the spot (degrees).', 'في المركبة الانزلاقية تُدار أخطاء الاتجاه الأكبر من هذه الزاوية في المكان (درجات).'),
+    'REV': ('İleri komutta bir taraf geri dönüyorsa o çıkışı ters çevirin.', 'If a side runs backwards on a forward command, reverse that output.', 'إذا دار جانب للخلف عند أمر الأمام فاعكس ذلك المخرج.'),
+    'VEC': ('Yönlendirilebilir motorun en büyük dönme açısı (derece).', 'Maximum swing angle of the vectored motor (degrees).', 'أقصى زاوية دوران للمحرك الموجّه (درجات).'),
+    'SAIL': ('Yelken kipi; ana yelken MainSail (89), rüzgâr gülü WNDVN_TYPE.', 'Sail mode; mainsail MainSail (89), wind vane WNDVN_TYPE.', 'نمط الشراع؛ الشراع الرئيسي MainSail (89) ودوّارة الرياح WNDVN_TYPE.'),
+    'OMNI': ('Omni motorları Motor1… (33…) sırasıyla.', 'Omni motors in order Motor1… (33…).', 'محركات أومني بالترتيب Motor1… (33…).'),
+    'BAL': ('Denge robotunun en büyük öne/arkaya eğilmesi (derece) ve denge PID\'i.', 'Balance bot maximum lean (degrees) and the balance PID.', 'أقصى ميل لروبوت التوازن (درجات) وPID التوازن.'),
+    'CRASH': ('Takılma/kaza denetimi: 0 kapalı, 1 HOLD, 2 HOLD + disarm (teknede 0).', 'Stuck/crash check: 0 off, 1 HOLD, 2 HOLD + disarm (0 on boats).', 'فحص التعلّق/الاصطدام: 0 معطل، 1 HOLD، 2 HOLD + فك التسليح (0 في القوارب).'),
+}
+
+
+def _rv_params(fr):
+    fid = fr['id']; X = RVX
+    out = [('FRAME_CLASS', str(fr.get('cls', 1)), X['FRAME_CLASS'])]
+    if fr['kind'] == 'omni':
+        out += [('FRAME_TYPE', str(fr['type']), X['FRAME_TYPE']), ('SERVOn_FUNCTION', '33 … ' + str(32 + len(fr['motors'])), X['OMNI'])]
+    elif fid in ('rv_skid', 'rv_boat_twin', 'rv_balance'):
+        out += [('SERVO1_FUNCTION', '73', X['LR']), ('SERVO3_FUNCTION', '74', X['LR']), ('SERVO1_REVERSED / SERVO3_REVERSED', '0 / 1', X['REV'])]
+        if fid == 'rv_skid': out += [('WP_PIVOT_ANGLE', '60', X['PIVOT'])]
+        if fid == 'rv_balance': out += [('BAL_PITCH_MAX', '5', X['BAL'])]
+    else:
+        out += [('SERVO1_FUNCTION', '26', X['STEER']), ('SERVO3_FUNCTION', '70', X['THR'])]
+        if fid == 'rv_boat_vectored': out += [('MOT_VEC_ANGLEMAX', '30', X['VEC'])]
+        if fid == 'rv_sail': out += [('SAIL_ENABLE', '1', X['SAIL']), ('SERVO4_FUNCTION', '89', X['SAIL'])]
+        if fid == 'rv_ackermann': out += [('TURN_RADIUS', '0.9', X['TURN'])]
+    out += [('MOT_PWM_TYPE', '0 / 3 / 4', X['PWM']), ('MOT_THR_MIN', '0–15', X['THR_MIN']), ('MOT_SLEWRATE', '100', X['SLEW']),
+            ('CRUISE_SPEED / CRUISE_THROTTLE', '—', X['CRUISE']), ('ATC_STR_RAT_FF', '0.2–1.0', X['STR_FF']),
+            ('FS_CRASH_CHECK', '0' if fr['body'] in ('boat', 'sail') else '1', X['CRASH'])]
+    return out
+
+
 def _params(fr, P, lg):
     """[(parametre, önerilen değer, açıklama)]"""
+    if fr['group'] == 'rover': return _rv_params(fr)
     g = fr['group']; k = fr['kind']; c = fr.get('cls'); ty = fr.get('type')
     nmot = len([m for m in fr['motors'] if isinstance(m['n'], int)])
     out = []
@@ -160,7 +203,9 @@ def outputs(fr, P=None):
     res = {}
     real = bool(P) and any(k.startswith('SERVO') and k.endswith('_FUNCTION') for k in P)
     base = 4 if fr['group'] == 'qp' and fr['kind'] != 'tailsitter' else 0
-    ex_lr = {'qp_tailsitter': {73: 5, 74: 6}, 'pl_twin': {73: 3, 74: 5}, 'rv_skid': {73: 1, 74: 3}, 'pl_single': {70: 3}}
+    ex_lr = {'qp_tailsitter': {73: 5, 74: 6}, 'pl_twin': {73: 3, 74: 5}, 'rv_skid': {73: 1, 74: 3}, 'pl_single': {70: 3},
+             'rv_ackermann': {26: 1, 70: 3}, 'rv_boat_rudder': {26: 1, 70: 3}, 'rv_boat_vectored': {26: 1, 70: 3}, 'rv_boat_twin': {73: 1, 74: 3},
+             'rv_balance': {73: 1, 74: 3}, 'rv_sail': {26: 1, 89: 4, 70: 3}}
     for m in fr['motors']:
         fn = fn_of(m)
         if real:
@@ -248,6 +293,7 @@ def _steps(fr, outs, lg, P):
             ('ESC telemetrisi varsa ESC[k].RPM: gaz artarken devir artmıyorsa motor/ESC sorunu (desync, kopuk kablo) vardır.',
              'With ESC telemetry, ESC[k].RPM: if RPM does not rise with throttle there is a motor/ESC problem (desync, loose wire).',
              'مع قياسات ESC، ESC[k].RPM: إذا لم ترتفع الدورات مع الخانق فهناك مشكلة محرك/ESC (فقدان تزامن، سلك مفكوك).'))]
+    if fr['group'] == 'rover': return _rv_steps(fr, f, lg)
     if fr['id'] == 'pl_twin' or fr['id'] == 'rv_skid' or k == 'tailsitter':
         a, b = f('L'), f('R')
         return [_t(x, lg) for x in (
@@ -316,7 +362,61 @@ def _steps(fr, outs, lg, P):
     return [_t(x, lg) for x in out]
 
 
+def _rv_steps(fr, f, lg):
+    fid = fr['id']
+    out = [('Log Gezgini\'nde STER (direksiyon: DesTurnRate, TurnRate, SteerOut) ve THR (gaz/hız: ThrOut, DesSpeed, Speed) mesajlarını açın; Grafikler → "Direksiyon" ve '
+            '"Hız denetimi" hazırdır.',
+            'In the Log Browser open STER (steering: DesTurnRate, TurnRate, SteerOut) and THR (throttle/speed: ThrOut, DesSpeed, Speed); Charts → "Steering" and '
+            '"Speed control" show them ready-made.',
+            'في مستعرض السجل افتح STER (التوجيه: DesTurnRate وTurnRate وSteerOut) وTHR (الخانق/السرعة: ThrOut وDesSpeed وSpeed)؛ وفي الرسوم "التوجيه" و"التحكم بالسرعة" جاهزة.')]
+    if fid in ('rv_skid', 'rv_boat_twin', 'rv_balance'):
+        a, b = f('L'), f('R')
+        out += [(f'Sol ({a}) ve sağ ({b}) çıkışları birlikte açın. Düz giderken ikisi birbirine yakın olmalı; fark dönüş komutudur. Sürekli bir taraf yüksekse araç o tarafa '
+                 'çekiyordur (palet gerginliği, zayıf motor, sürtünme).',
+                 f'Open the left ({a}) and right ({b}) outputs together. On straights they should be close; the difference is the turn command. If one side is always higher '
+                 'the vehicle pulls that way (track tension, weak motor, drag).',
+                 f'افتح المخرجين الأيسر ({a}) والأيمن ({b}) معاً. على الخط المستقيم يجب أن يتقاربا؛ والفرق هو أمر الانعطاف. وإذا كان جانب أعلى دائماً '
+                 'فالمركبة تنحرف نحوه (شدّ الجنزير، محرك ضعيف، احتكاك).'),
+                ('Yerinde dönüşte (pivot) iki taraf zıt yönde çalışır: biri trim\'in üstünde, diğeri altında. İkisi aynı yöndeyse 73/74 ya da REVERSED yanlış.',
+                 'In a pivot turn the sides run in opposite directions: one above trim, the other below. If both go the same way, 73/74 or REVERSED is wrong.',
+                 'في الدوران في المكان يعمل الجانبان باتجاهين متعاكسين: أحدهما فوق قيمة trim والآخر تحتها. وإذا كانا بنفس الاتجاه فـ 73/74 أو REVERSED خاطئ.')]
+    elif fr['kind'] == 'omni':
+        out += [('Omni araçta her tekerlek Motor1… çıkışıdır; yanal (sağa/sola kayma) komutunda tekerlek çiftleri zıt yönde çalışmalıdır. Bir motor hep tavandaysa o tekerlek kayıyor ya da zayıf.',
+                 'On an omni vehicle each wheel is a Motor1… output; on a lateral (sideways) command wheel pairs must run in opposite directions. A motor stuck at maximum means that wheel slips or is weak.',
+                 'في مركبة أومني كل عجلة مخرج Motor1…؛ وعند أمر الحركة الجانبية يجب أن تعمل أزواج العجلات باتجاهين متعاكسين. والمحرك العالق عند الحد الأقصى يعني أن العجلة تنزلق أو ضعيفة.')]
+    else:
+        s_, t_ = f('S'), f('T')
+        out += [(f'Direksiyon/dümen çıkışı {s_}: SteerOut ±1\'e (SERVOn_MIN/MAX) sık dayanıyorsa araç istenen dönüşü yapamıyor (dönüş yarıçapı, servo gücü, ATC_STR_RAT_MAX).',
+                 f'Steering/rudder output {s_}: if SteerOut often sits at ±1 (SERVOn_MIN/MAX) the vehicle cannot achieve the turn (turn radius, servo torque, ATC_STR_RAT_MAX).',
+                 f'مخرج التوجيه/الدفّة {s_}: إذا بقي SteerOut كثيراً عند ±1 (SERVOn_MIN/MAX) فالمركبة لا تستطيع تنفيذ الانعطاف (نصف قطر الدوران، عزم السيرفو، ATC_STR_RAT_MAX).'),
+                (f'Gaz çıkışı {t_}: CRUISE_THROTTLE\'a yakın seyir normaldir. Gaz yüksekken THR.Speed sıfırsa araç takılmış ya da ESC çıkış vermiyor; hız aniden sıfıra iniyorsa çarpışma.',
+                 f'Throttle output {t_}: cruising near CRUISE_THROTTLE is normal. High throttle with THR.Speed at zero means the vehicle is stuck or the ESC is not driving; a sudden drop to zero is a collision.',
+                 f'مخرج الخانق {t_}: السير قرب CRUISE_THROTTLE طبيعي. وخانق مرتفع مع THR.Speed صفري يعني تعلّق المركبة أو أن ESC لا يعطي خرجاً؛ والهبوط المفاجئ إلى الصفر اصطدام.')]
+    if fid == 'rv_sail':
+        out.append(('Yelkenlide WNDD (görünür rüzgâr yönü/hızı) ve SAIL (yelken açısı) mesajlarını açın; rüzgâra karşı 45°\'den dar rotada araç ilerleyemez (tacking gerekir).',
+                    'On a sailboat open WNDD (apparent wind direction/speed) and SAIL (sail angle); the boat cannot sail closer than about 45° to the wind (it must tack).',
+                    'في القارب الشراعي افتح WNDD (اتجاه/سرعة الرياح الظاهرية) وSAIL (زاوية الشراع)؛ لا يستطيع القارب الإبحار بزاوية أضيق من نحو 45° من الرياح (يلزم التعرّج).'))
+    out.append(('Tekerlek enkoderi varsa WENC.RPM0/RPM1: ileri komutta artı yönde saymalı. Ters sayıyorsa program "Tekerlek enkoderi TERS" bulgusunu verir; EKF hızı yanlış kestirir.',
+                'With wheel encoders, WENC.RPM0/RPM1 must count positive on a forward command. If reversed the program reports "Wheel encoder REVERSED"; the EKF then mis-estimates speed.',
+                'مع مشفّرات العجلات يجب أن يعدّ WENC.RPM0/RPM1 موجباً عند أمر الأمام. وإذا عدّ عكسياً يُظهر البرنامج "مشفّر العجلة معكوس"؛ ويخطئ EKF في تقدير السرعة.'))
+    return [_t(x, lg) for x in out]
+
+
 def _check(fr, lg):
+    if fr['group'] == 'rover':
+        items = [('Tekerlekleri yerden kaldırın (tekneyi suya koymadan önce sehpada). MANUAL modda gaz çubuğunu hafif ileri itin: tüm tekerlekler/pervane ileri dönmeli.',
+                  'Lift the wheels off the ground (put a boat on a stand before launching). In MANUAL push the throttle slightly forward: every wheel/prop must drive forward.',
+                  'ارفع العجلات عن الأرض (وضع القارب على حامل قبل إنزاله). في وضع MANUAL ادفع الخانق قليلاً للأمام: يجب أن تدور كل العجلات/المروحة للأمام.'),
+                 ('Direksiyon çubuğunu sağa verin: Ackermann\'da ön tekerlekler sağa, paletli araçta sol taraf ileri/sağ taraf geri, teknede dümen kıçı sola (burun sağa) dönmeli.',
+                  'Steer right: Ackermann front wheels turn right, a skid-steer vehicle runs left side forward/right side back, a boat\'s rudder trailing edge goes left (bow right).',
+                  'وجّه يميناً: في أكرمان تنعطف العجلات الأمامية يميناً، وفي الانزلاقية يتقدم الجانب الأيسر ويرجع الأيمن، وفي القارب تتجه حافة الدفّة الخلفية يساراً (المقدمة يميناً).'),
+                 ('Ters olan çıkışta SERVOn_REVERSED=1 yapın; sol/sağ yer değiştirmişse 73 ile 74\'ü değiştirin. Ardından Mission Planner → Motor Test ile A, B… sırasını doğrulayın.',
+                  'Set SERVOn_REVERSED=1 on a reversed output; if left/right are swapped, exchange 73 and 74. Then confirm the A, B… order with Mission Planner → Motor Test.',
+                  'اضبط SERVOn_REVERSED=1 على المخرج المعكوس؛ وإذا تبدّل اليسار واليمين فبادل 73 و74. ثم تحقق من ترتيب A، B… عبر Mission Planner → Motor Test.'),
+                 ('İlk otomatik görevden önce ACRO/STEERING\'de kısa sürüş yapın ve logu programda açın: "Direksiyon" ve "Hız denetimi" alanları iyi görünmeli.',
+                  'Before the first auto mission drive briefly in ACRO/STEERING and open the log in the program: the "Steering" and "Speed control" areas should look good.',
+                  'قبل أول مهمة آلية قُد قليلاً في ACRO/STEERING وافتح السجل في البرنامج: يجب أن تبدو مجالات "التوجيه" و"التحكم بالسرعة" جيدة.')]
+        return [_t(x, lg) for x in items]
     if fr['group'] == 'other' and fr['id'] != 'pl_twin' and fr['id'] != 'rv_skid':
         items = [('Pervane takılı değilken arm edip gazı yavaşça artırın; motor düzgün ve doğru yönde dönmeli.', 'With the prop off, arm and raise throttle slowly; the motor must run smoothly the right way.',
                   'بدون المروحة سلّح وارفع الخانق ببطء؛ يجب أن يدور المحرك بسلاسة وبالاتجاه الصحيح.')]

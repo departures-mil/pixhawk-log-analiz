@@ -170,9 +170,24 @@ S = {
 }
 
 
+from .texts_rover import RS as _RS, OVR as _RV_OVR
+for _k, _v in _RS.items(): S.setdefault(_k, _v)
+_VEH = ['']
+
+
+def set_vehicle(v):
+    """Gösterilen analizin aracı: 'Rover' iken uçuş terimleri kara/deniz aracı karşılıklarıyla değişir (uçuş → sürüş, kırım → kaza)."""
+    _VEH[0] = v or ''
+
+
+def vehicle():
+    return _VEH[0]
+
+
 def T(key, lang='tr', **a):
     i = LANGS.index(lang) if lang in LANGS else 0
-    v = S.get(key)
+    v = _RV_OVR.get(key) if _VEH[0] == 'Rover' else None
+    if v is None: v = S.get(key)
     if v is None:
         return key
     s = v[i]

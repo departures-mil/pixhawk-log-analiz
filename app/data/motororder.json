@@ -3732,13 +3732,53 @@
    ]
   },
   {
+   "id": "rv_ackermann",
+   "group": "rover",
+   "kind": "rover",
+   "body": "car",
+   "cls": 1,
+   "cls_name": "ROVER",
+   "type": 0,
+   "type_name": "ACKERMANN",
+   "ap_string": "Rover",
+   "motors": [
+    {
+     "n": "S",
+     "x": 0.0,
+     "y": 0.85,
+     "yaw": 0,
+     "order": 0,
+     "fn": 26
+    },
+    {
+     "n": "T",
+     "x": 0.0,
+     "y": -0.55,
+     "yaw": 0,
+     "order": 0,
+     "fn": 70
+    }
+   ],
+   "params": "FRAME_CLASS=1 · SERVO1_FUNCTION=26 (GroundSteering) · SERVO3_FUNCTION=70 (Throttle)",
+   "title": [
+    "Kara aracı – Ackermann (direksiyon servosu + gaz)",
+    "Rover – Ackermann (steering servo + throttle)",
+    "مركبة أرضية – أكرمان (سيرفو توجيه + خانق)"
+   ],
+   "note": [
+    "Direksiyon servosu GroundSteering (26), sürüş motoru/ESC Throttle (70). Tam sağ komutta tekerlekler sağa dönmeli; ters ise SERVO1_REVERSED=1. Ileri komutta araç ileri gitmeli; ters ise SERVO3_REVERSED=1 (ya da fırçalı motorda kabloları değiştirin).",
+    "Steering servo is GroundSteering (26), drive motor/ESC is Throttle (70). Full right must turn the wheels right; if not, SERVO1_REVERSED=1. A forward command must drive forward; if not, SERVO3_REVERSED=1 (or swap the wires on a brushed motor).",
+    "سيرفو التوجيه GroundSteering (26) ومحرك الدفع/ESC هو Throttle (70). يجب أن تنعطف العجلات يميناً عند الأمر يميناً وإلا SERVO1_REVERSED=1. ويجب أن تتقدم المركبة عند أمر الأمام وإلا SERVO3_REVERSED=1 (أو بدّل الأسلاك في المحرك ذي الفرش)."
+   ]
+  },
+  {
    "id": "rv_skid",
-   "group": "other",
+   "group": "rover",
    "kind": "rover",
    "body": "rover",
-   "cls": -1,
+   "cls": 1,
    "cls_name": "ROVER",
-   "type": -1,
+   "type": 0,
    "type_name": "DUAL",
    "ap_string": "Rover",
    "motors": [
@@ -3761,14 +3801,385 @@
    ],
    "params": "SERVO1_FUNCTION=73 (ThrottleLeft) · SERVO3_FUNCTION=74 (ThrottleRight)",
    "title": [
-    "Kara aracı / tekne – paletli (skid steering)",
-    "Rover / boat – skid steering",
-    "مركبة أرضية / قارب – توجيه انزلاقي"
+    "Kara aracı – paletli / kayarak dönüş (skid steering)",
+    "Rover – skid steering / tracked",
+    "مركبة أرضية – توجيه انزلاقي / مجنزرة"
    ],
    "note": [
     "Sol taraf ThrottleLeft (73), sağ taraf ThrottleRight (74). İleri komutta iki taraf da ileri dönmeli; ters dönen tarafı SERVOx_REVERSED ile düzeltin.",
     "Left side ThrottleLeft (73), right side ThrottleRight (74). Both sides must drive forward on a forward command; fix a reversed side with SERVOx_REVERSED.",
     "الجانب الأيسر ThrottleLeft (73) والأيمن ThrottleRight (74). يجب أن يدفع الجانبان للأمام عند أمر الأمام؛ صحّح الجانب المعكوس بـ SERVOx_REVERSED."
+   ]
+  },
+  {
+   "id": "rv_boat_rudder",
+   "group": "rover",
+   "kind": "rover",
+   "body": "boat",
+   "cls": 2,
+   "cls_name": "BOAT",
+   "type": 0,
+   "type_name": "RUDDER",
+   "ap_string": "Rover",
+   "motors": [
+    {
+     "n": "S",
+     "x": 0.0,
+     "y": -1.2,
+     "yaw": 0,
+     "order": 0,
+     "fn": 26
+    },
+    {
+     "n": "T",
+     "x": 0.0,
+     "y": -0.85,
+     "yaw": 0,
+     "order": 0,
+     "fn": 70
+    }
+   ],
+   "params": "FRAME_CLASS=2 (Boat) · SERVO1_FUNCTION=26 (dümen) · SERVO3_FUNCTION=70 (Throttle)",
+   "title": [
+    "Tekne – tek motor + dümen",
+    "Boat – single motor + rudder",
+    "قارب – محرك واحد + دفّة"
+   ],
+   "note": [
+    "FRAME_CLASS=2 tekne kipini açar (yerinde durma LOITER, ters akıntı). Dümen GroundSteering (26), motor Throttle (70). Teknede FS_CRASH_CHECK kapalı tutulur; dalgada yanlış \"takıldı\" kararı verir.",
+    "FRAME_CLASS=2 enables boat behaviour (station-keeping LOITER, drift handling). Rudder is GroundSteering (26), motor is Throttle (70). Keep FS_CRASH_CHECK off on boats; waves cause false \"stuck\" detections.",
+    "FRAME_CLASS=2 يفعّل سلوك القارب (تثبيت الموقع LOITER ومعالجة الانجراف). الدفّة GroundSteering (26) والمحرك Throttle (70). أبقِ FS_CRASH_CHECK معطلاً في القوارب؛ فالأمواج تسبب اكتشاف \"تعلّق\" خاطئاً."
+   ]
+  },
+  {
+   "id": "rv_boat_twin",
+   "group": "rover",
+   "kind": "rover",
+   "body": "boat",
+   "cls": 2,
+   "cls_name": "BOAT",
+   "type": 0,
+   "type_name": "DUAL",
+   "ap_string": "Rover",
+   "motors": [
+    {
+     "n": "L",
+     "x": -0.4,
+     "y": -0.95,
+     "yaw": 0,
+     "order": 2,
+     "fn": 73
+    },
+    {
+     "n": "R",
+     "x": 0.4,
+     "y": -0.95,
+     "yaw": 0,
+     "order": 1,
+     "fn": 74
+    }
+   ],
+   "params": "FRAME_CLASS=2 · SERVO1_FUNCTION=73 (ThrottleLeft) · SERVO3_FUNCTION=74 (ThrottleRight)",
+   "title": [
+    "Tekne / katamaran – çift motor (diferansiyel itki)",
+    "Boat / catamaran – twin motor (differential thrust)",
+    "قارب / طوف مزدوج – محركان (دفع تفاضلي)"
+   ],
+   "note": [
+    "Yön, iki motorun itki farkıyla verilir (skid steering gibi). Pervaneler zıt yönde döner; geri itki için çift yönlü ESC gerekir (MOT_PWM_TYPE ve ESC ayarı).",
+    "Steering comes from the thrust difference between the motors (like skid steering). Props counter-rotate; reverse thrust needs bidirectional ESCs (MOT_PWM_TYPE and ESC set-up).",
+    "يأتي التوجيه من فرق الدفع بين المحركين (مثل التوجيه الانزلاقي). المراوح متعاكسة؛ والدفع العكسي يتطلب ESC ثنائي الاتجاه (MOT_PWM_TYPE وإعداد ESC)."
+   ]
+  },
+  {
+   "id": "rv_boat_vectored",
+   "group": "rover",
+   "kind": "rover",
+   "body": "boat",
+   "cls": 2,
+   "cls_name": "BOAT",
+   "type": 0,
+   "type_name": "VECTORED",
+   "ap_string": "Rover",
+   "motors": [
+    {
+     "n": "S",
+     "x": 0.0,
+     "y": -1.25,
+     "yaw": 0,
+     "order": 0,
+     "fn": 26
+    },
+    {
+     "n": "T",
+     "x": 0.0,
+     "y": -1.0,
+     "yaw": 0,
+     "order": 0,
+     "fn": 70
+    }
+   ],
+   "params": "FRAME_CLASS=2 · SERVO1_FUNCTION=26 · SERVO3_FUNCTION=70 · MOT_VEC_ANGLEMAX",
+   "title": [
+    "Tekne – yönlendirilebilir motor (dıştan takma)",
+    "Boat – vectored thrust (outboard)",
+    "قارب – محرك موجّه (خارجي)"
+   ],
+   "note": [
+    "Motorun kendisi döndürülür: MOT_VEC_ANGLEMAX motorun en büyük dönme açısıdır (derece). Düşük hızda dönüş, motor açısı ile gazın birlikte verilmesiyle yapılır.",
+    "The motor itself is turned: MOT_VEC_ANGLEMAX is its maximum swing angle (degrees). At low speed turning uses motor angle and throttle together.",
+    "يُدار المحرك نفسه: MOT_VEC_ANGLEMAX هي أقصى زاوية لدورانه (درجات). عند السرعة المنخفضة يتم الانعطاف بزاوية المحرك والخانق معاً."
+   ]
+  },
+  {
+   "id": "rv_sail",
+   "group": "rover",
+   "kind": "rover",
+   "body": "sail",
+   "cls": 2,
+   "cls_name": "BOAT",
+   "type": 0,
+   "type_name": "SAIL",
+   "ap_string": "Rover",
+   "motors": [
+    {
+     "n": "S",
+     "x": 0.0,
+     "y": -1.25,
+     "yaw": 0,
+     "order": 0,
+     "fn": 26
+    },
+    {
+     "n": "M",
+     "x": 0.0,
+     "y": 0.25,
+     "yaw": 0,
+     "order": 0,
+     "fn": 89
+    }
+   ],
+   "params": "SAIL_ENABLE=1 · SERVOn_FUNCTION=89 (MainSail) · 26 (dümen) · WNDVN_TYPE",
+   "title": [
+    "Yelkenli (ana yelken + dümen)",
+    "Sailboat (mainsail + rudder)",
+    "قارب شراعي (شراع رئيسي + دفّة)"
+   ],
+   "note": [
+    "Ana yelken servosu MainSail (89), dümen GroundSteering (26); rüzgâr gülü (WNDVN_TYPE) zorunludur. Logda WNDD (rüzgâr) ve SAIL mesajları yelken açısını gösterir. Yardımcı motor varsa Throttle (70).",
+    "Mainsail servo is MainSail (89), rudder is GroundSteering (26); a wind vane (WNDVN_TYPE) is required. The WNDD (wind) and SAIL log messages show sail angle. An auxiliary motor, if fitted, is Throttle (70).",
+    "سيرفو الشراع الرئيسي MainSail (89) والدفّة GroundSteering (26)؛ ودوّارة الرياح (WNDVN_TYPE) إلزامية. تُظهر رسائل WNDD (الرياح) وSAIL في السجل زاوية الشراع. والمحرك المساعد إن وُجد هو Throttle (70)."
+   ]
+  },
+  {
+   "id": "rv_omni3",
+   "group": "rover",
+   "kind": "omni",
+   "body": "omni",
+   "cls": 1,
+   "cls_name": "ROVER",
+   "type": 1,
+   "type_name": "OMNI3",
+   "ap_string": "Rover",
+   "motors": [
+    {
+     "n": 1,
+     "x": 0.0,
+     "y": 1.0,
+     "yaw": 0,
+     "order": 1,
+     "fn": 33,
+     "wheel": 90
+    },
+    {
+     "n": 2,
+     "x": 0.87,
+     "y": -0.5,
+     "yaw": 0,
+     "order": 2,
+     "fn": 34,
+     "wheel": -30
+    },
+    {
+     "n": 3,
+     "x": -0.87,
+     "y": -0.5,
+     "yaw": 0,
+     "order": 3,
+     "fn": 35,
+     "wheel": 30
+    }
+   ],
+   "params": "FRAME_TYPE=1 (Omni3) · SERVOn_FUNCTION=33/34/35 (Motor1–3)",
+   "title": [
+    "Omni – 3 tekerlek",
+    "Omni – 3 wheels",
+    "أومني – 3 عجلات"
+   ],
+   "note": [
+    "Çok yönlü tekerlekli araç her yöne kayabilir (yanal hareket). Motorlar Motor1–3 (33–35); SERVOn_FUNCTION sırası resimdekiyle aynı olmalı.",
+    "An omni-wheel vehicle can move in any direction (lateral motion). Motors are Motor1–3 (33–35); the SERVOn_FUNCTION order must match the picture.",
+    "تستطيع المركبة ذات العجلات متعددة الاتجاهات التحرك بأي اتجاه (حركة جانبية). المحركات Motor1–3 (33–35)؛ ويجب أن يطابق ترتيب SERVOn_FUNCTION الصورة."
+   ]
+  },
+  {
+   "id": "rv_omnix",
+   "group": "rover",
+   "kind": "omni",
+   "body": "omni",
+   "cls": 1,
+   "cls_name": "ROVER",
+   "type": 2,
+   "type_name": "OMNIX",
+   "ap_string": "Rover",
+   "motors": [
+    {
+     "n": 1,
+     "x": 0.75,
+     "y": 0.75,
+     "yaw": 0,
+     "order": 1,
+     "fn": 33,
+     "wheel": -45
+    },
+    {
+     "n": 2,
+     "x": 0.75,
+     "y": -0.75,
+     "yaw": 0,
+     "order": 2,
+     "fn": 34,
+     "wheel": 45
+    },
+    {
+     "n": 3,
+     "x": -0.75,
+     "y": -0.75,
+     "yaw": 0,
+     "order": 3,
+     "fn": 35,
+     "wheel": -45
+    },
+    {
+     "n": 4,
+     "x": -0.75,
+     "y": 0.75,
+     "yaw": 0,
+     "order": 4,
+     "fn": 36,
+     "wheel": 45
+    }
+   ],
+   "params": "FRAME_TYPE=2 (OmniX) · SERVOn_FUNCTION=33…36 (Motor1–4)",
+   "title": [
+    "Omni X – 4 tekerlek (mecanum dahil)",
+    "Omni X – 4 wheels (incl. mecanum)",
+    "أومني X – 4 عجلات (يشمل ميكانوم)"
+   ],
+   "note": [
+    "Dört tekerlek köşelerde 45° açıyla. Mecanum tekerlekli araçlar da bu düzeni kullanır; makaraların çapraz yönü önemlidir.",
+    "Four wheels at the corners at 45°. Mecanum-wheel vehicles use this layout too; the diagonal direction of the rollers matters.",
+    "أربع عجلات في الزوايا بزاوية 45°. تستخدم مركبات عجلات ميكانوم هذا الترتيب أيضاً؛ واتجاه البكرات القطري مهم."
+   ]
+  },
+  {
+   "id": "rv_omniplus",
+   "group": "rover",
+   "kind": "omni",
+   "body": "omni",
+   "cls": 1,
+   "cls_name": "ROVER",
+   "type": 3,
+   "type_name": "OMNIPLUS",
+   "ap_string": "Rover",
+   "motors": [
+    {
+     "n": 1,
+     "x": 0.0,
+     "y": 1.0,
+     "yaw": 0,
+     "order": 1,
+     "fn": 33,
+     "wheel": 90
+    },
+    {
+     "n": 2,
+     "x": 1.0,
+     "y": 0.0,
+     "yaw": 0,
+     "order": 2,
+     "fn": 34,
+     "wheel": 0
+    },
+    {
+     "n": 3,
+     "x": 0.0,
+     "y": -1.0,
+     "yaw": 0,
+     "order": 3,
+     "fn": 35,
+     "wheel": 90
+    },
+    {
+     "n": 4,
+     "x": -1.0,
+     "y": 0.0,
+     "yaw": 0,
+     "order": 4,
+     "fn": 36,
+     "wheel": 0
+    }
+   ],
+   "params": "FRAME_TYPE=3 (OmniPlus) · SERVOn_FUNCTION=33…36 (Motor1–4)",
+   "title": [
+    "Omni + – 4 tekerlek",
+    "Omni + – 4 wheels",
+    "أومني + – 4 عجلات"
+   ],
+   "note": [
+    "Tekerlekler ön, sağ, arka ve solda. Motor Test ile 1→4 sırasını doğrulayın.",
+    "Wheels at front, right, rear and left. Verify the 1→4 order with Motor Test.",
+    "العجلات في الأمام واليمين والخلف واليسار. تحقق من الترتيب 1→4 عبر Motor Test."
+   ]
+  },
+  {
+   "id": "rv_balance",
+   "group": "rover",
+   "kind": "rover",
+   "body": "balance",
+   "cls": 3,
+   "cls_name": "BALANCEBOT",
+   "type": 0,
+   "type_name": "BALANCE",
+   "ap_string": "Rover",
+   "motors": [
+    {
+     "n": "L",
+     "x": -0.75,
+     "y": 0.0,
+     "yaw": 0,
+     "order": 2,
+     "fn": 73
+    },
+    {
+     "n": "R",
+     "x": 0.75,
+     "y": 0.0,
+     "yaw": 0,
+     "order": 1,
+     "fn": 74
+    }
+   ],
+   "params": "FRAME_CLASS=3 (BalanceBot) · SERVOn_FUNCTION=73/74 · BAL_PITCH_MAX · ATC_BAL_*",
+   "title": [
+    "Denge robotu (iki tekerlek)",
+    "Balance bot (two wheels)",
+    "روبوت التوازن (عجلتان)"
+   ],
+   "note": [
+    "Araç yunuslama ekseninde kendini dengeler (ATC_BAL_P/I/D). Logda ATT.Pitch ve PIDP (denge) ile sürüş hızı birlikte okunur; BAL_PITCH_MAX en büyük öne eğilmedir.",
+    "The vehicle balances itself in pitch (ATC_BAL_P/I/D). Read ATT.Pitch and the balance PID with the speed in the log; BAL_PITCH_MAX is the maximum lean.",
+    "تحافظ المركبة على توازنها في محور الميلان (ATC_BAL_P/I/D). اقرأ ATT.Pitch وPID التوازن مع السرعة في السجل؛ وBAL_PITCH_MAX هو أقصى ميل."
    ]
   }
  ]

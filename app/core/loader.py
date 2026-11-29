@@ -15,6 +15,8 @@ WANT = {
     'XKF1': 5, 'XKF3': 5, 'XKFS': 0, 'MODE': 0, 'MSG': 0, 'ERR': 0, 'EV': 0, 'ARM': 0, 'PARM': 0,
     'VER': 0, 'CMD': 0, 'ORGN': 0, 'RPM': 5, 'ESC': 5, 'DSF': 0, 'PIDR': 50, 'PIDP': 50, 'PIDY': 50, 'RATE': 50,
     'RAD': 2, 'MAV': 2, 'XKF2': 2, 'NKF2': 2, 'QTUN': 10, 'TSYN': 0,
+    # Rover / tekne (v1.1.24): direksiyon, gaz/hız, hız ve dönüş PID'leri, tekerlek enkoderi, yelkenli rüzgârı, engel algılayıcı
+    'STER': 10, 'THR': 10, 'PIDS': 10, 'PIDA': 10, 'WENC': 5, 'WNDD': 5, 'SAIL': 5, 'PRX': 2, 'SRTL': 0, 'GUIP': 5,
 }
 
 
@@ -96,8 +98,8 @@ def _vehicle_from(text):
 
 
 NONE_KEY = ('ATT', 'POS', 'CTUN', 'NTUN', 'TECS', 'AETR', 'RCIN', 'RCOU', 'PM', 'STAT', 'AHR2', 'AOA', 'POWR', 'RSSI', 'DSF', 'ORGN', 'RATE',
-            'CMD', 'PIDR', 'PIDP', 'PIDY', 'RAD', 'MAV')
-LOADER_VER = 8
+            'CMD', 'PIDR', 'PIDP', 'PIDY', 'RAD', 'MAV', 'PIDS', 'PIDA', 'STER', 'THR', 'SRTL', 'GUIP', 'WNDD', 'SAIL')
+LOADER_VER = 10
 
 
 def _fix_vehicle(L):

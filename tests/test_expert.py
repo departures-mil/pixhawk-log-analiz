@@ -35,7 +35,10 @@ def test_pilot_cause_texts():
 
 def test_expert_questions():
     x = [q for q in QB.builtin() if q['topic'] == 'experts']
-    assert len(x) == 3 * len(EX.L)
+    assert len(x) == 3 * len([k for k in EX.L if not EX.veh(k)])
+    rv = [q for q in QB.builtin() if q['id'].startswith('X-') and q['topic'] == 'rover']
+    assert len(rv) == 3 * len([k for k in EX.L if EX.veh(k) == 'Rover'])
+    x = x + rv
     assert all(QB.validate(q) is None for q in x)
     assert len({q['id'] for q in x}) == len(x)
 

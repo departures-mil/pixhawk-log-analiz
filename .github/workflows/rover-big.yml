@@ -1,0 +1,174 @@
+name: crashbench-rover-big
+
+# ArduRover (kara aracı + tekne + yelkenli) gerçek log taraması: forum Rover/Boat kategorilerinin TÜM sayfaları + Rover aramaları,
+# ArduPilot GitHub hata kayıtları, GitHub depolarındaki .bin loglar, Zenodo veri setleri; ayrıca Rover sürüm/beta konularındaki
+# test pilotu logları (normal sürüş). Büyük log turu (100 MB üstü, 1500 MB'a kadar; önceki turlarda log alınan konular atlanır). Tetik: tools_data/request_rover_big.txt
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['tools_data/request_rover_big.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      BENCH_VEH: rover
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true; df -h /tmp
+      - name: Harvest rover logs (forum categories + searches)
+        env:
+          BENCH_DIR: /tmp/rb
+          BENCH_N_CRASH: '500'
+          BENCH_N_NORMAL: '250'
+          BENCH_N_UNK: '400'
+          BENCH_TOTAL_MB: '30000'
+          BENCH_MAX_MB: '1500'
+          BENCH_SKIP_MANIFEST: '1'
+          BENCH_PAGES: '6'
+          BENCH_MINUTES: '215'
+        run: python tools_data/crashbench.py rover
+      - name: Harvest GitHub issue logs
+        continue-on-error: true
+        env:
+          BENCH_DIR: /tmp/rb
+          BENCH_N_GH: '120'
+          BENCH_THREADS_OUT: rb_threads.json.gz
+          GH_TOKEN: ${{ github.token }}
+        run: timeout 30m python tools_data/crashbench.py github
+      - name: Expert replies
+        env:
+          BENCH_DIR: /tmp/rb
+          BENCH_THREADS_OUT: rb_threads.json.gz
+        run: timeout 60m python tools_data/crashbench.py threads
+      - name: Pack logs
+        if: always()
+        continue-on-error: true
+        run: |
+          cd /tmp/rb && tar czf /tmp/rb.tgz *.bin manifest.json && rm -f *.bin
+      - name: Upload logs as workflow artifact (rover-logs)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: rb-logs
+          path: /tmp/rb.tgz
+          retention-days: 14
+          compression-level: 0
+      - name: Upload logs to draft release (by id)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/rb.tgz ] || exit 0
+          split -b 1900m -d /tmp/rb.tgz /tmp/rb_${{ github.run_id }}.tgz.part
+          for p in /tmp/rb_${{ github.run_id }}.tgz.part*; do
+            curl -sS -o /dev/null -w "$(basename $p) %{http_code}\n" -X POST -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" --data-binary @"$p" \
+              "https://uploads.github.com/repos/${{ github.repository }}/releases/460913295/assets?name=$(basename $p)"
+          done
+      - name: Commit threads
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f tools_data/crashbench/rb_threads.json.gz ] || exit 0
+          cp tools_data/crashbench/rb_threads.json.gz /tmp/rt.json.gz
+          [ -f /tmp/rb/manifest.json ] && cp /tmp/rb/manifest.json /tmp/rm.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "${{ github.ref_name }}" && git reset -q --hard "origin/${{ github.ref_name }}"
+            cp /tmp/rt.json.gz tools_data/crashbench/rb_threads.json.gz
+            [ -f /tmp/rm.json ] && cp /tmp/rm.json tools_data/crashbench/rb_manifest.json
+            git add tools_data/crashbench/rb_threads.json.gz tools_data/crashbench/rb_manifest.json 2>/dev/null
+            git commit -qm "crashbench: Rover taraması uzman yanıtları (otomatik)" || exit 0
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            sleep $((i*10))
+          done
+          exit 1
+
+  rovernormal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      BENCH_VEH: rover
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true; df -h /tmp
+      - name: Harvest repo / dataset logs (GitHub repositories, Zenodo)
+        continue-on-error: true
+        env:
+          BENCH_DIR: /tmp/rbn
+          BENCH_N_REPO: '200'
+          BENCH_MAX_MB: '1500'
+          BENCH_SKIP_MANIFEST: '1'
+          BENCH_THREADS_OUT: rbn_threads.json.gz
+          GH_TOKEN: ${{ github.token }}
+        run: timeout 70m python tools_data/crashbench.py repos
+      - name: Harvest rover normal-drive logs (release/beta topics + tuning searches)
+        env:
+          BENCH_DIR: /tmp/rbn
+          BENCH_N_NORMAL: '600'
+          BENCH_TOTAL_MB: '30000'
+          BENCH_MAX_MB: '1500'
+          BENCH_SKIP_MANIFEST: '1'
+          BENCH_PAGES: '6'
+          BENCH_MINUTES: '230'
+          BENCH_THREADS_OUT: rbn_threads.json.gz
+        run: python tools_data/crashbench.py rovernormal
+      - name: Pack logs
+        if: always()
+        continue-on-error: true
+        run: |
+          cd /tmp/rbn && tar czf /tmp/rbn.tgz *.bin manifest.json && rm -f *.bin
+      - name: Upload logs as workflow artifact (rn-logs)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: rbn-logs
+          path: /tmp/rbn.tgz
+          retention-days: 14
+          compression-level: 0
+      - name: Upload logs to draft release (by id)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/rbn.tgz ] || exit 0
+          split -b 1900m -d /tmp/rbn.tgz /tmp/rbn_${{ github.run_id }}.tgz.part
+          for p in /tmp/rbn_${{ github.run_id }}.tgz.part*; do
+            curl -sS -o /dev/null -w "$(basename $p) %{http_code}\n" -X POST -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" --data-binary @"$p" \
+              "https://uploads.github.com/repos/${{ github.repository }}/releases/460913295/assets?name=$(basename $p)"
+          done
+      - name: Commit threads
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f tools_data/crashbench/rbn_threads.json.gz ] || exit 0
+          cp tools_data/crashbench/rbn_threads.json.gz /tmp/rt.json.gz
+          [ -f /tmp/rbn/manifest.json ] && cp /tmp/rbn/manifest.json /tmp/rm.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "${{ github.ref_name }}" && git reset -q --hard "origin/${{ github.ref_name }}"
+            cp /tmp/rt.json.gz tools_data/crashbench/rbn_threads.json.gz
+            [ -f /tmp/rm.json ] && cp /tmp/rm.json tools_data/crashbench/rbn_manifest.json
+            git add tools_data/crashbench/rbn_threads.json.gz tools_data/crashbench/rbn_manifest.json 2>/dev/null
+            git commit -qm "crashbench: Rover normal sürüş + depo taraması (otomatik)" || exit 0
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            sleep $((i*10))
+          done
+          exit 1

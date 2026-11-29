@@ -20,6 +20,10 @@ TOPICS = {
     'motor': (['motor', 'esc', 'pervane', 'propeller', 'محرك'], ['mot_', 'pa_hover', 'cause_motor']),
     'wind': (['rüzgar', 'rüzgâr', 'wind', 'رياح'], ['wind_']),
     'control': (['tutum', 'kontrol kayb', 'attitude', 'control', 'الوضعية'], ['att_', 'cause_control']),
+    'steering': (['direksiyon', 'dümen', 'zikzak', 'steering', 'weave', 'rudder', 'توجيه', 'دفة'], ['rv_steer', 'rv_weave', 'cause_steering']),
+    'stuck': (['takıl', 'saplan', 'çarp', 'devril', 'stuck', 'collision', 'rollover', 'عالق', 'اصطدام', 'انقلاب'], ['rv_crash', 'rv_collision', 'rv_rollover', 'cause_stuck']),
+    'nav': (['rota', 'daire', 'navigasyon', 'xtrack', 'circling', 'track', 'مسار', 'ملاحة'], ['rv_xtrack', 'rv_circling', 'rv_offtrack', 'cause_nav']),
+    'setup': (['ters', 'kurulum', 'reversed', 'setup', 'معكوس', 'تركيب'], ['rv_steer_rev', 'rv_thr_rev', 'rv_wenc', 'cause_setup']),
 }
 VERDICTS = {
     'crash': ['kırım', 'kirim', 'kaza', 'düştü', 'crash', 'accident', 'تحطم', 'حادث'],
@@ -27,6 +31,7 @@ VERDICTS = {
     'normal': ['normal uçuş', 'sorunsuz', 'normal flight', 'normal', 'طبيعي'],
 }
 PROFILES = {'copter': ['multikopter', 'kopter', 'drone', 'copter', 'quad', 'متعدد'], 'vtol': ['vtol', 'quadplane', 'dikey'],
+            'rover': ['rover', 'kara aracı', 'tekne', 'boat', 'araba', 'مركبة برية', 'قارب'],
             'plane': ['sabit kanat', 'uçak', 'plane', 'fixed wing', 'طائرة', 'جناح ثابت'], 'heli': ['helikopter', 'heli', 'مروحية']}
 UNITS = {'gün': 1, 'gun': 1, 'day': 1, 'يوم': 1, 'أيام': 1, 'hafta': 7, 'week': 7, 'أسبوع': 7, 'أسابيع': 7,
          'ay': 30, 'month': 30, 'شهر': 30, 'أشهر': 30, 'yıl': 365, 'yil': 365, 'year': 365, 'سنة': 365}

@@ -455,11 +455,12 @@ ALL = [('c_alt', chart_alt), ('c_att', chart_att), ('c_gps', chart_gps), ('c_vib
 
 
 from . import charts2 as _c2   # noqa: E402  (v1.1.5 grafik seti; charts2 bu modülün yardımcılarını kullanır)
-ALL = [(k, with_src(k, f)) for k, f in _c2.ALL]
+from . import charts_rover as _crv   # noqa: E402  (v1.1.24 Rover grafikleri; araç Rover değilse None döner)
+ALL = [(k, with_src(k, f)) for k, f in _c2.ALL[:1] + _crv.ALL + _c2.ALL[1:]]
 chart_timeline = with_src('c_timeline', _c2.chart_timeline)
 chart_map = with_src('c_map', chart_map)
 chart_health = with_src('c_health', chart_health)
-REPORT_DEFAULT = {'c_alt', 'c_att', 'c_sticks', 'c_rcou', 'c_motors', 'c_speed', 'c_gps', 'c_vibe', 'c_bat', 'c_ekf', 'c_mag'}
+REPORT_DEFAULT = {'c_rv_steer', 'c_rv_speed', 'c_rv_nav', 'c_rv_drive', 'c_alt', 'c_att', 'c_sticks', 'c_rcou', 'c_motors', 'c_speed', 'c_gps', 'c_vibe', 'c_bat', 'c_ekf', 'c_mag'}
 
 
 def render_marked(key, A, lang, t=None, span=None):

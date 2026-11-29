@@ -74,15 +74,17 @@ def chart_overview(A, lg):
     vt = _T('v_' + vk, lg)
     segs = viz.segments(A, lg)
     dur = sum(b - a for a, b in (A.flights or []))
+    rov = A.vehicle == 'Rover'
     cards = [(_t(('Karar', 'Verdict', 'القرار'), lg), B.mshape(vt.split(' (')[0], lg), vcol),
-             (_t(('Uçuş süresi', 'Flight time', 'زمن الطيران'), lg), fmt_t(dur)[:-2] if dur else '-', C['blue']),
+             (_t(('Hareket süresi', 'Time moving', 'زمن الحركة') if rov else ('Uçuş süresi', 'Flight time', 'زمن الطيران'), lg), fmt_t(dur)[:-2] if dur else '-', C['blue']),
+             (_t(('Katedilen yol', 'Distance driven', 'المسافة المقطوعة'), lg), f"{(A.facts or {}).get('distance', 0):.0f} m", C['teal']) if rov else
              (_t(('Azami irtifa', 'Max altitude', 'أقصى ارتفاع'), lg), f"{np.nanmax(A.track['rel']):.0f} m" if A.track is not None and len(A.track['rel']) else '-', C['teal']),
              (_t(('Mod değişimi', 'Mode changes', 'تغييرات الوضع'), lg), f"{max(0, len(segs) - 1)}", C['purple']),
              (_t(('Sağlık', 'Health', 'الصحة'), lg), f"{A.overall}/100", C['green'] if A.overall >= 80 else (C['amber'] if A.overall >= 55 else C['red']))]
     if B.is_quiz(): cards = [cards[1], cards[2], cards[3]]
     c0 = viz.clock(A, A.flights[0][0]) if A.flights else None
-    if c0: cards.append((_t(('Kalkış saati', 'Takeoff time', 'وقت الإقلاع'), lg), f'{viz.date_of(A) or ""} {c0}'.strip(), C['ink']))
-    tsrc = (A.track or {}).get('src', 'GPS.Alt') if A.track is not None else '-'
+    if c0: cards.append((_t(('Başlangıç saati', 'Start time', 'وقت البدء') if rov else ('Kalkış saati', 'Takeoff time', 'وقت الإقلاع'), lg), f'{viz.date_of(A) or ""} {c0}'.strip(), C['ink']))
+    tsrc = ('POS.Lat·Lng' if rov else (A.track or {}).get('src', 'GPS.Alt')) if A.track is not None else '-'
     csrc = [_t(('analiz: tüm alanlar', 'analysis: all fields', 'التحليل: كل الحقول'), lg), 'EV.Id · GPS.Spd', tsrc, 'MODE.Mode',
             'VIBE·GPS·BAT·XKF4', 'GPS.GWk·GMS']
     if B.is_quiz(): csrc = [csrc[1], csrc[2], csrc[3], csrc[5]]
@@ -96,7 +98,9 @@ def chart_overview(A, lg):
         axk.text(x + 0.5 / n, 0.72, k, transform=axk.transAxes, ha='center', va='center', fontsize=6.5, color='#374151')
         axk.text(x + 0.5 / n, 0.42, val, transform=axk.transAxes, ha='center', va='center', fontsize=8.5 if len(val) < 14 else 6.5, color=col, fontweight='bold')
     panels = []
-    if A.track is not None: panels.append(('l_alt', A.track['t'], A.track['rel'], C['blue'], 'm', A.track.get('src', '')))
+    th = L.s('THR')
+    if rov and th.has('ThrOut'): panels.append(('l_rv_thr', th['t'], th['ThrOut'], C['blue'], '%', 'THR.ThrOut'))
+    elif A.track is not None: panels.append(('l_alt', A.track['t'], A.track['rel'], C['blue'], 'm', A.track.get('src', '')))
     g = L.s('GPS')
     if g.has('Spd'): panels.append(('l_gs', g['t'], g['Spd'], C['orange'], 'm/s', 'GPS.Spd'))
     b = L.s('BAT')
@@ -112,7 +116,7 @@ def chart_overview(A, lg):
         if fsrc: ax.set_title(fsrc, fontsize=5.5, loc='right', pad=2, color='#64748B', family='DejaVu Sans Mono')
         ax.tick_params(labelsize=5.5); B._modes(ax, A, lg, label=False); B._crash(ax, A)
         ax.set_xlim(0, max(1.0, float(L.duration or 1)))
-    fig.suptitle(rt('c_overview', lg), fontsize=10, x=0.02, ha='left')
+    fig.suptitle(rt('c_overview_rv' if rov else 'c_overview', lg), fontsize=10, x=0.02, ha='left')
     return B._png(fig)
 
 
@@ -401,7 +405,7 @@ def chart_pid(A, lg):
 def chart_nav(A, lg):
     L = A.L; nt = L.s('NTUN')
     dist = next((f for f in ('Dist', 'WpDist', 'WPDst') if nt.has(f)), None)
-    if not dist: return None
+    if not dist or A.vehicle == 'Rover': return None      # Rover: charts_rover.chart_nav
     fig = B._fig(3.4)
     ax1 = fig.add_subplot(211); ax2 = fig.add_subplot(212, sharex=ax1)
     for ax in (ax1, ax2): _base(ax, A, lg)

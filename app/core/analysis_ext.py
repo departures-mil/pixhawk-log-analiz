@@ -14,7 +14,7 @@ def _fin(a):
     return a[np.isfinite(a)]
 
 
-MANUAL_MODES = {'Plane': {0, 2, 4, 5, 17, 23}, 'Copter': {0, 1, 2, 13}}  # MANUAL, STABILIZE, ACRO, FBWA, QSTABILIZE, QACRO …
+MANUAL_MODES = {'Plane': {0, 2, 4, 5, 17, 23}, 'Copter': {0, 1, 2, 13}, 'Rover': {0, 1, 3}, 'Boat': {0, 1, 3}}  # MANUAL, STABILIZE, ACRO, FBWA, QSTABILIZE, QACRO …
 
 
 class ExtMixin:
@@ -98,6 +98,7 @@ class ExtMixin:
     # --------------------------------------------------- pilot performansı
     def _pilot_metrics(self):
         if not self.flights or self.track is None: return
+        if self.vehicle == 'Rover': return self._pilot_metrics_rover()
         L = self.L; tr = self.track; sc = {}; met = {}
         t = tr['t']; rel = tr['rel']
         # İniş kalitesi
@@ -162,6 +163,42 @@ class ExtMixin:
                     mt += max(0.0, min(te, b_) - max(tm, a_))
         met['manual_pct'] = round(float(100 * mt / fl), 1)
         sc = {k: int(round(v)) for k, v in sc.items()}
+        self.pilot = {'scores': sc, 'metrics': met, 'overall': int(round(np.mean(list(sc.values())))) if sc else None}
+
+    def _pilot_metrics_rover(self):
+        """Kara aracı / tekne sürüş puanı: iniş yok; gaz yönetimi (THR.ThrOut), hız takibi, yumuşaklık (dönüş hızı), rota tutma."""
+        L = self.L; sc = {}; met = {}
+        thr = L.s('THR')
+        if thr.has('ThrOut'):
+            m = self.in_flight(thr['t']); th = _fin(np.abs(thr['ThrOut'][m]))
+            if len(th) > 10:
+                full = float((th >= 98).mean() * 100); jerk = float(np.nanmean(np.abs(np.diff(th))))
+                met.update(thr_full_pct=round(full, 1), thr_mean=round(float(th.mean()), 1), thr_jerk=round(jerk, 2))
+                sc['throttle'] = max(0, min(100, 100 - full * 1.2 - max(0, jerk - 3) * 4))
+        h = self.health.get('speed')
+        if h and h.get('metrics', {}).get('speed_err_pct') is not None:
+            e = float(h['metrics']['speed_err_pct']); met['speed_err_pct'] = round(e, 1)
+            sc['speed'] = max(0, min(100, 100 - max(0, e - 10) * 2))
+        st = L.s('STER')
+        if st.has('TurnRate'):
+            m = self.in_flight(st['t'])
+            if m.sum() > 20:
+                rr = _fin(np.gradient(st['TurnRate'][m], st['t'][m]))
+                if len(rr):
+                    rms = float(np.sqrt(np.mean(np.clip(rr, -400, 400) ** 2))); met['turn_acc_rms'] = round(rms, 1)
+                    sc['smooth'] = max(0, min(100, 100 - max(0, rms - 40) * 0.8))
+        nt = L.s('NTUN')
+        k = next((x for x in ('XTrack', 'XT') if nt.has(x)), None)
+        if k:
+            m = self.in_flight(nt['t']); e = _fin(np.abs(nt[k][m]))
+            if len(e): met['xtrack'] = round(float(e.mean()), 2); sc['nav'] = max(0, min(100, 100 - max(0, e.mean() - 0.5) * 12))
+        man = MANUAL_MODES['Rover']; mt = 0.0; fl = sum(b_ - a_ for a_, b_ in self.flights) or 1; md = L.modes
+        for i, (tm, n, _, _) in enumerate(md):
+            te = md[i + 1][0] if i + 1 < len(md) else L.duration
+            if n in man:
+                for a_, b_ in self.flights: mt += max(0.0, min(te, b_) - max(tm, a_))
+        met['manual_pct'] = round(float(100 * mt / fl), 1)
+        sc = {k_: int(round(v)) for k_, v in sc.items()}
         self.pilot = {'scores': sc, 'metrics': met, 'overall': int(round(np.mean(list(sc.values())))) if sc else None}
 
     # --------------------------------------------------- anomali (ML)

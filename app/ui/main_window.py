@@ -284,6 +284,7 @@ class MainWindow(FcWindow):
             self._loginfo = ''
         else:
             from ..core import texts
+            texts.set_vehicle(A.vehicle)
             v = texts.vkey(A.verdict)
             icon = {'crash': '💥', 'incident': '⚠', 'incident_minor': 'ℹ', 'normal': '✅', 'noflight': '⏸'}.get(v, '')
             mark = '  ·  💥 ' + t('fi_crash_mark') if crash_mark == 'yes' and v != 'crash' else ''
