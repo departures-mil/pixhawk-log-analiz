@@ -1,0 +1,666 @@
+{
+ "gr8ef1bff625": {
+  "id": "gr8ef1bff625",
+  "title": "simoesusp/ArduRover: Experiment_Logs/2015-09-18 17-22-51.bin",
+  "url": "https://github.com/simoesusp/ArduRover/blob/HEAD/Experiment_Logs/2015-09-18 17-22-51.bin",
+  "log_url": "https://raw.githubusercontent.com/simoesusp/ArduRover/HEAD/Experiment_Logs/2015-09-18%2017-22-51.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.5
+ },
+ "gr88068528cf": {
+  "id": "gr88068528cf",
+  "title": "simoesusp/ArduRover: Experiment_Logs/2015-09-18 17-41-08.bin",
+  "url": "https://github.com/simoesusp/ArduRover/blob/HEAD/Experiment_Logs/2015-09-18 17-41-08.bin",
+  "log_url": "https://raw.githubusercontent.com/simoesusp/ArduRover/HEAD/Experiment_Logs/2015-09-18%2017-41-08.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.6
+ },
+ "gr9508d4bd4a": {
+  "id": "gr9508d4bd4a",
+  "title": "ab31mohit/autosky_pkg: scripts/logs/00000001.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/scripts/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/scripts/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 17.9
+ },
+ "grfdd6b048f4": {
+  "id": "grfdd6b048f4",
+  "title": "ab31mohit/autosky_pkg: scripts/logs/00000002.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/scripts/logs/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/scripts/logs/00000002.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.1
+ },
+ "gr091d5b52e0": {
+  "id": "gr091d5b52e0",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000001.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 5.1
+ },
+ "grf3fd938747": {
+  "id": "grf3fd938747",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000002.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000002.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 3.0
+ },
+ "gr35653beac7": {
+  "id": "gr35653beac7",
+  "title": "pryamcem/go-dataflash: testdata/testlog.bin",
+  "url": "https://github.com/pryamcem/go-dataflash/blob/HEAD/testdata/testlog.bin",
+  "log_url": "https://raw.githubusercontent.com/pryamcem/go-dataflash/HEAD/testdata/testlog.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 5.9
+ },
+ "grc84fe8e3de": {
+  "id": "grc84fe8e3de",
+  "title": "joeydouglas/dataflash_logs: 2014-10-18 20-04-24.bin",
+  "url": "https://github.com/joeydouglas/dataflash_logs/blob/HEAD/2014-10-18 20-04-24.bin",
+  "log_url": "https://raw.githubusercontent.com/joeydouglas/dataflash_logs/HEAD/2014-10-18%2020-04-24.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.4
+ },
+ "gr40c6d0db58": {
+  "id": "gr40c6d0db58",
+  "title": "joeydouglas/dataflash_logs: 2014-10-18 20-44-05.bin",
+  "url": "https://github.com/joeydouglas/dataflash_logs/blob/HEAD/2014-10-18 20-44-05.bin",
+  "log_url": "https://raw.githubusercontent.com/joeydouglas/dataflash_logs/HEAD/2014-10-18%2020-44-05.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.3
+ },
+ "gr00c1161889": {
+  "id": "gr00c1161889",
+  "title": "joeydouglas/dataflash_logs: 2014-10-18 21-19-07.bin",
+  "url": "https://github.com/joeydouglas/dataflash_logs/blob/HEAD/2014-10-18 21-19-07.bin",
+  "log_url": "https://raw.githubusercontent.com/joeydouglas/dataflash_logs/HEAD/2014-10-18%2021-19-07.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.3
+ },
+ "gr3aa03a2ee7": {
+  "id": "gr3aa03a2ee7",
+  "title": "peterbarker/dataflash-logs: 1.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/1.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/1.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 3.1
+ },
+ "grcd554621c1": {
+  "id": "grcd554621c1",
+  "title": "peterbarker/dataflash-logs: 2.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/2.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/2.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 11.9
+ },
+ "gra9d50a7472": {
+  "id": "gra9d50a7472",
+  "title": "peterbarker/dataflash-logs: 3.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/3.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/3.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.0
+ },
+ "graae5aacfc6": {
+  "id": "graae5aacfc6",
+  "title": "peterbarker/dataflash-logs: 4.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/4.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/4.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 15.2
+ },
+ "gr56db62f90f": {
+  "id": "gr56db62f90f",
+  "title": "SanderLeliveldGH/dronelogshare: 2 1-1-1980 01-00-00.bin",
+  "url": "https://github.com/SanderLeliveldGH/dronelogshare/blob/HEAD/2 1-1-1980 01-00-00.bin",
+  "log_url": "https://raw.githubusercontent.com/SanderLeliveldGH/dronelogshare/HEAD/2%201-1-1980%2001-00-00.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.4
+ },
+ "grb9f03587bd": {
+  "id": "grb9f03587bd",
+  "title": "SanderLeliveldGH/dronelogshare: 28 1-1-1980 01-00-00.bin",
+  "url": "https://github.com/SanderLeliveldGH/dronelogshare/blob/HEAD/28 1-1-1980 01-00-00.bin",
+  "log_url": "https://raw.githubusercontent.com/SanderLeliveldGH/dronelogshare/HEAD/28%201-1-1980%2001-00-00.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.7
+ },
+ "gr33bb7b67c1": {
+  "id": "gr33bb7b67c1",
+  "title": "SanderLeliveldGH/dronelogshare: 33 1-1-1980 01-00-00.bin",
+  "url": "https://github.com/SanderLeliveldGH/dronelogshare/blob/HEAD/33 1-1-1980 01-00-00.bin",
+  "log_url": "https://raw.githubusercontent.com/SanderLeliveldGH/dronelogshare/HEAD/33%201-1-1980%2001-00-00.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 3.8
+ },
+ "gr7173dc00ee": {
+  "id": "gr7173dc00ee",
+  "title": "SanderLeliveldGH/dronelogshare: testvlucht_2020-01-07.bin",
+  "url": "https://github.com/SanderLeliveldGH/dronelogshare/blob/HEAD/testvlucht_2020-01-07.bin",
+  "log_url": "https://raw.githubusercontent.com/SanderLeliveldGH/dronelogshare/HEAD/testvlucht_2020-01-07.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 6.2
+ },
+ "grfba2b0f73e": {
+  "id": "grfba2b0f73e",
+  "title": "Poholos/dflog: testdata/copter-isbd.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/copter-isbd.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/copter-isbd.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.8
+ },
+ "gr0c95b91828": {
+  "id": "gr0c95b91828",
+  "title": "Poholos/dflog: testdata/copter.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/copter.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/copter.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.3
+ },
+ "grd9f92a49c6": {
+  "id": "grd9f92a49c6",
+  "title": "Poholos/dflog: testdata/plane.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/plane.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/plane.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.8
+ },
+ "grec07fa181d": {
+  "id": "grec07fa181d",
+  "title": "Poholos/dflog: testdata/rover.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/rover.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/rover.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.2
+ },
+ "gr0a64ab681c": {
+  "id": "gr0a64ab681c",
+  "title": "BenJooMA/PastFlightLogCheckGyroVcc: Flight_Logs_from_Nick/2022-10-26 12-01-30_Jelly_Roll_Pitch_oscillation.bin",
+  "url": "https://github.com/BenJooMA/PastFlightLogCheckGyroVcc/blob/HEAD/Flight_Logs_from_Nick/2022-10-26 12-01-30_Jelly_Roll_Pitch_oscillation.bin",
+  "log_url": "https://raw.githubusercontent.com/BenJooMA/PastFlightLogCheckGyroVcc/HEAD/Flight_Logs_from_Nick/2022-10-26%2012-01-30_Jelly_Roll_Pitch_oscillation.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.4
+ },
+ "gre3aef14740": {
+  "id": "gre3aef14740",
+  "title": "BenJooMA/PastFlightLogCheckGyroVcc: Flight_Logs_from_Nick/2022-12-02 12-57-39_C12-T150b_050_FS_Land_Roll_Left.bin",
+  "url": "https://github.com/BenJooMA/PastFlightLogCheckGyroVcc/blob/HEAD/Flight_Logs_from_Nick/2022-12-02 12-57-39_C12-T150b_050_FS_Land_Roll_Left.bin",
+  "log_url": "https://raw.githubusercontent.com/BenJooMA/PastFlightLogCheckGyroVcc/HEAD/Flight_Logs_from_Nick/2022-12-02%2012-57-39_C12-T150b_050_FS_Land_Roll_Left.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 29.8
+ },
+ "gr6811a715b0": {
+  "id": "gr6811a715b0",
+  "title": "geoffreyheller/ardupilot-log-tools: tests/fixtures/largeprop-quad.bin",
+  "url": "https://github.com/geoffreyheller/ardupilot-log-tools/blob/HEAD/tests/fixtures/largeprop-quad.bin",
+  "log_url": "https://raw.githubusercontent.com/geoffreyheller/ardupilot-log-tools/HEAD/tests/fixtures/largeprop-quad.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.7
+ },
+ "gr9127db5d9f": {
+  "id": "gr9127db5d9f",
+  "title": "oznotes/DroneFlightViewer: Resources/1.BIN",
+  "url": "https://github.com/oznotes/DroneFlightViewer/blob/HEAD/Resources/1.BIN",
+  "log_url": "https://raw.githubusercontent.com/oznotes/DroneFlightViewer/HEAD/Resources/1.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.5
+ },
+ "gr2a8f3152b6": {
+  "id": "gr2a8f3152b6",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0036_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0036_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0036_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.8
+ },
+ "gr3a1f23923d": {
+  "id": "gr3a1f23923d",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0042_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0042_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0042_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 49.2
+ },
+ "gr6ed56ffe7b": {
+  "id": "gr6ed56ffe7b",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0043_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0043_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0043_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 44.5
+ },
+ "gr8ae0dd4a9d": {
+  "id": "gr8ae0dd4a9d",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0044_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0044_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0044_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 9.6
+ },
+ "gra4c2334d2b": {
+  "id": "gra4c2334d2b",
+  "title": "YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task: 00000001.BIN",
+  "url": "https://github.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/blob/HEAD/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/HEAD/00000001.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.4
+ },
+ "gr0913aa759b": {
+  "id": "gr0913aa759b",
+  "title": "YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task: 00000019.BIN",
+  "url": "https://github.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/blob/HEAD/00000019.BIN",
+  "log_url": "https://raw.githubusercontent.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/HEAD/00000019.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.9
+ },
+ "grb789f1681c": {
+  "id": "grb789f1681c",
+  "title": "smitty9218/mavlog-explorer: samples/copter_synthetic_DEMO.bin",
+  "url": "https://github.com/smitty9218/mavlog-explorer/blob/HEAD/samples/copter_synthetic_DEMO.bin",
+  "log_url": "https://raw.githubusercontent.com/smitty9218/mavlog-explorer/HEAD/samples/copter_synthetic_DEMO.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.2
+ },
+ "grfa15475211": {
+  "id": "grfa15475211",
+  "title": "M4ndUwU/FLARE: sample_test/original/Ardupilot/logs/a.BIN",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/original/Ardupilot/logs/a.BIN",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/original/Ardupilot/logs/a.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 12.0
+ },
+ "gr17ea8f5950": {
+  "id": "gr17ea8f5950",
+  "title": "M4ndUwU/FLARE: sample_test/original/Ardupilot/logs/b.BIN",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/original/Ardupilot/logs/b.BIN",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/original/Ardupilot/logs/b.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 9.6
+ },
+ "gracd397b6be": {
+  "id": "gracd397b6be",
+  "title": "M4ndUwU/FLARE: sample_test/original/Ardupilot/logs/c.BIN",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/original/Ardupilot/logs/c.BIN",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/original/Ardupilot/logs/c.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 12.1
+ },
+ "gra507325e4f": {
+  "id": "gra507325e4f",
+  "title": "M4ndUwU/FLARE: sample_test/test/Ardupilot/Header50_c.bin",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/test/Ardupilot/Header50_c.bin",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/test/Ardupilot/Header50_c.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 12.1
+ },
+ "gr55dedc0c63": {
+  "id": "gr55dedc0c63",
+  "title": "nischay25/first-pr: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0045_mechanical_failure.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0045_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0045_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 34.3
+ },
+ "grad9f651e56": {
+  "id": "grad9f651e56",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/00f51c1d50__2022-07-27_16-20-44__GPS_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/00f51c1d50__2022-07-27_16-20-44__GPS_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/00f51c1d50__2022-07-27_16-20-44__GPS_Failure_.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 14.6
+ },
+ "gr137aa2dc50": {
+  "id": "gr137aa2dc50",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/08b8043a9e__2022-07-26_17-02-53__Accelerometer_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/08b8043a9e__2022-07-26_17-02-53__Accelerometer_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/08b8043a9e__2022-07-26_17-02-53__Accelerometer_Failure_.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 21.4
+ },
+ "gr0fe11585fb": {
+  "id": "gr0fe11585fb",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/0b59f56c0c__2022-07-26_06-25-08__RC_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/0b59f56c0c__2022-07-26_06-25-08__RC_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/0b59f56c0c__2022-07-26_06-25-08__RC_Failure_.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 15.2
+ },
+ "grcb50385a90": {
+  "id": "grcb50385a90",
+  "title": "tornidomaroc-web/uas-sustainment-workbench: tests/fixtures/alfa/2018-07-30_17-28-50.bin",
+  "url": "https://github.com/tornidomaroc-web/uas-sustainment-workbench/blob/HEAD/tests/fixtures/alfa/2018-07-30_17-28-50.bin",
+  "log_url": "https://raw.githubusercontent.com/tornidomaroc-web/uas-sustainment-workbench/HEAD/tests/fixtures/alfa/2018-07-30_17-28-50.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 0.5
+ },
+ "gr72d1acf7fa": {
+  "id": "gr72d1acf7fa",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_1.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_1.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_1.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 15.8
+ },
+ "gr5268af0b57": {
+  "id": "gr5268af0b57",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_2.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_2.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_2.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 16.4
+ },
+ "gr4dc1630485": {
+  "id": "gr4dc1630485",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_3.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_3.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_3.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 16.1
+ },
+ "gr71b991ce86": {
+  "id": "gr71b991ce86",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_4.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_4.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_4.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 14.3
+ },
+ "gr10a2055474": {
+  "id": "gr10a2055474",
+  "title": "tzi4/Multicopter_Battery_and_Range_Calculations: data/calibration/2026-07-03/00000076.BIN",
+  "url": "https://github.com/tzi4/Multicopter_Battery_and_Range_Calculations/blob/HEAD/data/calibration/2026-07-03/00000076.BIN",
+  "log_url": "https://raw.githubusercontent.com/tzi4/Multicopter_Battery_and_Range_Calculations/HEAD/data/calibration/2026-07-03/00000076.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 83.4
+ },
+ "gr343963d15f": {
+  "id": "gr343963d15f",
+  "title": "tzi4/Multicopter_Battery_and_Range_Calculations: data/calibration/2026-07-03/00000077.BIN",
+  "url": "https://github.com/tzi4/Multicopter_Battery_and_Range_Calculations/blob/HEAD/data/calibration/2026-07-03/00000077.BIN",
+  "log_url": "https://raw.githubusercontent.com/tzi4/Multicopter_Battery_and_Range_Calculations/HEAD/data/calibration/2026-07-03/00000077.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 22.1
+ },
+ "grcfcf5a259f": {
+  "id": "grcfcf5a259f",
+  "title": "shashwatagrawal0407-code/uav-flight-log-analyzer: logs/00000008.BIN",
+  "url": "https://github.com/shashwatagrawal0407-code/uav-flight-log-analyzer/blob/HEAD/logs/00000008.BIN",
+  "log_url": "https://raw.githubusercontent.com/shashwatagrawal0407-code/uav-flight-log-analyzer/HEAD/logs/00000008.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 1.0
+ },
+ "grd3da8d67a9": {
+  "id": "grd3da8d67a9",
+  "title": "Prateek-elec/rc-plane-speedybee-wing405: logs/2025-12-09_17-05-20.bin",
+  "url": "https://github.com/Prateek-elec/rc-plane-speedybee-wing405/blob/HEAD/logs/2025-12-09_17-05-20.bin",
+  "log_url": "https://raw.githubusercontent.com/Prateek-elec/rc-plane-speedybee-wing405/HEAD/logs/2025-12-09_17-05-20.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 9.5
+ },
+ "grb09d16ddae": {
+  "id": "grb09d16ddae",
+  "title": "MiftahulSN/pixhawk-log-parsing: log/circle_1.bin",
+  "url": "https://github.com/MiftahulSN/pixhawk-log-parsing/blob/HEAD/log/circle_1.bin",
+  "log_url": "https://raw.githubusercontent.com/MiftahulSN/pixhawk-log-parsing/HEAD/log/circle_1.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 4.9
+ },
+ "gr53760cf2e9": {
+  "id": "gr53760cf2e9",
+  "title": "MiftahulSN/pixhawk-log-parsing: log/lemni_1.bin",
+  "url": "https://github.com/MiftahulSN/pixhawk-log-parsing/blob/HEAD/log/lemni_1.bin",
+  "log_url": "https://raw.githubusercontent.com/MiftahulSN/pixhawk-log-parsing/HEAD/log/lemni_1.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 6.0
+ },
+ "grf196fe6e89": {
+  "id": "grf196fe6e89",
+  "title": "MiftahulSN/pixhawk-log-parsing: log/log_1.bin",
+  "url": "https://github.com/MiftahulSN/pixhawk-log-parsing/blob/HEAD/log/log_1.bin",
+  "log_url": "https://raw.githubusercontent.com/MiftahulSN/pixhawk-log-parsing/HEAD/log/log_1.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 24.4
+ },
+ "gra42417e9d2": {
+  "id": "gra42417e9d2",
+  "title": "x41lakazam/hawk: data/25_07.bin",
+  "url": "https://github.com/x41lakazam/hawk/blob/HEAD/data/25_07.bin",
+  "log_url": "https://raw.githubusercontent.com/x41lakazam/hawk/HEAD/data/25_07.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 4.7
+ },
+ "gr90bf844766": {
+  "id": "gr90bf844766",
+  "title": "x41lakazam/hawk: data/pixhawk_log_example_2.bin",
+  "url": "https://github.com/x41lakazam/hawk/blob/HEAD/data/pixhawk_log_example_2.bin",
+  "log_url": "https://raw.githubusercontent.com/x41lakazam/hawk/HEAD/data/pixhawk_log_example_2.bin",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 2.0
+ },
+ "gree884e20f6": {
+  "id": "gree884e20f6",
+  "title": "CMomesso/analise-espectral-uav: ComFiltroCarga3_Certo_final.BIN",
+  "url": "https://github.com/CMomesso/analise-espectral-uav/blob/HEAD/ComFiltroCarga3_Certo_final.BIN",
+  "log_url": "https://raw.githubusercontent.com/CMomesso/analise-espectral-uav/HEAD/ComFiltroCarga3_Certo_final.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 13.5
+ },
+ "grccd14f4296": {
+  "id": "grccd14f4296",
+  "title": "CMomesso/analise-espectral-uav: ComFiltroSemCarga_Certo_final.BIN",
+  "url": "https://github.com/CMomesso/analise-espectral-uav/blob/HEAD/ComFiltroSemCarga_Certo_final.BIN",
+  "log_url": "https://raw.githubusercontent.com/CMomesso/analise-espectral-uav/HEAD/ComFiltroSemCarga_Certo_final.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 13.8
+ },
+ "gr49195b0d69": {
+  "id": "gr49195b0d69",
+  "title": "CMomesso/analise-espectral-uav: SemFiltroCarga3.BIN",
+  "url": "https://github.com/CMomesso/analise-espectral-uav/blob/HEAD/SemFiltroCarga3.BIN",
+  "log_url": "https://raw.githubusercontent.com/CMomesso/analise-espectral-uav/HEAD/SemFiltroCarga3.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 14.7
+ },
+ "gr49334bb97e": {
+  "id": "gr49334bb97e",
+  "title": "CMomesso/analise-espectral-uav: SemFiltroCarga3Certo.BIN",
+  "url": "https://github.com/CMomesso/analise-espectral-uav/blob/HEAD/SemFiltroCarga3Certo.BIN",
+  "log_url": "https://raw.githubusercontent.com/CMomesso/analise-espectral-uav/HEAD/SemFiltroCarga3Certo.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 11.8
+ },
+ "gr8b7b503c12": {
+  "id": "gr8b7b503c12",
+  "title": "exs783/Log_Reader: log-dashboard/uploads/00000005.BIN",
+  "url": "https://github.com/exs783/Log_Reader/blob/HEAD/log-dashboard/uploads/00000005.BIN",
+  "log_url": "https://raw.githubusercontent.com/exs783/Log_Reader/HEAD/log-dashboard/uploads/00000005.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 6.1
+ },
+ "gr2b3ccd6b56": {
+  "id": "gr2b3ccd6b56",
+  "title": "alinetimm/BIN-File-Viewer: 00000178.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000178.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000178.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 4.1
+ },
+ "grf1cac177a3": {
+  "id": "grf1cac177a3",
+  "title": "alinetimm/BIN-File-Viewer: 00000179.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000179.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000179.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 2.7
+ },
+ "gr2de5f85b64": {
+  "id": "gr2de5f85b64",
+  "title": "alinetimm/BIN-File-Viewer: 00000180.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000180.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000180.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 8.4
+ },
+ "gr28ef832d61": {
+  "id": "gr28ef832d61",
+  "title": "alinetimm/BIN-File-Viewer: 00000181.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000181.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000181.BIN",
+  "label": "unknown",
+  "src": "gr",
+  "mb": 2.8
+ },
+ "62498": {
+  "id": "62498",
+  "title": "Ardurover Traxxas Nav Tuning",
+  "url": "https://discuss.ardupilot.org/t/ardurover-traxxas-nav-tuning/62498",
+  "log_url": "https://drive.google.com/drive/folders/1VpXyYuqiFAb9HBCt89wscjb-slNEC6o6?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 3.7,
+  "category_id": 145,
+  "created": "2020-10-03"
+ },
+ "120770": {
+  "id": "120770",
+  "title": "Need a liitle help to tune my rover",
+  "url": "https://discuss.ardupilot.org/t/need-a-liitle-help-to-tune-my-rover/120770",
+  "log_url": "https://drive.google.com/drive/folders/1w1q3nY3bWidmbtPt-lUlWTNX6vKd1pc9?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 168.7,
+  "category_id": 8,
+  "created": "2024-07-15"
+ },
+ "142433": {
+  "id": "142433",
+  "title": "Coaxial X8 Tuning Parameters",
+  "url": "https://discuss.ardupilot.org/t/coaxial-x8-tuning-parameters/142433",
+  "log_url": "https://drive.google.com/drive/folders/1Ma5zkC_uH_8KYKnJex_QQRRGVTzpxNNA?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 37.4,
+  "category_id": 6,
+  "created": "2026-02-18"
+ },
+ "126586": {
+  "id": "126586",
+  "title": "Rover - acro mode shaking",
+  "url": "https://discuss.ardupilot.org/t/rover-acro-mode-shaking/126586",
+  "log_url": "https://drive.google.com/drive/folders/1UmSbOielxGrNuWc_YZXiCgVt7ZomcxHh?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 86.2,
+  "category_id": 8,
+  "created": "2024-11-20"
+ },
+ "86641": {
+  "id": "86641",
+  "title": "Setting up throttle and steering on boat",
+  "url": "https://discuss.ardupilot.org/t/setting-up-throttle-and-steering-on-boat/86641",
+  "log_url": "https://drive.google.com/drive/folders/10Io4TZ2OZPcHJks75eFHkJzG8ryso3fp?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 63.0,
+  "category_id": 162,
+  "created": "2022-06-08"
+ },
+ "140001": {
+  "id": "140001",
+  "title": "Rover only pivots after compass calibration \u2014 no forward/back throttle response",
+  "url": "https://discuss.ardupilot.org/t/rover-only-pivots-after-compass-calibration-no-forward-back-throttle-response/140001",
+  "log_url": "https://drive.google.com/drive/folders/1Z5bGLIaUQWL7xh_lWDcICDS0utWBz5lN?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 31.0,
+  "category_id": 180,
+  "created": "2025-10-14"
+ },
+ "83697": {
+  "id": "83697",
+  "title": "Rover Spins in Auto Mode",
+  "url": "https://discuss.ardupilot.org/t/rover-spins-in-auto-mode/83697",
+  "log_url": "https://drive.google.com/drive/folders/1w1bHoHX15cNnvvcT644qoLp5krefLqBT?usp=sharing",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 24.2,
+  "category_id": 154,
+  "created": "2022-04-02"
+ },
+ "124046": {
+  "id": "124046",
+  "title": "ArduRover 4.5.4 Boat Loiter Problems",
+  "url": "https://discuss.ardupilot.org/t/ardurover-4-5-4-boat-loiter-problems/124046",
+  "log_url": "https://drive.google.com/drive/folders/18EH9SaaHOYocapJ4Jlze9-fnFPiaQhqR",
+  "label": "unknown",
+  "src": "srch",
+  "mb": 16.6,
+  "category_id": 8,
+  "created": "2024-09-22"
+ }
+}
