@@ -1,0 +1,53 @@
+name: crashbench-rover-relay
+
+# Bir Rover tarama çalışmasının iş akışı eserlerini (rover-logs, rn-logs) indirip taslak 'bench-plane' sürümüne
+# (kimlikle, uploads.github.com) parça parça yükler; böylece loglar release asset olarak indirilebilir.
+# Tetik: tools_data/request_rover_relay.txt (ilk satır: çalışma kimliği)
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['tools_data/request_rover_relay.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read run id
+        id: rid
+        run: echo "id=$(head -1 tools_data/request_rover_relay.txt | tr -dc 0-9)" >> "$GITHUB_OUTPUT"
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true; df -h /tmp
+      - name: Download artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/a && cd /tmp/a
+          for n in rover-logs rn-logs; do gh run download "${{ steps.rid.outputs.id }}" -n "$n" -D "/tmp/a/$n" -R "${{ github.repository }}" || echo "yok: $n"; done
+          find /tmp/a -type f -exec ls -la {} \;
+      - name: Upload to release by id
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REL: '460913295'
+        run: |
+          RID=${{ steps.rid.outputs.id }}
+          for f in /tmp/a/*/*.tgz; do
+            [ -f "$f" ] || continue
+            b=$(basename "$f" .tgz)
+            split -b 1900m -d "$f" "/tmp/a/${b}_${RID}.tgz.part"
+            for p in /tmp/a/${b}_${RID}.tgz.part*; do
+              nm=$(basename "$p")
+              for i in 1 2 3; do
+                code=$(curl -sS -o /tmp/resp.json -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" \
+                  -H "Content-Type: application/octet-stream" --data-binary @"$p" \
+                  "https://uploads.github.com/repos/${{ github.repository }}/releases/$REL/assets?name=$nm")
+                echo "$nm -> $code"; [ "$code" = 201 ] && break; cat /tmp/resp.json; sleep 20
+              done
+            done
+          done

@@ -63,6 +63,19 @@ jobs:
           path: /tmp/rover.tgz
           retention-days: 14
           compression-level: 0
+      - name: Upload logs to draft release (by id)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/rover.tgz ] || exit 0
+          split -b 1900m -d /tmp/rover.tgz /tmp/rover_${{ github.run_id }}.tgz.part
+          for p in /tmp/rover_${{ github.run_id }}.tgz.part*; do
+            curl -sS -o /dev/null -w "$(basename $p) %{http_code}\n" -X POST -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" --data-binary @"$p" \
+              "https://uploads.github.com/repos/${{ github.repository }}/releases/460913295/assets?name=$(basename $p)"
+          done
       - name: Commit threads
         if: always()
         run: |
@@ -126,6 +139,19 @@ jobs:
           path: /tmp/rn.tgz
           retention-days: 14
           compression-level: 0
+      - name: Upload logs to draft release (by id)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/rn.tgz ] || exit 0
+          split -b 1900m -d /tmp/rn.tgz /tmp/rn_${{ github.run_id }}.tgz.part
+          for p in /tmp/rn_${{ github.run_id }}.tgz.part*; do
+            curl -sS -o /dev/null -w "$(basename $p) %{http_code}\n" -X POST -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" --data-binary @"$p" \
+              "https://uploads.github.com/repos/${{ github.repository }}/releases/460913295/assets?name=$(basename $p)"
+          done
       - name: Commit threads
         if: always()
         run: |
