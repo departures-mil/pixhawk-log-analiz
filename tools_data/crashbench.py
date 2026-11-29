@@ -97,7 +97,7 @@ def links(cooked):
         if u.startswith('/'): u = FORUM + u
         lu = u.lower()
         if re.search(r'\.(bin|zip)(\?|$)', lu) and ('/uploads/' in lu or 'dropbox' in lu): out.append(u)
-        elif 'drive.google.com' in lu and ('/file/d/' in lu or 'id=' in lu): out.append(u)
+        elif 'drive.google.com' in lu and ('/file/d/' in lu or 'id=' in lu or '/folders/' in lu): out.append(u)
         elif 'dropbox.com' in lu and re.search(r'\.(bin|zip)', lu): out.append(u)
     return out
 
@@ -109,6 +109,79 @@ def direct(u):
         u = re.sub(r'([?&])dl=0', r'\1dl=1', u)
         if 'dl=1' not in u: u += ('&' if '?' in u else '?') + 'dl=1'
     return u
+
+
+DL_MAX_MB = float(os.environ.get('BENCH_DL_MAX_MB', '0') or 0)     # kurtarma turunda büyük dosya sınırı (0 = MAX_MB)
+
+
+def _drive_ids(u):
+    m = re.search(r'drive\.google\.com/(?:file/d/|open\?id=|uc\?(?:[^"\s]*&)?id=)([A-Za-z0-9_-]{20,})', u)
+    rk = re.search(r'resourcekey=([A-Za-z0-9_-]+)', u)
+    return (m.group(1) if m else None), (rk.group(1) if rk else None)
+
+
+def _fail_log(u, why):
+    try:
+        with open(os.path.join(BENCH, 'failed.jsonl'), 'a', encoding='utf-8') as f:
+            f.write(json.dumps({'url': u, 'why': str(why)[:120]}) + '\n')
+    except Exception:
+        pass
+
+
+def dl(u, timeout=180, limit_mb=None):
+    """Log bağlantısını indir → (bayt, son adres). v1.1.25 kurtarma yolları:
+    Google Drive: resourcekey korunur; usercontent → uc?export=download (+ virüs taraması onay formu, uuid) sırasıyla denenir.
+    Drive klasörü: embeddedfolderview listesindeki .bin/.zip dosyaları (en büyüğü). Diğer adresler 404/410 ise Wayback Machine kopyası."""
+    lim = max(limit_mb or MAX_MB, DL_MAX_MB)
+    fid, rk = _drive_ids(u)
+    errs = []
+    if fid:
+        q = f'&resourcekey={rk}' if rk else ''
+        for cand in (f'https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t{q}',
+                     f'https://drive.google.com/uc?export=download&id={fid}&confirm=t{q}'):
+            try:
+                b, fin = get(cand, binary=True, timeout=timeout, limit_mb=lim)
+                if b[:2] in (b'\xa3\x95', b'PK'): return b, fin
+                h = b[:200000].decode('utf-8', 'replace')
+                uu = re.search(r'name="uuid" value="([^"]+)"', h); cf = re.search(r'name="confirm" value="([^"]+)"', h)
+                if uu or cf:
+                    b, fin = get(f'https://drive.usercontent.google.com/download?id={fid}&export=download&confirm={cf.group(1) if cf else "t"}'
+                                 f'{"&uuid=" + uu.group(1) if uu else ""}{q}', binary=True, timeout=timeout, limit_mb=lim)
+                    if b[:2] in (b'\xa3\x95', b'PK'): return b, fin
+                errs.append('html')
+            except Exception as e:
+                errs.append(str(e)[:60])
+                if 'too big' in str(e): break
+        _fail_log(u, ' / '.join(errs)); raise RuntimeError(' / '.join(errs))
+    fm = re.search(r'drive\.google\.com/drive/(?:u/\d+/)?folders/([A-Za-z0-9_-]{20,})', u)
+    if fm:
+        try:
+            b, _ = get(f'https://drive.google.com/embeddedfolderview?id={fm.group(1)}', binary=True, timeout=60, limit_mb=20)
+            h = b.decode('utf-8', 'replace')
+            items = re.findall(r'href="https://drive\.google\.com/file/d/([A-Za-z0-9_-]{20,})/[^"]*"[^>]*>.*?flip-entry-title">([^<]+)<', h, re.S)
+            items = [(i, n) for i, n in items if re.search(r'\.(bin|zip)$', n.strip(), re.I)]
+            for i, n in items[:3]:
+                try: return dl(f'https://drive.google.com/file/d/{i}/view', timeout, limit_mb)
+                except Exception as e: errs.append(str(e)[:40])
+            errs.append(f'folder {len(items)} files')
+        except Exception as e:
+            errs.append(str(e)[:60])
+        _fail_log(u, ' / '.join(errs)); raise RuntimeError(' / '.join(errs))
+    try:
+        return get(direct(u), binary=True, timeout=timeout, limit_mb=lim)
+    except urllib.error.HTTPError as e:
+        if e.code not in (403, 404, 410): _fail_log(u, e); raise
+        try:
+            a = get('https://archive.org/wayback/available?url=' + urllib.parse.quote(u, safe=''), timeout=30)
+            snap = ((a.get('archived_snapshots') or {}).get('closest') or {}).get('url')
+            if snap:
+                raw = re.sub(r'/web/(\d+)/', r'/web/\1id_/', snap)
+                return get(raw, binary=True, timeout=timeout, limit_mb=lim)
+        except Exception as e2:
+            _fail_log(u, f'{e} / wayback {e2}'); raise e
+        _fail_log(u, f'{e} / wayback yok'); raise
+    except Exception as e:
+        _fail_log(u, e); raise
 
 
 def to_bin(b):
@@ -172,7 +245,7 @@ def harvest():
                             cand += links(p.get('cooked', ''))
                     for u in cand[:3]:
                         try:
-                            b, final = get(direct(u), binary=True, timeout=180)
+                            b, final = dl(u, timeout=180)
                             data = to_bin(b)
                         except Exception as e:
                             print('  dl fail', u[:90], e); continue
@@ -263,7 +336,7 @@ def _grab(tid, kind, man, mf, need, tot):
             cand += links(p.get('cooked', ''))
     for u in cand[:3]:
         try:
-            b, final = get(direct(u), binary=True, timeout=180)
+            b, final = dl(u, timeout=180)
             data = to_bin(b)
         except Exception as e:
             print('  dl fail', u[:90], e); continue
@@ -285,7 +358,7 @@ def _known():
     ex = ('threads.json.gz', 'holdout_threads.json.gz', 'more_threads.json.gz', 'plane_threads.json.gz', 'pn_threads.json.gz')
     if VEH != 'rover': ex += ('rover_threads.json.gz', 'rn_threads.json.gz')   # Rover yeniden taramasında loglar tekrar indirilir
     if VEH == 'rover' and os.environ.get('BENCH_SKIP_MANIFEST') == '1':   # büyük log turu: önceki turlarda log alınan konular atlanır
-        for mf in ('rover_manifest.json', 'rn_manifest.json'):
+        for mf in ('rover_manifest.json', 'rn_manifest.json', 'rb_manifest.json', 'rbn_manifest.json'):
             try: seen |= set(json.load(open(os.path.join(ROOT, 'tools_data', 'crashbench', mf), encoding='utf-8')))
             except Exception: pass
     for extra in ex:
@@ -410,7 +483,7 @@ def harvest_planenormal():
         return T, sorted(posts, key=lambda p: p.get('post_number', 0))
     def fetch(u):
         try:
-            b, _ = get(direct(u), binary=True, timeout=180, limit_mb=MAX_MB)
+            b, _ = dl(u, timeout=180, limit_mb=MAX_MB)
             d = to_bin(b)
             return d if d and len(d) >= 200_000 else None
         except Exception as e:
@@ -497,7 +570,7 @@ def refetch():
         p = os.path.join(BENCH, f'{k}.bin')
         if os.path.exists(p): ok[k] = m; continue
         try:
-            b, _ = get(direct(m['log_url']), binary=True, timeout=180)
+            b, _ = dl(m['log_url'], timeout=180)
             d = to_bin(b)
         except Exception as e:
             print('  dl fail', k, e); continue
@@ -547,7 +620,7 @@ def harvest_gh():
                         ('github.com/user-attachments/files' in u)]
                 for u in cand[:3]:
                     try:
-                        b, _ = get(direct(u), binary=True, timeout=180); data = to_bin(b)
+                        b, _ = dl(u, timeout=180); data = to_bin(b)
                     except Exception as e:
                         print('  dl fail', u[:90], e); continue
                     if not data or len(data) < 200_000: continue
