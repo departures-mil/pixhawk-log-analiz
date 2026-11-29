@@ -131,6 +131,17 @@
   "category_id": 158,
   "created": "2021-05-01"
  },
+ "82466": {
+  "id": "82466",
+  "title": "Rover \"Tug\" - Fine Tuning Steering Parameters",
+  "url": "https://discuss.ardupilot.org/t/rover-tug-fine-tuning-steering-parameters/82466",
+  "log_url": "https://drive.google.com/file/d/1ONJKhaCnajj9lGIzRkTGJV4qaEuqVU9i/view?usp=sharing",
+  "label": "normal",
+  "cause_hint": "control",
+  "mb": 14.0,
+  "category_id": 158,
+  "created": "2022-03-01"
+ },
  "129748": {
   "id": "129748",
   "title": "Problem with mission and auto mode",
@@ -163,6 +174,17 @@
   "mb": 21.6,
   "category_id": 162,
   "created": "2023-08-23"
+ },
+ "73934": {
+  "id": "73934",
+  "title": "Rc channel output does not match rc channel in (acro mode problem)",
+  "url": "https://discuss.ardupilot.org/t/rc-channel-output-does-not-match-rc-channel-in-acro-mode-problem/73934",
+  "log_url": "https://www.dropbox.com/s/byc95k8ymcve2fe/2021-07-21%2013-57-55.bin?dl=0",
+  "label": "unknown",
+  "cause_hint": "motor",
+  "mb": 15.7,
+  "category_id": 54,
+  "created": "2021-07-21"
  },
  "132194": {
   "id": "132194",
@@ -197,16 +219,27 @@
   "category_id": 170,
   "created": "2024-08-22"
  },
- "82466": {
-  "id": "82466",
-  "title": "Rover \"Tug\" - Fine Tuning Steering Parameters",
-  "url": "https://discuss.ardupilot.org/t/rover-tug-fine-tuning-steering-parameters/82466",
-  "log_url": "https://drive.google.com/file/d/1ONJKhaCnajj9lGIzRkTGJV4qaEuqVU9i/view?usp=sharing",
-  "label": "normal",
-  "cause_hint": "control",
-  "mb": 14.0,
-  "category_id": 158,
-  "created": "2022-03-01"
+ "81565": {
+  "id": "81565",
+  "title": "L1 Controller and dataflash logs",
+  "url": "https://discuss.ardupilot.org/t/l1-controller-and-dataflash-logs/81565",
+  "log_url": "https://drive.google.com/file/d/19lQmmwWNu7B-4xqo0hkY6HNK0hZO9Lme/view?usp=sharing",
+  "label": "unknown",
+  "cause_hint": "gps",
+  "mb": 20.0,
+  "category_id": 154,
+  "created": "2022-02-06"
+ },
+ "54672": {
+  "id": "54672",
+  "title": "RFND and DPTH log do not work with ArduRover 4.0",
+  "url": "https://discuss.ardupilot.org/t/rfnd-and-dpth-log-do-not-work-with-ardurover-4-0/54672",
+  "log_url": "https://drive.google.com/open?id=1ZH9_jvIXnvNZHPnm0uq0wenMIaIxoS20",
+  "label": "unknown",
+  "cause_hint": null,
+  "mb": 4.4,
+  "category_id": 154,
+  "created": "2020-04-09"
  },
  "134010": {
   "id": "134010",
@@ -230,17 +263,6 @@
   "category_id": 155,
   "created": "2020-05-13"
  },
- "81565": {
-  "id": "81565",
-  "title": "L1 Controller and dataflash logs",
-  "url": "https://discuss.ardupilot.org/t/l1-controller-and-dataflash-logs/81565",
-  "log_url": "https://drive.google.com/file/d/19lQmmwWNu7B-4xqo0hkY6HNK0hZO9Lme/view?usp=sharing",
-  "label": "unknown",
-  "cause_hint": "gps",
-  "mb": 20.0,
-  "category_id": 154,
-  "created": "2022-02-06"
- },
  "96171": {
   "id": "96171",
   "title": "Help! About the DPTH message",
@@ -263,38 +285,16 @@
   "category_id": 54,
   "created": "2019-05-22"
  },
- "133540": {
-  "id": "133540",
-  "title": "GCS Reports Unhealthy GPS but it's not clear why",
-  "url": "https://discuss.ardupilot.org/t/gcs-reports-unhealthy-gps-but-its-not-clear-why/133540",
-  "log_url": "https://drive.google.com/file/d/1m4fvkE8a6MjYdmUiQMzBEWeE44A5cnky/view?usp=sharing",
-  "label": "unknown",
-  "cause_hint": "gps",
-  "mb": 2.7,
-  "category_id": 174,
-  "created": "2025-04-23"
- },
- "71410": {
-  "id": "71410",
-  "title": "Delay time issue at a waypoint",
-  "url": "https://discuss.ardupilot.org/t/delay-time-issue-at-a-waypoint/71410",
-  "log_url": "https://drive.google.com/file/d/16qgQf2EX4Wk8d1Ff3BmFG5EyJ3wAkh1r/view?usp=sharing",
+ "33465": {
+  "id": "33465",
+  "title": "Takeoff overshoot issue (3.6-rc10)",
+  "url": "https://discuss.ardupilot.org/t/takeoff-overshoot-issue-3-6-rc10/33465",
+  "log_url": "https://discuss.ardupilot.org/uploads/default/original/3X/6/e/6e3358cd716f65e7dcaaf533f34f0eec2ed25b51.bin",
   "label": "unknown",
   "cause_hint": null,
-  "mb": 2.1,
-  "category_id": 158,
-  "created": "2021-05-18"
- },
- "73934": {
-  "id": "73934",
-  "title": "Rc channel output does not match rc channel in (acro mode problem)",
-  "url": "https://discuss.ardupilot.org/t/rc-channel-output-does-not-match-rc-channel-in-acro-mode-problem/73934",
-  "log_url": "https://www.dropbox.com/s/byc95k8ymcve2fe/2021-07-21%2013-57-55.bin?dl=0",
-  "label": "unknown",
-  "cause_hint": "motor",
-  "mb": 15.7,
-  "category_id": 54,
-  "created": "2021-07-21"
+  "mb": 0.3,
+  "category_id": 140,
+  "created": "2018-09-27"
  },
  "45423": {
   "id": "45423",
@@ -307,16 +307,38 @@
   "category_id": 8,
   "created": "2019-07-30"
  },
- "54672": {
-  "id": "54672",
-  "title": "RFND and DPTH log do not work with ArduRover 4.0",
-  "url": "https://discuss.ardupilot.org/t/rfnd-and-dpth-log-do-not-work-with-ardurover-4-0/54672",
-  "log_url": "https://drive.google.com/open?id=1ZH9_jvIXnvNZHPnm0uq0wenMIaIxoS20",
+ "133540": {
+  "id": "133540",
+  "title": "GCS Reports Unhealthy GPS but it's not clear why",
+  "url": "https://discuss.ardupilot.org/t/gcs-reports-unhealthy-gps-but-its-not-clear-why/133540",
+  "log_url": "https://drive.google.com/file/d/1m4fvkE8a6MjYdmUiQMzBEWeE44A5cnky/view?usp=sharing",
+  "label": "unknown",
+  "cause_hint": "gps",
+  "mb": 2.7,
+  "category_id": 174,
+  "created": "2025-04-23"
+ },
+ "56400": {
+  "id": "56400",
+  "title": "Large change in mag_field 49%....please have a look at my log",
+  "url": "https://discuss.ardupilot.org/t/large-change-in-mag-field-49-please-have-a-look-at-my-log/56400",
+  "log_url": "https://www.dropbox.com/s/59ulxe0kzoq3ek4/2020-05-15%2013-34-36.bin?dl=0",
+  "label": "unknown",
+  "cause_hint": "vibration",
+  "mb": 9.7,
+  "category_id": 155,
+  "created": "2020-05-15"
+ },
+ "71410": {
+  "id": "71410",
+  "title": "Delay time issue at a waypoint",
+  "url": "https://discuss.ardupilot.org/t/delay-time-issue-at-a-waypoint/71410",
+  "log_url": "https://drive.google.com/file/d/16qgQf2EX4Wk8d1Ff3BmFG5EyJ3wAkh1r/view?usp=sharing",
   "label": "unknown",
   "cause_hint": null,
-  "mb": 4.4,
-  "category_id": 154,
-  "created": "2020-04-09"
+  "mb": 2.1,
+  "category_id": 158,
+  "created": "2021-05-18"
  },
  "gh22405": {
   "id": "gh22405",
