@@ -10,7 +10,7 @@ first flight/maiden/tuning/review geçip kaza kelimesi geçmeyen = 'normal'. Kö
 Bu etiketler kesin değildir (forum başlığı); tablo her logu kaynağıyla listeler ki insan gözden geçirebilsin.
 """
 from __future__ import annotations
-import html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request, zipfile, io
+import html, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, zipfile, io
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORUM = 'https://discuss.ardupilot.org'
@@ -42,6 +42,17 @@ CAUSES = [('vibration', r'vibrat|clipping|vibe'), ('gps', r'\bgps\b|glitch|satel
 
 
 def get(url, binary=False, timeout=60, limit_mb=None):
+    """429/5xx (forum hız sınırı, geçici hata) alınca bekleyip en çok 5 kez yeniden dener."""
+    for i in range(5):
+        try:
+            return _get(url, binary, timeout, limit_mb)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or i == 4: raise
+            ra = e.headers.get('Retry-After') if e.headers else None
+            time.sleep(min(120, float(ra) if ra and str(ra).isdigit() else 15 * (i + 1)))
+
+
+def _get(url, binary=False, timeout=60, limit_mb=None):
     req = urllib.request.Request(url, headers=UA if not binary else {'User-Agent': UA['User-Agent']})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         if not binary: return json.loads(r.read().decode('utf-8', 'replace'))
@@ -136,7 +147,7 @@ def harvest():
             for page in range(1, int(os.environ.get('BENCH_PAGES', '3')) + 1):
                 if need[kind] <= 0: break
                 try:
-                    d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(1.2)
+                    d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
                 except Exception as e:
                     print('search fail', q, e); time.sleep(5); continue
                 tops = d.get('topics') or []
@@ -271,8 +282,9 @@ def _grab(tid, kind, man, mf, need, tot):
 def _known():
     import gzip
     seen = set(labels())
-    for extra in ('threads.json.gz', 'holdout_threads.json.gz', 'more_threads.json.gz', 'plane_threads.json.gz', 'pn_threads.json.gz',
-                  'rover_threads.json.gz', 'rn_threads.json.gz'):
+    ex = ('threads.json.gz', 'holdout_threads.json.gz', 'more_threads.json.gz', 'plane_threads.json.gz', 'pn_threads.json.gz')
+    if VEH != 'rover': ex += ('rover_threads.json.gz', 'rn_threads.json.gz')   # Rover yeniden taramasında loglar tekrar indirilir
+    for extra in ex:
         try: seen |= set(json.load(gzip.open(os.path.join(ROOT, 'tools_data', 'crashbench', extra), 'rt', encoding='utf-8')))
         except Exception: pass
     return seen
@@ -315,7 +327,7 @@ def harvest_plane():
         for page in range(1, int(os.environ.get('BENCH_PAGES', '10')) + 1):
             if full(): break
             try:
-                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(1.2)
+                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
             except Exception as e:
                 print('search fail', q, e); time.sleep(5); continue
             tops = d.get('topics') or []
@@ -409,7 +421,7 @@ def harvest_planenormal():
     for q in REL_Q:
         for page in (1, 2, 3):
             try:
-                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q + " in:title")}&page={page}'); time.sleep(1.2)
+                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q + " in:title")}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
             except Exception as e:
                 print('search fail', q, e); break
             tops = d.get('topics') or []
@@ -444,7 +456,7 @@ def harvest_planenormal():
         for page in range(1, int(os.environ.get('BENCH_PAGES', '8')) + 1):
             if full(): break
             try:
-                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(1.2)
+                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
             except Exception as e:
                 print('search fail', q, e); time.sleep(5); continue
             tops = d.get('topics') or []

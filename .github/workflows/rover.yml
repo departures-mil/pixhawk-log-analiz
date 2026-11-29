@@ -15,7 +15,7 @@ permissions:
 jobs:
   rover:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 340
     env:
       BENCH_VEH: rover
     steps:
@@ -49,13 +49,20 @@ jobs:
           BENCH_DIR: /tmp/rover
           BENCH_THREADS_OUT: rover_threads.json.gz
         run: timeout 60m python tools_data/crashbench.py threads
-      - name: Upload logs to draft release bench-plane (rover.tgz.partNN)
+      - name: Pack logs
+        if: always()
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          cd /tmp/rover && tar czf /tmp/rover.tgz *.bin manifest.json && rm -f *.bin && cd /tmp && split -b 1900m -d rover.tgz rover.tgz.part && rm rover.tgz
-          gh release upload bench-plane /tmp/rover.tgz.part* --clobber --repo "${{ github.repository }}"
+          cd /tmp/rover && tar czf /tmp/rover.tgz *.bin manifest.json && rm -f *.bin
+      - name: Upload logs as workflow artifact (rover-logs)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: rover-logs
+          path: /tmp/rover.tgz
+          retention-days: 14
+          compression-level: 0
       - name: Commit threads
         if: always()
         run: |
@@ -76,7 +83,7 @@ jobs:
 
   rovernormal:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 340
     env:
       BENCH_VEH: rover
     steps:
@@ -105,13 +112,20 @@ jobs:
           BENCH_MINUTES: '230'
           BENCH_THREADS_OUT: rn_threads.json.gz
         run: python tools_data/crashbench.py rovernormal
-      - name: Upload logs to draft release bench-plane (rn.tgz.partNN)
+      - name: Pack logs
+        if: always()
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          cd /tmp/rn && tar czf /tmp/rn.tgz *.bin manifest.json && rm -f *.bin && cd /tmp && split -b 1900m -d rn.tgz rn.tgz.part && rm rn.tgz
-          gh release upload bench-plane /tmp/rn.tgz.part* --clobber --repo "${{ github.repository }}"
+          cd /tmp/rn && tar czf /tmp/rn.tgz *.bin manifest.json && rm -f *.bin
+      - name: Upload logs as workflow artifact (rn-logs)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: rn-logs
+          path: /tmp/rn.tgz
+          retention-days: 14
+          compression-level: 0
       - name: Commit threads
         if: always()
         run: |
