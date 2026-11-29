@@ -1,0 +1,131 @@
+name: crashbench-rover
+
+# ArduRover (kara aracı + tekne + yelkenli) gerçek log taraması: forum Rover/Boat kategorilerinin TÜM sayfaları + Rover aramaları,
+# ArduPilot GitHub hata kayıtları, GitHub depolarındaki .bin loglar, Zenodo veri setleri; ayrıca Rover sürüm/beta konularındaki
+# test pilotu logları (normal sürüş). Tetik: tools_data/request_rover.txt
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['tools_data/request_rover.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      BENCH_VEH: rover
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true; df -h /tmp
+      - name: Harvest rover logs (forum categories + searches)
+        env:
+          BENCH_DIR: /tmp/rover
+          BENCH_N_CRASH: '500'
+          BENCH_N_NORMAL: '250'
+          BENCH_N_UNK: '400'
+          BENCH_TOTAL_MB: '15000'
+          BENCH_MAX_MB: '100'
+          BENCH_PAGES: '6'
+          BENCH_MINUTES: '215'
+        run: python tools_data/crashbench.py rover
+      - name: Harvest GitHub issue logs
+        continue-on-error: true
+        env:
+          BENCH_DIR: /tmp/rover
+          BENCH_N_GH: '120'
+          BENCH_THREADS_OUT: rover_threads.json.gz
+          GH_TOKEN: ${{ github.token }}
+        run: timeout 30m python tools_data/crashbench.py github
+      - name: Expert replies
+        env:
+          BENCH_DIR: /tmp/rover
+          BENCH_THREADS_OUT: rover_threads.json.gz
+        run: timeout 60m python tools_data/crashbench.py threads
+      - name: Upload logs to draft release bench-plane (rover.tgz.partNN)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/rover && tar czf /tmp/rover.tgz *.bin manifest.json && rm -f *.bin && cd /tmp && split -b 1900m -d rover.tgz rover.tgz.part && rm rover.tgz
+          gh release upload bench-plane /tmp/rover.tgz.part* --clobber --repo "${{ github.repository }}"
+      - name: Commit threads
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f tools_data/crashbench/rover_threads.json.gz ] || exit 0
+          cp tools_data/crashbench/rover_threads.json.gz /tmp/rt.json.gz
+          [ -f /tmp/rover/manifest.json ] && cp /tmp/rover/manifest.json /tmp/rm.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "${{ github.ref_name }}" && git reset -q --hard "origin/${{ github.ref_name }}"
+            cp /tmp/rt.json.gz tools_data/crashbench/rover_threads.json.gz
+            [ -f /tmp/rm.json ] && cp /tmp/rm.json tools_data/crashbench/rover_manifest.json
+            git add tools_data/crashbench/rover_threads.json.gz tools_data/crashbench/rover_manifest.json 2>/dev/null
+            git commit -qm "crashbench: Rover taraması uzman yanıtları (otomatik)" || exit 0
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            sleep $((i*10))
+          done
+          exit 1
+
+  rovernormal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      BENCH_VEH: rover
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true; df -h /tmp
+      - name: Harvest repo / dataset logs (GitHub repositories, Zenodo)
+        continue-on-error: true
+        env:
+          BENCH_DIR: /tmp/rn
+          BENCH_N_REPO: '200'
+          BENCH_MAX_MB: '100'
+          BENCH_THREADS_OUT: rn_threads.json.gz
+          GH_TOKEN: ${{ github.token }}
+        run: timeout 70m python tools_data/crashbench.py repos
+      - name: Harvest rover normal-drive logs (release/beta topics + tuning searches)
+        env:
+          BENCH_DIR: /tmp/rn
+          BENCH_N_NORMAL: '600'
+          BENCH_TOTAL_MB: '15000'
+          BENCH_MAX_MB: '100'
+          BENCH_PAGES: '6'
+          BENCH_MINUTES: '230'
+          BENCH_THREADS_OUT: rn_threads.json.gz
+        run: python tools_data/crashbench.py rovernormal
+      - name: Upload logs to draft release bench-plane (rn.tgz.partNN)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/rn && tar czf /tmp/rn.tgz *.bin manifest.json && rm -f *.bin && cd /tmp && split -b 1900m -d rn.tgz rn.tgz.part && rm rn.tgz
+          gh release upload bench-plane /tmp/rn.tgz.part* --clobber --repo "${{ github.repository }}"
+      - name: Commit threads
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f tools_data/crashbench/rn_threads.json.gz ] || exit 0
+          cp tools_data/crashbench/rn_threads.json.gz /tmp/rt.json.gz
+          [ -f /tmp/rn/manifest.json ] && cp /tmp/rn/manifest.json /tmp/rm.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "${{ github.ref_name }}" && git reset -q --hard "origin/${{ github.ref_name }}"
+            cp /tmp/rt.json.gz tools_data/crashbench/rn_threads.json.gz
+            [ -f /tmp/rm.json ] && cp /tmp/rm.json tools_data/crashbench/rn_manifest.json
+            git add tools_data/crashbench/rn_threads.json.gz tools_data/crashbench/rn_manifest.json 2>/dev/null
+            git commit -qm "crashbench: Rover normal sürüş + depo taraması (otomatik)" || exit 0
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            sleep $((i*10))
+          done
+          exit 1
