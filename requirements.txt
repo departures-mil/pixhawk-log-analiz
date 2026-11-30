@@ -14,5 +14,8 @@ imageio-ffmpeg>=0.5
 edge-tts>=6.1
 ctranslate2>=4.4
 sentencepiece>=0.2
+onnxruntime-directml>=1.20; sys_platform == "win32"  # v1.1.28 ortak NLLB-200 ONNX (ekran kartı: DirectML)
+onnxruntime>=1.20; sys_platform != "win32"
+tokenizers>=0.20
 pymupdf>=1.24
 lxml>=5,<6.2  # 6.2.1 Windows wheel'i yok (kaynaktan derleme CI'da başarısız), wheel çıkınca kaldırılabilir

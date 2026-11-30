@@ -12,7 +12,7 @@ from PySide6.QtCore import QObject, QTimer, Signal
 from PySide6.QtWidgets import (QGroupBox, QVBoxLayout, QHBoxLayout, QCheckBox, QFileDialog, QDialog, QApplication)
 from .i18n import t
 from .common import label, button, info, error, open_path
-from ..core import paketler as PK
+from ..core import paketler as PK, yerelzeka as YZ
 
 LOCK = threading.Lock()          # aynı anda tek paket işi (bekçi + kart)
 WEEK = 7 * 86400
@@ -82,6 +82,40 @@ def _start(fn, on_prog, on_done, on_fail):
 _start.keep = set()
 
 
+# ------------------------------------------------------------------ v1.1.28 ortak paketler (yerelzeka.py)
+def _name(p):
+    if p == 'yz:llm': return 'TranslateGemma'
+    if p == 'yz:mt': return 'NLLB-200 600M'
+    return PK.PACKS[p]['name']
+
+
+def _shared(out, prog, st, cancel):
+    """Eksik ortak çeviri paketlerini (TranslateGemma + NLLB-200) ortak depoya indirir. Öbür programlarda inmişse hiçbir şey inmez;
+    başka program o an indiriyorsa bekler (aynı dosya ikinci kez inmez) ve onun ilerlemesini gösterir."""
+    try:
+        YZ.verify()
+        work = YZ.todo()
+    except Exception:
+        work = None
+    if work is None:
+        out['offline'] = True; return
+    if not work: return
+    sz = sum(f['size'] for _, fs, _ in work for f in fs); free = _free(YZ.root())
+    if free < sz * 1.15 + 300e6:
+        out['disk'] = (sz, free); return
+
+    def ev(e):
+        if e.get('phase') != 'indiriliyor': return
+        b = e.get('baska')
+        st['title'] = t('pk_bg_dl', n=('TranslateGemma / NLLB-200' + (f' ← {b}' if isinstance(b, str) else '')))
+        prog(int(e.get('doneMB', 0) * 1048576), int(e.get('totalMB', 0) * 1048576))
+    try:
+        got = YZ.install([n for n, _, _ in work], ev, cancel)
+    except YZ.Cancelled:
+        raise PK.Cancelled()
+    out['got'] += ['yz:' + n for n in got]
+
+
 # ------------------------------------------------------------------ arka plan bekçisi
 class PackWatch(QObject):
     progress = Signal(object)     # {'title', 'p'} | None (bitti)
@@ -113,6 +147,7 @@ class PackWatch(QObject):
             probs = PK.problems(res)
             need = [p for p in PK.PACKS if PK.PACKS[p].get('best') and not PK.installed(p)] if auto else []
             out = {'res': res, 'deep': deep, 'fixed': 0, 'got': [], 'offline': False, 'left': 0, 'disk': None}
+            if auto: _shared(out, prog, st, lambda: self.cancel)      # v1.1.28 bütün programlarla ortak çeviri paketleri
             if not probs and not need: return out
             try:
                 man = PK.manifest(force=True)
@@ -146,7 +181,7 @@ class PackWatch(QObject):
             except Exception: pass
             msgs = []
             if out['fixed']: msgs.append(t('pk_bg_fixed', n=out['fixed']))
-            if out['got']: msgs.append(t('pk_bg_done', n=', '.join(PK.PACKS[p]['name'] for p in out['got'])))
+            if out['got']: msgs.append(t('pk_bg_done', n=', '.join(_name(p) for p in out['got'])))
             if msgs: notify('\n'.join(msgs))
             if out['disk'] and not self.s.get('packs_disk_warned'):
                 notify(t('pk_bg_disk', need=_mb(out['disk'][0]), free=_mb(out['disk'][1])), 'warn')

@@ -66,6 +66,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller
 
+      - name: llama.cpp llama-server (TranslateGemma, Vulkan) — sabit sürüm + SHA-256
+        shell: pwsh
+        run: |
+          $tag = 'b12864'; $sha = '9d2ceff2e3c27cea02e6ccdacce21519e18487dd72c973d0737c386df7188e85'
+          $zip = "llama-$tag-bin-win-vulkan-x64.zip"
+          Invoke-WebRequest "https://github.com/ggml-org/llama.cpp/releases/download/$tag/$zip" -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() -ne $sha) { Write-Error "llama.cpp SHA-256 tutmadi"; exit 1 }
+          Expand-Archive $zip -DestinationPath llama-bin-all -Force
+          New-Item -ItemType Directory -Force llama-bin | Out-Null
+          $src = (Get-ChildItem llama-bin-all -Recurse -Filter llama-server.exe | Select-Object -First 1).DirectoryName
+          Copy-Item "$src/llama-server.exe" llama-bin/
+          Get-ChildItem $src -Filter *.dll | Copy-Item -Destination llama-bin/
+          Get-ChildItem $src -Filter 'LICENSE*' | Copy-Item -Destination llama-bin/
+          & llama-bin/llama-server.exe --version
+
       - name: Build exe (portable, win-exe)
         run: pyinstaller --noconfirm --clean PixhawkLogAnaliz.spec
 

@@ -1,6 +1,23 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.28',
+     'tr': 'Çevrimdışı çeviri artık bilgisayardaki bütün programlarla ORTAK: TranslateGemma (Google, havacılık yönergesi ve terim sözlüğüyle, en yüksek kalite) '
+           've hızlı yedek NLLB-200, Falcon Ofis, Kitaplık, Sınav Hazırlama vb. ile aynı klasörden (D:\\ClaudeCevrimdisiPaketler\\yerel-zeka) kullanılır. '
+           'Öbür programlar indirdiyse hiçbir şey yeniden inmez; başka program o an indiriyorsa Pixhawk bekler ve o indirmenin yüzdesini, MB\'ını ve hızını '
+           'gösterir — aynı dosya iki kez inmez. Eksik ortak paketler internet olduğunda arka planda kendiliğinden iner. Eski NLLB-200 3.3B paketi kuruluysa '
+           'yedek olarak kullanılmaya devam eder, yeniden indirilmez. TranslateGemma ekran kartıyla (Vulkan) çalışır, yoksa işlemciyle.',
+     'en': 'Offline translation is now SHARED with every program on this computer: TranslateGemma (Google, with aviation instructions and the glossary, '
+           'highest quality) and the fast fallback NLLB-200 are used from the same folder as Falcon Ofis, Kitaplık, Sınav Hazırlama etc. '
+           '(D:\\ClaudeCevrimdisiPaketler\\yerel-zeka). If another program already downloaded them nothing is downloaded again; if another program is '
+           'downloading right now, Pixhawk waits and shows that download\'s percentage, MB and speed — the same file is never downloaded twice. Missing '
+           'shared packs download automatically in the background when online. An installed old NLLB-200 3.3B pack stays as a fallback and is not '
+           'downloaded again. TranslateGemma uses the graphics card (Vulkan), otherwise the processor.',
+     'ar': 'أصبحت الترجمة دون اتصال مشتركة بين جميع البرامج على هذا الحاسوب: يُستخدم TranslateGemma (من Google، بتوجيهات الطيران والمسرد، أعلى جودة) '
+           'والبديل السريع NLLB-200 من المجلد نفسه الذي يستخدمه Falcon Ofis وKitaplık وSınav Hazırlama وغيرها (D:\\ClaudeCevrimdisiPaketler\\yerel-zeka). '
+           'إذا نزّلها برنامج آخر فلا يُنزَّل شيء من جديد؛ وإذا كان برنامج آخر ينزّلها الآن ينتظر Pixhawk ويعرض نسبة ذلك التنزيل وحجمه بالميغابايت وسرعته — '
+           'لا يُنزَّل الملف نفسه مرتين. تُنزَّل الحزم المشتركة الناقصة تلقائيًا في الخلفية عند توفر الإنترنت. تبقى حزمة NLLB-200 3.3B القديمة المثبتة بديلًا '
+           'ولا يُعاد تنزيلها. يعمل TranslateGemma ببطاقة الرسوميات (Vulkan)، وإلا بالمعالج.'},
     {'v': '1.1.27',
      'tr': 'Çevrimdışı paketler artık bütün programlarla ortak klasörde: siz başka bir klasör seçmediyseniz NLLB-200 ve OCR paketleri sistem dışı diske (D:\\ClaudeCevrimdisiPaketler\\pixhawk) yeniden indirilmeden taşınır; kopyalanıp doğrulandıktan sonra C: sürücüsündeki eski kopya silinir. Eksik paketler eskisi gibi arka planda kendiliğinden iner, bitince sağ altta bildirim çıkar.',
      'en': 'Offline packs now live in the folder shared by all programs: unless you chose a folder yourself, the NLLB-200 and OCR packs are moved to the non-system disk (D:\\ClaudeCevrimdisiPaketler\\pixhawk) without downloading again; the old copy on C: is deleted after copying and verification. Missing packs still download automatically in the background, with a notification at the bottom right when done.',

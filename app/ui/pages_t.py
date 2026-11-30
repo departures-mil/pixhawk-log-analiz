@@ -8,22 +8,22 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QCombo
 from .i18n import lang
 from .common import label, button, error, info, open_path, ImageView
 from .pages_a import Page
-from ..core import ceviri as CV, paketler as PK
+from ..core import ceviri as CV, paketler as PK, yerelzeka as YZ
 
 L3 = {'tr': 0, 'en': 1, 'ar': 2}
 TX = {
     'title': ('Çeviri Merkezi', 'Translation Centre', 'مركز الترجمة'),
     'intro': ('Metin, belge (Word, PDF, TXT), ekran görüntüsü ve taranmış bakım formlarını Türkçe, İngilizce ve Arapça arasında havacılık '
               'literatürüne uygun resmî dille çevirir. Önce çevrimiçi en kaliteli motor (kendi Gemini/Claude anahtarınız, yoksa anahtarsız '
-              'yapay zekâ ve Google), internet yoksa bilgisayarınızdaki çevrimdışı NLLB-200 modeli kullanılır. Havacılık sözlüğü, sayı ve '
+              'yapay zekâ ve Google), internet yoksa bilgisayarınızdaki çevrimdışı TranslateGemma (yoksa NLLB-200) modeli kullanılır. Havacılık sözlüğü, sayı ve '
               'parametre adı denetimi her motorda uygulanır; resimler ve biçim korunur, Arapça sağdan sola yazılır.',
               'Translates text, documents (Word, PDF, TXT), screenshots and scanned maintenance forms between Turkish, English and Arabic in '
               'formal language faithful to aviation terminology. The best online engine is used first (your own Gemini/Claude key, otherwise '
-              'key-free AI and Google); without internet the offline NLLB-200 model on your computer is used. The aviation glossary, number and '
+              'key-free AI and Google); without internet the offline TranslateGemma (or NLLB-200) model on your computer is used. The aviation glossary, number and '
               'parameter-name checks apply to every engine; images and formatting are kept and Arabic is written right-to-left.',
               'يترجم النصوص والمستندات (Word وPDF وTXT) ولقطات الشاشة ونماذج الصيانة الممسوحة ضوئياً بين التركية والإنجليزية والعربية بلغة '
               'رسمية ملتزمة بمصطلحات الطيران. يُستخدم أولاً أفضل محرك متصل (مفتاح Gemini/Claude الخاص بك، وإلا الذكاء الاصطناعي المجاني وGoogle)، '
-              'ودون إنترنت يُستخدم نموذج NLLB-200 غير المتصل على حاسوبك. يُطبَّق قاموس الطيران وتدقيق الأرقام وأسماء المعاملات على كل محرك؛ '
+              'ودون إنترنت يُستخدم نموذج TranslateGemma (أو NLLB-200) غير المتصل على حاسوبك. يُطبَّق قاموس الطيران وتدقيق الأرقام وأسماء المعاملات على كل محرك؛ '
               'وتُحفظ الصور والتنسيق وتُكتب العربية من اليمين إلى اليسار.'),
     'tab_text': ('📝 Metin', '📝 Text', '📝 النص'), 'tab_doc': ('📄 Belge', '📄 Document', '📄 مستند'),
     'tab_ocr': ('📷 Görüntü / OCR', '📷 Image / OCR', '📷 صورة / OCR'), 'tab_gl': ('📚 Sözlük ve hafıza', '📚 Glossary & memory', '📚 القاموس والذاكرة'),
@@ -93,14 +93,24 @@ TX = {
     'tm_cols': (('Yön', 'Kaynak', 'Çeviriniz'), ('Direction', 'Source', 'Your translation'), ('الاتجاه', 'المصدر', 'ترجمتك')),
     'tm_del': ('🗑 Seçili düzeltmeyi sil', '🗑 Delete selected correction', '🗑 احذف التصحيح المحدد'),
     'tm_clear': ('Önbelleği temizle (düzeltmeleriniz kalır)', 'Clear cache (your corrections stay)', 'امسح الذاكرة المؤقتة (تبقى تصحيحاتك)'),
-    'pk_intro': ('İnternet yokken çeviri ve OCR için bu paketleri bir kez indirin. Boyut önemsenmeden en kaliteli modeller seçildi: Meta NLLB-200 '
-                 '3.3B (200 dil, Türkçe–Arapça doğrudan) ve Tesseract 5 LSTM tessdata_best (Türkçe, İngilizce, Arapça). İndirme yarıda kalırsa '
-                 'kaldığı yerden devam eder; her parça SHA-256 ile doğrulanır.',
-                 'Download these packs once to translate and OCR without internet. The highest-quality models were chosen regardless of size: Meta '
-                 'NLLB-200 3.3B (200 languages) and Tesseract 5 LSTM tessdata_best (Turkish, English, Arabic). An interrupted download resumes '
-                 'where it stopped; every part is verified with SHA-256.',
-                 'نزّل هذه الحزم مرة واحدة للترجمة والتعرف الضوئي دون إنترنت. اختيرت أعلى النماذج جودة بغض النظر عن الحجم: Meta NLLB-200 3.3B '
-                 '(200 لغة) وTesseract 5 LSTM tessdata_best (التركية والإنجليزية والعربية). يُستأنف التنزيل المتقطع من حيث توقف، ويُتحقق من كل جزء بـ SHA-256.'),
+    'pk_intro': ('İnternet yokken çeviri ve OCR için bu paketleri bir kez indirin. Boyut önemsenmeden en kaliteli modeller seçildi. Çeviri modelleri '
+                 'bilgisayardaki bütün programlarla ORTAKTIR (D:\\ClaudeCevrimdisiPaketler\\yerel-zeka): Falcon Ofis, Kitaplık vb. indirdiyse yeniden '
+                 'inmez. TranslateGemma (Google, havacılık yönergesi ve terim sözlüğüyle, en yüksek kalite) ve hızlı yedek Meta NLLB-200; OCR için '
+                 'Tesseract 5 LSTM tessdata_best (Türkçe, İngilizce, Arapça). İndirme yarıda kalırsa kaldığı yerden devam eder; SHA-256 ile doğrulanır.',
+                 'Download these packs once to translate and OCR without internet. The highest-quality models were chosen regardless of size. The '
+                 'translation models are SHARED with every program on this computer (D:\\ClaudeCevrimdisiPaketler\\yerel-zeka): if Falcon Ofis, '
+                 'Kitaplık etc. already downloaded them they are not downloaded again. TranslateGemma (Google, with aviation instructions and the '
+                 'glossary, highest quality) and the fast fallback Meta NLLB-200; for OCR Tesseract 5 LSTM tessdata_best (Turkish, English, Arabic). '
+                 'An interrupted download resumes where it stopped; files are verified with SHA-256.',
+                 'نزّل هذه الحزم مرة واحدة للترجمة والتعرف الضوئي دون إنترنت. اختيرت أعلى النماذج جودة بغض النظر عن الحجم. نماذج الترجمة '
+                 'مشتركة بين جميع البرامج على هذا الحاسوب (D:\\ClaudeCevrimdisiPaketler\\yerel-zeka): إذا نزّلها Falcon Ofis أو غيره فلا تُنزَّل مرة أخرى. '
+                 'TranslateGemma (من Google، بتوجيهات الطيران والمسرد، أعلى جودة) والبديل السريع Meta NLLB-200؛ وللتعرف الضوئي Tesseract 5 LSTM '
+                 'tessdata_best (التركية والإنجليزية والعربية). يُستأنف التنزيل المتقطع من حيث توقف، ويُتحقق من الملفات بـ SHA-256.'),
+    'pk_shared': (' — bütün programlarla ortak', ' — shared by all programs', ' — مشتركة بين جميع البرامج'),
+    'pk_other': ('Başka programda iniyor ({n}) — aynı dosya, bir kez iner', 'Downloading in another program ({n}) — same files, downloaded once',
+                 'يجري التنزيل في برنامج آخر ({n}) — الملفات نفسها، تُنزَّل مرة واحدة'),
+    'pk_wait': ('Başka program ortak paket klasörüyle çalışıyor; o bitince sürecek…', 'Another program is using the shared pack folder; continues when it finishes…',
+                'برنامج آخر يستخدم مجلد الحزم المشترك؛ يستمر عند انتهائه…'),
     'pk_cols': (('Paket', 'Durum', 'Boyut'), ('Pack', 'Status', 'Size'), ('الحزمة', 'الحالة', 'الحجم')),
     'pk_inst': ('✔ kurulu', '✔ installed', '✔ مثبت'), 'pk_not': ('kurulu değil', 'not installed', 'غير مثبت'),
     'pk_best': (' (önerilen, en yüksek kalite)', ' (recommended, highest quality)', ' (موصى به، أعلى جودة)'),
@@ -141,6 +151,30 @@ def _lang_combo(auto=False, cur=None):
         i = c.findData(cur)
         if i >= 0: c.setCurrentIndex(i)
     return c
+
+
+SHARED = {'yz:llm': 'llm', 'yz:mt': 'mt'}     # v1.1.28 bütün programlarla ortak paketler (yerelzeka.py)
+
+
+def _pack_ids():
+    return list(SHARED) + [p for p in PK.PACKS if not (PK.PACKS[p].get('legacy') and not PK.installed(p))]
+
+
+def _pack_name(pid):
+    if pid in SHARED:
+        if SHARED[pid] == 'llm':
+            v = YZ.variant() or ('translategemma-12b' if YZ.ram_gb() >= 15 else 'translategemma-4b')
+            return 'TranslateGemma ' + v.replace('translategemma-', '').replace('-it', '').upper() + tx('pk_shared')
+        return 'NLLB-200 600M' + tx('pk_shared')
+    return PK.PACKS[pid]['name']
+
+
+def _pack_installed(pid):
+    return YZ.installed(SHARED[pid]) if pid in SHARED else PK.installed(pid)
+
+
+def _pack_best(pid):
+    return pid in SHARED or PK.PACKS[pid].get('best')
 
 
 def _mb(n):
@@ -206,7 +240,9 @@ class TranslatePage(Page):
         if m != 'online':
             d = PK.nllb_dir(s.get('tx_nllb'))
             ocr_ok = PK.installed('ocr')
-            x = (PK.PACKS[PK.nllb_id(d)]['name'] if d else tx('st_none'))
+            names = [_pack_name(p).replace(tx('pk_shared'), '') for p in SHARED if _pack_installed(p)]
+            if d: names.append(PK.PACKS[PK.nllb_id(d)]['name'])
+            x = ' + '.join(names) if names else tx('st_none')
             if ocr_ok: x += ' · OCR ✔'
             parts.append(tx('st_offline', x=x))
         self.st.setText('   ·   '.join(parts))
@@ -217,6 +253,16 @@ class TranslatePage(Page):
             _, d, n, e = x
             self._bar.setRange(0, max(1, n)); self._bar.setValue(d); self._bar.setVisible(True)
             self.win.set_status(tx('working', d=d, n=n, e=e))
+        elif kind == 'yz':
+            ev = x[1]; ph = ev.get('phase')
+            if ph == 'indiriliyor':
+                self._trk.set_total(int(ev.get('totalMB', 0) * 1048576))
+                self.pbox.set(self._trk.update(int(ev.get('doneMB', 0) * 1048576), finished=False))
+                if ev.get('baska'): self.pbox.set_title(tx('pk_other', n=ev['baska'] if isinstance(ev['baska'], str) else '…'))
+            elif ph == 'bekliyor':
+                self.pbox.set_title(tx('pk_wait'))
+            elif ph == 'aciliyor':
+                self.pbox.busy(tx('pk_dling', n=ev.get('pack') or ''))
         elif kind == 'pk':
             _, done, total = x
             self.pbox.set(self._trk.update(done, finished=False) if total else {'done': done, 'total': 0, 'pct': 0, 'remaining': 0, 'speed': 0})
@@ -564,16 +610,19 @@ class TranslatePage(Page):
         v.addWidget(self.p_tbl)
         h = QHBoxLayout()
         self.b_pdl = button(tx('pk_dl'), self.download_pack, primary=True); h.addWidget(self.b_pdl)
-        self.b_pall = button(tx('pk_all'), lambda: self.download_pack([p for p in PK.PACKS if PK.PACKS[p].get('best') and not PK.installed(p)]))
+        self.b_pall = button(tx('pk_all'), lambda: self.download_pack([p for p in _pack_ids() if _pack_best(p) and not _pack_installed(p)]))
         h.addWidget(self.b_pall)
         self.b_prm = button(tx('pk_rm'), self._remove_pack); h.addWidget(self.b_prm)
         self.b_pstop = button(tx('pk_cancel'), lambda: setattr(self, '_cancel', True)); self.b_pstop.setVisible(False); h.addWidget(self.b_pstop)
         h.addStretch(1)
         h.addWidget(QLabel(tx('pk_use'))); self.c_nllb = _combo()
         for pid in PK.MT_ORDER: self.c_nllb.addItem(PK.PACKS[pid]['name'], pid)
+        # v1.1.28: yalnız eski NLLB paketi kuruluysa seçim anlamlı (ortak paketler kendiliğinden önce gelir)
+        self._legacy_mt = any(PK.installed(p) for p in PK.MT_ORDER)
         self.c_nllb.setCurrentIndex(max(0, self.c_nllb.findData(self.s.get('tx_nllb') or 'nllb-3.3b')))
         self.c_nllb.currentIndexChanged.connect(self._set_nllb)
         h.addWidget(self.c_nllb)
+        if not self._legacy_mt: self.c_nllb.setVisible(False); h.itemAt(h.count() - 2).widget().setVisible(False)
         v.addLayout(h)
         self.pbox = ProgressBox(); self.pbox.setVisible(False); v.addWidget(self.pbox)
         v.addStretch(1)
@@ -587,19 +636,21 @@ class TranslatePage(Page):
         self._status()
 
     def _fill_pk(self):
-        ids = list(PK.PACKS)
+        ids = _pack_ids()
         self.p_tbl.setRowCount(len(ids))
         for i, pid in enumerate(ids):
-            p = PK.PACKS[pid]
-            inst = PK.installed(pid)
-            size = _mb(PK.size_on_disk(pid)) if inst else f"~{p['approx_mb']:,} MB".replace(',', ' ')
-            for j, val in enumerate((p['name'] + (tx('pk_best') if p.get('best') else ''), tx('pk_inst') if inst else tx('pk_not'), size)):
+            inst = _pack_installed(pid)
+            if pid in SHARED:
+                size = _mb(YZ.size_on_disk(SHARED[pid])) if inst else f"~{YZ.approx_mb(SHARED[pid]):,} MB".replace(',', ' ')
+            else:
+                size = _mb(PK.size_on_disk(pid)) if inst else f"~{PK.PACKS[pid]['approx_mb']:,} MB".replace(',', ' ')
+            for j, val in enumerate((_pack_name(pid) + (tx('pk_best') if _pack_best(pid) else ''), tx('pk_inst') if inst else tx('pk_not'), size)):
                 self.p_tbl.setItem(i, j, QTableWidgetItem(val))
         if self.p_tbl.currentRow() < 0: self.p_tbl.selectRow(0)
 
     def _sel_pack(self):
         r = self.p_tbl.currentRow()
-        ids = list(PK.PACKS)
+        ids = _pack_ids()
         return ids[r] if 0 <= r < len(ids) else None
 
     def download_pack(self, pid=None):
@@ -613,10 +664,13 @@ class TranslatePage(Page):
         if not pid or self._busy: return
         from fccore.progress import tracker
         self._trk = tracker(0)
-        self.pbox.setVisible(True); self.pbox.set_title(tx('pk_dling', n=PK.PACKS[pid]['name'])); self.pbox.busy(tx('pk_dling', n=PK.PACKS[pid]['name']))
+        nm = _pack_name(pid)
+        self.pbox.setVisible(True); self.pbox.set_title(tx('pk_dling', n=nm)); self.pbox.busy(tx('pk_dling', n=nm))
         self.b_pdl.setEnabled(False); self.b_pstop.setVisible(True)
 
         def job():
+            if pid in SHARED:      # ortak paket: başka program indiriyorsa bekler ve onun ilerlemesini gösterir
+                return YZ.install([SHARED[pid]], lambda ev: self.br.prog.emit(('yz', ev)), lambda: self._cancel)
             man = PK.manifest(force=True)
             tot = PK.total_size(man['packs'][pid])
             self._trk.set_total(tot)
@@ -624,7 +678,8 @@ class TranslatePage(Page):
 
         def ok(_):
             self.b_pdl.setEnabled(True); self.b_pstop.setVisible(False)
-            self.pbox.set(self._trk.update(PK.size_on_disk(pid), finished=True)); self.pbox.set_title(tx('pk_ok', n=PK.PACKS[pid]['name']))
+            sz = YZ.size_on_disk(SHARED[pid]) if pid in SHARED else PK.size_on_disk(pid)
+            self.pbox.set(self._trk.update(sz, finished=True)); self.pbox.set_title(tx('pk_ok', n=nm))
             self._fill_pk(); self._status()
             if self._queue and not self._cancel:
                 QTimer.singleShot(300, lambda: self.download_pack(list(self._queue)))
@@ -638,4 +693,9 @@ class TranslatePage(Page):
     def _remove_pack(self):
         pid = self._sel_pack()
         if not pid or self._busy: return
-        PK.remove(pid); self._fill_pk(); self._status()
+        if pid in SHARED:
+            try: YZ.remove(SHARED[pid])
+            except Exception as e: return error(self, tx('pk_wait') if 'busy' in str(e) else str(e))
+        else:
+            PK.remove(pid)
+        self._fill_pk(); self._status()

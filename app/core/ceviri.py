@@ -20,7 +20,7 @@ from . import glossary as GL
 LANGS = ('tr', 'en', 'ar')
 LANG_NAME = {'tr': 'Turkish', 'en': 'English', 'ar': 'Arabic'}
 NLLB_CODE = {'en': 'eng_Latn', 'tr': 'tur_Latn', 'ar': 'arb_Arab'}
-RANK = {'user': 100, 'llm': 50, 'free_llm': 40, 'google': 30, 'nllb': 20, 'builtin': 15}
+RANK = {'user': 100, 'llm': 50, 'free_llm': 40, 'gemma': 35, 'google': 30, 'nllb': 20, 'builtin': 15}
 
 _AR = re.compile(r'[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]')
 _TR_CH = re.compile(r'[çğışöüÇĞİŞÖÜ]')
@@ -428,6 +428,41 @@ class NLLBEngine(Engine):
         return self._pair(segs, src, tgt)
 
 
+class GemmaEngine(Engine):
+    """v1.1.28 çevrimdışı TranslateGemma (bütün programlarla ORTAK paket, yz_motor.gemma_complete). Metinde geçen sözlük terimleri zorunlu."""
+    kind = 'offline'; rank = RANK['gemma']; tag = 'gemma'
+
+    def __init__(self, settings=None):
+        from . import yerelzeka as YZ
+        self.s = settings or {}
+        self.name = 'TranslateGemma ' + ((YZ.variant() or '').replace('translategemma-', '').replace('-it', '').upper() or '')
+        self.name = self.name.strip()
+
+    def batch(self, segs, src, tgt, ents, issues_out):
+        from . import yz_motor as YM
+        out = []
+        for seg in segs:
+            if not seg.strip(): out.append(seg); continue
+            lead = seg[:len(seg) - len(seg.lstrip())]; trail = seg[len(seg.rstrip()):]
+            terms = [(e.get(src), e.get(tgt)) for e in relevant(seg, src, ents)][:60]
+            o = YM.gemma_complete(YM.gemma_prompt(seg.strip(), src, tgt, terms), min(4096, len(seg) * 3 + 64),
+                                  gpu=self.s.get('yz_gpu', True))
+            if not o.strip(): raise RuntimeError('empty translation')
+            out.append(lead + GL.fix(o, tgt) + trail)
+        return out
+
+
+class OnnxNLLBEngine(NLLBEngine):
+    """v1.1.28 çevrimdışı NLLB-200 600M (ORTAK `mt` paketi, ONNX; Windows'ta DirectML). Cümle bölme / terim koruma NLLBEngine'den."""
+
+    def __init__(self, d, settings=None):
+        self.dir = d; self.s = settings or {}; self.name = 'NLLB-200 600M'
+
+    def _raw(self, sents, src, tgt):
+        from . import yz_motor as YM
+        return YM.Nllb.get(self.dir, self.s.get('yz_gpu', True)).translate(sents, src, tgt)
+
+
 # ============================================================== işlem hattı
 _NET = {'t': 0, 'ok': False}
 
@@ -468,14 +503,21 @@ def engines(settings, usage=None, net=None):
             out.append(LLMEngine(s, usage, p, s.get('tx_quality') or 'max'))
         if s.get('tx_google', True): out.append(GoogleEngine())
     if m in ('auto', 'offline'):
+        # v1.1.28: bütün programlarla ORTAK paketler önce (TranslateGemma > NLLB-200 600M); eski NLLB paketi kuruluysa en sonda yedek
+        try:
+            from . import yz_motor as YM, yerelzeka as YZ
+            if s.get('yz_llm', True) and YM.gemma_available(): out.append(GemmaEngine(s))
+            if YM.nllb_available(): out.append(OnnxNLLBEngine(YZ.mt_dir(), s))
+        except Exception:
+            pass
         d = paketler.nllb_dir(s.get('tx_nllb'))
         if d: out.append(NLLBEngine(d, paketler.PACKS[paketler.nllb_id(d)]['name']))
     return out
 
 
-NO_ENGINE = {'tr': 'Çeviri motoru yok: internet yok ve çevrimdışı NLLB-200 paketi kurulu değil (Çeviri Merkezi > Çevrimdışı paketler).',
-             'en': 'No translation engine: no internet and the offline NLLB-200 pack is not installed (Translation Centre > Offline packs).',
-             'ar': 'لا يوجد محرك ترجمة: لا إنترنت وحزمة NLLB-200 غير المتصلة غير مثبتة (مركز الترجمة > الحزم غير المتصلة).'}
+NO_ENGINE = {'tr': 'Çeviri motoru yok: internet yok ve çevrimdışı çeviri paketi (TranslateGemma / NLLB-200) kurulu değil (Çeviri Merkezi > Çevrimdışı paketler).',
+             'en': 'No translation engine: no internet and no offline translation pack (TranslateGemma / NLLB-200) is installed (Translation Centre > Offline packs).',
+             'ar': 'لا يوجد محرك ترجمة: لا إنترنت ولا توجد حزمة ترجمة غير متصلة مثبتة (TranslateGemma / NLLB-200) (مركز الترجمة > الحزم غير المتصلة).'}
 
 
 class NoEngine(RuntimeError):
