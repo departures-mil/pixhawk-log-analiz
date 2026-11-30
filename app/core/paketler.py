@@ -422,3 +422,62 @@ def set_location(new, on_progress=None, cancel=None):
         with open(_ptr(), 'w', encoding='utf-8') as w: w.write(new)
     for p in pids: shutil.rmtree(os.path.join(old, p), ignore_errors=True)
     return new
+
+
+# ---- v1.1.27: bütün programların ortak çevrimdışı paket deposu (ortak-cekirdek fc-paket-deposu.js ile aynı kural) ----
+# %APPDATA%\FalconCekirdek\paket-deposu.json → {"kok": "D:\\ClaudeCevrimdisiPaketler"}; yoksa sistem dışı SABİT diskte daha önce kurulmuş
+# depo aranır, o da yoksa en çok boş yeri olan (≥30 GB) sistem dışı sabit disk seçilir. Bu program kendi paketlerini <kök>\pixhawk'ta tutar.
+DEPO_AD = 'ClaudeCevrimdisiPaketler'
+
+
+def _isaretci():
+    return os.path.join(os.environ.get('APPDATA') or os.path.join(os.path.expanduser('~'), '.config'), 'FalconCekirdek', 'paket-deposu.json')
+
+
+def _sabit_diskler():
+    if os.name != 'nt': return []
+    try:
+        import ctypes
+        sistem = (os.environ.get('SystemDrive') or 'C:')[0].upper()
+        out = []
+        for h in 'DEFGHIJKLMNOPQRSTUVWXYZ':
+            if h == sistem: continue
+            r = h + ':\\'
+            if os.path.exists(r) and ctypes.windll.kernel32.GetDriveTypeW(r) == 3: out.append(r)
+        return out
+    except Exception:
+        return []
+
+
+def ortak_depo():
+    """Ortak deponun kökü (yoksa seçip kaydeder) ya da None (sistem dışı disk yok)."""
+    try:
+        k = json.load(open(_isaretci(), encoding='utf-8')).get('kok')
+        if k and os.path.isdir(k): return k
+    except Exception:
+        pass
+    diskler = _sabit_diskler()
+    sec = next((os.path.join(d, DEPO_AD) for d in diskler if os.path.isfile(os.path.join(d, DEPO_AD, '.depo'))), None)
+    if not sec:
+        uygun = sorted(((shutil.disk_usage(d).free, d) for d in diskler), reverse=True)
+        if uygun and uygun[0][0] >= 30 * 1024 ** 3: sec = os.path.join(uygun[0][1], DEPO_AD)
+    if not sec: return None
+    try:
+        os.makedirs(sec, exist_ok=True)
+        m = os.path.join(sec, '.depo')
+        if not os.path.exists(m):
+            with open(m, 'w', encoding='utf-8') as w: json.dump({'olusturma': time.strftime('%Y-%m-%dT%H:%M:%S')}, w)
+        os.makedirs(os.path.dirname(_isaretci()), exist_ok=True)
+        with open(_isaretci(), 'w', encoding='utf-8') as w: json.dump({'kok': sec, 'neden': 'ikinci-disk'}, w)
+        return sec
+    except Exception:
+        return None
+
+
+def ortak_depoya_al(on_progress=None, cancel=None):
+    """Kullanıcı kendisi klasör seçmediyse paketleri ortak depoya (D:\\ClaudeCevrimdisiPaketler\\pixhawk) taşır: kopyala + doğrula + eskiyi sil.
+    Hiçbir şey yeniden inmez. Taşındıysa yeni klasörü döndürür."""
+    if custom_location(): return None
+    kok = ortak_depo()
+    if not kok: return None
+    return set_location(os.path.join(kok, 'pixhawk'), on_progress, cancel)

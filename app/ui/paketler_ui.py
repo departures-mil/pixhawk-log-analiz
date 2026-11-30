@@ -104,6 +104,11 @@ class PackWatch(QObject):
         trk = tracker(0); st = {'title': ''}
 
         def job(prog):
+            try:
+                st['title'] = t('pk_card')
+                PK.ortak_depoya_al(prog, lambda: self.cancel)   # v1.1.27: ortak depo (D:), yeniden indirmeden
+            except Exception:
+                pass
             res = PK.verify_all(deep=deep, cancel=lambda: self.cancel)
             probs = PK.problems(res)
             need = [p for p in PK.PACKS if PK.PACKS[p].get('best') and not PK.installed(p)] if auto else []

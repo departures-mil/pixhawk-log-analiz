@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.27',
+     'tr': 'Çevrimdışı paketler artık bütün programlarla ortak klasörde: siz başka bir klasör seçmediyseniz NLLB-200 ve OCR paketleri sistem dışı diske (D:\\ClaudeCevrimdisiPaketler\\pixhawk) yeniden indirilmeden taşınır; kopyalanıp doğrulandıktan sonra C: sürücüsündeki eski kopya silinir. Eksik paketler eskisi gibi arka planda kendiliğinden iner, bitince sağ altta bildirim çıkar.',
+     'en': 'Offline packs now live in the folder shared by all programs: unless you chose a folder yourself, the NLLB-200 and OCR packs are moved to the non-system disk (D:\\ClaudeCevrimdisiPaketler\\pixhawk) without downloading again; the old copy on C: is deleted after copying and verification. Missing packs still download automatically in the background, with a notification at the bottom right when done.',
+     'ar': 'أصبحت الحزم غير المتصلة في المجلد المشترك بين جميع البرامج: ما لم تختر مجلدًا بنفسك، تُنقل حزم NLLB-200 وقراءة النصوص إلى قرص غير قرص النظام (D:\\ClaudeCevrimdisiPaketler\\pixhawk) دون إعادة تنزيلها، وتُحذف النسخة القديمة من C: بعد النسخ والتحقق. وما زالت الحزم الناقصة تُنزَّل تلقائيًا في الخلفية مع إشعار أسفل يمين الشاشة عند الانتهاء.'},
     {'v': '1.1.26',
      'tr': 'Çevrimdışı paketler kalıcı ve taşınabilir: Ayarlar → Çevrimdışı paketler kartından paket klasörünü D:\\ ya da harici diske taşıyabilirsiniz (paketler kopyalanıp doğrulanır, sonra eski kopya silinir)\n'
            'Eksik tek dosya bile kalmaz: her paketin içinde tüm dosyaların listesi ve SHA-256 özeti tutulur. Program açılışta paketleri denetler, haftada bir ayrıntılı doğrular; eksik ya da bozuk dosyayı bulup yalnız o dosyayı yeniden indirir. "Paketleri doğrula" düğmesi kaç dosyanın sağlam olduğunu ve kaçının onarıldığını gösterir\n'
