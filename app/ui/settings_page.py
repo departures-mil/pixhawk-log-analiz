@@ -191,6 +191,10 @@ class SettingsPage(Page):
         from .flightform import QuestionEditor
         v.addWidget(QuestionEditor(self.win))
 
+        # v1.1.26 Çevrimdışı paketler: klasör, doğrulama/onarım, taşıma paketi, LAN'dan alma
+        from .paketler_ui import PacksCard
+        self.packs_card = PacksCard(win); v.addWidget(self.packs_card)
+
         # Otomatik hata raporu + Hakkında (sürüm, güncelleme, neler yeni, rehber) — ortak çekirdek
         v.addWidget(FC.crash_card())
         ob = (win.core.onboarding if getattr(win, 'core', None) is not None else None) or {'firebase': False, 'ai': True}
@@ -211,6 +215,8 @@ class SettingsPage(Page):
 
     def on_show(self):
         self._usage(); self._cache(); self._sync_info(); self._an_info(); self._dirs(); self._users()
+        try: self.packs_card.refresh()
+        except Exception: pass
         if not self.key.text().strip(): self._paste(silent=True)
 
     def _set(self, k, val):

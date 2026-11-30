@@ -93,4 +93,12 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent; Check: not HasBundle
+; v1.1.26 taşıma paketi: Setup'ın yanında bundle.json varsa program paketleri + verileri internetsiz yükleyerek açılır
+Filename: "{app}\{#AppExe}"; Parameters: "--import-bundle ""{src}"""; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall; Check: HasBundle
+
+[Code]
+function HasBundle(): Boolean;
+begin
+  Result := FileExists(ExpandConstant('{src}\bundle.json'));
+end;

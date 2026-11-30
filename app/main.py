@@ -21,12 +21,14 @@ def main():
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME); app.setWindowIcon(app_icon())
     files = [a for a in sys.argv[1:] if os.path.isfile(a) and a.lower().endswith(('.bin', '.tlog', '.pxloc'))]
+    # v1.1.26: kurulum taşıma paketinden yapıldıysa (Setup [Run]) paketler + veriler açılışta yüklenir
+    bundle = sys.argv[sys.argv.index('--import-bundle') + 1] if '--import-bundle' in sys.argv[:-1] else None
     # Tek örnek: program açıksa dosyayı mevcut pencereye gönder
     from PySide6.QtNetwork import QLocalServer, QLocalSocket
     sname = 'PixhawkLogAnaliz-' + (os.environ.get('USERNAME') or os.environ.get('USER') or 'u')
     sock = QLocalSocket(); sock.connectToServer(sname)
     if sock.waitForConnected(300):
-        sock.write(((files[0] if files else '') + '\n').encode('utf-8')); sock.flush(); sock.waitForBytesWritten(1000); sock.disconnectFromServer()
+        sock.write(((('bundle:' + bundle) if bundle else (files[0] if files else '')) + '\n').encode('utf-8')); sock.flush(); sock.waitForBytesWritten(1000); sock.disconnectFromServer()
         return
     QLocalServer.removeServer(sname)
     server = QLocalServer(); server.listen(sname)
@@ -56,6 +58,10 @@ def main():
     ajan.baslat(app, w)
     for a in files:
         w.open_log(a); break
+    if bundle:
+        from PySide6.QtCore import QTimer
+        from app.ui.paketler_ui import run_import
+        QTimer.singleShot(1500, lambda: run_import(w, bundle))
     rc = app.exec()
     crash.shutdown()
     sys.exit(rc)
