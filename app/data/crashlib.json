@@ -12201,6 +12201,20 @@
 "created": "2024-05-22"
 },
 {
+"id": "119647",
+"title": "Waterjet boat behaving strangely when in auto mode",
+"url": "https://discuss.ardupilot.org/t/waterjet-boat-behaving-strangely-when-in-auto-mode/119647",
+"log_url": "https://drive.google.com/file/d/1vpOPq69RtR88c_FGj-qrmKT7Igzv0k4k/view?usp=sharing",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 156.3,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "setup",
+"dur": 5568,
+"created": "2024-06-22"
+},
+{
 "id": "119908",
 "title": "Rover 4.5.2 Large Raft tuning help",
 "url": "https://discuss.ardupilot.org/t/rover-4-5-2-large-raft-tuning-help/119908",
@@ -12241,6 +12255,48 @@
 "got_cause": null,
 "dur": 56,
 "created": "2024-07-09"
+},
+{
+"id": "120496",
+"title": "Large Slow boat, need help understanding DesLatAcc",
+"url": "https://discuss.ardupilot.org/t/large-slow-boat-need-help-understanding-deslatacc/120496",
+"log_url": "https://drive.google.com/file/d/1qhHOd2D4T00TJidsxMpC3YYl-OcMY73E/view?usp=drive_link",
+"label": "incident",
+"cause_hint": "steering",
+"mb": 178.6,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "ekf",
+"dur": 4457,
+"created": "2024-07-10"
+},
+{
+"id": "120770",
+"title": "Need a liitle help to tune my rover",
+"url": "https://discuss.ardupilot.org/t/need-a-liitle-help-to-tune-my-rover/120770",
+"log_url": "https://drive.google.com/drive/folders/1w1q3nY3bWidmbtPt-lUlWTNX6vKd1pc9?usp=sharing",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 168.7,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 2812,
+"created": "2024-07-15"
+},
+{
+"id": "121599",
+"title": "Mission navigation exhibits strange behavior at waypoints",
+"url": "https://discuss.ardupilot.org/t/mission-navigation-exhibits-strange-behavior-at-waypoints/121599",
+"log_url": "https://drive.google.com/file/d/1up3PkNmE6omeLtjM1jK-JEFWOtDVUjP5/view?usp=sharing",
+"label": "incident",
+"cause_hint": "nav",
+"mb": 252.1,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "ekf",
+"dur": 4670,
+"created": "2024-07-31"
 },
 {
 "id": "12242",
@@ -12299,6 +12355,20 @@
 "created": "2016-10-21"
 },
 {
+"id": "124046",
+"title": "ArduRover 4.5.4 Boat Loiter Problems",
+"url": "https://discuss.ardupilot.org/t/ardurover-4-5-4-boat-loiter-problems/124046",
+"log_url": "https://drive.google.com/drive/folders/18EH9SaaHOYocapJ4Jlze9-fnFPiaQhqR",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 16.6,
+"vehicle": "Rover",
+"got": "crash",
+"got_cause": "compass",
+"dur": 292,
+"created": "2024-09-22"
+},
+{
 "id": "126416",
 "title": "Mower Rover Drives Opposite / Eratically?",
 "url": "https://discuss.ardupilot.org/t/mower-rover-drives-opposite-eratically/126416",
@@ -12311,6 +12381,20 @@
 "got_cause": "setup",
 "dur": 58,
 "created": "2024-11-16"
+},
+{
+"id": "126586",
+"title": "Rover - acro mode shaking",
+"url": "https://discuss.ardupilot.org/t/rover-acro-mode-shaking/126586",
+"log_url": "https://drive.google.com/drive/folders/1UmSbOielxGrNuWc_YZXiCgVt7ZomcxHh?usp=sharing",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 86.2,
+"vehicle": "Rover",
+"got": "noflight",
+"got_cause": null,
+"dur": 1513,
+"created": "2024-11-20"
 },
 {
 "id": "129748",
@@ -12411,6 +12495,34 @@
 "created": "2025-06-11"
 },
 {
+"id": "137070",
+"title": "Rover Can't Find Waypoints Easily- It Wanders Toward Each One",
+"url": "https://discuss.ardupilot.org/t/rover-cant-find-waypoints-easily-it-wanders-toward-each-one/137070",
+"log_url": "https://drive.google.com/file/d/18T6TNfg34AW-MNOOtRuUghodtob6TFrf/view?usp=sharing",
+"label": "incident",
+"cause_hint": "steering",
+"mb": 523.1,
+"vehicle": "Rover",
+"got": "crash",
+"got_cause": "steering",
+"dur": 8631,
+"created": "2025-07-24"
+},
+{
+"id": "140001",
+"title": "Rover only pivots after compass calibration — no forward/back throttle response",
+"url": "https://discuss.ardupilot.org/t/rover-only-pivots-after-compass-calibration-no-forward-back-throttle-response/140001",
+"log_url": "https://drive.google.com/drive/folders/1Z5bGLIaUQWL7xh_lWDcICDS0utWBz5lN?usp=sharing",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 31.0,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "setup",
+"dur": 401,
+"created": "2025-10-14"
+},
+{
 "id": "141115",
 "title": "The rover uses RTK*2. When in autonomous mode, it cannot follow the preset route",
 "url": "https://discuss.ardupilot.org/t/the-rover-uses-rtk-2-when-in-autonomous-mode-it-cannot-follow-the-preset-route/141115",
@@ -12493,6 +12605,20 @@
 "got_cause": null,
 "dur": 197,
 "created": "2018-02-07"
+},
+{
+"id": "32956",
+"title": "Waypoint navigation problem, what’s causing this?",
+"url": "https://discuss.ardupilot.org/t/waypoint-navigation-problem-what-s-causing-this/32956",
+"log_url": "https://drive.google.com/file/d/1uOIDLhWvugLAQfsIuuaylqDQPR8moeIZ/view?usp=sharing",
+"label": "incident",
+"cause_hint": "steering",
+"mb": 152.0,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "compass",
+"dur": 4029,
+"created": "2018-09-12"
 },
 {
 "id": "33061",
@@ -12663,6 +12789,20 @@
 "created": "2019-08-11"
 },
 {
+"id": "52855",
+"title": "Big OmniX boat spins in circles in auto mode",
+"url": "https://discuss.ardupilot.org/t/big-omnix-boat-spins-in-circles-in-auto-mode/52855",
+"log_url": "https://www.dropbox.com/s/inza5vghut003yb/2020-02-25%2014-58-08.bin?dl=0",
+"label": "incident",
+"cause_hint": "steering",
+"mb": 207.0,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "setup",
+"dur": 4915,
+"created": "2020-02-26"
+},
+{
 "id": "53493",
 "title": "Flight mode change failed - GPS fail",
 "url": "https://discuss.ardupilot.org/t/flight-mode-change-failed-gps-fail/53493",
@@ -12733,6 +12873,20 @@
 "created": "2020-07-10"
 },
 {
+"id": "62498",
+"title": "Ardurover Traxxas Nav Tuning",
+"url": "https://discuss.ardupilot.org/t/ardurover-traxxas-nav-tuning/62498",
+"log_url": "https://drive.google.com/drive/folders/1VpXyYuqiFAb9HBCt89wscjb-slNEC6o6?usp=sharing",
+"label": "incident",
+"cause_hint": "nav",
+"mb": 3.7,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "nav",
+"dur": 95,
+"created": "2020-10-03"
+},
+{
 "id": "64496",
 "title": "Rover EKF3 yaw inconsistent",
 "url": "https://discuss.ardupilot.org/t/rover-ekf3-yaw-inconsistent/64496",
@@ -12789,6 +12943,20 @@
 "created": "2021-05-01"
 },
 {
+"id": "71297",
+"title": "Boat - Long Range Trip",
+"url": "https://discuss.ardupilot.org/t/boat-long-range-trip/71297",
+"log_url": "https://drive.google.com/file/d/1CplFA0vCTRVWRoEPPJCjFEWnv_XNDNdw/view?usp=sharing",
+"label": "incident",
+"cause_hint": "control",
+"mb": 187.9,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "compass",
+"dur": 5049,
+"created": "2021-05-15"
+},
+{
 "id": "71410",
 "title": "Delay time issue at a waypoint",
 "url": "https://discuss.ardupilot.org/t/delay-time-issue-at-a-waypoint/71410",
@@ -12801,6 +12969,20 @@
 "got_cause": null,
 "dur": 32,
 "created": "2021-05-18"
+},
+{
+"id": "72305",
+"title": "Dataflash log partial missing / EKF2 IMU mag ground anomaly, yaw realigned",
+"url": "https://discuss.ardupilot.org/t/dataflash-log-partial-missing-ekf2-imu-mag-ground-anomaly-yaw-realigned/72305",
+"log_url": "https://drive.google.com/file/d/15BugEz8l3rZF-JtP3RQrmvcFDDfCCqYM/view?usp=sharing",
+"label": "incident",
+"cause_hint": "compass",
+"mb": 223.2,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "compass",
+"dur": 6670,
+"created": "2021-06-10"
 },
 {
 "id": "73378",
@@ -12845,6 +13027,20 @@
 "created": "2021-09-09"
 },
 {
+"id": "76388",
+"title": "Rover Overshoots Waypoints Before Reversing in Auto Mode",
+"url": "https://discuss.ardupilot.org/t/rover-overshoots-waypoints-before-reversing-in-auto-mode/76388",
+"log_url": "https://drive.google.com/file/d/10HjNIiFPbairAdt2mXKmGWy0SVrcHizR/view",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 253.9,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "control",
+"dur": 6494,
+"created": "2021-09-24"
+},
+{
 "id": "78864",
 "title": "ArduRover stops randomly in middle of mission with 32 waypoints",
 "url": "https://discuss.ardupilot.org/t/ardurover-stops-randomly-in-middle-of-mission-with-32-waypoints/78864",
@@ -12871,6 +13067,20 @@
 "got_cause": "setup",
 "dur": 15,
 "created": "2021-11-29"
+},
+{
+"id": "79558",
+"title": "Project: Rough terrain navigation using Deep Reinforcement Learning Part 4 - Auto Navigation (Fixed)",
+"url": "https://discuss.ardupilot.org/t/project-rough-terrain-navigation-using-deep-reinforcement-learning-part-4-auto-navigation-fixed/79558",
+"log_url": "https://drive.google.com/file/d/1U3l5VDCSp7gm0hC8Av3UwgP2Ewq-i3Ua/view?usp=sharing",
+"label": "normal",
+"cause_hint": null,
+"mb": 367.9,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 6836,
+"created": "2021-12-13"
 },
 {
 "id": "81565",
@@ -12929,6 +13139,34 @@
 "created": "2022-03-30"
 },
 {
+"id": "83697",
+"title": "Rover Spins in Auto Mode",
+"url": "https://discuss.ardupilot.org/t/rover-spins-in-auto-mode/83697",
+"log_url": "https://drive.google.com/drive/folders/1w1bHoHX15cNnvvcT644qoLp5krefLqBT?usp=sharing",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 24.2,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 1132,
+"created": "2022-04-02"
+},
+{
+"id": "86641",
+"title": "Setting up throttle and steering on boat",
+"url": "https://discuss.ardupilot.org/t/setting-up-throttle-and-steering-on-boat/86641",
+"log_url": "https://drive.google.com/drive/folders/10Io4TZ2OZPcHJks75eFHkJzG8ryso3fp?usp=sharing",
+"label": "incident",
+"cause_hint": "motor",
+"mb": 63.0,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 1203,
+"created": "2022-06-08"
+},
+{
 "id": "87543",
 "title": "ArduRover-4.2 doesn't do skid steer in Auto mode",
 "url": "https://discuss.ardupilot.org/t/ardurover-4-2-doesnt-do-skid-steer-in-auto-mode/87543",
@@ -12941,6 +13179,20 @@
 "got_cause": "ekf",
 "dur": 1216,
 "created": "2022-06-30"
+},
+{
+"id": "89839",
+"title": "Rover 4.2 can't go forward after U-turn",
+"url": "https://discuss.ardupilot.org/t/rover-4-2-cant-go-forward-after-u-turn/89839",
+"log_url": "https://drive.google.com/file/d/1H4Xgr8Dwsd_Xdq-K1y_EU4ba5k_vqEK9/view?usp=sharing",
+"label": "incident",
+"cause_hint": "nav",
+"mb": 870.1,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "compass",
+"dur": 14314,
+"created": "2022-08-20"
 },
 {
 "id": "90314",
@@ -12969,6 +13221,20 @@
 "got_cause": null,
 "dur": 531,
 "created": "2022-09-11"
+},
+{
+"id": "91100",
+"title": "Guided Mode Object Avoidance Issue",
+"url": "https://discuss.ardupilot.org/t/guided-mode-object-avoidance-issue/91100",
+"log_url": "https://drive.google.com/drive/folders/1UEajpPrlZqi32F_aJfwlLLkKjWHx6N6w?usp=sharing",
+"label": "incident",
+"cause_hint": "stuck",
+"mb": 9.3,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 477,
+"created": "2022-09-21"
 },
 {
 "id": "91253",
@@ -13011,6 +13277,34 @@
 "got_cause": null,
 "dur": 14,
 "created": "2023-03-19"
+},
+{
+"id": "99309",
+"title": "Waypoint tuning help needed for Skid Steering Boat",
+"url": "https://discuss.ardupilot.org/t/waypoint-tuning-help-needed-for-skid-steering-boat/99309",
+"log_url": "https://drive.google.com/file/d/1SwO2f7TqSCXLMOPZb2YinOsYcyzbf_9B/view?usp=share_link",
+"label": "incident",
+"cause_hint": "steering",
+"mb": 768.0,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "compass",
+"dur": 23398,
+"created": "2023-04-07"
+},
+{
+"id": "gh18500",
+"title": "Logical bug in avoidance: rover stops and user gets no control",
+"url": "https://github.com/ArduPilot/ardupilot/issues/18500",
+"log_url": "https://drive.google.com/drive/folders/1IUvwEqxudSTkzvxOM_KsU8SnddWcsj_s?usp=sharing",
+"label": "incident",
+"cause_hint": "stuck",
+"mb": 2.9,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 99,
+"created": "2021-08-29"
 },
 {
 "id": "gh21804",
@@ -13280,26 +13574,26 @@
 }
 ],
 "score_rover": {
-"n": 81,
+"n": 102,
 "n_crash": 0,
-"n_incident": 68,
-"n_normal": 13,
-"tp": 41,
-"fn": 27,
+"n_incident": 88,
+"n_normal": 14,
+"tp": 55,
+"fn": 33,
 "fp": 0,
-"tn": 13,
-"accuracy": 0.667,
-"recall": 0.603,
+"tn": 14,
+"accuracy": 0.676,
+"recall": 0.625,
 "specificity": 1.0,
 "crash_caught": 0,
 "crash_verdict": 0,
 "false_crash": 0,
-"cause_n": 65,
-"cause_match": 14,
-"cause_acc": 0.215,
-"cause_any": 18,
-"cause_any_acc": 0.277,
+"cause_n": 85,
+"cause_match": 20,
+"cause_acc": 0.235,
+"cause_any": 26,
+"cause_any_acc": 0.306,
 "errors": 0,
-"not_rover": 144
+"not_rover": 150
 }
 }

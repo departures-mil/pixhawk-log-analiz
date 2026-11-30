@@ -828,6 +828,186 @@
    "alt": [],
    "exclude": true,
    "note": "boş log"
+  },
+  "119647": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering",
+    "compass"
+   ],
+   "note": "su jeti tekne AUTO'da ters yöne dönüyor (kontrolcü değişti)"
+  },
+  "120496": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav"
+   ],
+   "note": "büyük yavaş tekne ayar sorusu (rmackay9: ayar)"
+  },
+  "121599": {
+   "label": "incident",
+   "cause": "nav",
+   "alt": [
+    "steering"
+   ],
+   "note": "skid pivot sonrası tuhaf hareket, durmuyor"
+  },
+  "137070": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav"
+   ],
+   "note": "stephendade: steering ayarı çok kötü, gecikme"
+  },
+  "32956": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav"
+   ],
+   "note": "rmackay9: ATC_STR_RAT_FF 5x düşük"
+  },
+  "52855": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "compass",
+    "setup"
+   ],
+   "note": "OmniX tekne AUTO'da dönüp duruyor"
+  },
+  "54177": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "telemetri radyo kopması, sürüş sorunu değil"
+  },
+  "71297": {
+   "label": "incident",
+   "cause": "control",
+   "alt": [
+    "gps"
+   ],
+   "note": "tekne AUTO'da rastgele tam gaz"
+  },
+  "72305": {
+   "label": "incident",
+   "cause": "compass",
+   "alt": [
+    "ekf"
+   ],
+   "note": "EKF mag anomaly, yaw realigned"
+  },
+  "74844": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "exclude": true,
+   "note": "SITL balance bot"
+  },
+  "76388": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "tekne pivotta iç motor geri dönmüyor"
+  },
+  "79558": {
+   "label": "normal",
+   "cause": null,
+   "alt": [],
+   "note": "kullanıcı memnun, hafif düz hat salınımı"
+  },
+  "89839": {
+   "label": "incident",
+   "cause": "nav",
+   "alt": [
+    "control"
+   ],
+   "note": "U dönüşü sonrası ileri gidemiyor (4.2)"
+  },
+  "99309": {
+   "label": "incident",
+   "cause": "steering",
+   "alt": [
+    "nav"
+   ],
+   "note": "Yuri_Rage: ATC_STR_ANG_P 10 aşırı"
+  },
+  "120770": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "stephendade: skid-steer olarak ayarlı değil (SERVO1 26/SERVO3 70)"
+  },
+  "124046": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "tek motorlu teknede LOITER uygun değil (dkemxr)"
+  },
+  "126586": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "steering"
+   ],
+   "note": "duruşta salınım; ters direksiyon/RC trim (stephendade, Yuri_Rage)"
+  },
+  "140001": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [],
+   "note": "stephendade: RC2_OPTION=-1, gaz kanalı yanlış"
+  },
+  "62498": {
+   "label": "incident",
+   "cause": "nav",
+   "alt": [
+    "steering"
+   ],
+   "note": "Traxxas WP dönüşlerinde aşırı açılma"
+  },
+  "83697": {
+   "label": "incident",
+   "cause": "setup",
+   "alt": [
+    "nav"
+   ],
+   "note": "AUTO'da dönüp duruyor; RC kanalları ters çevrilmiş (Yuri_Rage)"
+  },
+  "86641": {
+   "label": "incident",
+   "cause": "motor",
+   "alt": [
+    "setup"
+   ],
+   "note": "rmackay9: otopilot tarafı iyi, ESC/motor donanımı"
+  },
+  "91100": {
+   "label": "incident",
+   "cause": "stuck",
+   "alt": [
+    "setup"
+   ],
+   "note": "GUIDED'da BendyRuler kaçınma çalışmıyor"
+  },
+  "gh18500": {
+   "label": "incident",
+   "cause": "stuck",
+   "alt": [
+    "setup"
+   ],
+   "note": "kaçınma hatası: araç durup kontrol vermiyor (yazılım)"
   }
  }
 }
