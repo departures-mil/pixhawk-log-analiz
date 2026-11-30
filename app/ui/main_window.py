@@ -58,6 +58,12 @@ class MainWindow(FcWindow):
         self.setWindowIcon(app_icon())
         self.lan_merged.connect(self._lan_merged)
         self._shell()
+        # v1.1.26 çevrimdışı paket bekçisi (doğrulama + onarım + eksik paketleri arka planda indirme)
+        try:
+            from .paketler_ui import start_watch
+            start_watch(self)
+        except Exception:
+            self.packwatch = None
         self.build()
         fi18n.on_change(self._core_lang)
         # LAN eşitleme sunucusu (aynı modemdeki cihazlar için)
@@ -136,6 +142,9 @@ class MainWindow(FcWindow):
     def _open_req(self, p):
         if self.isMinimized(): self.setWindowState(self.windowState() & ~Qt.WindowMinimized)
         self.raise_(); self.activateWindow()
+        if p.startswith('bundle:'):
+            from .paketler_ui import run_import
+            run_import(self, p[7:]); return
         if p and os.path.isfile(p): self.open_log(p)
 
     def _flush_feedback(self):

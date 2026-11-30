@@ -2,7 +2,7 @@
 İki yöntemde de kayıtlar ortak çekirdek kuralıyla birleştirilir (fccore.lanmerge): hiçbir kayıt silinmez, üst üste yazılmaz —
 çakışmada yeni olan kalır, eski hal eşitleme yedeğine (archive.sync_backup); uzak silme yerelde arşivlenir."""
 from __future__ import annotations
-import gzip, json, socket, struct, threading, time, urllib.request
+import gzip, json, os, shutil, socket, struct, threading, time, urllib.request
 from ..version import VERSION, APP_ID
 
 GIST_FILE = 'pixhawk-log-analiz-sync.json'
@@ -160,6 +160,8 @@ class LanServer:
             hello = _recv(c)
             if hello.get('app') != APP_ID or (hello.get('code') or '') != (self.s.get('lan_code') or ''):
                 c.close(); return
+            if hello.get('t') in ('packs_list', 'pack_file'):
+                return _serve_packs(c, hello, getattr(self, 'packs_dir', None))
             remote = hello.get('payload')
             with self.lock:
                 res = merge_payload(self.s, self.a, remote)
@@ -205,3 +207,116 @@ def lan_sync_with(settings, archive, peer):
         return merge_payload(settings, archive, resp.get('payload'))
     finally:
         c.close()
+
+
+# ------------------------------------------------------------------ v1.1.26 LAN'dan çevrimdışı paket alma
+def _serve_packs(c, req, base=None):
+    from . import paketler as PK
+
+    def inst(pid):
+        if not base: return PK.installed(pid)
+        d = os.path.join(base, pid)
+        return d if os.path.isfile(os.path.join(d, '.ok')) else None
+    if req['t'] == 'packs_list':
+        out = {}
+        for pid in PK.PACKS:
+            d = inst(pid)
+            idx = PK.index(d=d) if d else None
+            if d and idx is not None:
+                try: ok = json.load(open(os.path.join(d, '.ok'), encoding='utf-8'))
+                except Exception: ok = {'id': pid}
+                out[pid] = {'ok': ok, 'files': idx}
+        _send(c, {'packs': out}); return
+    pid, rel = req.get('pid'), (req.get('rel') or '').replace('\\', '/')
+    d = inst(pid) if pid in PK.PACKS else None
+    idx = (PK.index(d=d) or {}) if d else {}
+    if rel not in idx:                      # yalnız listedeki dosyalar (yol dışına çıkılamaz)
+        _send(c, {'err': 'not found'}); return
+    p = os.path.join(d, *rel.split('/'))
+    size = os.path.getsize(p); off = max(0, min(int(req.get('offset') or 0), size))
+    _send(c, {'size': size, 'offset': off})
+    with open(p, 'rb') as f:
+        f.seek(off)
+        while True:
+            b = f.read(1 << 20)
+            if not b: break
+            c.sendall(b)
+
+
+def _req(settings, peer, obj):
+    c = socket.create_connection((peer['ip'], peer['port']), timeout=30)
+    c.settimeout(120)
+    _send(c, dict(obj, app=APP_ID, code=settings.get('lan_code') or ''))
+    return c
+
+
+def lan_packs_list(settings, peer):
+    c = _req(settings, peer, {'t': 'packs_list'})
+    try: return _recv(c).get('packs') or {}
+    finally: c.close()
+
+
+def lan_fetch_packs(settings, peer, pids=None, on_progress=None, cancel=None):
+    """Aynı ağdaki bilgisayardan paketleri alır. Her dosya <id>.lan altında .part olarak kaldığı yerden devam eder, SHA-256 ile
+    doğrulanır; paket tamamen doğrulanınca yerine konur. Bu bilgisayarda aynı ve sağlam olan paket atlanır. → alınan paketler."""
+    from . import paketler as PK
+    remote = lan_packs_list(settings, peer)
+    want = [p for p in (pids or remote) if p in remote and p in PK.PACKS]
+    total = sum(v[0] for p in want for v in remote[p]['files'].values())
+    st = {'done': 0}; got = []
+
+    def prog(n):
+        st['done'] += n
+        if on_progress: on_progress(min(st['done'], total), total)
+    for pid in want:
+        ridx = remote[pid]['files']
+        cur = PK.installed(pid)
+        if cur and PK.index(d=cur) == ridx and not PK.problems([PK.verify(pid)]):
+            prog(sum(v[0] for v in ridx.values())); continue
+        tmp = PK.pack_dir(pid) + '.lan'
+        for rel, (size, sha) in ridx.items():
+            b0 = st['done']
+            dst = os.path.join(tmp, *rel.split('/'))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if os.path.isfile(dst) and os.path.getsize(dst) == size and PK._sha(dst) == sha:
+                prog(size); continue
+            part = dst + '.part'
+            for attempt in range(6):
+                have = os.path.getsize(part) if os.path.exists(part) else 0
+                if have > size: os.remove(part); have = 0
+                st['done'] = b0 + have
+                if have < size:
+                    try:
+                        c = _req(settings, peer, {'t': 'pack_file', 'pid': pid, 'rel': rel, 'offset': have})
+                        try:
+                            h = _recv(c)
+                            if h.get('err'): raise RuntimeError(f'{pid}/{rel}: {h["err"]}')
+                            if h.get('offset') != have: have = 0
+                            with open(part, 'ab' if have else 'wb') as w:
+                                left = size - have
+                                while left > 0:
+                                    if cancel and cancel(): raise PK.Cancelled()
+                                    b = c.recv(min(1 << 20, left))
+                                    if not b: raise ConnectionError('closed')
+                                    w.write(b); left -= len(b); prog(len(b))
+                        finally:
+                            c.close()
+                    except (PK.Cancelled, RuntimeError):
+                        raise
+                    except Exception:
+                        if attempt == 5: raise
+                        time.sleep((1, 2, 4, 8, 15)[attempt]); continue
+                if PK._sha(part) == sha:
+                    os.replace(part, dst); break
+                os.remove(part)
+                if attempt == 5: raise RuntimeError('SHA-256 mismatch: ' + rel)
+            st['done'] = b0 + size
+        for rel, fp in list(PK._walk(tmp)):
+            if rel not in ridx: os.remove(fp)
+        with open(os.path.join(tmp, '.ok'), 'w', encoding='utf-8') as w:
+            json.dump(dict(remote[pid]['ok'], src='lan'), w)
+        PK.write_index(tmp)
+        v = PK.verify(pid, deep=True, d=tmp)
+        if v['missing'] or v['bad'] or PK.index(d=tmp) != ridx: raise RuntimeError(f'{pid}: verification failed')
+        shutil.rmtree(PK.pack_dir(pid), ignore_errors=True); os.replace(tmp, PK.pack_dir(pid)); got.append(pid)
+    return got
