@@ -108,6 +108,8 @@ def direct(u):
     if 'dropbox.com' in u:
         u = re.sub(r'([?&])dl=0', r'\1dl=1', u)
         if 'dl=1' not in u: u += ('&' if '?' in u else '?') + 'dl=1'
+    if re.search(r'1drv\.ms|onedrive\.live\.com', u) and 'download=1' not in u:
+        u += ('&' if '?' in u else '?') + 'download=1'
     return u
 
 
@@ -220,7 +222,7 @@ def harvest():
             for page in range(1, int(os.environ.get('BENCH_PAGES', '3')) + 1):
                 if need[kind] <= 0: break
                 try:
-                    d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
+                    d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH in ('rover', 'copter') else 1.2)
                 except Exception as e:
                     print('search fail', q, e); time.sleep(5); continue
                 tops = d.get('topics') or []
@@ -308,6 +310,39 @@ if VEH == 'rover':
     GH_QS = ['rover crash', 'rover', 'rover log', 'boat', 'rover lost control', 'rover steering', 'rover ekf', 'rover gps',
              'rover throttle', 'skid steering', 'sailboat', 'rover failsafe', 'rover compass', 'rover navigation', 'rover mission']
 
+COPTER_RX = re.compile(r'copter|multi ?rotor|\bheli|tri ?copter|\bhexa|\bocto|\by6\b|\bquad(?!plane)\b|\bdrone\b|\bx8\b|coax|\bfpv\b', re.I)
+COPTER_Q = ['copter crash', 'arducopter crash', 'quadcopter crash', 'hexacopter crash', 'octocopter crash', 'multirotor crash', 'drone crash log',
+            'copter fell from sky', 'copter flipped on takeoff', 'copter flyaway', 'copter fly away toilet bowl', 'copter lost control',
+            'copter crashed auto', 'copter crashed rtl', 'copter crashed loiter', 'copter crashed althold', 'copter crashed stabilize',
+            'copter crash poshold', 'copter crash guided', 'copter crash landing', 'copter crash takeoff', 'copter motor failure crash',
+            'copter motor stopped', 'copter esc desync', 'copter esc failure', 'copter vibration crash', 'copter vibration clipping',
+            'copter gps glitch crash', 'copter ekf failsafe crash', 'copter compass crash', 'copter compass interference', 'copter battery crash',
+            'copter brownout', 'copter reboot in flight', 'copter thrust loss', 'copter loss of thrust', 'copter yaw spin crash',
+            'copter yaw imbalance', 'copter oscillation crash', 'copter tuning crash', 'copter autotune crash', 'copter flip', 'copter death spiral',
+            'helicopter crash', 'heli crash log', 'traditional heli crash', 'heli tail rotor crash', 'heli governor problem', 'heli rpm loss',
+            'tricopter crash', 'y6 crash', 'coaxial copter crash', 'x8 octo crash', 'copter propeller crash', 'copter prop fell off',
+            'copter frame broke', 'copter arms broke', 'copter landing gear crash', 'copter tipped over', 'copter bounce on landing',
+            'copter ground effect crash', 'copter wind crash', 'copter low battery crash', 'copter rc failsafe crash', 'copter radio loss',
+            'copter geofence crash', 'copter terrain crash', 'copter rangefinder crash', 'copter optical flow crash', 'copter precision landing crash',
+            'copter crash log analysis', 'copter crash help', 'copter crash please help log', 'copter dataflash log crash', 'arducopter crash log',
+            'drone fell out of sky log', 'drone sudden drop', 'copter altitude loss', 'copter descend uncontrolled', 'copter uncommanded',
+            'copter erratic', 'copter drift crash', 'copter toilet bowling', 'copter position hold crash', 'copter smartrtl crash', 'copter land mode crash']
+CN_Q = ['copter first flight log', 'copter maiden flight log', 'copter autotune log', 'copter tuning log review', 'copter log review',
+        'please review my log copter', 'check my log copter', 'copter pid tuning log', 'copter notch filter log', 'copter harmonic notch log',
+        'copter quicktune log', 'copter vibration log review', 'copter hover log', 'copter loiter log', 'copter althold log',
+        'copter poshold log', 'copter auto mission log', 'copter survey mission log', 'copter flight log analysis', 'copter log analysis help',
+        'hexacopter log review', 'octocopter log review', 'heli tuning log', 'heli log review', 'heli autotune log', 'tricopter log',
+        'copter 4.5 log', 'copter 4.6 log', 'copter beta log', 'copter ekf3 log', 'copter gps log', 'copter battery log', 'copter motor log',
+        'copter mot_thst_hover log', 'copter rtl log', 'copter smart rtl log', 'copter follow me log', 'copter precision landing log']
+COPTER_REL = ['Copter beta', 'Copter stable release', 'ArduCopter beta', 'Copter 3.2', 'Copter 3.3', 'Copter 3.4', 'Copter 3.5', 'Copter 3.6',
+              'Copter 4.0', 'Copter 4.1', 'Copter 4.2', 'Copter 4.3', 'Copter 4.4', 'Copter 4.5', 'Copter 4.6', 'Copter 4.7',
+              'copter release candidate', 'Copter-4.0', 'Copter-4.1', 'Copter-4.2', 'Copter-4.3', 'Copter-4.4', 'Copter-4.5']
+COPTER_GH = ['copter crash', 'copter crashed', 'copter fell', 'copter lost control', 'copter flip', 'copter motor', 'copter ekf', 'copter vibration',
+             'copter log', 'arducopter log', 'heli crash', 'copter failsafe', 'copter compass', 'copter gps glitch', 'copter reboot', 'copter yaw']
+if VEH == 'copter':
+    PLANE_RX = COPTER_RX; PLANE_Q = COPTER_Q; REL_Q = COPTER_REL; GH_QS = COPTER_GH
+    ROVER_RX = COPTER_RX     # harvest_gh: kırım/normal başlığı olmayan Copter kayıtları 'unknown' olarak alınır
+
 
 def _topic_ok(tid, title, need, seen, unknown_ok):
     """Başlıktan etiket: crash/normal; Plane kategorisinde başlık bir şey söylemiyorsa 'unknown' (uzman yanıtları karar verir)."""
@@ -355,7 +390,9 @@ def _grab(tid, kind, man, mf, need, tot):
 def _known():
     import gzip
     seen = set(labels())
-    ex = ('threads.json.gz', 'holdout_threads.json.gz', 'more_threads.json.gz', 'plane_threads.json.gz', 'pn_threads.json.gz')
+    ex = ('threads.json.gz', 'holdout_threads.json.gz', 'more_threads.json.gz', 'plane_threads.json.gz', 'pn_threads.json.gz',
+          'bp_threads.json.gz', 'bpn_threads.json.gz', 'bs_threads.json.gz', 'bs2_threads.json.gz',
+          'cp_threads.json.gz', 'cpn_threads.json.gz', 'cs_threads.json.gz')
     if VEH != 'rover': ex += ('rover_threads.json.gz', 'rn_threads.json.gz')   # Rover yeniden taramasında loglar tekrar indirilir
     if VEH == 'rover' and os.environ.get('BENCH_SKIP_MANIFEST') == '1':   # büyük log turu: önceki turlarda log alınan konular atlanır
         for mf in ('rover_manifest.json', 'rn_manifest.json', 'rb_manifest.json', 'rbn_manifest.json'):
@@ -404,13 +441,13 @@ def harvest_plane():
         for page in range(1, int(os.environ.get('BENCH_PAGES', '10')) + 1):
             if full(): break
             try:
-                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
+                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH in ('rover', 'copter') else 1.2)
             except Exception as e:
                 print('search fail', q, e); time.sleep(5); continue
             tops = d.get('topics') or []
             if not tops: break
             for tp in tops:
-                tid = str(tp['id']); kind = _topic_ok(tid, tp.get('title'), need, seen, VEH == 'rover')
+                tid = str(tp['id']); kind = _topic_ok(tid, tp.get('title'), need, seen, VEH in ('rover', 'copter'))
                 seen.add(tid)
                 if kind: total += _grab(tid, kind, man, mf, need, total)
     # 2) kategorilerin bütün sayfaları
@@ -442,7 +479,7 @@ PN_Q = ['plane first flight log', 'maiden flight log plane', 'plane autotune log
         'npfg tuning', 'plane vibration log', 'quadplane hover vibration', 'plane oscillation log', 'quadplane hover tuning log',
         'plane long range flight log', 'fpv wing log', 'glider log', 'plane battery consumption log', 'plane log analysis help',
         'arduplane log', 'quadplane log', 'vtol flight log', 'plane flight log']
-PN_REL = re.compile(r'\brover\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\brover\b.*\d\.\d|rover-\d\.\d', re.I) if VEH == 'rover' else re.compile(r'\bplane\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\bplane\b.*\d\.\d', re.I)
+PN_REL = re.compile(r'\brover\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\brover\b.*\d\.\d|rover-\d\.\d', re.I) if VEH == 'rover' else re.compile(r'\bcopter\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\bcopter\b.*\d\.\d|copter-\d\.\d', re.I) if VEH == 'copter' else re.compile(r'\bplane\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\bplane\b.*\d\.\d', re.I)
 PN_BAD = re.compile(r'\b(crash(?:ed|es|ing)?|fell|flip(?:ped)?|fly ?away|lost control|loss of control|destroyed|nose ?dived?|'
                     r'spiral(?:led)?|death roll|went down|dropped out of|hit the ground|broke)\b', re.I)
 
@@ -498,7 +535,7 @@ def harvest_planenormal():
     for q in REL_Q:
         for page in (1, 2, 3):
             try:
-                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q + " in:title")}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
+                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q + " in:title")}&page={page}'); time.sleep(3.0 if VEH in ('rover', 'copter') else 1.2)
             except Exception as e:
                 print('search fail', q, e); break
             tops = d.get('topics') or []
@@ -528,12 +565,12 @@ def harvest_planenormal():
             th[key] = {'title': f'{title} #{n}', 'url': f'{url}/{n}', 'posts': ctx}
             save()
     # 2) ayar / ilk uçuş / log inceleme aramaları
-    for q in (RN_Q if VEH == 'rover' else PN_Q):
+    for q in (RN_Q if VEH == 'rover' else CN_Q if VEH == 'copter' else PN_Q):
         if full(): break
         for page in range(1, int(os.environ.get('BENCH_PAGES', '8')) + 1):
             if full(): break
             try:
-                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
+                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH in ('rover', 'copter') else 1.2)
             except Exception as e:
                 print('search fail', q, e); time.sleep(5); continue
             tops = d.get('topics') or []
@@ -613,7 +650,7 @@ def harvest_gh():
                 body = it.get('body') or ''
                 lb = label(it.get('title') or '', body)
                 if lb not in ('crash', 'normal'):
-                    if not (VEH == 'rover' and ROVER_RX.search((it.get('title') or '') + ' ' + body[:800])): continue
+                    if not (VEH in ('rover', 'copter') and ROVER_RX.search((it.get('title') or '') + ' ' + body[:800])): continue
                     lb = 'unknown'
                 urls = re.findall(r'https?://[^\s)\]"\'<>]+', body)
                 cand = [u for u in urls if re.search(r'\.(bin|zip)(\?|$)', u.lower()) or 'drive.google.com' in u or
@@ -903,5 +940,305 @@ def write(res):
     print(json.dumps(s, indent=1))
 
 
+# ------------------------------------------------------------------ v1.1.28 derin kaynak taraması (Plane + Rover)
+def bins_in(b, n=40):
+    """Arşivdeki bütün DataFlash logları (zip / tar / tar.gz / gz) → [(ad, bayt)]; tek .bin ise [('', b)]."""
+    import tarfile, gzip as _gz
+    out = []
+    if b[:2] == b'\xa3\x95': return [('', b)]
+    try:
+        if b[:2] == b'PK':
+            z = zipfile.ZipFile(io.BytesIO(b))
+            for nm in sorted(z.namelist(), key=lambda x: -z.getinfo(x).file_size):
+                if len(out) >= n: break
+                if nm.lower().endswith('.bin') and z.getinfo(nm).file_size >= 200_000:
+                    d = z.read(nm)
+                    if d[:2] == b'\xa3\x95': out.append((nm, d))
+                elif nm.lower().endswith(('.zip', '.tar', '.tgz', '.gz')) and z.getinfo(nm).file_size < 3e9:
+                    out += [(nm + '/' + a, d) for a, d in bins_in(z.read(nm), n - len(out))]
+            return out
+        if b[:2] == b'\x1f\x8b':
+            raw = _gz.decompress(b)
+            if raw[:2] == b'\xa3\x95': return [('', raw)]
+            b = raw
+        t = tarfile.open(fileobj=io.BytesIO(b))
+        for m in t.getmembers():
+            if len(out) >= n: break
+            if m.isfile() and m.name.lower().endswith('.bin') and m.size >= 200_000:
+                d = t.extractfile(m).read()
+                if d[:2] == b'\xa3\x95': out.append((m.name, d))
+    except Exception as e:
+        print('  archive fail', e)
+    return out
+
+
+SRC_Q = {
+    'plane': ['arduplane', 'ardupilot plane', 'ardupilot fixed wing', 'quadplane', 'ardupilot vtol', 'pixhawk fixed wing',
+              'fixed wing uav flight log', 'uav flight logs dataset', 'ardupilot dataflash', 'ardupilot flight log', 'ardupilot logs',
+              'pixhawk flight logs', 'uav fault detection dataset', 'uav anomaly detection dataset', 'ALFA dataset uav failure',
+              'airlab failure anomaly', 'fixed-wing uav crash', 'tailsitter ardupilot', 'flying wing pixhawk', 'glider ardupilot'],
+    'copter': ['arducopter', 'ardupilot copter', 'ardupilot multirotor', 'ardupilot quadcopter', 'ardupilot hexacopter', 'ardupilot heli',
+               'ardupilot drone logs', 'quadcopter flight logs', 'multirotor flight log dataset', 'uav fault detection dataset',
+               'drone crash dataset', 'drone anomaly detection dataset', 'pixhawk quadcopter', 'pixhawk drone log', 'ardupilot dataflash',
+               'ardupilot flight log', 'ardupilot logs', 'pixhawk flight logs', 'copter vibration dataset', 'drone motor fault dataset',
+               'uav sensor fault injection ardupilot', 'drone gps spoofing dataset ardupilot', 'ardupilot sitl logs'],
+    'rover': ['ardurover', 'ardupilot rover', 'ardupilot boat', 'ardupilot usv', 'ardupilot ugv', 'pixhawk rover', 'pixhawk boat',
+              'autonomous surface vehicle pixhawk', 'ardupilot sailboat', 'ardupilot mower', 'ugv flight controller logs'],
+}
+
+
+def harvest_sources():
+    """Forum dışı her kaynak: GitHub depoları (+ LFS), ArduPilot dışı GitHub hata kayıtları ve ArduPilot PR'larındaki test logları,
+    Zenodo, Figshare (CMU KiltHub/ALFA dahil), Hugging Face, Harvard Dataverse, Dryad, OSF, Reddit, RCGroups. İndirilen her log
+    'unknown' etiketlidir (araç türü ve olay logdan + bağlamdan belirlenir). Bulunan bütün aday dosyalar sources_report.json'a yazılır."""
+    import gzip, hashlib
+    tok = os.environ.get('GH_TOKEN', '')
+    H = {'User-Agent': UA['User-Agent'], 'Accept': 'application/vnd.github+json', **({'Authorization': f'Bearer {tok}'} if tok else {})}
+    UH = {'User-Agent': UA['User-Agent'], 'Accept': 'application/json'}
+
+    def gj(url, h=H, data=None):
+        for i in range(4):
+            rq = urllib.request.Request(url, headers=h, data=json.dumps(data).encode() if data is not None else None)
+            if data is not None: rq.add_header('Content-Type', 'application/json')
+            try:
+                with urllib.request.urlopen(rq, timeout=60) as r: return json.loads(r.read())
+            except urllib.error.HTTPError as e:      # GitHub hız sınırı: sıfırlanana kadar bekle
+                hd = e.headers or {}
+                if e.code in (403, 429) and 'github.com' in url and i < 3:
+                    rst = hd.get('X-RateLimit-Reset'); ra = hd.get('Retry-After')
+                    w = int(ra) if ra and ra.isdigit() else (max(5, int(rst) - int(time.time()) + 3) if rst and hd.get('X-RateLimit-Remaining') == '0' else 60)
+                    print(f'  rate limit, {min(w, 3700)} s', flush=True); time.sleep(min(w, 3700)); continue
+                raise
+    os.makedirs(BENCH, exist_ok=True)
+    mf = os.path.join(BENCH, 'manifest.json'); man = json.load(open(mf)) if os.path.exists(mf) else {}
+    out_p = os.path.join(ROOT, 'tools_data', 'crashbench', os.environ.get('BENCH_THREADS_OUT', 'src_threads.json.gz'))
+    th = json.load(gzip.open(out_p, 'rt', encoding='utf-8')) if os.path.exists(out_p) else {}
+    rep_p = os.path.join(BENCH, 'sources_report.json')
+    rep = json.load(open(rep_p)) if os.path.exists(rep_p) else {'probe': {}, 'files': []}
+    n_max = int(os.environ.get('BENCH_N_SRC', '600')); per = int(os.environ.get('BENCH_PER_REPO', '12'))
+    total = sum(x.get('mb', 0) for x in man.values())
+    deadline = time.time() + float(os.environ.get('BENCH_MINUTES', '300')) * 60
+    hashes = {x.get('h') for x in man.values()}
+    for mfn in ('bs_manifest.json', 'bs2_manifest.json'):        # önceki turda alınan loglar tekrar indirilmesin
+        try: hashes |= {x.get('h') for x in json.load(open(os.path.join(ROOT, 'tools_data', 'crashbench', mfn), encoding='utf-8')).values()}
+        except Exception: pass
+    seen = _known() | set(man)
+    st = {'got': len(man)}
+
+    def full(): return st['got'] >= n_max or total > TOTAL_MB or time.time() > deadline
+
+    def save():
+        json.dump(man, open(mf, 'w'), indent=1); json.dump(rep, open(rep_p, 'w'), indent=1)
+        with gzip.open(out_p, 'wt', encoding='utf-8') as f: json.dump(th, f, ensure_ascii=False)
+
+    def note(src, title, url, name, size, why=''):
+        rep['files'].append({'src': src, 'title': (title or '')[:200], 'url': url, 'name': name, 'size': size, 'why': why})
+
+    def keep(key, data, title, url, u, ctx, src, lab='unknown'):
+        nonlocal total
+        h = hashlib.sha1(data[:2_000_000]).hexdigest()
+        if h in hashes or key in man: return False
+        hashes.add(h); st['got'] += 1; total += len(data) / 1e6
+        open(os.path.join(BENCH, f'{key}.bin'), 'wb').write(data)
+        man[key] = {'id': key, 'title': title[:300], 'url': url, 'log_url': u, 'label': lab, 'src': src, 'mb': round(len(data) / 1e6, 1), 'h': h}
+        th[key] = {'title': title[:300], 'url': url, 'posts': [{'n': 1, 'u': '', 'tl': 1, 'staff': False, 'likes': 0, 'acc': False, 'd': '', 'x': ctx[:6000]}]}
+        print(f'+ {src:8s} {key} {len(data) / 1e6:7.1f} MB  {title[:80]}', flush=True); save(); return True
+
+    def take(prefix, src, title, url, u, ctx, lab='unknown', timeout=600):
+        try: b, _ = dl(u, timeout=timeout)
+        except Exception as e:
+            print('  dl fail', u[:100], str(e)[:80]); return 0
+        k = 0
+        for nm, d in bins_in(b):
+            if full(): break
+            key = prefix + hashlib.sha1((u + nm).encode()).hexdigest()[:10]
+            if keep(key, d, f'{title}' + (f': {nm}' if nm else ''), url, u, ctx, src, lab): k += 1
+        return k
+
+    def probe(name, url, h=UH):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
+                rep['probe'][name] = f'{r.status} {len(r.read(200000))}B'
+        except Exception as e:
+            rep['probe'][name] = str(e)[:120]
+        print('probe', name, rep['probe'][name], flush=True)
+    for n_, u_ in [('zenodo', 'https://zenodo.org/api/records?q=ardupilot&size=1'), ('figshare', 'https://api.figshare.com/v2/articles?page_size=1'),
+                   ('huggingface', 'https://huggingface.co/api/datasets?search=ardupilot&limit=5'),
+                   ('dataverse', 'https://dataverse.harvard.edu/api/search?q=ardupilot&per_page=1'),
+                   ('dryad', 'https://datadryad.org/api/v2/search?q=ardupilot&per_page=1'), ('osf', 'https://api.osf.io/v2/nodes/?filter[title]=ardupilot'),
+                   ('reddit', 'https://www.reddit.com/r/ArduPilot/search.json?q=log&restrict_sr=1&limit=5'),
+                   ('rcgroups', 'https://www.rcgroups.com/forums/forumdisplay.php?f=4029'), ('kaggle', 'https://www.kaggle.com/api/v1/datasets/list?search=ardupilot'),
+                   ('mendeley', 'https://data.mendeley.com/api/research-data/search?search=ardupilot'),
+                   ('ieee', 'https://ieee-dataport.org/search/node?keys=ardupilot')]:
+        probe(n_, u_)
+    save()
+    allq = SRC_Q['copter'] if VEH == 'copter' else SRC_Q['plane'] + SRC_Q['rover']
+    # 1) Zenodo
+    for q in allq:
+        if full(): break
+        for page in (1, 2, 3):
+            try: d = gj('https://zenodo.org/api/records?size=25&page=%d&q=%s' % (page, urllib.parse.quote(q)), UH); time.sleep(2)
+            except Exception as e: print('zenodo fail', q, e); break
+            hits = (d.get('hits') or {}).get('hits') or []
+            for r in hits:
+                meta = r.get('metadata') or {}; ttl = meta.get('title', '')
+                for f in (r.get('files') or [])[:200]:
+                    nm = f.get('key') or ''; sz = f.get('size') or 0; u = (f.get('links') or {}).get('self') or ''
+                    note('zenodo', ttl, r.get('links', {}).get('html'), nm, sz)
+                    if full() or not re.search(r'\.(bin|zip|tar|tgz|tar\.gz|gz)$', nm, re.I) or sz < 200_000 or sz > DL_MAX_MB * 1e6: continue
+                    if not re.search(r'\.bin$', nm, re.I) and not re.search(r'ardu|pixhawk|px4|uav|drone|flight|log|plane|rover|boat|vtol|fault|fail|anomal', ttl + nm, re.I): continue
+                    take('zn', 'zenodo', f'Zenodo: {ttl}', r.get('links', {}).get('html') or '', u, _plain(meta.get('description') or ''))
+            if len(hits) < 25: break
+    # 2) Figshare (CMU KiltHub dahil)
+    for q in allq:
+        if full(): break
+        try: arts = gj('https://api.figshare.com/v2/articles/search', UH, {'search_for': q, 'page_size': 50}); time.sleep(1.5)
+        except Exception as e: print('figshare fail', q, e); continue
+        for a in arts:
+            if full(): break
+            try: A = gj(f"https://api.figshare.com/v2/articles/{a['id']}", UH); time.sleep(1)
+            except Exception as e: print('  fs art fail', e); continue
+            for f in A.get('files') or []:
+                nm = f.get('name') or ''; sz = f.get('size') or 0
+                note('figshare', A.get('title'), A.get('url_public_html'), nm, sz)
+                if full() or not re.search(r'\.(bin|zip|tar|tgz|gz)$', nm, re.I) or sz < 200_000 or sz > DL_MAX_MB * 1e6: continue
+                take('fs', 'figshare', f"Figshare: {A.get('title')}", A.get('url_public_html') or '', f.get('download_url'),
+                     _plain(A.get('description') or ''))
+    # 3) Hugging Face
+    for q in ['ardupilot', 'arduplane', 'ardurover', 'pixhawk', 'dataflash', 'uav flight log', 'drone flight log', 'uav telemetry', 'quadplane']:
+        if full(): break
+        try: ds = gj('https://huggingface.co/api/datasets?limit=100&search=' + urllib.parse.quote(q), UH); time.sleep(1)
+        except Exception as e: print('hf fail', q, e); continue
+        for D in ds:
+            if full(): break
+            did = D.get('id')
+            try: tr = gj(f'https://huggingface.co/api/datasets/{did}/tree/main?recursive=true', UH); time.sleep(1)
+            except Exception as e: print('  hf tree fail', did, e); continue
+            for f in tr:
+                nm = f.get('path') or ''; sz = f.get('size') or 0
+                if f.get('type') != 'file' or not re.search(r'\.(bin|zip|tar|tgz|gz)$', nm, re.I): continue
+                note('huggingface', did, f'https://huggingface.co/datasets/{did}', nm, sz)
+                if sz < 200_000 or sz > DL_MAX_MB * 1e6 or full(): continue
+                take('hf', 'hf', f'HuggingFace: {did}', f'https://huggingface.co/datasets/{did}',
+                     f'https://huggingface.co/datasets/{did}/resolve/main/{urllib.parse.quote(nm)}', D.get('description') or did)
+    # 4) Harvard Dataverse + Dryad (dosya düzeyi arama)
+    for q in allq[:12]:
+        if full(): break
+        try:
+            d = gj('https://dataverse.harvard.edu/api/search?type=file&per_page=50&q=' + urllib.parse.quote(q), UH); time.sleep(1)
+            for it in (d.get('data') or {}).get('items') or []:
+                nm = it.get('name') or ''; sz = it.get('size_in_bytes') or 0
+                note('dataverse', it.get('dataset_name'), it.get('url'), nm, sz)
+                if re.search(r'\.(bin|zip)$', nm, re.I) and 200_000 <= sz <= DL_MAX_MB * 1e6 and not full():
+                    take('dv', 'dataverse', f"Dataverse: {it.get('dataset_name')}", it.get('dataset_persistent_id') or '',
+                         f"https://dataverse.harvard.edu/api/access/datafile/{it.get('file_id')}", it.get('description') or '')
+        except Exception as e: print('dataverse fail', q, e)
+    # 5) GitHub depoları (+ topic'ler, LFS)
+    repos = {}
+    for q in allq + ['topic:ardupilot', 'topic:arduplane', 'topic:ardurover', 'topic:quadplane', 'topic:pixhawk', 'flight logs bin ardupilot',
+                     'ardupilot log analysis', 'dataflash log', 'ardupilot crash', 'uav crash logs', 'arduplane logs']:
+        for page in (1, 2, 3, 4):
+            try:
+                d = gj('https://api.github.com/search/repositories?per_page=100&page=%d&q=%s' % (page, urllib.parse.quote(q))); time.sleep(2.2)
+            except Exception as e:
+                print('repo search fail', q, e); time.sleep(30); break
+            for it in d.get('items') or []: repos[it['full_name']] = it
+            if len(d.get('items') or []) < 100: break
+    print('repos:', len(repos), flush=True)
+    rel = re.compile(r'log|flight|data|dataset|crash|bin|test|sitl|analy', re.I)
+    order = sorted(repos.items(), key=lambda kv: (not rel.search(kv[0] + ' ' + (kv[1].get('description') or '')), -(kv[1].get('size') or 0)))
+    for name, it in order:
+        if full(): break
+        if (it.get('size') or 0) < 300: continue          # 300 KB'tan küçük depoda log olamaz
+        try:
+            tr = gj(f"https://api.github.com/repos/{name}/git/trees/{it.get('default_branch') or 'master'}?recursive=1"); time.sleep(0.8)
+        except Exception as e:
+            print('tree fail', name, str(e)[:60]); continue
+        blobs = [x for x in tr.get('tree') or [] if x.get('type') == 'blob' and re.search(r'\.(bin|zip)$', x['path'], re.I)]
+        bins = [x for x in blobs if x['path'].lower().endswith('.bin') and (x.get('size') or 0) >= 200_000]
+        lfs = [x for x in blobs if x['path'].lower().endswith('.bin') and 100 <= (x.get('size') or 0) <= 200]
+        zips = [x for x in blobs if x['path'].lower().endswith('.zip') and re.search(r'log|flight|bin|ardu|data', x['path'], re.I)
+                and 200_000 <= (x.get('size') or 0) <= DL_MAX_MB * 1e6]
+        if not (bins or lfs or zips): continue
+        for x in bins + lfs + zips: note('github', name, it.get('html_url'), x['path'], x.get('size'))
+        try:
+            rd = urllib.request.urlopen(urllib.request.Request(f'https://raw.githubusercontent.com/{name}/HEAD/README.md',
+                                        headers={'User-Agent': UA['User-Agent']}), timeout=30).read().decode('utf-8', 'replace')
+        except Exception: rd = ''
+        ctx = f"{it.get('description') or ''}\n{rd}"
+        k = 0
+        for b in sorted(bins, key=lambda x: x['path'])[:60] + lfs[:20] + zips[:6]:
+            if k >= per or full(): break
+            base = 'media.githubusercontent.com/media' if b in lfs else 'raw.githubusercontent.com'
+            u = f"https://{base}/{name}/HEAD/{urllib.parse.quote(b['path'])}"
+            k += take('gr', 'github', f"{name}: {b['path']}", f"https://github.com/{name}/blob/HEAD/{b['path']}", u, f"path: {b['path']}\n{ctx}")
+    # 6) GitHub hata kayıtları / PR'lar (ArduPilot PR test logları, MissionPlanner, diğer depolar)
+    GQ = [('repo:ArduPilot/ardupilot is:pr plane log', 'normal'), ('repo:ArduPilot/ardupilot is:pr quadplane flight test', 'normal'),
+          ('repo:ArduPilot/ardupilot is:pr rover log', 'normal'), ('repo:ArduPilot/ardupilot is:pr "tested on" plane', 'normal'),
+          ('repo:ArduPilot/ardupilot is:pr "real flight" plane', 'normal'), ('repo:ArduPilot/ardupilot is:pr boat log', 'normal'),
+          ('repo:ArduPilot/ardupilot is:issue plane', None), ('repo:ArduPilot/ardupilot is:issue quadplane', None),
+          ('repo:ArduPilot/ardupilot is:issue rover', None), ('repo:ArduPilot/ardupilot is:issue boat', None),
+          ('repo:ArduPilot/MissionPlanner log plane', None), ('repo:ArduPilot/MissionPlanner log rover', None),
+          ('arduplane log -repo:ArduPilot/ardupilot', None), ('ardurover log -repo:ArduPilot/ardupilot', None),
+          ('quadplane crash log -repo:ArduPilot/ardupilot', None), ('"dataflash" log bin crash', None)]
+    for q, lab0 in GQ:
+        for page in range(1, 11):
+            if full(): break
+            try:
+                d = gj('https://api.github.com/search/issues?per_page=100&page=%d&q=%s' % (page, urllib.parse.quote(q))); time.sleep(2.5)
+            except Exception as e:
+                print('gh search fail', q, str(e)[:60]); time.sleep(30); break
+            items = d.get('items') or []
+            if not items: break
+            for it in items:
+                tid = 'gh%d' % it['number'] if 'ArduPilot/ardupilot' in it.get('repository_url', '') else \
+                      'gx' + hashlib.sha1(it['html_url'].encode()).hexdigest()[:10]
+                if tid in seen: continue
+                body = it.get('body') or ''
+                urls = re.findall(r'https?://[^\s)\]"\'<>]+', body)
+                cand = [u for u in urls if re.search(r'\.(bin|zip)(\?|$)', u.lower()) or 'drive.google.com' in u or 'user-attachments/files' in u
+                        or re.search(r'dropbox\.com|1drv\.ms|onedrive|mega\.nz|we\.tl|wetransfer', u)]
+                if not cand: continue
+                seen.add(tid)
+                lb = label(it.get('title') or '', body) or lab0 or 'unknown'
+                if lab0 == 'normal' and lb == 'crash': lb = 'unknown'
+                rows = [{'n': 1, 'u': (it.get('user') or {}).get('login'), 'tl': 1, 'staff': False, 'likes': 0, 'acc': False,
+                         'd': (it.get('created_at') or '')[:10], 'x': body[:3500]}]
+                try:
+                    cm = gj(it['comments_url'] + '?per_page=60'); time.sleep(1)
+                    for i, c in enumerate(cm, 2):
+                        aa = c.get('author_association') or ''
+                        rows.append({'n': i, 'u': (c.get('user') or {}).get('login'), 'tl': 3 if aa in ('MEMBER', 'OWNER', 'COLLABORATOR') else 1,
+                                     'staff': aa in ('MEMBER', 'OWNER'), 'likes': 0, 'acc': False, 'd': (c.get('created_at') or '')[:10],
+                                     'x': (c.get('body') or '')[:3500]})
+                except Exception: pass
+                ctx = '\n\n'.join(r['x'] for r in rows)
+                for j, u in enumerate(cand[:4]):
+                    note('gh-issue', it.get('title'), it.get('html_url'), u, 0)
+                    if full(): break
+                    n0 = st['got']
+                    take(tid[:2] + tid[2:] + '_', 'gh', it.get('title') or '', it.get('html_url'), u, ctx, lb)
+                    if st['got'] > n0:
+                        for kk in list(man)[-(st['got'] - n0):]: th[kk]['posts'] = rows
+                        save()
+    # 7) Reddit (erişilirse)
+    if 'reddit' in rep['probe'] and rep['probe']['reddit'].startswith('200'):
+        for sub in ('ArduPilot', 'diydrones', 'Multicopter', 'fpv', 'rccars', 'RCPlanes'):
+            for q in ('ardupilot log bin', 'arduplane crash log', 'ardurover log', 'pixhawk log crash'):
+                if full(): break
+                try: d = gj(f'https://www.reddit.com/r/{sub}/search.json?restrict_sr=1&limit=100&q=' + urllib.parse.quote(q), UH); time.sleep(3)
+                except Exception as e: print('reddit fail', e); continue
+                for c in (d.get('data') or {}).get('children') or []:
+                    P = c.get('data') or {}
+                    txt = (P.get('selftext') or '') + ' ' + (P.get('url') or '')
+                    for u in re.findall(r'https?://[^\s)\]"\'<>]+', txt):
+                        if re.search(r'\.(bin|zip)(\?|$)', u.lower()) or 'drive.google.com' in u or 'dropbox.com' in u:
+                            note('reddit', P.get('title'), 'https://www.reddit.com' + (P.get('permalink') or ''), u, 0)
+                            take('rd', 'reddit', P.get('title') or '', 'https://www.reddit.com' + (P.get('permalink') or ''), u,
+                                 P.get('selftext') or '', label(P.get('title') or '', P.get('selftext') or '') or 'unknown')
+    save()
+    print('sources logs:', st['got'], 'MB', round(total), 'report files', len(rep['files']))
+
+
 if __name__ == '__main__':
-    {'harvest': harvest, 'run': run, 'threads': threads, 'plane': harvest_plane, 'github': harvest_gh, 'planenormal': harvest_planenormal, 'rover': harvest_plane, 'repos': harvest_repos, 'rovernormal': harvest_planenormal, 'refetch': refetch}[sys.argv[1]]()
+    {'harvest': harvest, 'run': run, 'threads': threads, 'plane': harvest_plane, 'github': harvest_gh, 'planenormal': harvest_planenormal, 'rover': harvest_plane, 'repos': harvest_repos, 'rovernormal': harvest_planenormal, 'refetch': refetch, 'sources': harvest_sources}[sys.argv[1]]()
