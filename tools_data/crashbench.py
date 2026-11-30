@@ -222,7 +222,7 @@ def harvest():
             for page in range(1, int(os.environ.get('BENCH_PAGES', '3')) + 1):
                 if need[kind] <= 0: break
                 try:
-                    d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
+                    d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH in ('rover', 'copter') else 1.2)
                 except Exception as e:
                     print('search fail', q, e); time.sleep(5); continue
                 tops = d.get('topics') or []
@@ -310,6 +310,39 @@ if VEH == 'rover':
     GH_QS = ['rover crash', 'rover', 'rover log', 'boat', 'rover lost control', 'rover steering', 'rover ekf', 'rover gps',
              'rover throttle', 'skid steering', 'sailboat', 'rover failsafe', 'rover compass', 'rover navigation', 'rover mission']
 
+COPTER_RX = re.compile(r'copter|multi ?rotor|\bheli|tri ?copter|\bhexa|\bocto|\by6\b|\bquad(?!plane)\b|\bdrone\b|\bx8\b|coax|\bfpv\b', re.I)
+COPTER_Q = ['copter crash', 'arducopter crash', 'quadcopter crash', 'hexacopter crash', 'octocopter crash', 'multirotor crash', 'drone crash log',
+            'copter fell from sky', 'copter flipped on takeoff', 'copter flyaway', 'copter fly away toilet bowl', 'copter lost control',
+            'copter crashed auto', 'copter crashed rtl', 'copter crashed loiter', 'copter crashed althold', 'copter crashed stabilize',
+            'copter crash poshold', 'copter crash guided', 'copter crash landing', 'copter crash takeoff', 'copter motor failure crash',
+            'copter motor stopped', 'copter esc desync', 'copter esc failure', 'copter vibration crash', 'copter vibration clipping',
+            'copter gps glitch crash', 'copter ekf failsafe crash', 'copter compass crash', 'copter compass interference', 'copter battery crash',
+            'copter brownout', 'copter reboot in flight', 'copter thrust loss', 'copter loss of thrust', 'copter yaw spin crash',
+            'copter yaw imbalance', 'copter oscillation crash', 'copter tuning crash', 'copter autotune crash', 'copter flip', 'copter death spiral',
+            'helicopter crash', 'heli crash log', 'traditional heli crash', 'heli tail rotor crash', 'heli governor problem', 'heli rpm loss',
+            'tricopter crash', 'y6 crash', 'coaxial copter crash', 'x8 octo crash', 'copter propeller crash', 'copter prop fell off',
+            'copter frame broke', 'copter arms broke', 'copter landing gear crash', 'copter tipped over', 'copter bounce on landing',
+            'copter ground effect crash', 'copter wind crash', 'copter low battery crash', 'copter rc failsafe crash', 'copter radio loss',
+            'copter geofence crash', 'copter terrain crash', 'copter rangefinder crash', 'copter optical flow crash', 'copter precision landing crash',
+            'copter crash log analysis', 'copter crash help', 'copter crash please help log', 'copter dataflash log crash', 'arducopter crash log',
+            'drone fell out of sky log', 'drone sudden drop', 'copter altitude loss', 'copter descend uncontrolled', 'copter uncommanded',
+            'copter erratic', 'copter drift crash', 'copter toilet bowling', 'copter position hold crash', 'copter smartrtl crash', 'copter land mode crash']
+CN_Q = ['copter first flight log', 'copter maiden flight log', 'copter autotune log', 'copter tuning log review', 'copter log review',
+        'please review my log copter', 'check my log copter', 'copter pid tuning log', 'copter notch filter log', 'copter harmonic notch log',
+        'copter quicktune log', 'copter vibration log review', 'copter hover log', 'copter loiter log', 'copter althold log',
+        'copter poshold log', 'copter auto mission log', 'copter survey mission log', 'copter flight log analysis', 'copter log analysis help',
+        'hexacopter log review', 'octocopter log review', 'heli tuning log', 'heli log review', 'heli autotune log', 'tricopter log',
+        'copter 4.5 log', 'copter 4.6 log', 'copter beta log', 'copter ekf3 log', 'copter gps log', 'copter battery log', 'copter motor log',
+        'copter mot_thst_hover log', 'copter rtl log', 'copter smart rtl log', 'copter follow me log', 'copter precision landing log']
+COPTER_REL = ['Copter beta', 'Copter stable release', 'ArduCopter beta', 'Copter 3.2', 'Copter 3.3', 'Copter 3.4', 'Copter 3.5', 'Copter 3.6',
+              'Copter 4.0', 'Copter 4.1', 'Copter 4.2', 'Copter 4.3', 'Copter 4.4', 'Copter 4.5', 'Copter 4.6', 'Copter 4.7',
+              'copter release candidate', 'Copter-4.0', 'Copter-4.1', 'Copter-4.2', 'Copter-4.3', 'Copter-4.4', 'Copter-4.5']
+COPTER_GH = ['copter crash', 'copter crashed', 'copter fell', 'copter lost control', 'copter flip', 'copter motor', 'copter ekf', 'copter vibration',
+             'copter log', 'arducopter log', 'heli crash', 'copter failsafe', 'copter compass', 'copter gps glitch', 'copter reboot', 'copter yaw']
+if VEH == 'copter':
+    PLANE_RX = COPTER_RX; PLANE_Q = COPTER_Q; REL_Q = COPTER_REL; GH_QS = COPTER_GH
+    ROVER_RX = COPTER_RX     # harvest_gh: kırım/normal başlığı olmayan Copter kayıtları 'unknown' olarak alınır
+
 
 def _topic_ok(tid, title, need, seen, unknown_ok):
     """Başlıktan etiket: crash/normal; Plane kategorisinde başlık bir şey söylemiyorsa 'unknown' (uzman yanıtları karar verir)."""
@@ -358,7 +391,8 @@ def _known():
     import gzip
     seen = set(labels())
     ex = ('threads.json.gz', 'holdout_threads.json.gz', 'more_threads.json.gz', 'plane_threads.json.gz', 'pn_threads.json.gz',
-          'bp_threads.json.gz', 'bpn_threads.json.gz', 'bs_threads.json.gz', 'bs2_threads.json.gz')
+          'bp_threads.json.gz', 'bpn_threads.json.gz', 'bs_threads.json.gz', 'bs2_threads.json.gz',
+          'cp_threads.json.gz', 'cpn_threads.json.gz', 'cs_threads.json.gz')
     if VEH != 'rover': ex += ('rover_threads.json.gz', 'rn_threads.json.gz')   # Rover yeniden taramasında loglar tekrar indirilir
     if VEH == 'rover' and os.environ.get('BENCH_SKIP_MANIFEST') == '1':   # büyük log turu: önceki turlarda log alınan konular atlanır
         for mf in ('rover_manifest.json', 'rn_manifest.json', 'rb_manifest.json', 'rbn_manifest.json'):
@@ -407,13 +441,13 @@ def harvest_plane():
         for page in range(1, int(os.environ.get('BENCH_PAGES', '10')) + 1):
             if full(): break
             try:
-                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
+                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH in ('rover', 'copter') else 1.2)
             except Exception as e:
                 print('search fail', q, e); time.sleep(5); continue
             tops = d.get('topics') or []
             if not tops: break
             for tp in tops:
-                tid = str(tp['id']); kind = _topic_ok(tid, tp.get('title'), need, seen, VEH == 'rover')
+                tid = str(tp['id']); kind = _topic_ok(tid, tp.get('title'), need, seen, VEH in ('rover', 'copter'))
                 seen.add(tid)
                 if kind: total += _grab(tid, kind, man, mf, need, total)
     # 2) kategorilerin bütün sayfaları
@@ -445,7 +479,7 @@ PN_Q = ['plane first flight log', 'maiden flight log plane', 'plane autotune log
         'npfg tuning', 'plane vibration log', 'quadplane hover vibration', 'plane oscillation log', 'quadplane hover tuning log',
         'plane long range flight log', 'fpv wing log', 'glider log', 'plane battery consumption log', 'plane log analysis help',
         'arduplane log', 'quadplane log', 'vtol flight log', 'plane flight log']
-PN_REL = re.compile(r'\brover\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\brover\b.*\d\.\d|rover-\d\.\d', re.I) if VEH == 'rover' else re.compile(r'\bplane\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\bplane\b.*\d\.\d', re.I)
+PN_REL = re.compile(r'\brover\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\brover\b.*\d\.\d|rover-\d\.\d', re.I) if VEH == 'rover' else re.compile(r'\bcopter\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\bcopter\b.*\d\.\d|copter-\d\.\d', re.I) if VEH == 'copter' else re.compile(r'\bplane\b.*\b\d\.\d+(\.\d+)?\b.*\b(beta|release|stable|rc\d?)\b|\b(beta|release)\b.*\bplane\b.*\d\.\d', re.I)
 PN_BAD = re.compile(r'\b(crash(?:ed|es|ing)?|fell|flip(?:ped)?|fly ?away|lost control|loss of control|destroyed|nose ?dived?|'
                     r'spiral(?:led)?|death roll|went down|dropped out of|hit the ground|broke)\b', re.I)
 
@@ -501,7 +535,7 @@ def harvest_planenormal():
     for q in REL_Q:
         for page in (1, 2, 3):
             try:
-                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q + " in:title")}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
+                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q + " in:title")}&page={page}'); time.sleep(3.0 if VEH in ('rover', 'copter') else 1.2)
             except Exception as e:
                 print('search fail', q, e); break
             tops = d.get('topics') or []
@@ -531,12 +565,12 @@ def harvest_planenormal():
             th[key] = {'title': f'{title} #{n}', 'url': f'{url}/{n}', 'posts': ctx}
             save()
     # 2) ayar / ilk uçuş / log inceleme aramaları
-    for q in (RN_Q if VEH == 'rover' else PN_Q):
+    for q in (RN_Q if VEH == 'rover' else CN_Q if VEH == 'copter' else PN_Q):
         if full(): break
         for page in range(1, int(os.environ.get('BENCH_PAGES', '8')) + 1):
             if full(): break
             try:
-                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH == 'rover' else 1.2)
+                d = get(f'{FORUM}/search.json?q={urllib.parse.quote(q)}&page={page}'); time.sleep(3.0 if VEH in ('rover', 'copter') else 1.2)
             except Exception as e:
                 print('search fail', q, e); time.sleep(5); continue
             tops = d.get('topics') or []
@@ -616,7 +650,7 @@ def harvest_gh():
                 body = it.get('body') or ''
                 lb = label(it.get('title') or '', body)
                 if lb not in ('crash', 'normal'):
-                    if not (VEH == 'rover' and ROVER_RX.search((it.get('title') or '') + ' ' + body[:800])): continue
+                    if not (VEH in ('rover', 'copter') and ROVER_RX.search((it.get('title') or '') + ' ' + body[:800])): continue
                     lb = 'unknown'
                 urls = re.findall(r'https?://[^\s)\]"\'<>]+', body)
                 cand = [u for u in urls if re.search(r'\.(bin|zip)(\?|$)', u.lower()) or 'drive.google.com' in u or
@@ -943,6 +977,11 @@ SRC_Q = {
               'fixed wing uav flight log', 'uav flight logs dataset', 'ardupilot dataflash', 'ardupilot flight log', 'ardupilot logs',
               'pixhawk flight logs', 'uav fault detection dataset', 'uav anomaly detection dataset', 'ALFA dataset uav failure',
               'airlab failure anomaly', 'fixed-wing uav crash', 'tailsitter ardupilot', 'flying wing pixhawk', 'glider ardupilot'],
+    'copter': ['arducopter', 'ardupilot copter', 'ardupilot multirotor', 'ardupilot quadcopter', 'ardupilot hexacopter', 'ardupilot heli',
+               'ardupilot drone logs', 'quadcopter flight logs', 'multirotor flight log dataset', 'uav fault detection dataset',
+               'drone crash dataset', 'drone anomaly detection dataset', 'pixhawk quadcopter', 'pixhawk drone log', 'ardupilot dataflash',
+               'ardupilot flight log', 'ardupilot logs', 'pixhawk flight logs', 'copter vibration dataset', 'drone motor fault dataset',
+               'uav sensor fault injection ardupilot', 'drone gps spoofing dataset ardupilot', 'ardupilot sitl logs'],
     'rover': ['ardurover', 'ardupilot rover', 'ardupilot boat', 'ardupilot usv', 'ardupilot ugv', 'pixhawk rover', 'pixhawk boat',
               'autonomous surface vehicle pixhawk', 'ardupilot sailboat', 'ardupilot mower', 'ugv flight controller logs'],
 }
@@ -1033,7 +1072,7 @@ def harvest_sources():
                    ('ieee', 'https://ieee-dataport.org/search/node?keys=ardupilot')]:
         probe(n_, u_)
     save()
-    allq = SRC_Q['plane'] + SRC_Q['rover']
+    allq = SRC_Q['copter'] if VEH == 'copter' else SRC_Q['plane'] + SRC_Q['rover']
     # 1) Zenodo
     for q in allq:
         if full(): break

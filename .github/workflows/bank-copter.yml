@@ -1,0 +1,101 @@
+name: crashbench-bank-copter
+
+# v1.1.28 ArduCopter derin gerçek log bankası taraması. Üç paralel iş: cp (forum Copter/Heli kırım + GitHub), cpn (normal uçuş), cs (forum dışı kaynaklar). Aşağıdaki açıklama Plane/Rover turundan kalmadır.
+#
+#   bp  : forum Plane/QuadPlane/VTOL kategorilerinin TÜM sayfaları + aramalar, büyük loglar dahil (5 GB'a kadar) + ArduPilot GitHub
+#   bpn : Plane sürüm/beta konularındaki test pilotu logları + ayar/ilk uçuş aramaları (normal uçuş), büyük loglar dahil
+#   bs  : forum dışı kaynaklar: Zenodo, Figshare (CMU KiltHub/ALFA), Hugging Face, Dataverse, GitHub depoları (+LFS), ArduPilot PR
+#         test logları, MissionPlanner/diğer depo hata kayıtları, Reddit; bulunan bütün aday dosyalar sources_report.json'a
+#   br  : forum Rover/Boat kategorileri + Rover normal sürüş (önceki turlarda alınmayanlar)
+# Önceki setlerde log alınan konular atlanır. Loglar 1,9 GB parçalar hâlinde bench-plane taslak sürümüne yüklenir.
+# Tetik: tools_data/request_copter.txt
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['tools_data/request_copter.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: cp
+            cmds: |
+              BENCH_N_CRASH=900 BENCH_N_NORMAL=200 BENCH_N_UNK=500 BENCH_PAGES=15 BENCH_MINUTES=215 python tools_data/crashbench.py plane || true
+              BENCH_N_GH=250 timeout 40m python tools_data/crashbench.py github || true
+          - key: cpn
+            cmds: |
+              BENCH_N_NORMAL=700 BENCH_PAGES=10 BENCH_MINUTES=235 python tools_data/crashbench.py planenormal || true
+          - key: cs
+            cmds: |
+              BENCH_N_SRC=1200 BENCH_PER_REPO=12 BENCH_MINUTES=250 python tools_data/crashbench.py sources || true
+    env:
+      BENCH_VEH: copter
+      BENCH_DIR: /tmp/${{ matrix.key }}
+      BENCH_THREADS_OUT: ${{ matrix.key }}_threads.json.gz
+      BENCH_TOTAL_MB: '16000'
+      BENCH_MAX_MB: '5000'
+      BENCH_DL_MAX_MB: '5000'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true; df -h /tmp
+      - name: Harvest
+        run: |
+          mkdir -p "$BENCH_DIR"
+          while IFS= read -r line; do if [ -n "$line" ]; then echo "::group::$line"; bash -c "$line"; echo "::endgroup::"; fi; done <<'EOF'
+          ${{ matrix.cmds }}
+          EOF
+      - name: Expert replies
+        if: always()
+        continue-on-error: true
+        run: timeout 45m python tools_data/crashbench.py threads
+      - name: Pack + upload logs to draft release (1.9 GB parts)
+        if: always()
+        continue-on-error: true
+        run: |
+          cd "$BENCH_DIR" || exit 0
+          ls *.bin >/dev/null 2>&1 || exit 0
+          ls -1 *.bin | wc -l; du -sh .
+          tar czf - *.bin manifest.json | split -b 1900m -d - /tmp/${{ matrix.key }}_${{ github.run_id }}.tgz.part
+          rm -f *.bin
+          for p in /tmp/${{ matrix.key }}_${{ github.run_id }}.tgz.part*; do
+            for i in 1 2 3; do
+              c=$(curl -sS -o /dev/null -w "%{http_code}" -X POST -H "Authorization: Bearer $GH_TOKEN" \
+                -H "Content-Type: application/octet-stream" --data-binary @"$p" \
+                "https://uploads.github.com/repos/${{ github.repository }}/releases/460913295/assets?name=$(basename $p)")
+              echo "$(basename $p) $c"; [ "$c" = 201 ] && break; sleep 30
+            done
+            rm -f "$p"
+          done
+      - name: Commit threads + manifest
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          K=${{ matrix.key }}; D=tools_data/crashbench
+          mkdir -p /tmp/keep
+          [ -f $D/${K}_threads.json.gz ] && cp $D/${K}_threads.json.gz /tmp/keep/
+          [ -f $BENCH_DIR/manifest.json ] && cp $BENCH_DIR/manifest.json /tmp/keep/${K}_manifest.json
+          [ -f $BENCH_DIR/failed.jsonl ] && cp $BENCH_DIR/failed.jsonl /tmp/keep/failed_${K}.jsonl
+          [ -f $BENCH_DIR/sources_report.json ] && cp $BENCH_DIR/sources_report.json /tmp/keep/sources_report.json
+          ls /tmp/keep | grep -q . || exit 0
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin "${{ github.ref_name }}" && git reset -q --hard "origin/${{ github.ref_name }}"
+            cp /tmp/keep/* $D/
+            git add $D/${K}_* $D/failed_${K}.jsonl $D/sources_report.json 2>/dev/null
+            git commit -qm "crashbench: log bankası taraması $K (otomatik)" || exit 0
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            sleep $((i*15))
+          done
+          exit 1
