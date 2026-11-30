@@ -20,7 +20,7 @@ permissions:
 jobs:
   bank:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
@@ -28,21 +28,21 @@ jobs:
           - key: bp
             veh: plane
             cmds: |
-              BENCH_N_CRASH=600 BENCH_N_NORMAL=300 BENCH_N_UNK=400 BENCH_PAGES=12 BENCH_MINUTES=245 python tools_data/crashbench.py plane || true
+              BENCH_N_CRASH=600 BENCH_N_NORMAL=300 BENCH_N_UNK=400 BENCH_PAGES=12 BENCH_MINUTES=205 python tools_data/crashbench.py plane || true
               BENCH_N_GH=200 timeout 40m python tools_data/crashbench.py github || true
           - key: bpn
             veh: plane
             cmds: |
-              BENCH_N_NORMAL=700 BENCH_PAGES=10 BENCH_MINUTES=285 python tools_data/crashbench.py planenormal || true
+              BENCH_N_NORMAL=700 BENCH_PAGES=10 BENCH_MINUTES=235 python tools_data/crashbench.py planenormal || true
           - key: bs
             veh: plane
             cmds: |
-              BENCH_N_SRC=700 BENCH_PER_REPO=12 BENCH_MINUTES=290 python tools_data/crashbench.py sources || true
+              BENCH_N_SRC=700 BENCH_PER_REPO=12 BENCH_MINUTES=245 python tools_data/crashbench.py sources || true
           - key: br
             veh: rover
             cmds: |
-              BENCH_SKIP_MANIFEST=1 BENCH_N_CRASH=500 BENCH_N_NORMAL=250 BENCH_N_UNK=400 BENCH_PAGES=8 BENCH_MINUTES=150 python tools_data/crashbench.py rover || true
-              BENCH_SKIP_MANIFEST=1 BENCH_N_NORMAL=600 BENCH_PAGES=8 BENCH_MINUTES=110 python tools_data/crashbench.py rovernormal || true
+              BENCH_SKIP_MANIFEST=1 BENCH_N_CRASH=500 BENCH_N_NORMAL=250 BENCH_N_UNK=400 BENCH_PAGES=8 BENCH_MINUTES=120 python tools_data/crashbench.py rover || true
+              BENCH_SKIP_MANIFEST=1 BENCH_N_NORMAL=600 BENCH_PAGES=8 BENCH_MINUTES=90 python tools_data/crashbench.py rovernormal || true
               BENCH_N_GH=150 timeout 25m python tools_data/crashbench.py github || true
     env:
       BENCH_VEH: ${{ matrix.veh }}
@@ -68,7 +68,7 @@ jobs:
       - name: Expert replies
         if: always()
         continue-on-error: true
-        run: timeout 70m python tools_data/crashbench.py threads
+        run: timeout 45m python tools_data/crashbench.py threads
       - name: Pack + upload logs to draft release (1.9 GB parts)
         if: always()
         continue-on-error: true
