@@ -62,7 +62,7 @@ jobs:
       - name: Harvest
         run: |
           mkdir -p "$BENCH_DIR"
-          while IFS= read -r line; do [ -n "$line" ] && { echo "::group::$line"; bash -c "$line"; echo "::endgroup::"; }; done <<'EOF'
+          while IFS= read -r line; do if [ -n "$line" ]; then echo "::group::$line"; bash -c "$line"; echo "::endgroup::"; fi; done <<'EOF'
           ${{ matrix.cmds }}
           EOF
       - name: Expert replies

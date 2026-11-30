@@ -358,7 +358,7 @@ def _known():
     import gzip
     seen = set(labels())
     ex = ('threads.json.gz', 'holdout_threads.json.gz', 'more_threads.json.gz', 'plane_threads.json.gz', 'pn_threads.json.gz',
-          'bp_threads.json.gz', 'bpn_threads.json.gz', 'bs_threads.json.gz')
+          'bp_threads.json.gz', 'bpn_threads.json.gz', 'bs_threads.json.gz', 'bs2_threads.json.gz')
     if VEH != 'rover': ex += ('rover_threads.json.gz', 'rn_threads.json.gz')   # Rover yeniden taramasında loglar tekrar indirilir
     if VEH == 'rover' and os.environ.get('BENCH_SKIP_MANIFEST') == '1':   # büyük log turu: önceki turlarda log alınan konular atlanır
         for mf in ('rover_manifest.json', 'rn_manifest.json', 'rb_manifest.json', 'rbn_manifest.json'):
@@ -980,6 +980,9 @@ def harvest_sources():
     total = sum(x.get('mb', 0) for x in man.values())
     deadline = time.time() + float(os.environ.get('BENCH_MINUTES', '300')) * 60
     hashes = {x.get('h') for x in man.values()}
+    for mfn in ('bs_manifest.json', 'bs2_manifest.json'):        # önceki turda alınan loglar tekrar indirilmesin
+        try: hashes |= {x.get('h') for x in json.load(open(os.path.join(ROOT, 'tools_data', 'crashbench', mfn), encoding='utf-8')).values()}
+        except Exception: pass
     seen = _known() | set(man)
     st = {'got': len(man)}
 
@@ -1035,7 +1038,7 @@ def harvest_sources():
     for q in allq:
         if full(): break
         for page in (1, 2, 3):
-            try: d = gj('https://zenodo.org/api/records?size=50&page=%d&q=%s' % (page, urllib.parse.quote(q)), UH); time.sleep(2)
+            try: d = gj('https://zenodo.org/api/records?size=25&page=%d&q=%s' % (page, urllib.parse.quote(q)), UH); time.sleep(2)
             except Exception as e: print('zenodo fail', q, e); break
             hits = (d.get('hits') or {}).get('hits') or []
             for r in hits:
@@ -1046,7 +1049,7 @@ def harvest_sources():
                     if full() or not re.search(r'\.(bin|zip|tar|tgz|tar\.gz|gz)$', nm, re.I) or sz < 200_000 or sz > DL_MAX_MB * 1e6: continue
                     if not re.search(r'\.bin$', nm, re.I) and not re.search(r'ardu|pixhawk|px4|uav|drone|flight|log|plane|rover|boat|vtol|fault|fail|anomal', ttl + nm, re.I): continue
                     take('zn', 'zenodo', f'Zenodo: {ttl}', r.get('links', {}).get('html') or '', u, _plain(meta.get('description') or ''))
-            if len(hits) < 50: break
+            if len(hits) < 25: break
     # 2) Figshare (CMU KiltHub dahil)
     for q in allq:
         if full(): break
