@@ -290,3 +290,5 @@ from .i18n17 import U17 as _U17  # noqa: E402
 U.update(_U17)
 from .i18n18 import U18 as _U18  # noqa: E402
 U.update(_U18)
+from .i18n19 import U19 as _U19  # noqa: E402
+U.update(_U19)

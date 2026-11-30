@@ -1,6 +1,13 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.29',
+     'tr': 'Yeni "Log Bankası" sayfası: herkese açık kaynaklardan (ArduPilot forumu, GitHub, Zenodo, ALFA vb.) toplanan gerçek Plane, Copter ve Rover logları; araç ve sınıfa (kırım / kırım tehlikesi / normal) göre süzülür, tek tıkla indirilip analiz edilir. Her logun yanında kaynak bağlantısı, paylaşan kişi, lisans ve uzman yorumu görünür; kendi logunuzun listelenmesini istemiyorsanız "Kaldırma talebi" düğmesi vardır. '
+           'İndirme yüzde, MB, kalan MB ve hızla gösterilir; yalnız seçtiğiniz log iner. Yerel banka klasörünüz (varsayılan D:\\PixhawkLogBankasi) varsa internet olmadan da çalışır; süzgeçtekileri bir klasöre toplu kaydedebilirsiniz. README üç dilde yenilendi.',
+     'en': 'New "Log Bank" page: real Plane, Copter and Rover logs collected from public sources (ArduPilot forum, GitHub, Zenodo, ALFA, etc.), filtered by vehicle and class (crash / near-crash / normal) and downloaded and analysed with one click. Each log shows its source link, who shared it, licence and expert comment; a "Request removal" button exists if you do not want your log listed. '
+           'Downloads show percentage, MB, MB left and speed, and only the log you pick is downloaded. With a local bank folder (default D:\\PixhawkLogBankasi) it works without internet too, and you can save the filtered logs to a folder in bulk. The README was rewritten in three languages.',
+     'ar': 'صفحة جديدة «بنك السجلات»: سجلات Plane وCopter وRover حقيقية جُمعت من مصادر عامة (منتدى ArduPilot وGitHub وZenodo وALFA وغيرها)، تُصفّى حسب المركبة والفئة (تحطم / خطر تحطم / عادي) وتُنزَّل وتُحلَّل بنقرة واحدة. يظهر لكل سجل رابط المصدر ومن شاركه والترخيص وتعليق الخبراء، وهناك زر «طلب إزالة» لمن لا يريد إدراج سجله. '
+           'يعرض التنزيل النسبة والميغابايت والمتبقي والسرعة، ولا يُنزَّل إلا السجل الذي تختاره. ومع وجود مجلد بنك محلي (الافتراضي D:\\PixhawkLogBankasi) يعمل دون إنترنت، ويمكن حفظ السجلات المصفّاة دفعة واحدة في مجلد. وأُعيدت كتابة README بثلاث لغات.'},
     {'v': '1.1.28',
      'tr': 'Çevrimdışı çeviri artık bilgisayardaki bütün programlarla ORTAK: TranslateGemma (Google, havacılık yönergesi ve terim sözlüğüyle, en yüksek kalite) '
            've hızlı yedek NLLB-200, Falcon Ofis, Kitaplık, Sınav Hazırlama vb. ile aynı klasörden (D:\\ClaudeCevrimdisiPaketler\\yerel-zeka) kullanılır. '
