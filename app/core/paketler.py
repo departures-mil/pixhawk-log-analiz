@@ -13,8 +13,10 @@ import hashlib, json, os, shutil, time, urllib.request, zipfile
 REPO = 'departures-mil/pixhawk-log-analiz'
 MANIFEST_URL = f'https://github.com/{REPO}/releases/download/packs/packs.json'
 PACKS = {
-    'nllb-3.3b': {'name': 'NLLB-200 3.3B', 'kind': 'mt', 'approx_mb': 3400, 'best': True},
-    'nllb-1.3b': {'name': 'NLLB-200 1.3B', 'kind': 'mt', 'approx_mb': 1400},
+    # v1.1.28: çeviri modelleri artık bütün programlarla ORTAK (yerelzeka.py: TranslateGemma + NLLB-200 600M). Eski NLLB paketleri
+    # yalnız kuruluysa görünür ve yedek olarak kullanılır; yeniden indirilmez.
+    'nllb-3.3b': {'name': 'NLLB-200 3.3B', 'kind': 'mt', 'approx_mb': 3400, 'legacy': True},
+    'nllb-1.3b': {'name': 'NLLB-200 1.3B', 'kind': 'mt', 'approx_mb': 1400, 'legacy': True},
     'ocr': {'name': 'Tesseract OCR (tessdata_best)', 'kind': 'ocr', 'approx_mb': 120, 'best': True},
 }
 MT_ORDER = ('nllb-3.3b', 'nllb-1.3b')

@@ -38,6 +38,14 @@ Arayüz `app/ui/*` (Türkçe/English/العربية, `app/ui/i18n*.py`), çekird
   `gh api -X POST repos/departures-mil/pixhawk-log-analiz/actions/workflows/release.yml/dispatches -f ref=main`.
 - AI: çevrimdışı kural motoru + kullanıcının kendi Gemini/Claude anahtarı + anahtarsız Pollinations. Sahibin anahtarı gömülmez.
 
+## Ortak çevrimdışı çeviri (v1.1.28)
+- `app/core/yerelzeka.py`: bütün programların ORTAK paketleri (`<depo>\\yerel-zeka`, ortak-cekirdek `web/yerel-zeka` ile aynı `paketler.json`,
+  `durum.json`, `.kilit-indir`, `.ilerleme.json`, `.indirilen/` yarım dosyaları). `llm` (TranslateGemma GGUF, 16 GB+ → 12B) + `mt` (NLLB-200 600M ONNX).
+  Başka program indiriyorsa bekler, onun ilerlemesini gösterir. Bekçi (`paketler_ui._shared`) eksikleri arka planda indirir.
+- `app/core/yz_motor.py`: TranslateGemma = paketle gelen llama.cpp `llama-server` (CI `llama-bin/`, sürüm + SHA-256 release.yml'de sabit; `-ngl 999`,
+  olmazsa işlemci) + `gemma_prompt` (fc-mt.js ile aynı); NLLB = onnxruntime(-directml) + tokenizers, ışın 4. 16 GB altında grafik iyileştirmesi kapalı (bellek).
+  `ceviri.engines()` çevrimdışı sıra: GemmaEngine → OnnxNLLBEngine → eski NLLB 3.3B/1.3B (yalnız kuruluysa; `PACKS[...]['legacy']`, artık inmez).
+
 ## Test
 - `python -m pytest -q tests` (offscreen), `python tools_ci/selftest.py`, `python tools_ci/test_tuning.py`.
 - Ekran görüntüsü: pencereyi offscreen kurup `w.grab().save(...)` (bkz. `tests/conftest.py` `win` fikstürü).

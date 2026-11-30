@@ -21,6 +21,13 @@ _d, _b, _h = _ca('sentencepiece'); datas += _d; bins += _b; hidden += _h
 _spd = _os.path.dirname(_iu.find_spec('sentencepiece').origin)
 for _f in _glob.glob(_os.path.join(_spd, '*.dll')) + _glob.glob(_os.path.join(_os.path.dirname(_spd), 'sentencepiece*.libs', '*.dll')):
     bins += [(_f, '.'), (_f, 'sentencepiece'), (_f, 'sentencepiece.libs')]
+# v1.1.28 ortak çevrimdışı çeviri paketleri: NLLB-200 ONNX (onnxruntime, Windows'ta DirectML) + tokenizers; TranslateGemma için llama.cpp
+# llama-server (CI llama-bin'e indirir, SHA-256 doğrular) → paket içinde llama/
+_d, _b, _h = _ca('onnxruntime'); datas += _d; bins += _b; hidden += _h
+_d, _b, _h = _ca('tokenizers'); datas += _d; bins += _b; hidden += _h
+if _os.path.isdir('llama-bin'):
+    for _f in _os.listdir('llama-bin'):
+        bins += [(_os.path.join('llama-bin', _f), 'llama')]
 hidden += collect_submodules('reportlab.pdfbase') + collect_submodules('edge_tts') + ['imageio_ffmpeg', 'aiohttp', 'certifi']
 excl = ['tkinter', 'PySide6.QtWebEngineCore', 'PySide6.QtWebEngineWidgets', 'PySide6.QtQuick', 'PySide6.QtQml',
         'PySide6.Qt3DCore', 'PySide6.QtMultimedia', 'PySide6.QtPdf', 'PyQt5', 'PyQt6', 'IPython', 'scipy', 'pandas', 'pytest']

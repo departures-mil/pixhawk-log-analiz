@@ -5,6 +5,7 @@ os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 _home = tempfile.mkdtemp(prefix='px-test-')
 os.environ['APPDATA'] = _home          # app.core.paths.data_dir() → geçici klasör
 os.environ['XDG_CONFIG_HOME'] = _home
+os.environ['FC_PAKET_DEPOSU'] = os.path.join(_home, 'ortak-depo')   # v1.1.28 ortak paket deposu (gerçek D: dokunulmaz)
 
 import pytest  # noqa: E402
 
