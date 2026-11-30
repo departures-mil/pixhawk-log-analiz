@@ -1,0 +1,3552 @@
+{
+ "fs07a4ab553d": {
+  "id": "fs07a4ab553d",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-30/2018-07-30 16-13-40.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 80.2,
+  "h": "8adf613441217f9ed80c146816ef354d3cc0eb70"
+ },
+ "fsf5abb90d50": {
+  "id": "fsf5abb90d50",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-18/2018-07-18 12-38-10.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 74.4,
+  "h": "7424e43733e9e4a39b9b906b9d3c32a2a4b9c8e3"
+ },
+ "fs79203f4113": {
+  "id": "fs79203f4113",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-18/2018-07-18 16-51-20.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 49.4,
+  "h": "e740eed4f0c43577ded4a9cd8c71c9423da4474a"
+ },
+ "fs2ae868fb05": {
+  "id": "fs2ae868fb05",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-30/2018-07-30 17-28-50.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 42.8,
+  "h": "7ea15a52b0afc05153c808d47a69883189377cb1"
+ },
+ "fs243cd74ef5": {
+  "id": "fs243cd74ef5",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-30/2018-07-30 17-53-12.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 28.5,
+  "h": "1abd2cdaf21f237f6902b38fb13f72d09ba24e3d"
+ },
+ "fs923a706020": {
+  "id": "fs923a706020",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-18/2018-07-18 16-08-38.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 25.4,
+  "h": "a7c669cb57f533935cbe116895191166e0230c21"
+ },
+ "fsfca49780b4": {
+  "id": "fsfca49780b4",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-18/2018-07-18 13-06-16.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 20.0,
+  "h": "12c797ffecd42a7f1b8653c401333b7033c83db8"
+ },
+ "fscbf88597ae": {
+  "id": "fscbf88597ae",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-30/2018-07-30 16-46-36.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 14.5,
+  "h": "3a1a48b7fa34407b421f25a46dc03d9530d238ce"
+ },
+ "fsc131156795": {
+  "id": "fsc131156795",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-30/2018-07-30 16-30-14.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 14.5,
+  "h": "c0ab260094c19877f5eb28e3646f7d2677e8d0c5"
+ },
+ "fs1f80cd561c": {
+  "id": "fs1f80cd561c",
+  "title": "Figshare: ALFA: A Dataset for UAV Fault and Anomaly Detection: dataflash/2018-07-30/2018-07-30 15-23-52.bin",
+  "url": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+  "log_url": "https://ndownloader.figshare.com/files/24096047",
+  "label": "unknown",
+  "src": "figshare",
+  "mb": 11.0,
+  "h": "b463d58d301c60eb33c1c7496cd97879ff2e2e12"
+ },
+ "gre74d94bd80": {
+  "id": "gre74d94bd80",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos00_trial1.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos00_trial1.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos00_trial1.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.7,
+  "h": "34c4b327239a1292e77631f3cd708afb22074745"
+ },
+ "gr47ccc9b227": {
+  "id": "gr47ccc9b227",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos00_trial2.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos00_trial2.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos00_trial2.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.8,
+  "h": "fb9bd79787194ca29673a1a69a06858825fdc641"
+ },
+ "grc103394a46": {
+  "id": "grc103394a46",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos01_trial1.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos01_trial1.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos01_trial1.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 4.9,
+  "h": "f4cd84d5568e9bedbeb7cd8ccaf2f9dbe14f3994"
+ },
+ "grb566026498": {
+  "id": "grb566026498",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos01_trial2.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos01_trial2.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos01_trial2.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 5.6,
+  "h": "268079eec9fc3bceae3698cfdd2592355e5b0a53"
+ },
+ "gr7cff96e187": {
+  "id": "gr7cff96e187",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos02_trial1.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos02_trial1.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos02_trial1.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.8,
+  "h": "ef1dea7da1f20cd743efd16be4407587757011b4"
+ },
+ "gre2049d1b65": {
+  "id": "gre2049d1b65",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos02_trial2.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos02_trial2.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos02_trial2.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.5,
+  "h": "5f36e62ddea9e0d83054b384c7a191c272903dcc"
+ },
+ "gre8e71258ff": {
+  "id": "gre8e71258ff",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos03_trial1.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos03_trial1.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos03_trial1.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.8,
+  "h": "a45e5eba7a40c02bfe3f294288d5efd61d9447c0"
+ },
+ "gr596440efc3": {
+  "id": "gr596440efc3",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos03_trial2.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos03_trial2.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos03_trial2.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 5.5,
+  "h": "3fe3f5e4d2935e5ce1f7b855f96f780d5bb7f8bf"
+ },
+ "gr0a89cc8f05": {
+  "id": "gr0a89cc8f05",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos04_trial1.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos04_trial1.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos04_trial1.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.8,
+  "h": "fc6a0f502b4bda8500078ccfff8cb67f13c78faa"
+ },
+ "gr4a784fc652": {
+  "id": "gr4a784fc652",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos04_trial2.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos04_trial2.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos04_trial2.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.8,
+  "h": "35d51dba026d56fc58f3ba7d7b606beebbfdfff5"
+ },
+ "gr8180e5e56a": {
+  "id": "gr8180e5e56a",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos05_trial1.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos05_trial1.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos05_trial1.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.8,
+  "h": "081c8331ae7c2853519879a981d4b968c992483e"
+ },
+ "gr08d79d029c": {
+  "id": "gr08d79d029c",
+  "title": "postech-compsec/GAP: results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos05_trial2.BIN",
+  "url": "https://github.com/postech-compsec/GAP/blob/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos05_trial2.BIN",
+  "log_url": "https://raw.githubusercontent.com/postech-compsec/GAP/HEAD/results/pre-baked/flight-logs/ardupilot/raw/coaxcopter/coaxcopter_pos05_trial2.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.8,
+  "h": "33a86a88fcb59835749a6703b62d2ff4e0d93858"
+ },
+ "gr59b2cfd9b5": {
+  "id": "gr59b2cfd9b5",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000001.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.7,
+  "h": "af7b1a19374f694395ffb633c59f4c723b89dfc0"
+ },
+ "gr27b98b921e": {
+  "id": "gr27b98b921e",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000002.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000002.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 8.7,
+  "h": "d178e7244a65b53e9e5ffd7fd524ea17e7828eb0"
+ },
+ "gr1ef8cf20be": {
+  "id": "gr1ef8cf20be",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000003.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000003.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000003.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.6,
+  "h": "2f012fae964a1505fc59fef4f7fdbae9bd19a727"
+ },
+ "grfda64724ff": {
+  "id": "grfda64724ff",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000004.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000004.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000004.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 7.8,
+  "h": "9e6df79c69058092558551e31507a16930b711fc"
+ },
+ "gr989381c0d8": {
+  "id": "gr989381c0d8",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000005.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000005.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000005.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 12.3,
+  "h": "4c0708c0a8c1f3f90ae8cf0543fa98faebf62c6c"
+ },
+ "gr49ded36ccc": {
+  "id": "gr49ded36ccc",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000006.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000006.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000006.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 13.7,
+  "h": "64a830f90357c824871524130120b73c957b8a08"
+ },
+ "gr05ab1d4684": {
+  "id": "gr05ab1d4684",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000007.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000007.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000007.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.5,
+  "h": "5ec9df8e1354297702e5574926091060eca6fc80"
+ },
+ "gre98eefdc34": {
+  "id": "gre98eefdc34",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000008.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000008.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000008.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.3,
+  "h": "e77fece96532e1a31e5288b62b21fefc03539125"
+ },
+ "grdf4a442c36": {
+  "id": "grdf4a442c36",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000009.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000009.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000009.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.6,
+  "h": "b9c7d255256ab5b9779c6b19a098925bb33b3324"
+ },
+ "gr6b94d37cce": {
+  "id": "gr6b94d37cce",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000010.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000010.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000010.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.6,
+  "h": "cf70eb37f981b19eb76194413bf68b6ff3aea3a0"
+ },
+ "grfc6c84d2f3": {
+  "id": "grfc6c84d2f3",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000011.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000011.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000011.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.5,
+  "h": "36e92859e9482c99439412b9b94f4fd92fe076de"
+ },
+ "grfcbbf3d856": {
+  "id": "grfcbbf3d856",
+  "title": "VinayMatade/TEAM_18_E: files/bin and jpg/00000012.BIN",
+  "url": "https://github.com/VinayMatade/TEAM_18_E/blob/HEAD/files/bin and jpg/00000012.BIN",
+  "log_url": "https://raw.githubusercontent.com/VinayMatade/TEAM_18_E/HEAD/files/bin%20and%20jpg/00000012.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.6,
+  "h": "5e4f9a56f9bbb3e006ad8505f86172b6bfe06b23"
+ },
+ "gr6091eaaddc": {
+  "id": "gr6091eaaddc",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0036_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0036_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0036_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.8,
+  "h": "4410a788d8c043cf704a45ee850a6a0071d9909a"
+ },
+ "grf753218720": {
+  "id": "grf753218720",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0042_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0042_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0042_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 49.2,
+  "h": "121a0e1dfc822bf1f261a8a0beab789e254947e1"
+ },
+ "gr3a0733e8f8": {
+  "id": "gr3a0733e8f8",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0043_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0043_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0043_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 44.5,
+  "h": "cbe68f62a2328800abde386f421e524eeae5fe38"
+ },
+ "gr16c5dc60b3": {
+  "id": "gr16c5dc60b3",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0044_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0044_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0044_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 9.6,
+  "h": "8edcba78a13c86ccb995fa30e1995f624dd72a63"
+ },
+ "gr3b40bfe477": {
+  "id": "gr3b40bfe477",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0045_mechanical_failure.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0045_mechanical_failure.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/background_expert_01/benchmark_ready/dataset/log_0045_mechanical_failure.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 34.3,
+  "h": "58cbd75fc4de219c5dc6577b42cb7c65aaa56e1f"
+ },
+ "gr00ed980705": {
+  "id": "gr00ed980705",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/basic_dataset/dataset/00f51c1d50__2022-07-27_16-20-44__GPS_Failure_.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/basic_dataset/dataset/00f51c1d50__2022-07-27_16-20-44__GPS_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/basic_dataset/dataset/00f51c1d50__2022-07-27_16-20-44__GPS_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 14.6,
+  "h": "e3a243f91615dc46122b9961299fe72c5a8ff99b"
+ },
+ "gr49f4b0dc17": {
+  "id": "gr49f4b0dc17",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/basic_dataset/dataset/08b8043a9e__2022-07-26_17-02-53__Accelerometer_Failure_.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/basic_dataset/dataset/08b8043a9e__2022-07-26_17-02-53__Accelerometer_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/basic_dataset/dataset/08b8043a9e__2022-07-26_17-02-53__Accelerometer_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 21.4,
+  "h": "706d8167012c93b62daf89e6193a071428a8f0dc"
+ },
+ "grc573d88f83": {
+  "id": "grc573d88f83",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/basic_dataset/dataset/0b59f56c0c__2022-07-26_06-25-08__RC_Failure_.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/basic_dataset/dataset/0b59f56c0c__2022-07-26_06-25-08__RC_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/basic_dataset/dataset/0b59f56c0c__2022-07-26_06-25-08__RC_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.2,
+  "h": "93610c1e7be48d5e9f8e42b44586b959155043ff"
+ },
+ "grf54aadcb3f": {
+  "id": "grf54aadcb3f",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/basic_dataset/dataset/0ca17d920f__2022-07-29_18-31-20__Compass_Failure_.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/basic_dataset/dataset/0ca17d920f__2022-07-29_18-31-20__Compass_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/basic_dataset/dataset/0ca17d920f__2022-07-29_18-31-20__Compass_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 35.7,
+  "h": "9056a2d0ccf5358589c38829377ade236bf8a076"
+ },
+ "gr38f21bc474": {
+  "id": "gr38f21bc474",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/basic_dataset/dataset/114f166713__2022-07-28_18-09-12__Compass_Failure_.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/basic_dataset/dataset/114f166713__2022-07-28_18-09-12__Compass_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/basic_dataset/dataset/114f166713__2022-07-28_18-09-12__Compass_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 26.6,
+  "h": "cb24841323967e47ed1ef0539bd7fb12185a030d"
+ },
+ "gr35be935a30": {
+  "id": "gr35be935a30",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/basic_dataset/dataset/14c8441305__2022-07-28_16-45-12__Accelerometer_Failure_.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/basic_dataset/dataset/14c8441305__2022-07-28_16-45-12__Accelerometer_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/basic_dataset/dataset/14c8441305__2022-07-28_16-45-12__Accelerometer_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 36.2,
+  "h": "b7841d527f2fa365b2009a5d7c6fdad5e3a32d17"
+ },
+ "gra4457fb86b": {
+  "id": "gra4457fb86b",
+  "title": "BeastAyyG/ardupilot-log-diagnosis: data/clean_imports/basic_dataset/dataset/1898339bb4__2022-07-27_16-45-02__Gyro_Failure_.bin",
+  "url": "https://github.com/BeastAyyG/ardupilot-log-diagnosis/blob/HEAD/data/clean_imports/basic_dataset/dataset/1898339bb4__2022-07-27_16-45-02__Gyro_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/BeastAyyG/ardupilot-log-diagnosis/HEAD/data/clean_imports/basic_dataset/dataset/1898339bb4__2022-07-27_16-45-02__Gyro_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 20.3,
+  "h": "d602ca6e0a86c39db90607ac82852c922518ddd1"
+ },
+ "gr03117f877e": {
+  "id": "gr03117f877e",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/1997b4fd02__2022-07-31_08-22-36__RC_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/1997b4fd02__2022-07-31_08-22-36__RC_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/1997b4fd02__2022-07-31_08-22-36__RC_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 13.8,
+  "h": "a11adc4e285e4c257ac3dd25f7c065423c594d2f"
+ },
+ "gr160cf00e93": {
+  "id": "gr160cf00e93",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/1a13cf4880__2022-07-26_22-42-02__Accelerometer_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/1a13cf4880__2022-07-26_22-42-02__Accelerometer_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/1a13cf4880__2022-07-26_22-42-02__Accelerometer_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 18.1,
+  "h": "1390dd8cc22aabfdcb10f9c2c61bb4afcfe97ff9"
+ },
+ "gredc102c9de": {
+  "id": "gredc102c9de",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/1a71f0d40e__2022-07-27_18-23-50__Accelerometer_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/1a71f0d40e__2022-07-27_18-23-50__Accelerometer_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/1a71f0d40e__2022-07-27_18-23-50__Accelerometer_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 24.2,
+  "h": "d256fc2e1ca0eee337266f9043af8ba47a282cff"
+ },
+ "gr3809b28d97": {
+  "id": "gr3809b28d97",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/21b895177a__2022-07-27_17-54-38__GPS_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/21b895177a__2022-07-27_17-54-38__GPS_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/21b895177a__2022-07-27_17-54-38__GPS_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.9,
+  "h": "bc7d55a8d4cf11ce8300d210f40b2b8c38e90902"
+ },
+ "grb7cf6b7965": {
+  "id": "grb7cf6b7965",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/26cc9f99ad__2022-07-28_16-33-39__GPS_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/26cc9f99ad__2022-07-28_16-33-39__GPS_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/26cc9f99ad__2022-07-28_16-33-39__GPS_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 25.0,
+  "h": "9e778be9df15aa2b27621d4cf84d39ea1c9d08dd"
+ },
+ "grd3fbd9bd3d": {
+  "id": "grd3fbd9bd3d",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/287b489011__2022-07-28_06-01-48__No_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/287b489011__2022-07-28_06-01-48__No_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/287b489011__2022-07-28_06-01-48__No_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 26.8,
+  "h": "73a633350e28c6c9c7a11ea2f2c568a9779cda29"
+ },
+ "gra702360bc9": {
+  "id": "gra702360bc9",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/2b24dc470b__2022-07-30_10-03-08__Gyro_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/2b24dc470b__2022-07-30_10-03-08__Gyro_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/2b24dc470b__2022-07-30_10-03-08__Gyro_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 22.8,
+  "h": "2f793df2402d21360a2025b0cdae892b2d9da4e4"
+ },
+ "gr9598b9bb7f": {
+  "id": "gr9598b9bb7f",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/2c243fb6ce__2022-07-30_12-01-33__RC_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/2c243fb6ce__2022-07-30_12-01-33__RC_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/2c243fb6ce__2022-07-30_12-01-33__RC_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 14.9,
+  "h": "7129acc1b93e437983cd6b5bc576a4faf23af869"
+ },
+ "gr122e706603": {
+  "id": "gr122e706603",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/2d7481aee9__2022-07-31_09-19-59__Barometer_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/2d7481aee9__2022-07-31_09-19-59__Barometer_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/2d7481aee9__2022-07-31_09-19-59__Barometer_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 20.2,
+  "h": "87aa9ff278aa0d6c1e81876c6b6fa4f9dd40e7b7"
+ },
+ "gr1933d7c17a": {
+  "id": "gr1933d7c17a",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/2de8b38fc2__2022-07-27_16-29-23__Accelerometer_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/2de8b38fc2__2022-07-27_16-29-23__Accelerometer_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/2de8b38fc2__2022-07-27_16-29-23__Accelerometer_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 29.0,
+  "h": "489e129cce6a8ec2268e66a91628a61d0e9798b8"
+ },
+ "gr8fad45c8bc": {
+  "id": "gr8fad45c8bc",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/314c7209e2__2022-07-31_08-31-15__GPS_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/314c7209e2__2022-07-31_08-31-15__GPS_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/314c7209e2__2022-07-31_08-31-15__GPS_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 14.7,
+  "h": "20f41aba7106561313a2eba7f44d14a9a12834b0"
+ },
+ "grbbb640b6be": {
+  "id": "grbbb640b6be",
+  "title": "nischay25/first-pr: data/clean_imports/basic_dataset/dataset/43795fd2f3__2022-07-31_06-13-55__Barometer_Failure_.bin",
+  "url": "https://github.com/nischay25/first-pr/blob/HEAD/data/clean_imports/basic_dataset/dataset/43795fd2f3__2022-07-31_06-13-55__Barometer_Failure_.bin",
+  "log_url": "https://raw.githubusercontent.com/nischay25/first-pr/HEAD/data/clean_imports/basic_dataset/dataset/43795fd2f3__2022-07-31_06-13-55__Barometer_Failure_.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 21.1,
+  "h": "4a9ab2df9136eb5cc911514dfe0f9a90cec74d2c"
+ },
+ "gr36cbfa65d3": {
+  "id": "gr36cbfa65d3",
+  "title": "DavidAlpert11/SignalViewer: examples/copter_flight.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/copter_flight.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/copter_flight.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.0,
+  "h": "09534a0446d414ce816f6f5227679099b82b54d6"
+ },
+ "grf03cfc6461": {
+  "id": "grf03cfc6461",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-A_2026-09-02.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-A_2026-09-02.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-A_2026-09-02.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "5fc1744065b9ef9b9aa32c8e223c2f2c440139d8"
+ },
+ "gred781c53b7": {
+  "id": "gred781c53b7",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-A_2026-09-09.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-A_2026-09-09.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-A_2026-09-09.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "0be5a32a3b93e099a363a452caec7d70b67dc60e"
+ },
+ "gr008ab8127a": {
+  "id": "gr008ab8127a",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-A_2026-09-16.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-A_2026-09-16.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-A_2026-09-16.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "80f12dd0a13a5ef6c3d1019c830d6cd476857565"
+ },
+ "gr879fdf7ab9": {
+  "id": "gr879fdf7ab9",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-A_2026-09-23.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-A_2026-09-23.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-A_2026-09-23.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "ca48fde07d2227af9bed0923e457a946cbdad4d3"
+ },
+ "gr8dc3ef9c5b": {
+  "id": "gr8dc3ef9c5b",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-A_2026-09-30.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-A_2026-09-30.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-A_2026-09-30.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "3bfa67ad0e0ebaf72f184f232889cf908c326e8d"
+ },
+ "gr205c335d01": {
+  "id": "gr205c335d01",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-A_2026-10-07.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-A_2026-10-07.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-A_2026-10-07.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "28f8b43d7a97fa8c3e64267b4d06a96c810e2f62"
+ },
+ "gr13de334abf": {
+  "id": "gr13de334abf",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-B_2026-09-05.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-B_2026-09-05.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-B_2026-09-05.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "2f2a537226d225dddf5a545ccf5be372e7658ec9"
+ },
+ "grd7fa4125c7": {
+  "id": "grd7fa4125c7",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-B_2026-09-19.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-B_2026-09-19.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-B_2026-09-19.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "d25d9f8ae683cda7f279003b5d495c61f635ac8d"
+ },
+ "gr5ed173f274": {
+  "id": "gr5ed173f274",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-B_2026-10-03.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-B_2026-10-03.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-B_2026-10-03.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "7873f896350027818fb7d646f456867e8b656794"
+ },
+ "gr38a9f4795f": {
+  "id": "gr38a9f4795f",
+  "title": "DavidAlpert11/SignalViewer: examples/folder_of_flights/X8-B_2026-10-17.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/folder_of_flights/X8-B_2026-10-17.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/folder_of_flights/X8-B_2026-10-17.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "a200c8dccca0b2a1a86ade5386169683816f8f35"
+ },
+ "gr14ec218eff": {
+  "id": "gr14ec218eff",
+  "title": "DavidAlpert11/SignalViewer: examples/sim_vs_flight/flight_attitude_doublets.bin",
+  "url": "https://github.com/DavidAlpert11/SignalViewer/blob/HEAD/examples/sim_vs_flight/flight_attitude_doublets.bin",
+  "log_url": "https://raw.githubusercontent.com/DavidAlpert11/SignalViewer/HEAD/examples/sim_vs_flight/flight_attitude_doublets.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.3,
+  "h": "6a2f6f9ac0bc78512e756192656a22056315eba6"
+ },
+ "gr9c07dbd498": {
+  "id": "gr9c07dbd498",
+  "title": "M4ndUwU/FLARE: sample_test/original/Ardupilot/logs/a.BIN",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/original/Ardupilot/logs/a.BIN",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/original/Ardupilot/logs/a.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 12.0,
+  "h": "cc04c2625393eb561176fcdf812413be94591f56"
+ },
+ "gr355bc4db01": {
+  "id": "gr355bc4db01",
+  "title": "M4ndUwU/FLARE: sample_test/original/Ardupilot/logs/b.BIN",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/original/Ardupilot/logs/b.BIN",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/original/Ardupilot/logs/b.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 9.6,
+  "h": "a437908b2974a23f67909202a344b83ab74e4019"
+ },
+ "gra0c937f419": {
+  "id": "gra0c937f419",
+  "title": "M4ndUwU/FLARE: sample_test/original/Ardupilot/logs/c.BIN",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/original/Ardupilot/logs/c.BIN",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/original/Ardupilot/logs/c.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 12.1,
+  "h": "1f11a01c66eb96bd6a45fe8c72451a34efe330e8"
+ },
+ "grfdd540d885": {
+  "id": "grfdd540d885",
+  "title": "M4ndUwU/FLARE: sample_test/test/Ardupilot/Header50_c.bin",
+  "url": "https://github.com/M4ndUwU/FLARE/blob/HEAD/sample_test/test/Ardupilot/Header50_c.bin",
+  "log_url": "https://raw.githubusercontent.com/M4ndUwU/FLARE/HEAD/sample_test/test/Ardupilot/Header50_c.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 12.1,
+  "h": "da9b0a973897362dff1269f365363a3a0074da06"
+ },
+ "gr127895337d": {
+  "id": "gr127895337d",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_1.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_1.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_1.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.8,
+  "h": "afefae1a86806e985404baf5ce8a6cc95b5130bf"
+ },
+ "gr7938ebf0e7": {
+  "id": "gr7938ebf0e7",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_2.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_2.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_2.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.4,
+  "h": "0cc14f1ab12964982b9aa243ddf76defaa19a45c"
+ },
+ "gr4cd9e61d4e": {
+  "id": "gr4cd9e61d4e",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_3.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_3.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_3.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.1,
+  "h": "57799326eb97900fe3a214db739a3cddd96ee866"
+ },
+ "gr404b19b7ec": {
+  "id": "gr404b19b7ec",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_4.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_4.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_4.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 14.3,
+  "h": "5683efbd43e5d9945589c00bd7939e5b2a57da78"
+ },
+ "gr2ee7cea126": {
+  "id": "gr2ee7cea126",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_5.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_5.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_5.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.0,
+  "h": "41fa96b20829d68f984d04f686210bc2a641c906"
+ },
+ "gr6af7592636": {
+  "id": "gr6af7592636",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_6.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_6.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_6.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 13.8,
+  "h": "4cea677f6f2060fc0d74813d116d4e24c629d072"
+ },
+ "gr725073af7c": {
+  "id": "gr725073af7c",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_7.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_7.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_7.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 13.7,
+  "h": "3fbb39e043c9c57ec30c3880fa15fe06ceaad915"
+ },
+ "gr69e8d7f29c": {
+  "id": "gr69e8d7f29c",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_8.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_8.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_8.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 14.7,
+  "h": "97f9290684bdd2d0d26b08ce37471bacf83b7f64"
+ },
+ "greab01d6fc1": {
+  "id": "greab01d6fc1",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 2_labeling_ok/F_9.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/2_labeling_ok/F_9.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/2_labeling_ok/F_9.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 14.6,
+  "h": "09cb2537d5c64791888f33b933327fad2ce43dd6"
+ },
+ "gr391a47e071": {
+  "id": "gr391a47e071",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 4_labeling_inspection/F_2.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/4_labeling_inspection/F_2.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/4_labeling_inspection/F_2.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 17.3,
+  "h": "68f116f762c1758601d1efd9420fa24fb263d093"
+ },
+ "gr64ad42361c": {
+  "id": "gr64ad42361c",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 4_labeling_inspection/F_3.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/4_labeling_inspection/F_3.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/4_labeling_inspection/F_3.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.7,
+  "h": "61dd388be219ebbb412e5e6da67ef39c2224ee0c"
+ },
+ "gr627df51f92": {
+  "id": "gr627df51f92",
+  "title": "erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning: 4_labeling_inspection/F_4.bin",
+  "url": "https://github.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/blob/HEAD/4_labeling_inspection/F_4.bin",
+  "log_url": "https://raw.githubusercontent.com/erdemarslan380/plan-compatible-voltage-and-soc-predictor-for-multirotor-mission-planning/HEAD/4_labeling_inspection/F_4.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.4,
+  "h": "0c2652036f18bd5246dc8476b2ce28e01ee34f3b"
+ },
+ "graa00408f0e": {
+  "id": "graa00408f0e",
+  "title": "ab31mohit/autosky_pkg: scripts/logs/00000001.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/scripts/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/scripts/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 17.9,
+  "h": "e0d4c24827959840119bcf01d731ea1f06e50953"
+ },
+ "gr3a11d151e5": {
+  "id": "gr3a11d151e5",
+  "title": "ab31mohit/autosky_pkg: scripts/logs/00000002.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/scripts/logs/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/scripts/logs/00000002.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.1,
+  "h": "91198a1ceb05b5ff32047a2f664254ba683d74f8"
+ },
+ "grdb5f1b27ab": {
+  "id": "grdb5f1b27ab",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000001.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 5.1,
+  "h": "bafea60822913a82cb7516f87b285d93023b3115"
+ },
+ "gr54125d5a19": {
+  "id": "gr54125d5a19",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000002.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000002.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.0,
+  "h": "20b140c6b6aabd18c836fdea7e9ecaf780f51bff"
+ },
+ "gra6dfd64790": {
+  "id": "gra6dfd64790",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000003.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000003.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000003.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.6,
+  "h": "4baabdde9cc3e71ae6ca3cbaf9d8665e939afe28"
+ },
+ "gr67acec1cb0": {
+  "id": "gr67acec1cb0",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000004.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000004.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000004.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.8,
+  "h": "52d5b7cd3e4aa59956fe6f22dc8c3975818f9008"
+ },
+ "grca79e879a1": {
+  "id": "grca79e879a1",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000005.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000005.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000005.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 16.3,
+  "h": "b7362433bdcffeee8a0978531c40536901070f27"
+ },
+ "gra9f01fb25e": {
+  "id": "gra9f01fb25e",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000006.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000006.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000006.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 48.3,
+  "h": "68683625c97e6e31ffcdf10ebf22fb7f168377d7"
+ },
+ "grf209f00d07": {
+  "id": "grf209f00d07",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000007.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000007.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000007.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 21.4,
+  "h": "94a5003dce2cf1011a073e6cb8c636cbea2aa403"
+ },
+ "gr4521924997": {
+  "id": "gr4521924997",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000008.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000008.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000008.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 28.2,
+  "h": "f2e9f270f42c89048cd2f3b19a85a4fde43e9c16"
+ },
+ "grb2a0ed3c4d": {
+  "id": "grb2a0ed3c4d",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000009.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000009.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000009.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 18.4,
+  "h": "148f4c86b5cfe3c5fee3d467651a1054977d1911"
+ },
+ "gr4cffac6706": {
+  "id": "gr4cffac6706",
+  "title": "ab31mohit/autosky_pkg: sitl_config/logs/00000010.BIN",
+  "url": "https://github.com/ab31mohit/autosky_pkg/blob/HEAD/sitl_config/logs/00000010.BIN",
+  "log_url": "https://raw.githubusercontent.com/ab31mohit/autosky_pkg/HEAD/sitl_config/logs/00000010.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 11.5,
+  "h": "2804535651846e7427c2bd7af6305c806792efaa"
+ },
+ "gr91ce3586d9": {
+  "id": "gr91ce3586d9",
+  "title": "Extelligence-ai/bagel: data/sample/ardupilot/sample.bin",
+  "url": "https://github.com/Extelligence-ai/bagel/blob/HEAD/data/sample/ardupilot/sample.bin",
+  "log_url": "https://raw.githubusercontent.com/Extelligence-ai/bagel/HEAD/data/sample/ardupilot/sample.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.3,
+  "h": "e212b199760f79bd091f7da06d6eefac11383779"
+ },
+ "gr72f4498cc2": {
+  "id": "gr72f4498cc2",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 1.Normal Flight Data.zip: 1.Normal Flight Data/230822_14_45_04/20230822_14_45_04 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/1.Normal Flight Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/1.Normal%20Flight%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 9.8,
+  "h": "96fa3512eae65dcb174c73a406b787a8bca44967"
+ },
+ "grd2952f6750": {
+  "id": "grd2952f6750",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 1.Normal Flight Data.zip: 1.Normal Flight Data/230922_10_20_18/230922_10_20_18 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/1.Normal Flight Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/1.Normal%20Flight%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 5.4,
+  "h": "74c6e44afb95d76b20c4d9b77541112a618c893b"
+ },
+ "grbbb9f1f3ca": {
+  "id": "grbbb9f1f3ca",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 1.Normal Flight Data.zip: 1.Normal Flight Data/230822_14_34_46/20230822_14_34_46 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/1.Normal Flight Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/1.Normal%20Flight%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 4.8,
+  "h": "3b99f7cdec92239c5442e12172444810882dfa9f"
+ },
+ "gr0efd4adf3e": {
+  "id": "gr0efd4adf3e",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 1.Normal Flight Data.zip: 1.Normal Flight Data/230822_15_07_32/230822_15_07_32 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/1.Normal Flight Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/1.Normal%20Flight%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 4.7,
+  "h": "6e909820514fbbe3c55c60864994a3b88197bf45"
+ },
+ "gr1e648f20b1": {
+  "id": "gr1e648f20b1",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 1.Normal Flight Data.zip: 1.Normal Flight Data/230822_14_40_41/20230822_14_40_41 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/1.Normal Flight Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/1.Normal%20Flight%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.8,
+  "h": "23b987d45a17b7eb096b770c0f14445aac270fb8"
+ },
+ "grf62dd6477e": {
+  "id": "grf62dd6477e",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 2.GPS Error Data.zip: 2.GPS Error Data/230915_14_00_46/230915_14_00_46 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/2.GPS Error Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/2.GPS%20Error%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 11.2,
+  "h": "296d3ef2cb4f4a4e5f9a4ddf56295f42f2f22a75"
+ },
+ "gr08f8b859b2": {
+  "id": "gr08f8b859b2",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 2.GPS Error Data.zip: 2.GPS Error Data/230915_15_29_58/230915_15_24_25 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/2.GPS Error Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/2.GPS%20Error%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.8,
+  "h": "61c92e5bcbc4020c94b6bbcceae874223d82ffc8"
+ },
+ "gr5527084fb8": {
+  "id": "gr5527084fb8",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 2.GPS Error Data.zip: 2.GPS Error Data/230915_15_24_25/230915_15_24_25 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/2.GPS Error Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/2.GPS%20Error%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.3,
+  "h": "fd91bcd89ce2a4e6f722b97abb1ba2871253f39c"
+ },
+ "gr549c96cb1e": {
+  "id": "gr549c96cb1e",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 2.GPS Error Data.zip: 2.GPS Error Data/230915_15_18_41/230915_15_18_41 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/2.GPS Error Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/2.GPS%20Error%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.0,
+  "h": "5f0c62ec2290574cae6cf64b6534200cba3127df"
+ },
+ "gr33c76d4a7b": {
+  "id": "gr33c76d4a7b",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 3.IMU Error Data.zip: 3.IMU Error Data/230828_14_14_48/230828_14_14_48 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/3.IMU Error Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/3.IMU%20Error%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 7.9,
+  "h": "7487e48a584393be588f4cc2478bb529cd0a8d59"
+ },
+ "grc0fdb7bfa5": {
+  "id": "grc0fdb7bfa5",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 3.IMU Error Data.zip: 3.IMU Error Data/230828_14_27_38/230828_14_27_38 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/3.IMU Error Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/3.IMU%20Error%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 4.4,
+  "h": "1131c77d00d5ef3f9591a0d73954751a50d7d325"
+ },
+ "grce58e958b6": {
+  "id": "grce58e958b6",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 3.IMU Error Data.zip: 3.IMU Error Data/230919_10_00_06/20230919_10_00_06 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/3.IMU Error Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/3.IMU%20Error%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.3,
+  "h": "5e039b88ec3a418c845b9abf1c690deec1dcdb19"
+ },
+ "gr5f4892050a": {
+  "id": "gr5f4892050a",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 3.IMU Error Data.zip: 3.IMU Error Data/230919_10_54_24/20230919_10_54_24 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/3.IMU Error Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/3.IMU%20Error%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.9,
+  "h": "dd29b1b8ffe0cd299522ba639397a22fff583bfb"
+ },
+ "grfd42576fb5": {
+  "id": "grfd42576fb5",
+  "title": "JNU-AI-Ahn/AhnUAVFault: 3.IMU Error Data.zip: 3.IMU Error Data/230918_16_55_12/20230918_16_55_12 Log Data.BIN",
+  "url": "https://github.com/JNU-AI-Ahn/AhnUAVFault/blob/HEAD/3.IMU Error Data.zip",
+  "log_url": "https://raw.githubusercontent.com/JNU-AI-Ahn/AhnUAVFault/HEAD/3.IMU%20Error%20Data.zip",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.3,
+  "h": "4288d06c19a4c499793aaaae95817c3133c9b02f"
+ },
+ "gr05d85f0b84": {
+  "id": "gr05d85f0b84",
+  "title": "erlerobot/logs: erlebrain/APM/21.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/erlebrain/APM/21.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/erlebrain/APM/21.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 5.7,
+  "h": "e0eb81ac4b0da03118e4b351440da0e18f821395"
+ },
+ "grf495e7032d": {
+  "id": "grf495e7032d",
+  "title": "erlerobot/logs: erlebrain/APM/22.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/erlebrain/APM/22.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/erlebrain/APM/22.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.9,
+  "h": "add0747d2405e7a6acf690586bcfec822699610e"
+ },
+ "grd702fd1ad2": {
+  "id": "grd702fd1ad2",
+  "title": "erlerobot/logs: erlebrain/APM/24.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/erlebrain/APM/24.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/erlebrain/APM/24.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.9,
+  "h": "6d213180d19da78636066f988168cb841b257c40"
+ },
+ "gr55775cef97": {
+  "id": "gr55775cef97",
+  "title": "erlerobot/logs: erlebrain/APM/7.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/erlebrain/APM/7.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/erlebrain/APM/7.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.5,
+  "h": "306dd294f1766dc10623bfc2f232dc2ec7bf947d"
+ },
+ "gre9470a22b5": {
+  "id": "gre9470a22b5",
+  "title": "erlerobot/logs: pxf/aux/Alt_Issue.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/pxf/aux/Alt_Issue.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/pxf/aux/Alt_Issue.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.7,
+  "h": "149e77603c416c7b7a38906ca16b6eddfbe18431"
+ },
+ "gr46e9fd1387": {
+  "id": "gr46e9fd1387",
+  "title": "erlerobot/logs: pxf/aux/baroexterno_bmp085.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/pxf/aux/baroexterno_bmp085.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/pxf/aux/baroexterno_bmp085.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.5,
+  "h": "2615a2951583400fe596720cbd8deb43ed6d81b9"
+ },
+ "gr725cd735ef": {
+  "id": "gr725cd735ef",
+  "title": "erlerobot/logs: pxf/aux/barointerno.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/pxf/aux/barointerno.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/pxf/aux/barointerno.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.9,
+  "h": "c87065d17e6ff27c25c69a4f93d85d7ee2bd3a68"
+ },
+ "gr1054d75f98": {
+  "id": "gr1054d75f98",
+  "title": "erlerobot/logs: pxf/copter/09-10-2014/25.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/pxf/copter/09-10-2014/25.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/pxf/copter/09-10-2014/25.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.0,
+  "h": "bffdf58792f59bd09f23245cfb8bd509bd3faddb"
+ },
+ "gr7f4959580c": {
+  "id": "gr7f4959580c",
+  "title": "erlerobot/logs: pxf/copter/09-10-2014/30.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/pxf/copter/09-10-2014/30.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/pxf/copter/09-10-2014/30.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.6,
+  "h": "66512b24e77ac1655a1ed0c3f00ee359dcc19055"
+ },
+ "gr9a17fef70f": {
+  "id": "gr9a17fef70f",
+  "title": "erlerobot/logs: pxf/copter/09-10-2014/31.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/pxf/copter/09-10-2014/31.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/pxf/copter/09-10-2014/31.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.0,
+  "h": "731a080ccb8c8a288447828e4ba73ec1c810f26d"
+ },
+ "gr7879bb3ee1": {
+  "id": "gr7879bb3ee1",
+  "title": "erlerobot/logs: pxf/copter/10-11-2014/103.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/pxf/copter/10-11-2014/103.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/pxf/copter/10-11-2014/103.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.2,
+  "h": "3d5e6e897cf37a4824f52caf984cc47c3a68371d"
+ },
+ "gr3c82c4aefd": {
+  "id": "gr3c82c4aefd",
+  "title": "erlerobot/logs: pxf/copter/10-11-2014/104.BIN",
+  "url": "https://github.com/erlerobot/logs/blob/HEAD/pxf/copter/10-11-2014/104.BIN",
+  "log_url": "https://raw.githubusercontent.com/erlerobot/logs/HEAD/pxf/copter/10-11-2014/104.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.9,
+  "h": "cfc5ea283ae665bad20559cbe396542a7bd9f14c"
+ },
+ "gr54143568ff": {
+  "id": "gr54143568ff",
+  "title": "tzi4/Multicopter_Battery_and_Range_Calculations: data/calibration/2026-07-03/00000076.BIN",
+  "url": "https://github.com/tzi4/Multicopter_Battery_and_Range_Calculations/blob/HEAD/data/calibration/2026-07-03/00000076.BIN",
+  "log_url": "https://raw.githubusercontent.com/tzi4/Multicopter_Battery_and_Range_Calculations/HEAD/data/calibration/2026-07-03/00000076.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 83.4,
+  "h": "265db39456581d8fcd8e04451aa90be33b7c8fef"
+ },
+ "grdbfb0dc5a6": {
+  "id": "grdbfb0dc5a6",
+  "title": "tzi4/Multicopter_Battery_and_Range_Calculations: data/calibration/2026-07-03/00000077.BIN",
+  "url": "https://github.com/tzi4/Multicopter_Battery_and_Range_Calculations/blob/HEAD/data/calibration/2026-07-03/00000077.BIN",
+  "log_url": "https://raw.githubusercontent.com/tzi4/Multicopter_Battery_and_Range_Calculations/HEAD/data/calibration/2026-07-03/00000077.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 22.1,
+  "h": "2c8d0d51e220b2a44f037e2dc91dd6c88acc33e8"
+ },
+ "gr788bc55b41": {
+  "id": "gr788bc55b41",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000001.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 11.1,
+  "h": "b1ad44061e0ebe84904292e6c044b8ca7c1b51ae"
+ },
+ "gr5711dc85ca": {
+  "id": "gr5711dc85ca",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000002.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000002.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.9,
+  "h": "f303aef33fa2962d0faf113649079c6df43c4698"
+ },
+ "gr2b2a8cb2ab": {
+  "id": "gr2b2a8cb2ab",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000003.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000003.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000003.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 17.0,
+  "h": "87466b7c31fd303e353fc1595b04363cdfcfec32"
+ },
+ "gr6c36d9785a": {
+  "id": "gr6c36d9785a",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000004.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000004.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000004.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.8,
+  "h": "5d052aef53fe135799e2107d6381518bb3edd83f"
+ },
+ "gr5a480887d4": {
+  "id": "gr5a480887d4",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000005.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000005.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000005.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.2,
+  "h": "5f85c233172787dc0fa3ca88ab856b301ad8e5f2"
+ },
+ "gr3dcb7c821a": {
+  "id": "gr3dcb7c821a",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000006.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000006.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000006.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.4,
+  "h": "7ef9c6d286daf6afb504c6164925bb4c1bc1dcd6"
+ },
+ "gr53e77224c1": {
+  "id": "gr53e77224c1",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000007.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000007.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000007.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.8,
+  "h": "b1739d10fbb1d1d477f3b12950f526451ffa7142"
+ },
+ "gr74f16dccd6": {
+  "id": "gr74f16dccd6",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000008.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000008.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000008.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 7.9,
+  "h": "4f659ef07d3d1ae76804a7ef7a6c3ada8659d392"
+ },
+ "gr18fbb24984": {
+  "id": "gr18fbb24984",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000009.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000009.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000009.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.3,
+  "h": "c5b15c5bb5560919594a0af020579a7b9a13a9f7"
+ },
+ "grc0743132bc": {
+  "id": "grc0743132bc",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000010.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000010.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000010.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.0,
+  "h": "4edb5e8976adc9ab5442811aee35a9ce1e576043"
+ },
+ "gr5b253fe743": {
+  "id": "gr5b253fe743",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000011.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000011.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000011.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 14.6,
+  "h": "af6ddd0e7c5169f34fa45588df6ccc655d9e689c"
+ },
+ "gr263452354c": {
+  "id": "gr263452354c",
+  "title": "bilalerg/Yakamoz-UAV-Autonomous-Landing: logs/00000012.BIN",
+  "url": "https://github.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/blob/HEAD/logs/00000012.BIN",
+  "log_url": "https://raw.githubusercontent.com/bilalerg/Yakamoz-UAV-Autonomous-Landing/HEAD/logs/00000012.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 10.3,
+  "h": "20ee63b5c923e4a626db4e3bdf9c3b42e23980d9"
+ },
+ "gr4ddb5cbcd0": {
+  "id": "gr4ddb5cbcd0",
+  "title": "zorosdrone/cc02-ardurover-build-log: projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260611_03_acro_low_speed_check.md.bin",
+  "url": "https://github.com/zorosdrone/cc02-ardurover-build-log/blob/HEAD/projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260611_03_acro_low_speed_check.md.bin",
+  "log_url": "https://media.githubusercontent.com/media/zorosdrone/cc02-ardurover-build-log/HEAD/projects/02_%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/logs/accepted/20260611_03_acro_low_speed_check.md.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 9.6,
+  "h": "6b5594dceca2fce523be6d5bf9fff3bd75ffac1e"
+ },
+ "grc62b6fbdeb": {
+  "id": "grc62b6fbdeb",
+  "title": "zorosdrone/cc02-ardurover-build-log: projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260611_04_acro_s_curve_turnrate_check.bin",
+  "url": "https://github.com/zorosdrone/cc02-ardurover-build-log/blob/HEAD/projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260611_04_acro_s_curve_turnrate_check.bin",
+  "log_url": "https://media.githubusercontent.com/media/zorosdrone/cc02-ardurover-build-log/HEAD/projects/02_%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/logs/accepted/20260611_04_acro_s_curve_turnrate_check.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 11.5,
+  "h": "58d9771b7a3b9d57c4d3ba93e92a27c03e720dcb"
+ },
+ "gra721c5320e": {
+  "id": "gra721c5320e",
+  "title": "zorosdrone/cc02-ardurover-build-log: projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260611_05_navigation_low_speed_straight_check.bin",
+  "url": "https://github.com/zorosdrone/cc02-ardurover-build-log/blob/HEAD/projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260611_05_navigation_low_speed_straight_check.bin",
+  "log_url": "https://media.githubusercontent.com/media/zorosdrone/cc02-ardurover-build-log/HEAD/projects/02_%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/logs/accepted/20260611_05_navigation_low_speed_straight_check.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.9,
+  "h": "8f2f4baeb38919f631269083e6b9d0c2fa5cb6f1"
+ },
+ "gr0af51e9184": {
+  "id": "gr0af51e9184",
+  "title": "zorosdrone/cc02-ardurover-build-log: projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260611_06_lidar_static_distance_check.bin",
+  "url": "https://github.com/zorosdrone/cc02-ardurover-build-log/blob/HEAD/projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260611_06_lidar_static_distance_check.bin",
+  "log_url": "https://media.githubusercontent.com/media/zorosdrone/cc02-ardurover-build-log/HEAD/projects/02_%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/logs/accepted/20260611_06_lidar_static_distance_check.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.6,
+  "h": "7e143812a524b011eee51775df052c60b0445668"
+ },
+ "gr4a5bb8e964": {
+  "id": "gr4a5bb8e964",
+  "title": "zorosdrone/cc02-ardurover-build-log: projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260612_01_lidar_simple_avoid_acro_margin2_outdoor_stop_check.bin",
+  "url": "https://github.com/zorosdrone/cc02-ardurover-build-log/blob/HEAD/projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260612_01_lidar_simple_avoid_acro_margin2_outdoor_stop_check.bin",
+  "log_url": "https://media.githubusercontent.com/media/zorosdrone/cc02-ardurover-build-log/HEAD/projects/02_%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/logs/accepted/20260612_01_lidar_simple_avoid_acro_margin2_outdoor_stop_check.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 6.3,
+  "h": "d5dd9a1897d42202ff9c538d923bf5fb6a648a64"
+ },
+ "gra7938c3bbe": {
+  "id": "gra7938c3bbe",
+  "title": "zorosdrone/cc02-ardurover-build-log: projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260613_01_lidar_simple_avoid_margin2_outdoor_check.bin",
+  "url": "https://github.com/zorosdrone/cc02-ardurover-build-log/blob/HEAD/projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260613_01_lidar_simple_avoid_margin2_outdoor_check.bin",
+  "log_url": "https://media.githubusercontent.com/media/zorosdrone/cc02-ardurover-build-log/HEAD/projects/02_%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/logs/accepted/20260613_01_lidar_simple_avoid_margin2_outdoor_check.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.1,
+  "h": "b54900f4d17df84f33490949ad0e3769cb120a54"
+ },
+ "gra3aa72a86e": {
+  "id": "gra3aa72a86e",
+  "title": "zorosdrone/cc02-ardurover-build-log: projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260613_02_rtl_smartrtl_low_speed_check.bin",
+  "url": "https://github.com/zorosdrone/cc02-ardurover-build-log/blob/HEAD/projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260613_02_rtl_smartrtl_low_speed_check.bin",
+  "log_url": "https://media.githubusercontent.com/media/zorosdrone/cc02-ardurover-build-log/HEAD/projects/02_%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/logs/accepted/20260613_02_rtl_smartrtl_low_speed_check.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 12.9,
+  "h": "7b864d1794cf5d60afe61bfe3feaaf07e2c80544"
+ },
+ "gr7faab19b7d": {
+  "id": "gr7faab19b7d",
+  "title": "zorosdrone/cc02-ardurover-build-log: projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260613_03a_rtl_smartrtl_LiDAR_stop_check.bin",
+  "url": "https://github.com/zorosdrone/cc02-ardurover-build-log/blob/HEAD/projects/02_\u30c1\u30e5\u30fc\u30cb\u30f3\u30b0/logs/accepted/20260613_03a_rtl_smartrtl_LiDAR_stop_check.bin",
+  "log_url": "https://media.githubusercontent.com/media/zorosdrone/cc02-ardurover-build-log/HEAD/projects/02_%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/logs/accepted/20260613_03a_rtl_smartrtl_LiDAR_stop_check.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 36.4,
+  "h": "aa9f6d4a087c49f61788e7f1429b143eabe4cc54"
+ },
+ "gr8de73fa399": {
+  "id": "gr8de73fa399",
+  "title": "CarbonixUAV/ardupilot-log-handler: tests/test_data/example1.BIN",
+  "url": "https://github.com/CarbonixUAV/ardupilot-log-handler/blob/HEAD/tests/test_data/example1.BIN",
+  "log_url": "https://raw.githubusercontent.com/CarbonixUAV/ardupilot-log-handler/HEAD/tests/test_data/example1.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 38.0,
+  "h": "77e1e9773dd240eb32c1e55da5159cc9accc11e2"
+ },
+ "gr8efebd11c7": {
+  "id": "gr8efebd11c7",
+  "title": "Namank81/ArduPilot-Logs-ETL-Pipeline: data_flash_logs/first_eg.bin",
+  "url": "https://github.com/Namank81/ArduPilot-Logs-ETL-Pipeline/blob/HEAD/data_flash_logs/first_eg.bin",
+  "log_url": "https://raw.githubusercontent.com/Namank81/ArduPilot-Logs-ETL-Pipeline/HEAD/data_flash_logs/first_eg.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 45.5,
+  "h": "238c7d2044e3b276fd8f24e67492bdc1691f86df"
+ },
+ "gr4d5a7a6c0e": {
+  "id": "gr4d5a7a6c0e",
+  "title": "Namank81/ArduPilot-Logs-ETL-Pipeline: data_flash_logs/second_eg.bin",
+  "url": "https://github.com/Namank81/ArduPilot-Logs-ETL-Pipeline/blob/HEAD/data_flash_logs/second_eg.bin",
+  "log_url": "https://raw.githubusercontent.com/Namank81/ArduPilot-Logs-ETL-Pipeline/HEAD/data_flash_logs/second_eg.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 31.5,
+  "h": "ac2456d4e1187d14615d8f543f31de0e97f29bcc"
+ },
+ "gr0d0ca9d03a": {
+  "id": "gr0d0ca9d03a",
+  "title": "metzian/ardupilot_logs: 00000010.BIN",
+  "url": "https://github.com/metzian/ardupilot_logs/blob/HEAD/00000010.BIN",
+  "log_url": "https://raw.githubusercontent.com/metzian/ardupilot_logs/HEAD/00000010.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 57.3,
+  "h": "3786b17c7dea6ffd1761ad56a0ca22c72b6e7cbf"
+ },
+ "gr7a527cb39d": {
+  "id": "gr7a527cb39d",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/crash.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/crash.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/crash.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.2,
+  "h": "5343e047d70ad5f4e65ef68e0d042412160e3644"
+ },
+ "gr591f4f3923": {
+  "id": "gr591f4f3923",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/ekf_lane.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/ekf_lane.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/ekf_lane.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "07e39ee106f8db3fa135663597a52dfbda88cfb2"
+ },
+ "grcdc993cd79": {
+  "id": "grcdc993cd79",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/gps_loss.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/gps_loss.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/gps_loss.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "f3e588c762073be93677edad79750c42e9e32dc5"
+ },
+ "gr70cbbe14c1": {
+  "id": "gr70cbbe14c1",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/healthy.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/healthy.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/healthy.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.4,
+  "h": "4c93ea93a659dfc2f385601ab1f9b0dde00dad59"
+ },
+ "gr4d9757888d": {
+  "id": "gr4d9757888d",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/magfit.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/magfit.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/magfit.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.5,
+  "h": "52c7f2c49280100daff1df8b376a39f1074a72dd"
+ },
+ "gr1e44a8ba32": {
+  "id": "gr1e44a8ba32",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/motors.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/motors.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/motors.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.5,
+  "h": "9fe9f033e8cf456a4ee047605f83e875ff6c9a19"
+ },
+ "grf44d755f2d": {
+  "id": "grf44d755f2d",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/notch.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/notch.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/notch.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.6,
+  "h": "ad0060de169d403fcd326dfaa063cce7e58dfe50"
+ },
+ "grf964f1235c": {
+  "id": "grf964f1235c",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/pid.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/pid.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/pid.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.0,
+  "h": "5888a473f26f8f90f4cd1cdc92ff4a2beb19e7f5"
+ },
+ "gr7591fd716b": {
+  "id": "gr7591fd716b",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/plane_pid.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/plane_pid.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/plane_pid.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.6,
+  "h": "f327659b3a8b547ebd40b27eb531a80faf35bd5c"
+ },
+ "grc99bfe79dc": {
+  "id": "grc99bfe79dc",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/sysid.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/sysid.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/sysid.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.1,
+  "h": "fbee12a38c6c3dd644a7d1d12aef95f1064d7516"
+ },
+ "gr451a521615": {
+  "id": "gr451a521615",
+  "title": "ArduLoops/ArduLoops: src-tauri/src/dflog/testdata/sitl/vibration.bin",
+  "url": "https://github.com/ArduLoops/ArduLoops/blob/HEAD/src-tauri/src/dflog/testdata/sitl/vibration.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduLoops/ArduLoops/HEAD/src-tauri/src/dflog/testdata/sitl/vibration.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.4,
+  "h": "1fea15cec528df69b570dced5fca9758df877fc0"
+ },
+ "grb6066efb6f": {
+  "id": "grb6066efb6f",
+  "title": "BenJooMA/PastFlightLogCheckGyroVcc: Flight_Logs_from_Nick/2022-10-26 12-01-30_Jelly_Roll_Pitch_oscillation.bin",
+  "url": "https://github.com/BenJooMA/PastFlightLogCheckGyroVcc/blob/HEAD/Flight_Logs_from_Nick/2022-10-26 12-01-30_Jelly_Roll_Pitch_oscillation.bin",
+  "log_url": "https://raw.githubusercontent.com/BenJooMA/PastFlightLogCheckGyroVcc/HEAD/Flight_Logs_from_Nick/2022-10-26%2012-01-30_Jelly_Roll_Pitch_oscillation.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.4,
+  "h": "c52c18476872f9d445717ce0867918209378839d"
+ },
+ "grcf3b9ea8d4": {
+  "id": "grcf3b9ea8d4",
+  "title": "BenJooMA/PastFlightLogCheckGyroVcc: Flight_Logs_from_Nick/2022-12-02 12-57-39_C12-T150b_050_FS_Land_Roll_Left.bin",
+  "url": "https://github.com/BenJooMA/PastFlightLogCheckGyroVcc/blob/HEAD/Flight_Logs_from_Nick/2022-12-02 12-57-39_C12-T150b_050_FS_Land_Roll_Left.bin",
+  "log_url": "https://raw.githubusercontent.com/BenJooMA/PastFlightLogCheckGyroVcc/HEAD/Flight_Logs_from_Nick/2022-12-02%2012-57-39_C12-T150b_050_FS_Land_Roll_Left.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 29.8,
+  "h": "cc1f6c632e5427ea40489853b5b4277dfcfe0a62"
+ },
+ "gr55fff35759": {
+  "id": "gr55fff35759",
+  "title": "alinetimm/BIN-File-Viewer: 00000178.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000178.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000178.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 4.1,
+  "h": "320db220908255212736dbfc9256ad2f15b74447"
+ },
+ "gr337b954de9": {
+  "id": "gr337b954de9",
+  "title": "alinetimm/BIN-File-Viewer: 00000179.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000179.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000179.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.7,
+  "h": "a97bc6810af8b8bb30e416c7d899783be86bedbf"
+ },
+ "gr887a060cd2": {
+  "id": "gr887a060cd2",
+  "title": "alinetimm/BIN-File-Viewer: 00000180.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000180.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000180.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 8.4,
+  "h": "9b809780beea0123d133b9271e54b0d08e26bd22"
+ },
+ "gr8d6976cc36": {
+  "id": "gr8d6976cc36",
+  "title": "alinetimm/BIN-File-Viewer: 00000181.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000181.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000181.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.8,
+  "h": "0c52e27e4c82ce68b1bc9267ffc0dda20be26ca7"
+ },
+ "gr930037c9f7": {
+  "id": "gr930037c9f7",
+  "title": "alinetimm/BIN-File-Viewer: 00000182.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000182.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000182.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.8,
+  "h": "62c45ef47ba6a5582ec0e9d93376900e4bd58fe0"
+ },
+ "grc2f9420775": {
+  "id": "grc2f9420775",
+  "title": "alinetimm/BIN-File-Viewer: 00000183.BIN",
+  "url": "https://github.com/alinetimm/BIN-File-Viewer/blob/HEAD/00000183.BIN",
+  "log_url": "https://raw.githubusercontent.com/alinetimm/BIN-File-Viewer/HEAD/00000183.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 24.5,
+  "h": "1b8bb5479b6d7eb3ab0a5656cf01d3232d6b5ba8"
+ },
+ "grc0583b64e0": {
+  "id": "grc0583b64e0",
+  "title": "x41lakazam/hawk: data/25_07.bin",
+  "url": "https://github.com/x41lakazam/hawk/blob/HEAD/data/25_07.bin",
+  "log_url": "https://raw.githubusercontent.com/x41lakazam/hawk/HEAD/data/25_07.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 4.7,
+  "h": "11275ebc6758f3d51afa24a915eea05fcb449550"
+ },
+ "grabadb19d8c": {
+  "id": "grabadb19d8c",
+  "title": "x41lakazam/hawk: data/pixhawk_log_example_2.bin",
+  "url": "https://github.com/x41lakazam/hawk/blob/HEAD/data/pixhawk_log_example_2.bin",
+  "log_url": "https://raw.githubusercontent.com/x41lakazam/hawk/HEAD/data/pixhawk_log_example_2.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.0,
+  "h": "d8e1d8381e67fab487e67e247ce7f6590f94e428"
+ },
+ "gr35cb1ab419": {
+  "id": "gr35cb1ab419",
+  "title": "YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task: 00000001.BIN",
+  "url": "https://github.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/blob/HEAD/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/HEAD/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.4,
+  "h": "0e6b5bed9b836d984814107828cc03ff5fe14491"
+ },
+ "gre78451e625": {
+  "id": "gre78451e625",
+  "title": "YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task: 00000019.BIN",
+  "url": "https://github.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/blob/HEAD/00000019.BIN",
+  "log_url": "https://raw.githubusercontent.com/YuriiDorosh/Foldiss-BEST-HACKath0n-2026-Test-Task/HEAD/00000019.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.9,
+  "h": "cca137b0bb77afd1dc333f1f75a079c112b9251d"
+ },
+ "grb98fd5752f": {
+  "id": "grb98fd5752f",
+  "title": "peterbarker/dataflash-logs: 1.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/1.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/1.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.1,
+  "h": "2e3581a462ac53d3827d92b5ddf133e406da0b66"
+ },
+ "grba117db320": {
+  "id": "grba117db320",
+  "title": "peterbarker/dataflash-logs: 2.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/2.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/2.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 11.9,
+  "h": "4f5fc001b2a8e257bc35c7f7d5be3436dfe886aa"
+ },
+ "gra45845e956": {
+  "id": "gra45845e956",
+  "title": "peterbarker/dataflash-logs: 3.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/3.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/3.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.0,
+  "h": "75ebec649b2fd196e0876fa8825a2af3f9fc0be2"
+ },
+ "grb68344ce2b": {
+  "id": "grb68344ce2b",
+  "title": "peterbarker/dataflash-logs: 4.BIN",
+  "url": "https://github.com/peterbarker/dataflash-logs/blob/HEAD/4.BIN",
+  "log_url": "https://raw.githubusercontent.com/peterbarker/dataflash-logs/HEAD/4.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.2,
+  "h": "c1d3587f417375d84bd28feb01f821733629f090"
+ },
+ "gr94fd3496ff": {
+  "id": "gr94fd3496ff",
+  "title": "uladziislau/ardupilot-dataflash-log-parser: Tests/Logs/dataflash-sample-1.bin",
+  "url": "https://github.com/uladziislau/ardupilot-dataflash-log-parser/blob/HEAD/Tests/Logs/dataflash-sample-1.bin",
+  "log_url": "https://raw.githubusercontent.com/uladziislau/ardupilot-dataflash-log-parser/HEAD/Tests/Logs/dataflash-sample-1.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.8,
+  "h": "f9263fb5fd792323a23e2f803f892ed1efb8f1e8"
+ },
+ "gr64ab1f3d25": {
+  "id": "gr64ab1f3d25",
+  "title": "uladziislau/ardupilot-dataflash-log-parser: Tests/Logs/dataflash-sample-2.bin",
+  "url": "https://github.com/uladziislau/ardupilot-dataflash-log-parser/blob/HEAD/Tests/Logs/dataflash-sample-2.bin",
+  "log_url": "https://raw.githubusercontent.com/uladziislau/ardupilot-dataflash-log-parser/HEAD/Tests/Logs/dataflash-sample-2.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.7,
+  "h": "924cd8a2154fa21392299ded8d7a4d74d8bc0378"
+ },
+ "gr8642b55f50": {
+  "id": "gr8642b55f50",
+  "title": "uladziislau/ardupilot-dataflash-log-parser: Tests/Logs/dataflash-sample-3.bin",
+  "url": "https://github.com/uladziislau/ardupilot-dataflash-log-parser/blob/HEAD/Tests/Logs/dataflash-sample-3.bin",
+  "log_url": "https://raw.githubusercontent.com/uladziislau/ardupilot-dataflash-log-parser/HEAD/Tests/Logs/dataflash-sample-3.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.4,
+  "h": "2d7c63e332d8d8a000448789b3c682f7a05b07fe"
+ },
+ "gr51a20f6b06": {
+  "id": "gr51a20f6b06",
+  "title": "uladziislau/ardupilot-dataflash-log-parser: Tests/Logs/dataflash-sample-4.bin",
+  "url": "https://github.com/uladziislau/ardupilot-dataflash-log-parser/blob/HEAD/Tests/Logs/dataflash-sample-4.bin",
+  "log_url": "https://raw.githubusercontent.com/uladziislau/ardupilot-dataflash-log-parser/HEAD/Tests/Logs/dataflash-sample-4.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 6.2,
+  "h": "f74331c3b3f755d64d211900abcef7eb24462891"
+ },
+ "grc2682eff16": {
+  "id": "grc2682eff16",
+  "title": "kumar9900/Ardupilot_local_tools: Log.bin",
+  "url": "https://github.com/kumar9900/Ardupilot_local_tools/blob/HEAD/Log.bin",
+  "log_url": "https://raw.githubusercontent.com/kumar9900/Ardupilot_local_tools/HEAD/Log.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 21.9,
+  "h": "7073e3ae4c42a6a71f9ca289a7b51b217f4673fd"
+ },
+ "grdec5f566dc": {
+  "id": "grdec5f566dc",
+  "title": "elliotsnd/ardupilot-log-viewer: 80 1-01-1980 11-00-00 AM.bin",
+  "url": "https://github.com/elliotsnd/ardupilot-log-viewer/blob/HEAD/80 1-01-1980 11-00-00 AM.bin",
+  "log_url": "https://raw.githubusercontent.com/elliotsnd/ardupilot-log-viewer/HEAD/80%201-01-1980%2011-00-00%20AM.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 20.5,
+  "h": "c74bd2c1701204bc41779390fdb122df9522b513"
+ },
+ "gr74dc16ee2e": {
+  "id": "gr74dc16ee2e",
+  "title": "joeydouglas/dataflash_logs: 2014-10-18 20-04-24.bin",
+  "url": "https://github.com/joeydouglas/dataflash_logs/blob/HEAD/2014-10-18 20-04-24.bin",
+  "log_url": "https://raw.githubusercontent.com/joeydouglas/dataflash_logs/HEAD/2014-10-18%2020-04-24.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.4,
+  "h": "589213cbfa408fb3dd94cb3c9a767a08b0c26cc4"
+ },
+ "gr5e1b74d38e": {
+  "id": "gr5e1b74d38e",
+  "title": "joeydouglas/dataflash_logs: 2014-10-18 20-44-05.bin",
+  "url": "https://github.com/joeydouglas/dataflash_logs/blob/HEAD/2014-10-18 20-44-05.bin",
+  "log_url": "https://raw.githubusercontent.com/joeydouglas/dataflash_logs/HEAD/2014-10-18%2020-44-05.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.3,
+  "h": "34491b0618ff8404d733e66d3af807ce8e1c8d79"
+ },
+ "graf33ec3a44": {
+  "id": "graf33ec3a44",
+  "title": "joeydouglas/dataflash_logs: 2014-10-18 21-19-07.bin",
+  "url": "https://github.com/joeydouglas/dataflash_logs/blob/HEAD/2014-10-18 21-19-07.bin",
+  "log_url": "https://raw.githubusercontent.com/joeydouglas/dataflash_logs/HEAD/2014-10-18%2021-19-07.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "a3a880a9c041fea49f2249e868d6e1edbd991661"
+ },
+ "gra389c1a289": {
+  "id": "gra389c1a289",
+  "title": "j-w9/ap-web-tools: apps/airspeed-fit/test-fixtures/plane-airspeed.bin",
+  "url": "https://github.com/j-w9/ap-web-tools/blob/HEAD/apps/airspeed-fit/test-fixtures/plane-airspeed.bin",
+  "log_url": "https://raw.githubusercontent.com/j-w9/ap-web-tools/HEAD/apps/airspeed-fit/test-fixtures/plane-airspeed.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.9,
+  "h": "dbe083117361f3a6135775d09bcbe2f46f835d42"
+ },
+ "gr478f37a5ba": {
+  "id": "gr478f37a5ba",
+  "title": "j-w9/ap-web-tools: apps/analytic-tune/test-fixtures/copter-sid.bin",
+  "url": "https://github.com/j-w9/ap-web-tools/blob/HEAD/apps/analytic-tune/test-fixtures/copter-sid.bin",
+  "log_url": "https://raw.githubusercontent.com/j-w9/ap-web-tools/HEAD/apps/analytic-tune/test-fixtures/copter-sid.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.9,
+  "h": "ca0cfe4ebb12d9a43e5e77c120c5fcf835786a19"
+ },
+ "gr8ad3030327": {
+  "id": "gr8ad3030327",
+  "title": "j-w9/ap-web-tools: apps/sysid/test-fixtures/ui-sid.bin",
+  "url": "https://github.com/j-w9/ap-web-tools/blob/HEAD/apps/sysid/test-fixtures/ui-sid.bin",
+  "log_url": "https://raw.githubusercontent.com/j-w9/ap-web-tools/HEAD/apps/sysid/test-fixtures/ui-sid.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "e59c1249caea2344eb8867fc358a5fb59ae64d9f"
+ },
+ "grf132bd7bd8": {
+  "id": "grf132bd7bd8",
+  "title": "j-w9/ap-web-tools: packages/dataflash/test-fixtures/copter-files.bin",
+  "url": "https://github.com/j-w9/ap-web-tools/blob/HEAD/packages/dataflash/test-fixtures/copter-files.bin",
+  "log_url": "https://raw.githubusercontent.com/j-w9/ap-web-tools/HEAD/packages/dataflash/test-fixtures/copter-files.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.5,
+  "h": "5bdd628edcd93c3538ead480c3248e6f0b5db47b"
+ },
+ "gre9841b8dd6": {
+  "id": "gre9841b8dd6",
+  "title": "j-w9/ap-web-tools: packages/dataflash/test-fixtures/copter-sitl.bin",
+  "url": "https://github.com/j-w9/ap-web-tools/blob/HEAD/packages/dataflash/test-fixtures/copter-sitl.bin",
+  "log_url": "https://raw.githubusercontent.com/j-w9/ap-web-tools/HEAD/packages/dataflash/test-fixtures/copter-sitl.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.6,
+  "h": "0e8adc4a29c15f47aa7aa2c749b36231a48c78cb"
+ },
+ "gr05e96f1032": {
+  "id": "gr05e96f1032",
+  "title": "Prateek-elec/rc-plane-speedybee-wing405: logs/2025-12-09_17-05-20.bin",
+  "url": "https://github.com/Prateek-elec/rc-plane-speedybee-wing405/blob/HEAD/logs/2025-12-09_17-05-20.bin",
+  "log_url": "https://raw.githubusercontent.com/Prateek-elec/rc-plane-speedybee-wing405/HEAD/logs/2025-12-09_17-05-20.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 9.5,
+  "h": "5aa0f9f81deae3e69f71134ef1155d67d7bcc061"
+ },
+ "grb038123b11": {
+  "id": "grb038123b11",
+  "title": "exs783/Log_Reader: log-dashboard/uploads/00000005.BIN",
+  "url": "https://github.com/exs783/Log_Reader/blob/HEAD/log-dashboard/uploads/00000005.BIN",
+  "log_url": "https://raw.githubusercontent.com/exs783/Log_Reader/HEAD/log-dashboard/uploads/00000005.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 6.1,
+  "h": "aeebe3dbda415bf7dc6e516405f135ee4e4d8f90"
+ },
+ "gr2615401738": {
+  "id": "gr2615401738",
+  "title": "pryamcem/go-dataflash: testdata/testlog.bin",
+  "url": "https://github.com/pryamcem/go-dataflash/blob/HEAD/testdata/testlog.bin",
+  "log_url": "https://raw.githubusercontent.com/pryamcem/go-dataflash/HEAD/testdata/testlog.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 5.9,
+  "h": "5932e1955ccf85cb259412de3550b79ff689b257"
+ },
+ "gr614beb076a": {
+  "id": "gr614beb076a",
+  "title": "smitty9218/mavlog-explorer: samples/copter_synthetic_DEMO.bin",
+  "url": "https://github.com/smitty9218/mavlog-explorer/blob/HEAD/samples/copter_synthetic_DEMO.bin",
+  "log_url": "https://raw.githubusercontent.com/smitty9218/mavlog-explorer/HEAD/samples/copter_synthetic_DEMO.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.2,
+  "h": "19712c5ff854245cb46c387701bada151002c832"
+ },
+ "gr9225df73a2": {
+  "id": "gr9225df73a2",
+  "title": "tornidomaroc-web/uas-sustainment-workbench: tests/fixtures/alfa/2018-07-30_17-28-50.bin",
+  "url": "https://github.com/tornidomaroc-web/uas-sustainment-workbench/blob/HEAD/tests/fixtures/alfa/2018-07-30_17-28-50.bin",
+  "log_url": "https://raw.githubusercontent.com/tornidomaroc-web/uas-sustainment-workbench/HEAD/tests/fixtures/alfa/2018-07-30_17-28-50.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.5,
+  "h": "0c018c625d8b0b61195bcf8b92d81adae902833a"
+ },
+ "gr89683eae6e": {
+  "id": "gr89683eae6e",
+  "title": "geoffreyheller/ardupilot-log-tools: tests/fixtures/largeprop-quad.bin",
+  "url": "https://github.com/geoffreyheller/ardupilot-log-tools/blob/HEAD/tests/fixtures/largeprop-quad.bin",
+  "log_url": "https://raw.githubusercontent.com/geoffreyheller/ardupilot-log-tools/HEAD/tests/fixtures/largeprop-quad.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.7,
+  "h": "75aeaffbadf992152faf523cb7670f410afb6056"
+ },
+ "grcdde4c532f": {
+  "id": "grcdde4c532f",
+  "title": "polojia997/ardupilot-log-analyzer: \u6d4b\u8bd5/missing.BIN",
+  "url": "https://github.com/polojia997/ardupilot-log-analyzer/blob/HEAD/\u6d4b\u8bd5/missing.BIN",
+  "log_url": "https://raw.githubusercontent.com/polojia997/ardupilot-log-analyzer/HEAD/%E6%B5%8B%E8%AF%95/missing.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.4,
+  "h": "23fa65f244b1859de2843a6d20670a4e631e1457"
+ },
+ "gr6a987559e5": {
+  "id": "gr6a987559e5",
+  "title": "polojia997/ardupilot-log-analyzer: \u6d4b\u8bd5/normal.BIN",
+  "url": "https://github.com/polojia997/ardupilot-log-analyzer/blob/HEAD/\u6d4b\u8bd5/normal.BIN",
+  "log_url": "https://raw.githubusercontent.com/polojia997/ardupilot-log-analyzer/HEAD/%E6%B5%8B%E8%AF%95/normal.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.2,
+  "h": "c1ac2ce39109ff2428640031b2745db459b88548"
+ },
+ "grbea5e240f3": {
+  "id": "grbea5e240f3",
+  "title": "polojia997/ardupilot-log-analyzer: \u793a\u4f8b\u65e5\u5fd7/QuadPlane_\u6559\u5b66\u793a\u4f8b.BIN",
+  "url": "https://github.com/polojia997/ardupilot-log-analyzer/blob/HEAD/\u793a\u4f8b\u65e5\u5fd7/QuadPlane_\u6559\u5b66\u793a\u4f8b.BIN",
+  "log_url": "https://raw.githubusercontent.com/polojia997/ardupilot-log-analyzer/HEAD/%E7%A4%BA%E4%BE%8B%E6%97%A5%E5%BF%97/QuadPlane_%E6%95%99%E5%AD%A6%E7%A4%BA%E4%BE%8B.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.2,
+  "h": "d3903cb605c46e7f2a7b4ecad46f8706256d63c0"
+ },
+ "gr0f5718c41f": {
+  "id": "gr0f5718c41f",
+  "title": "has1172/ArduPilot_Telemetry_Ingestion_Demo: sample_crash_log.bin",
+  "url": "https://github.com/has1172/ArduPilot_Telemetry_Ingestion_Demo/blob/HEAD/sample_crash_log.bin",
+  "log_url": "https://raw.githubusercontent.com/has1172/ArduPilot_Telemetry_Ingestion_Demo/HEAD/sample_crash_log.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.2,
+  "h": "8647896ed33b4a2994c46cf882813c03f5bd7fb2"
+ },
+ "gr2e120b6efe": {
+  "id": "gr2e120b6efe",
+  "title": "oznotes/DroneFlightViewer: Resources/1.BIN",
+  "url": "https://github.com/oznotes/DroneFlightViewer/blob/HEAD/Resources/1.BIN",
+  "log_url": "https://raw.githubusercontent.com/oznotes/DroneFlightViewer/HEAD/Resources/1.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.5,
+  "h": "06477be96395b165c574853e739dca1f1e08b3b6"
+ },
+ "grf6a04cada6": {
+  "id": "grf6a04cada6",
+  "title": "Poholos/dflog: testdata/copter-isbd.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/copter-isbd.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/copter-isbd.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.8,
+  "h": "18699c8d3bedc1adc0acdacd3f31e189152dd7bf"
+ },
+ "grf81fefc526": {
+  "id": "grf81fefc526",
+  "title": "Poholos/dflog: testdata/copter.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/copter.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/copter.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.3,
+  "h": "bd6d7ed08a55d31526a5840aa196bbcb345628fd"
+ },
+ "gr8ba5903b4e": {
+  "id": "gr8ba5903b4e",
+  "title": "Poholos/dflog: testdata/plane.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/plane.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/plane.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.8,
+  "h": "a70e45985ad8bb47f433d95e0a850b4f4c4aeee9"
+ },
+ "grd4e6362e51": {
+  "id": "grd4e6362e51",
+  "title": "Poholos/dflog: testdata/rover.bin",
+  "url": "https://github.com/Poholos/dflog/blob/HEAD/testdata/rover.bin",
+  "log_url": "https://raw.githubusercontent.com/Poholos/dflog/HEAD/testdata/rover.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.2,
+  "h": "bd4babb476ac2bccda640f6d0d0ad7fa1b171032"
+ },
+ "gr9ab5a5e21b": {
+  "id": "gr9ab5a5e21b",
+  "title": "Shmuelbarda770/mavparser: data/00000081.BIN",
+  "url": "https://github.com/Shmuelbarda770/mavparser/blob/HEAD/data/00000081.BIN",
+  "log_url": "https://raw.githubusercontent.com/Shmuelbarda770/mavparser/HEAD/data/00000081.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.2,
+  "h": "4d67a374b6c05e49ed171ffa8875ace3b5f81331"
+ },
+ "gr2f916b08ec": {
+  "id": "gr2f916b08ec",
+  "title": "ArduPilot/plotjuggler-apbin-plugins: tests/logs/00000001.BIN",
+  "url": "https://github.com/ArduPilot/plotjuggler-apbin-plugins/blob/HEAD/tests/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/ArduPilot/plotjuggler-apbin-plugins/HEAD/tests/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.9,
+  "h": "75f84d6585408f6ba89164d37442e21574b453ba"
+ },
+ "gr1fbf7bb450": {
+  "id": "gr1fbf7bb450",
+  "title": "shashwatagrawal0407-code/uav-flight-log-analyzer: logs/00000008.BIN",
+  "url": "https://github.com/shashwatagrawal0407-code/uav-flight-log-analyzer/blob/HEAD/logs/00000008.BIN",
+  "log_url": "https://raw.githubusercontent.com/shashwatagrawal0407-code/uav-flight-log-analyzer/HEAD/logs/00000008.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.0,
+  "h": "e769a7abdd1aafbce5f7bc9d8f11aacc43b8f41f"
+ },
+ "grc521ca1828": {
+  "id": "grc521ca1828",
+  "title": "AliFlux/ArduLogReader: ArduLogReader/bin/Debug/example.bin",
+  "url": "https://github.com/AliFlux/ArduLogReader/blob/HEAD/ArduLogReader/bin/Debug/example.bin",
+  "log_url": "https://raw.githubusercontent.com/AliFlux/ArduLogReader/HEAD/ArduLogReader/bin/Debug/example.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.4,
+  "h": "d954efe32fbdba1fa21ffadcc1e9ee3180d94b6b"
+ },
+ "grcb3397277d": {
+  "id": "grcb3397277d",
+  "title": "lookmanOZ/drone-log-analyzer: arduplane_tecs_bug_demo.bin",
+  "url": "https://github.com/lookmanOZ/drone-log-analyzer/blob/HEAD/arduplane_tecs_bug_demo.bin",
+  "log_url": "https://raw.githubusercontent.com/lookmanOZ/drone-log-analyzer/HEAD/arduplane_tecs_bug_demo.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "709c891a697e5339ed28eebd7a62d72c8b4d5427"
+ },
+ "gree608ff9f7": {
+  "id": "gree608ff9f7",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/035_2026-09-12_16-45-36.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/035_2026-09-12_16-45-36.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/035_2026-09-12_16-45-36.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.6,
+  "h": "7d58d51f4bb6fc9e8977a8160722b151ac54b282"
+ },
+ "gr81a557e7ab": {
+  "id": "gr81a557e7ab",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/037_2026-09-12_16-57-02.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/037_2026-09-12_16-57-02.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/037_2026-09-12_16-57-02.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.5,
+  "h": "9ecc4721313a1221e34e633d36d3431a89fb747d"
+ },
+ "gr7a0298a740": {
+  "id": "gr7a0298a740",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/038_2026-09-12_17-16-46.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/038_2026-09-12_17-16-46.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/038_2026-09-12_17-16-46.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.9,
+  "h": "4686ad256a921377c46cab37ebf1845815f5a86a"
+ },
+ "gr275526d57b": {
+  "id": "gr275526d57b",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/039_2026-09-12_17-32-12.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/039_2026-09-12_17-32-12.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/039_2026-09-12_17-32-12.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.2,
+  "h": "002469cbd4e4ae87150d8c339ed9a30d7f177d4e"
+ },
+ "gr559afdf957": {
+  "id": "gr559afdf957",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/040_2026-09-12_17-37-26.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/040_2026-09-12_17-37-26.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/040_2026-09-12_17-37-26.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.8,
+  "h": "1a34c016d79c93aebfae197964b00d89b88c169e"
+ },
+ "grae82b62428": {
+  "id": "grae82b62428",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/041_2026-09-12_17-43-28.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/041_2026-09-12_17-43-28.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/041_2026-09-12_17-43-28.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.2,
+  "h": "a40a40495856cec7638ee2fcabb3f39f03ea5afe"
+ },
+ "gr4789eaf2fd": {
+  "id": "gr4789eaf2fd",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/042_2026-09-12_17-47-44.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/042_2026-09-12_17-47-44.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/042_2026-09-12_17-47-44.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.8,
+  "h": "09cc0fc7ff497fafceb53fe9a9dfd2cdfaca1aec"
+ },
+ "grd9d8ac2074": {
+  "id": "grd9d8ac2074",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/043_1980-01-01_03-00-00.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/043_1980-01-01_03-00-00.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/043_1980-01-01_03-00-00.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.7,
+  "h": "7bf1d76e088bb38d51310f4cc49868ae82b1dfef"
+ },
+ "gr3379e68242": {
+  "id": "gr3379e68242",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/044_1980-01-01_03-00-00.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/044_1980-01-01_03-00-00.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/044_1980-01-01_03-00-00.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.3,
+  "h": "9c5c05375b45921fb5f42664baaa2c652d51015d"
+ },
+ "grc2594d1099": {
+  "id": "grc2594d1099",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/046_2026-09-12_18-51-50.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/046_2026-09-12_18-51-50.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/046_2026-09-12_18-51-50.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.0,
+  "h": "09fb32b1da8c29664015cf9455d8a33fc4f9bcbe"
+ },
+ "grd43f935efe": {
+  "id": "grd43f935efe",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/047_2026-09-12_19-00-04.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/047_2026-09-12_19-00-04.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/047_2026-09-12_19-00-04.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.9,
+  "h": "f3f1b7daab6e45083bd4105d4c36484abdc1ac95"
+ },
+ "gr4688ce1926": {
+  "id": "gr4688ce1926",
+  "title": "Emir-Gemici/NurTopu-18: results/ucus_pixhawk_20260917/048_2026-09-12_19-19-14.bin",
+  "url": "https://github.com/Emir-Gemici/NurTopu-18/blob/HEAD/results/ucus_pixhawk_20260917/048_2026-09-12_19-19-14.bin",
+  "log_url": "https://raw.githubusercontent.com/Emir-Gemici/NurTopu-18/HEAD/results/ucus_pixhawk_20260917/048_2026-09-12_19-19-14.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.7,
+  "h": "95b58ef42a4038cacab08511ba8ea699c1c8ef9f"
+ },
+ "gr684d566884": {
+  "id": "gr684d566884",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduCopter/logs/00000001.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduCopter/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduCopter/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.2,
+  "h": "9341a2f00aa6a9fbe3b0b140ddf8eb9f3b1c91b2"
+ },
+ "gr0142ef02f6": {
+  "id": "gr0142ef02f6",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000001.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.6,
+  "h": "870fffe94ba2803faa196d0ddb561cfd1f518db6"
+ },
+ "gr5fcd3c61cf": {
+  "id": "gr5fcd3c61cf",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000002.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000002.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.1,
+  "h": "5b6689432d710ae317d9754c3580f20ce961f8ef"
+ },
+ "gr4ffacee28e": {
+  "id": "gr4ffacee28e",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000003.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000003.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000003.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.1,
+  "h": "5e76f2bb32157a2e8b41409e9b9ad9b0f2409df6"
+ },
+ "gr93d5eb54ad": {
+  "id": "gr93d5eb54ad",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000004.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000004.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000004.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.1,
+  "h": "901c45c165781e8a10f984fdfa4ccfd05316891d"
+ },
+ "grca5331514a": {
+  "id": "grca5331514a",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000005.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000005.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000005.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.1,
+  "h": "09321bb3d6efba46846d77be469c48f1f865473e"
+ },
+ "grff65dfdc5f": {
+  "id": "grff65dfdc5f",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000006.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000006.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000006.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.3,
+  "h": "338d2ed4d5f09de7409afb4da9a662f577a9b056"
+ },
+ "gr930ea4eb6d": {
+  "id": "gr930ea4eb6d",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000007.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000007.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000007.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 3.0,
+  "h": "98220b2b17c54b1e2cca6681c36885f49003ac67"
+ },
+ "gr216686fd35": {
+  "id": "gr216686fd35",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000008.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000008.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000008.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.1,
+  "h": "c87a6aac404d73149c41d77ad6d6ada30b37fe52"
+ },
+ "grca6361a41d": {
+  "id": "grca6361a41d",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000009.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000009.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000009.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 15.9,
+  "h": "5c96d86767d56fe74a5d48812a810883980ecfcf"
+ },
+ "gre602e27f06": {
+  "id": "gre602e27f06",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000010.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000010.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000010.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.1,
+  "h": "2bcfa25050c0ea46cf626e7104131cd3599d43c7"
+ },
+ "grc545656417": {
+  "id": "grc545656417",
+  "title": "Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi: ArduPlane/logs/00000011.BIN",
+  "url": "https://github.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/blob/HEAD/ArduPlane/logs/00000011.BIN",
+  "log_url": "https://raw.githubusercontent.com/Yakup-Abaci/Ardupilot-VTOL-LOCAL_NED-Mesaj-Guncellemesi/HEAD/ArduPlane/logs/00000011.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.1,
+  "h": "48d620be5afb0e6f9fba9699a3bf28a71dd28fec"
+ },
+ "gr780b81a18b": {
+  "id": "gr780b81a18b",
+  "title": "ArduPilot/MethodicConfigurator: ardupilot_methodic_configurator/vehicle_templates/ArduCopter/Tarot_X4/2024-08-05 18-48-54.bin",
+  "url": "https://github.com/ArduPilot/MethodicConfigurator/blob/HEAD/ardupilot_methodic_configurator/vehicle_templates/ArduCopter/Tarot_X4/2024-08-05 18-48-54.bin",
+  "log_url": "https://raw.githubusercontent.com/ArduPilot/MethodicConfigurator/HEAD/ardupilot_methodic_configurator/vehicle_templates/ArduCopter/Tarot_X4/2024-08-05%2018-48-54.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 5.2,
+  "h": "8d381cdd41ca10f040c2c26184d5a3e2442a443a"
+ },
+ "gr2cfcedf0bf": {
+  "id": "gr2cfcedf0bf",
+  "title": "ubipo/lakehopper: design/1/v1-maiden-6-9-21.bin",
+  "url": "https://github.com/ubipo/lakehopper/blob/HEAD/design/1/v1-maiden-6-9-21.bin",
+  "log_url": "https://raw.githubusercontent.com/ubipo/lakehopper/HEAD/design/1/v1-maiden-6-9-21.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 7.4,
+  "h": "bc102778f8c025f5e3f009dcb12c27ae46c4e0e5"
+ },
+ "gr85cacc068e": {
+  "id": "gr85cacc068e",
+  "title": "Shehperd617/autonomous-uav-research: logs/00000001.BIN",
+  "url": "https://github.com/Shehperd617/autonomous-uav-research/blob/HEAD/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/Shehperd617/autonomous-uav-research/HEAD/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 14.5,
+  "h": "016910268163d38cdd6acd45c9a0c6e4e86bb06e"
+ },
+ "gr76247cc267": {
+  "id": "gr76247cc267",
+  "title": "Shehperd617/autonomous-uav-research: logs/00000002.BIN",
+  "url": "https://github.com/Shehperd617/autonomous-uav-research/blob/HEAD/logs/00000002.BIN",
+  "log_url": "https://raw.githubusercontent.com/Shehperd617/autonomous-uav-research/HEAD/logs/00000002.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 40.5,
+  "h": "318d027b5e7a89baeded0704ee8e14447f826b53"
+ },
+ "gr1d3a037f74": {
+  "id": "gr1d3a037f74",
+  "title": "Shehperd617/autonomous-uav-research: logs/00000003.BIN",
+  "url": "https://github.com/Shehperd617/autonomous-uav-research/blob/HEAD/logs/00000003.BIN",
+  "log_url": "https://raw.githubusercontent.com/Shehperd617/autonomous-uav-research/HEAD/logs/00000003.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 38.6,
+  "h": "048e3889969c8a72cf9b8b54aa2b868bf2e971d2"
+ },
+ "grf73ff80ea0": {
+  "id": "grf73ff80ea0",
+  "title": "Shehperd617/autonomous-uav-research: logs/00000004.BIN",
+  "url": "https://github.com/Shehperd617/autonomous-uav-research/blob/HEAD/logs/00000004.BIN",
+  "log_url": "https://raw.githubusercontent.com/Shehperd617/autonomous-uav-research/HEAD/logs/00000004.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 29.7,
+  "h": "e553251de3bf583ebc2b4596021386e6e9215d9c"
+ },
+ "gr07cbd0873c": {
+  "id": "gr07cbd0873c",
+  "title": "Shehperd617/autonomous-uav-research: logs/00000005.BIN",
+  "url": "https://github.com/Shehperd617/autonomous-uav-research/blob/HEAD/logs/00000005.BIN",
+  "log_url": "https://raw.githubusercontent.com/Shehperd617/autonomous-uav-research/HEAD/logs/00000005.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 8.5,
+  "h": "02e323564eb5611ec866cc53140ccee6db84b746"
+ },
+ "gr6deed0fba8": {
+  "id": "gr6deed0fba8",
+  "title": "Shehperd617/autonomous-uav-research: logs/00000006.BIN",
+  "url": "https://github.com/Shehperd617/autonomous-uav-research/blob/HEAD/logs/00000006.BIN",
+  "log_url": "https://raw.githubusercontent.com/Shehperd617/autonomous-uav-research/HEAD/logs/00000006.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 7.1,
+  "h": "6c2d1cd9c599759107cb8c8eeaa77e1bdb9b4e92"
+ },
+ "gr560d1695c8": {
+  "id": "gr560d1695c8",
+  "title": "Shehperd617/autonomous-uav-research: logs/00000007.BIN",
+  "url": "https://github.com/Shehperd617/autonomous-uav-research/blob/HEAD/logs/00000007.BIN",
+  "log_url": "https://raw.githubusercontent.com/Shehperd617/autonomous-uav-research/HEAD/logs/00000007.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 25.5,
+  "h": "3f32178195996cf9303a388bd8431b24497e9fa7"
+ },
+ "grc5bc47112f": {
+  "id": "grc5bc47112f",
+  "title": "Shehperd617/autonomous-uav-research: logs/00000008.BIN",
+  "url": "https://github.com/Shehperd617/autonomous-uav-research/blob/HEAD/logs/00000008.BIN",
+  "log_url": "https://raw.githubusercontent.com/Shehperd617/autonomous-uav-research/HEAD/logs/00000008.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 6.1,
+  "h": "171c76c8270df4c5c899476649f175e6e19cb688"
+ },
+ "gr4aece4193a": {
+  "id": "gr4aece4193a",
+  "title": "Satpreet-Kaur/BSERC-Drone-Project: ArduPilot_parameters/logs/00000015.BIN",
+  "url": "https://github.com/Satpreet-Kaur/BSERC-Drone-Project/blob/HEAD/ArduPilot_parameters/logs/00000015.BIN",
+  "log_url": "https://raw.githubusercontent.com/Satpreet-Kaur/BSERC-Drone-Project/HEAD/ArduPilot_parameters/logs/00000015.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 49.2,
+  "h": "45e59327a8ae024507de8a171a048e445123f399"
+ },
+ "gr2c8079ac16": {
+  "id": "gr2c8079ac16",
+  "title": "Abdullah-BS/Autonomous-Solar-Vehicle: logs/00000001.BIN",
+  "url": "https://github.com/Abdullah-BS/Autonomous-Solar-Vehicle/blob/HEAD/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/Abdullah-BS/Autonomous-Solar-Vehicle/HEAD/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 2.7,
+  "h": "bd0162f0a96ff3fc278bbd296fb255815d1bf6ea"
+ },
+ "gr6460cd0976": {
+  "id": "gr6460cd0976",
+  "title": "amoghamblihalli/payload-dropping-drone: drone_with_camera/logs/00000001.BIN",
+  "url": "https://github.com/amoghamblihalli/payload-dropping-drone/blob/HEAD/drone_with_camera/logs/00000001.BIN",
+  "log_url": "https://raw.githubusercontent.com/amoghamblihalli/payload-dropping-drone/HEAD/drone_with_camera/logs/00000001.BIN",
+  "label": "unknown",
+  "src": "github",
+  "mb": 4.5,
+  "h": "cb72dadbf92aaba37d7f02ede0412fa707bb9d01"
+ },
+ "gr4eb9203049": {
+  "id": "gr4eb9203049",
+  "title": "simoesusp/ArduRover: Experiment_Logs/2015-09-18 17-22-51.bin",
+  "url": "https://github.com/simoesusp/ArduRover/blob/HEAD/Experiment_Logs/2015-09-18 17-22-51.bin",
+  "log_url": "https://raw.githubusercontent.com/simoesusp/ArduRover/HEAD/Experiment_Logs/2015-09-18%2017-22-51.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 1.5,
+  "h": "8a9106b8a4f00655e5fdcfab0225cd6c253e493b"
+ },
+ "gr018164374b": {
+  "id": "gr018164374b",
+  "title": "simoesusp/ArduRover: Experiment_Logs/2015-09-18 17-41-08.bin",
+  "url": "https://github.com/simoesusp/ArduRover/blob/HEAD/Experiment_Logs/2015-09-18 17-41-08.bin",
+  "log_url": "https://raw.githubusercontent.com/simoesusp/ArduRover/HEAD/Experiment_Logs/2015-09-18%2017-41-08.bin",
+  "label": "unknown",
+  "src": "github",
+  "mb": 0.6,
+  "h": "7c9b04afde5e500467bbb5c1b30007eb5d813536"
+ },
+ "gh34714_c774082c33": {
+  "id": "gh34714_c774082c33",
+  "title": "EKF3: fixed GPS glitch handling for yaw reset",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/34714",
+  "log_url": "https://uav.tridgell.net/tmp/00000045.BIN",
+  "label": "normal",
+  "src": "gh",
+  "mb": 58.9,
+  "h": "12f1f9e107c74e301379634244b05da50e58a8f9"
+ },
+ "gh35061_a3c5eafcee": {
+  "id": "gh35061_a3c5eafcee",
+  "title": "Copter: Loiter: hold level yaw against tilt at high lean (LOIT_OPTIONS bit 1)",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/35061",
+  "log_url": "https://github.com/bugobliterator/ardupilot/raw/pr-35061-figures/logs/freestyle-master-opt0-214955.BIN",
+  "label": "normal",
+  "src": "gh",
+  "mb": 20.2,
+  "h": "5aff570869aab028f8a1ce0e186fabdf98bedf36"
+ },
+ "gh35061_1adf6e18ba": {
+  "id": "gh35061_1adf6e18ba",
+  "title": "Copter: Loiter: hold level yaw against tilt at high lean (LOIT_OPTIONS bit 1)",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/35061",
+  "log_url": "https://github.com/bugobliterator/ardupilot/raw/pr-35061-figures/logs/freestyle-master-opt0-215009.BIN",
+  "label": "normal",
+  "src": "gh",
+  "mb": 20.2,
+  "h": "ab0426de0847371e7613e88164f46fe7a62a629f"
+ },
+ "gh35061_62ed1a34b1": {
+  "id": "gh35061_62ed1a34b1",
+  "title": "Copter: Loiter: hold level yaw against tilt at high lean (LOIT_OPTIONS bit 1)",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/35061",
+  "log_url": "https://github.com/bugobliterator/ardupilot/raw/pr-35061-figures/logs/freestyle-master-opt0-215023.BIN",
+  "label": "normal",
+  "src": "gh",
+  "mb": 20.2,
+  "h": "22205fc070ae38bf35d266dfd697697b54dd85e6"
+ },
+ "gh35061_4df988cb01": {
+  "id": "gh35061_4df988cb01",
+  "title": "Copter: Loiter: hold level yaw against tilt at high lean (LOIT_OPTIONS bit 1)",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/35061",
+  "log_url": "https://github.com/bugobliterator/ardupilot/raw/pr-35061-figures/logs/freestyle-levelyaw-opt2-214955.BIN",
+  "label": "normal",
+  "src": "gh",
+  "mb": 20.2,
+  "h": "1d68fdfecefce49ac31a3446809bef398608670e"
+ },
+ "gh33746_5d7adfd370": {
+  "id": "gh33746_5d7adfd370",
+  "title": "AP_TemperatureSensor: Add support for MCP9808 I2C temperature sensor",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/33746",
+  "log_url": "https://drive.google.com/file/d/1lO0TRcomo0k0ZZJ5mHk8dpHhfN6aIto6/view?usp=sharing",
+  "label": "normal",
+  "src": "gh",
+  "mb": 1.1,
+  "h": "79a1046dff1b9f42dd784d6047f5550e226abc7c"
+ },
+ "gh28715_caca15621f": {
+  "id": "gh28715_caca15621f",
+  "title": "Add trusted flight: 00000002.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/28715",
+  "log_url": "https://github.com/user-attachments/files/28720434/00000002.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 2.0,
+  "h": "220df0302ae3352cf284572f23d91221c546b667"
+ },
+ "gh32434_0498dad086": {
+  "id": "gh32434_0498dad086",
+  "title": "ArduCopter: add MAV_CMD_DO_ORBIT support in Guided mode",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/32434",
+  "log_url": "https://github.com/user-attachments/files/25987299/DO_ORBIT_SITL.bin.log",
+  "label": "normal",
+  "src": "gh",
+  "mb": 3.1,
+  "h": "8908e32c6c6c264cf1c75385ac5ac88e38824b24"
+ },
+ "gh28178_c740bdc553": {
+  "id": "gh28178_c740bdc553",
+  "title": "AP_Math: rename earth_to_body to body_to_earth: compare_ahrs_and_quat.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/28178",
+  "log_url": "https://github.com/user-attachments/files/17082920/compare_ahrs_and_quat.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 8.5,
+  "h": "2c0ad2f57a8e420aa038a6f3ca97594366f729c5"
+ },
+ "gh34679_ec1e8dfe9f": {
+  "id": "gh34679_ec1e8dfe9f",
+  "title": "Plane: improve QRTL descent and transition planning",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/34679",
+  "log_url": "https://www.dropbox.com/scl/fi/x4w42ypmy9esc0y8nwjof/2026-10-07-12-07-16.bin?rlkey=j6fho3x0awe5s94sh7ltfw74l&dl=0",
+  "label": "normal",
+  "src": "gh",
+  "mb": 16.3,
+  "h": "1cfa239a2213c42675266e236daa776bfb4bfaa1"
+ },
+ "gh34679_7a2eda07de": {
+  "id": "gh34679_7a2eda07de",
+  "title": "Plane: improve QRTL descent and transition planning",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/34679",
+  "log_url": "https://www.dropbox.com/scl/fi/y518qnkxzm9kmr4ielk56/2026-10-08-11-54-34.bin?rlkey=1xqtu8vaix4x9vv10jvho3z7f&dl=0",
+  "label": "normal",
+  "src": "gh",
+  "mb": 6.4,
+  "h": "7e035d02a1377bd6010fa886e1e8c867f5d53477"
+ },
+ "gh34679_ae3068c230": {
+  "id": "gh34679_ae3068c230",
+  "title": "Plane: improve QRTL descent and transition planning",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/34679",
+  "log_url": "https://www.dropbox.com/scl/fi/u6pc3h55co8op90veek5r/2026-10-09-10-31-40.bin?rlkey=rcphs9crc36j2pdszpf4gjct3&dl=0",
+  "label": "normal",
+  "src": "gh",
+  "mb": 7.2,
+  "h": "3c425dab7a9130fc9e00c00754ff36e71964bbe1"
+ },
+ "gh34028_7610715831": {
+  "id": "gh34028_7610715831",
+  "title": "Added CI workflow for last_letter",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/34028",
+  "log_url": "https://www.dropbox.com/scl/fi/77cdmqabx0lq48s4qostf/00000003.BIN?rlkey=bos9sbvkrglk9q9n20s2upxda&st=6fkdta46&dl=0",
+  "label": "normal",
+  "src": "gh",
+  "mb": 22.1,
+  "h": "fdd5a3e80f6886d7bda5fe9b3851e4837d3e2118"
+ },
+ "gh33240_7648634875": {
+  "id": "gh33240_7648634875",
+  "title": "AP_CustomControl: Scaffolding for custom Plane controllers: realflight.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/33240",
+  "log_url": "https://www.dropbox.com/scl/fo/i9wncuajxgpdtiocgg9p1/ACuCPd5g3Vrdy4cHC1xioi4?rlkey=ay0d4q8ha7o4haa9r8xxsjclt&st=5onxxaek&dl=0",
+  "label": "normal",
+  "src": "gh",
+  "mb": 7.4,
+  "h": "7472051b125ce13a40bdb9bbf1de4d90b7c8ebc6"
+ },
+ "gh33226_0b051a5569": {
+  "id": "gh33226_0b051a5569",
+  "title": "AP_InertialSensor: ADIS16607 IMU support sync clock input: sync_clock.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/33226",
+  "log_url": "https://github.com/user-attachments/files/28340985/sync_clock.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 1.7,
+  "h": "19a218b7b14c9ddc205249c2606e5f1e3927bacd"
+ },
+ "gh33226_6143b3c771": {
+  "id": "gh33226_6143b3c771",
+  "title": "AP_InertialSensor: ADIS16607 IMU support sync clock input: no_sync_clock.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/33226",
+  "log_url": "https://github.com/user-attachments/files/28340993/no_sync_clock.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 1.1,
+  "h": "916ae96905e5131df4a05102ef550d2a1b04665d"
+ },
+ "gh33593_b6014abb6e": {
+  "id": "gh33593_b6014abb6e",
+  "title": "hwdef: add CORVON_V5 board: 00000002.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/33593",
+  "log_url": "https://github.com/user-attachments/files/29449061/00000002.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 24.6,
+  "h": "757bcbbe6f25c42153df65518bd9bcdf82e59d43"
+ },
+ "gh33713_dd41143cd1": {
+  "id": "gh33713_dd41143cd1",
+  "title": "AP_HAL_SITL: fix double-EAS2TAS in pitot model: before-eas-bugfix.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/33713",
+  "log_url": "https://github.com/user-attachments/files/29993819/before-eas-bugfix.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 32.2,
+  "h": "d0818409fb3be28db0ce35025ca6d14b69c70257"
+ },
+ "gh33713_23ff83f57a": {
+  "id": "gh33713_23ff83f57a",
+  "title": "AP_HAL_SITL: fix double-EAS2TAS in pitot model: after-eas-bugfix.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/33713",
+  "log_url": "https://github.com/user-attachments/files/29993822/after-eas-bugfix.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 32.9,
+  "h": "70abd7b4821a419b6a1f1a1678c58e6930515aa9"
+ },
+ "gh31401_bd64dbab80": {
+  "id": "gh31401_bd64dbab80",
+  "title": "Plane: fix yaw calculation during POS1 overshoot",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/31401",
+  "log_url": "https://www.dropbox.com/scl/fi/nl3yrk05md41ndbuzez2s/log_52_2025-10-20-14-24-50.bin?rlkey=kb8nppl9kn2rvus6ih2et0htl&st=qz7rq1ad&dl=0",
+  "label": "normal",
+  "src": "gh",
+  "mb": 90.3,
+  "h": "f41cee4f2624535a214d3fc6c12dfc4aad9d0a8d"
+ },
+ "gh31401_9565eb14e5": {
+  "id": "gh31401_9565eb14e5",
+  "title": "Plane: fix yaw calculation during POS1 overshoot: 00000035_fix_yaw_target.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/31401",
+  "log_url": "https://github.com/user-attachments/files/23201368/logs.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 13.8,
+  "h": "f50679b305832ca8a193851dc164101960f20047"
+ },
+ "gh31401_f5cca6bb3c": {
+  "id": "gh31401_f5cca6bb3c",
+  "title": "Plane: fix yaw calculation during POS1 overshoot: 00000033_current_behavior.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/31401",
+  "log_url": "https://github.com/user-attachments/files/23201368/logs.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 12.5,
+  "h": "ee0e9291a884c9b7f2fe4d61a8144f2275a9734f"
+ },
+ "gh34815_8cc234a0d1": {
+  "id": "gh34815_8cc234a0d1",
+  "title": "AP_WheelEncoder: add MAVLink backend and support up to four encoders: fc_log_140900.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/34815",
+  "log_url": "https://github.com/user-attachments/files/33687492/wheelencoder_mavlink_hw_logs.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 5.4,
+  "h": "34860a7da1e2ff350c54bb76eb965169082a7a86"
+ },
+ "gh34815_086fd90e64": {
+  "id": "gh34815_086fd90e64",
+  "title": "AP_WheelEncoder: add MAVLink backend and support up to four encoders: fc_log_142610.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/34815",
+  "log_url": "https://github.com/user-attachments/files/33687492/wheelencoder_mavlink_hw_logs.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 3.4,
+  "h": "cf624e267bb61f29aa0b04b916bc57aaee7ca306"
+ },
+ "gh33089_0f98a36517": {
+  "id": "gh33089_0f98a36517",
+  "title": "Add support for CyberX-v10 flight controller (STM32H743IIK6 Main MCU + STM32F103 IOMCU): 2026-05-16 15-18-07.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/33089",
+  "log_url": "https://github.com/user-attachments/files/27939015/2026-05-16.15-18-07.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 5.4,
+  "h": "b8dd04db2ca87aba6ea9cee20038d4586c217f73"
+ },
+ "gh33088_5623f26164": {
+  "id": "gh33088_5623f26164",
+  "title": "Rover: fixed skid-steer motor boats spinning",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/33088",
+  "log_url": "https://uav.tridgell.net/tmp/00000049.BIN",
+  "label": "normal",
+  "src": "gh",
+  "mb": 2.4,
+  "h": "63cf90b71caa2cddcc05e2871ae99ba53b88cfb9"
+ },
+ "gh19294_fa31fc1566": {
+  "id": "gh19294_fa31fc1566",
+  "title": "AP_Hygrometer: add AP_Hygrometer: nora_rover.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/19294",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/7562788/log.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 4.1,
+  "h": "221b73ec0606af5ae032e3c76f7132ee6040f2d9"
+ },
+ "gh19294_172944ea98": {
+  "id": "gh19294_172944ea98",
+  "title": "AP_Hygrometer: add AP_Hygrometer: nora_plane.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/19294",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/7562788/log.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 2.6,
+  "h": "c096c2692fa9b90a3c633640f50147cea8623505"
+ },
+ "gh19294_a17b029c08": {
+  "id": "gh19294_a17b029c08",
+  "title": "AP_Hygrometer: add AP_Hygrometer: cuavv5_copter.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/19294",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/7562788/log.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 2.2,
+  "h": "cbd10cc5048c625f6fcb6364b0e9e7ebd2e99811"
+ },
+ "gh19294_0100ee3b23": {
+  "id": "gh19294_0100ee3b23",
+  "title": "AP_Hygrometer: add AP_Hygrometer: cuavv5_sub.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/19294",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/7562788/log.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 1.7,
+  "h": "679195ff6de7c3928f43feea33dd16b69db8eb7b"
+ },
+ "gh31217_4a3d840fa5": {
+  "id": "gh31217_4a3d840fa5",
+  "title": "Add a separate Configure class for Ublox CFG_VALGET/VALSET/VALDEL system: 2026-01-20 15-29-30.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/31217",
+  "log_url": "https://github.com/user-attachments/files/24755104/2026-01-20.15-29-30.bin.zip",
+  "label": "normal",
+  "src": "gh",
+  "mb": 17.8,
+  "h": "986bb012947de141cc9e865a1869ecb02d1af072"
+ },
+ "gh35394_314fa684f2": {
+  "id": "gh35394_314fa684f2",
+  "title": "Plane: QuadPlane ship landing misses the moving landing spot by 5\u201310 m when QRTL is entered far out with Q_OPTIONS bit 16 (disable approach) set: 4.7.3_early_QRTL_Q_OPTIONS_bit16_lands_7.49m.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/35394",
+  "log_url": "https://github.com/user-attachments/files/35450171/ardupilot_ship_landing_logs.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 25.5,
+  "h": "2e0ba85ea99b201a99d06f0c78ecd4e8b36e6077"
+ },
+ "gh35394_0448daf2b3": {
+  "id": "gh35394_0448daf2b3",
+  "title": "Plane: QuadPlane ship landing misses the moving landing spot by 5\u201310 m when QRTL is entered far out with Q_OPTIONS bit 16 (disable approach) set: 4.7.3_early_QRTL_normal_approach_lands_0.85m.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/35394",
+  "log_url": "https://github.com/user-attachments/files/35450171/ardupilot_ship_landing_logs.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 24.5,
+  "h": "9934272c9c21b59d3d862f232bffcf26f09ba71d"
+ },
+ "gh18718_933d33dd7a": {
+  "id": "gh18718_933d33dd7a",
+  "title": "EKF3 wind state init for planes with no compass",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/18718",
+  "log_url": "http://uav.tridgell.net/tmp/wind-est-no-mag.bin",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 39.6,
+  "h": "d2b3e0f0724a88c64e8617f3664a067d50e024c4"
+ },
+ "gh6561_adcd430c94": {
+  "id": "gh6561_adcd430c94",
+  "title": "VTOL-Plane: Unexpected FBWA behavior below Q_ASSIST speed",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/6561",
+  "log_url": "https://www.dropbox.com/s/o7q8v4uszdc3g0j/QP%20TECS%20Tests.BIN?dl=0",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 24.9,
+  "h": "bef4d9d2b68c87db172873a59ca6e22e2c138b8b"
+ },
+ "gh9983_46a19bc6a1": {
+  "id": "gh9983_46a19bc6a1",
+  "title": "BL_HELI: Reverse Thrust ESC RPM reporting positive",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/9983",
+  "log_url": "https://www.dropbox.com/s/x3lk1ezq49lagsr/00000018.BIN?dl=0",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 341.5,
+  "h": "046d5847fdc6e00fe7ca41167d4bf425498f47c9"
+ },
+ "gh15734_5b5eb53bff": {
+  "id": "gh15734_5b5eb53bff",
+  "title": "Plane: TKOFF_LVL_PITCH and TKOFF_THR_SLEW not respected in auto takeoff",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/15734",
+  "log_url": "https://github.com/vierfuffzig/Chibios-miscellaneous/raw/master/00000044.BIN",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 15.3,
+  "h": "264a5959b3105dce247b3674b04e811ce9e719bd"
+ },
+ "gh17617_642e635733": {
+  "id": "gh17617_642e635733",
+  "title": "Quadplane: Battery Failsafe in Q modes causes transition to fixed-wing RTL.: 2021-05-31 15-03-08.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/17617",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/6573092/2021-05-31.15-03-08.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 20.8,
+  "h": "b3fec1fbe269a49f6fc162e0c112c96130f828cc"
+ },
+ "gh23853_667e27d944": {
+  "id": "gh23853_667e27d944",
+  "title": "Very short Radio Failsafe with ELRS",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/23853",
+  "log_url": "https://drive.google.com/file/d/1gz7OrcenU8vpRfvXWnr59WQJA0NOG699/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 2.9,
+  "h": "cd24be7a1556470e952f69a82eb505bad1c47012"
+ },
+ "gh23853_899e42846f": {
+  "id": "gh23853_899e42846f",
+  "title": "Very short Radio Failsafe with ELRS",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/23853",
+  "log_url": "https://drive.google.com/file/d/17LE09o2pxsSev9RvvZKdF8fnqkCpFu3S/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 0.7,
+  "h": "74ba79a8e0467a15345e615e5ce59ba1dd3935e1"
+ },
+ "gh7205_5ef992cfe4": {
+  "id": "gh7205_5ef992cfe4",
+  "title": "Plane: Lidar/Rangefinder completly ignored on second approach when LAND_ABORT_DEG triggers landing restart",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/7205",
+  "log_url": "https://www.dropbox.com/s/rkrpaeid95d7z9f/2017-11-05%2016-48-54.bin?dl=0",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 28.9,
+  "h": "7daa62ff1f6f7c49c35745f85d7be5a3ca2ba0d7"
+ },
+ "gh31287_6e9ea8eee6": {
+  "id": "gh31287_6e9ea8eee6",
+  "title": "Copter: height setpoint drift during LOITER_TURNS in AUTO mode",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/31287",
+  "log_url": "https://drive.google.com/open?id=1khzxwX_3krzGEs9Eaq3qC9h4RB2xjMG7&usp=drive_fs",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 112.7,
+  "h": "b759e0ce0eca711688e3718090f2e1608248544a"
+ },
+ "gh30142_b37fb95d17": {
+  "id": "gh30142_b37fb95d17",
+  "title": "Bogus Telemetry message about missing RC reciever: 2025-05-22_18-56-27.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/30142",
+  "log_url": "https://github.com/user-attachments/files/20402641/2025-05-22_18-56-27.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 37.6,
+  "h": "1b3793dca131c46e35446880e48fd501f1e8e99b"
+ },
+ "gh4179_023eec263c": {
+  "id": "gh4179_023eec263c",
+  "title": "TECS: Detect and handle overspeed conditions",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/4179",
+  "log_url": "http://files.swiftradioplanes.com/30.BIN",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 180.5,
+  "h": "6721c8052ceba2a783a49eb9d7ab982cf217dea4"
+ },
+ "gh16177_197c97fb9d": {
+  "id": "gh16177_197c97fb9d",
+  "title": "Quadplane/Copter: Allow pilot nudging of position in AUTO modes: 2020-12-10 14-10-05.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/16177",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/5698644/2020-12-10.14-10-05.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 37.8,
+  "h": "2b16ed4fbf882eb32ccb0016b7fc59ac3525b93c"
+ },
+ "gh23224_34b71d3209": {
+  "id": "gh23224_34b71d3209",
+  "title": "GSF failiures on fixed wing",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/23224",
+  "log_url": "http://uav.tridgell.net/GSF-failures/00000071.BIN",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 1.6,
+  "h": "5fdf93495edb08a11536c1e9dc48251f1f2570e3"
+ },
+ "gh13514_f722152628": {
+  "id": "gh13514_f722152628",
+  "title": "Copter: let LOITER_TIME use terrain alt: 2020-02-07 14-21-27.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/13514",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/4169155/2020-02-07.14-21-27.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 0.7,
+  "h": "2b11e504ee9862daac77a866d71d52942b83e2f3"
+ },
+ "gh31935_5cbf6c5aa4": {
+  "id": "gh31935_5cbf6c5aa4",
+  "title": "Bosch BMP581 baro intermittent I2C read errors",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/31935",
+  "log_url": "https://drive.google.com/file/d/1VpvUOkHgXlUoMBhySO-Vg0Qk_fINYPsm/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 31.3,
+  "h": "8736cc0d871791b88f363630a9e149bf92536349"
+ },
+ "gh29631_43be62453d": {
+  "id": "gh29631_43be62453d",
+  "title": "AP_Proximity_DroneCAN: If there is no obstacle, it is reported as a sensor not healthy",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/29631",
+  "log_url": "https://drive.google.com/file/d/1Vt_EeRPVzEmHuh-IoDKk7zNmX-Wh2gsY/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 1.1,
+  "h": "c6cc7f9492c4e41e8f31d92696ebd2990d081bc4"
+ },
+ "gh27363_08250e1367": {
+  "id": "gh27363_08250e1367",
+  "title": "Filter: Non-quiet NaNs are logged for FCN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/27363",
+  "log_url": "https://github.com/user-attachments/files/15942391/24-06-23_02-24-47_psz-experiments_data-errors.bin.gz",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 4.3,
+  "h": "01d9f4edd18e814b4ce19731ff70ebef2fe0930a"
+ },
+ "gh30911_d05ca8867c": {
+  "id": "gh30911_d05ca8867c",
+  "title": "Autoland mode (Height offset) Arduplane V4.7.0-dev (7351a858)",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/30911",
+  "log_url": "https://drive.google.com/file/d/1s07-7ZQlJqwWddsZP5H4jQivT2kF8dLD/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 38.0,
+  "h": "0dc3716dffe90f9abdde92b4a3c0aded3bb7bbd0"
+ },
+ "gh34434_4790977112": {
+  "id": "gh34434_4790977112",
+  "title": "Copter: Rangefinder not used for the entire duration of RTL when unhealthy at start of RTL",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/34434",
+  "log_url": "https://drive.google.com/file/d/1o1ppTML2LLYH_0qyGoHyJ_iN07ZrVMlN/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 174.3,
+  "h": "2e7ef9b0b37c861d77484f735aaa98971c68bbba"
+ },
+ "gh23973_5ad72dbaee": {
+  "id": "gh23973_5ad72dbaee",
+  "title": "Pose jump after source switching OPT_FLOW->EXT_NAV(Tertiary->Secondary) after EXT_NAV reset: 00000037.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/23973",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/11650687/log.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 5.7,
+  "h": "ded976dac59984c7b462b1f9da8ba261615046cb"
+ },
+ "gh31798_72f03cc4dc": {
+  "id": "gh31798_72f03cc4dc",
+  "title": "Unexpected Disarm in ACRO mode when Throttle at zero during GCS/RC Failsafe while airborne: log_0_2025-12-27-12-45-46.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/31798",
+  "log_url": "https://github.com/user-attachments/files/24352570/log_0_2025-12-27-12-45-46.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 3.1,
+  "h": "c37b2fcd627c348f25240587957e7b39ecb6683c"
+ },
+ "gh31798_e0856bb74e": {
+  "id": "gh31798_e0856bb74e",
+  "title": "Unexpected Disarm in ACRO mode when Throttle at zero during GCS/RC Failsafe while airborne: log_0_2026-1-7-16-26-53.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/31798",
+  "log_url": "https://github.com/user-attachments/files/24468172/log_0_2026-1-7-16-26-53.bin.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 4.8,
+  "h": "0b60e9f19b2310a7249e4cee6364b687bbc4f63a"
+ },
+ "gh29113_7545d7c0e0": {
+  "id": "gh29113_7545d7c0e0",
+  "title": "Extreme wind estimation in EKF3 on poor fixed-wing throw",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/29113",
+  "log_url": "https://drive.google.com/drive/folders/1dqYadL-dGJhcfzLcJD5fx21g36NzBWZw?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 28.1,
+  "h": "73ee5434d3b5310529aa4c594c40a1cf75451373"
+ },
+ "gh23594_85b4e5687c": {
+  "id": "gh23594_85b4e5687c",
+  "title": "EKF failure on small quad",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/23594",
+  "log_url": "https://drive.google.com/file/d/1vol9CKMt5aKm9gLR81fK7fQ_uVkVk12r/view?usp=share_link",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 120.1,
+  "h": "8e51fe4c051f85188c5233fda4e54eb6d93b23b5"
+ },
+ "gh25290_71f60a7a63": {
+  "id": "gh25290_71f60a7a63",
+  "title": "EKF3 bad wind estimate",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/25290",
+  "log_url": "http://uav.tridgell.net/tmp/EKF3-wind/log_23_2023-10-2-18-28-58.bin",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 33.9,
+  "h": "6d32ccb3bc5e925b3a0f05a35c6035e97ef69509"
+ },
+ "gh25290_acc28f4fe9": {
+  "id": "gh25290_acc28f4fe9",
+  "title": "EKF3 bad wind estimate",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/25290",
+  "log_url": "http://uav.tridgell.net/tmp/EKF3-wind/2023-10-08%2011-57-08_crassh.bin",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 13.5,
+  "h": "56233aae1a52d9cd71da9bffa9be88721475a551"
+ },
+ "gh25290_5ff0e561a0": {
+  "id": "gh25290_5ff0e561a0",
+  "title": "EKF3 bad wind estimate",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/25290",
+  "log_url": "http://uav.tridgell.net/tmp/EKF3-wind/sitl-replay1.bin",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 43.6,
+  "h": "8ea738295dc9b010547685b925adfbf7159e3087"
+ },
+ "gh25290_4db8879b90": {
+  "id": "gh25290_4db8879b90",
+  "title": "EKF3 bad wind estimate",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/25290",
+  "log_url": "http://uav.tridgell.net/tmp/EKF3-wind/2023-10-16%2011-13-30.bin",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 24.6,
+  "h": "d51c164dfbc79b510933729327411e1e6e7f629b"
+ },
+ "gh20710_1449095d90": {
+  "id": "gh20710_1449095d90",
+  "title": "EKF velocity corrections for IMU position incorrect",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/20710",
+  "log_url": "http://uav.tridgell.net/tmp/2022-05-06%209%20QLOITER%20ek3%20vs%20ek2.BIN",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 53.3,
+  "h": "4231ec4f789c30bf6a4a3669118eb8092f15d076"
+ },
+ "gh33588_3ddf7e1dbc": {
+  "id": "gh33588_3ddf7e1dbc",
+  "title": "Copter: PosHold desired attitude briefly reverses during sustained roll or pitch input",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/33588",
+  "log_url": "https://drive.google.com/file/d/14p3tVD3Tk2xSR9vEHfLaYv_2rsfd9Go3/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 6.0,
+  "h": "cb7e7489e03d2c9ca5f9b5ce2de81935d9fe2ebc"
+ },
+ "gh33588_fed294a94e": {
+  "id": "gh33588_fed294a94e",
+  "title": "Copter: PosHold desired attitude briefly reverses during sustained roll or pitch input",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/33588",
+  "log_url": "https://drive.google.com/file/d/1PpHymVEQuZ9fi02ulBfObyEOgZ1LFpsy/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 6.0,
+  "h": "f95d1166d6c4d6442a8c95be3f135abbad5116bb"
+ },
+ "gh17248_5ed1d45e26": {
+  "id": "gh17248_5ed1d45e26",
+  "title": "Lockup, EKF problems, and Internal Error from directory listing when max number of logs",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/17248",
+  "log_url": "https://drive.google.com/file/d/1y3iJW5Du3BJyrs_epp3svObEdykJneYU/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 7.3,
+  "h": "2a00379d62e9a90534aec2000e563a3590e528e5"
+ },
+ "gh32759_64e37fc087": {
+  "id": "gh32759_64e37fc087",
+  "title": "Issue with throttle mix and quadplane hard landings",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/32759",
+  "log_url": "https://uav.tridgell.net/tmp/00000004.BIN",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 45.0,
+  "h": "adcbeba69951109ea6b07aa786cb4fc88997e2a3"
+ },
+ "gh31098_c1c6f098f7": {
+  "id": "gh31098_c1c6f098f7",
+  "title": "Bad initialization of attitude after in-flight EKF yaw reset during compass-less operation",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/31098",
+  "log_url": "https://drive.google.com/file/d/1SX72T4eYSp3aV0PTFdL3eMtAgzSLN4WG/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 30.9,
+  "h": "0a0dc9eebeae92d38c73c18d18a25463dc965885"
+ },
+ "gh34769_7bfae04811": {
+  "id": "gh34769_7bfae04811",
+  "title": "lua cpu starvation",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/34769",
+  "log_url": "https://uav.tridgell.net/tmp/log11.bin",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 82.1,
+  "h": "ddb3af5e6b7dac61ea3a10d683e05e84febbef8e"
+ },
+ "gh18872_6b769a3899": {
+  "id": "gh18872_6b769a3899",
+  "title": "need better airspeed and baro glitch filters",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/18872",
+  "log_url": "http://uav.tridgell.net/tmp/airspeed-glitches.bin",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 397.3,
+  "h": "49fbe285999bf05aadf02f5a1934383e6f59ed31"
+ },
+ "gh34035_659d8df16c": {
+  "id": "gh34035_659d8df16c",
+  "title": "Rudder input does nothing in Q-assisted FBWA: 00000001.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/34035",
+  "log_url": "https://github.com/user-attachments/files/30963735/sitl-log-pristine-4.7.0.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 32.8,
+  "h": "e210a5c74a4d98bb2cd60588c4fcd93f23d0d9db"
+ },
+ "gh34035_cf7dfb8a8f": {
+  "id": "gh34035_cf7dfb8a8f",
+  "title": "Rudder input does nothing in Q-assisted FBWA: 00000002.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/34035",
+  "log_url": "https://github.com/user-attachments/files/30963751/sitl-log-instrumented-4.7.0.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 22.1,
+  "h": "ed78096e9b1cb7d3df9ef28954b83b90a4c99cce"
+ },
+ "gh29384_6dcde1199c": {
+  "id": "gh29384_6dcde1199c",
+  "title": "EKF3 velocity divergence pre-arm",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/29384",
+  "log_url": "http://uav.tridgell.net/tmp/00000082.BIN",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 104.9,
+  "h": "7920ab7828fff96e0a3e10e8ce06aff4a657e968"
+ },
+ "gh23866_84a6770719": {
+  "id": "gh23866_84a6770719",
+  "title": "Dangerous altitude oscillations in AUTO mode but not in RTL and Guided modes",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/23866",
+  "log_url": "https://drive.google.com/file/d/1msVq3OpRVRa69oCSxSKgj0tP96VXikU4/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 161.4,
+  "h": "270c29772ac19c37dfefe85b15c16b458073486b"
+ },
+ "gh23063_261af8c779": {
+  "id": "gh23063_261af8c779",
+  "title": "'PRE ARM: GPS2: NOT HEALTHY' message keeps when using two Here3+ GPSes",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/23063",
+  "log_url": "https://drive.google.com/file/d/1TUVphQtfbAE_LRDMEXnqNe5ao4DEZ5jh/view",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 11.2,
+  "h": "35b6967e5922b10ead11f34c279585f2196de94b"
+ },
+ "gh9450_cd9f4a719e": {
+  "id": "gh9450_cd9f4a719e",
+  "title": "QuadPlane: larege Att.DesYaw: 2018-09-19 14-37-41.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/9450",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/2395733/2018-09-19.14-37-41.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 7.9,
+  "h": "14bb2b8bf8f566e06bd33844c86d64dda5bcff87"
+ },
+ "gh8975_7cb9d9fabc": {
+  "id": "gh8975_7cb9d9fabc",
+  "title": "Plane:  vehicle loses control in AUTO VTOL loiter commands: 00000012.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/8975",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/2215107/00000012.BIN.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 9.5,
+  "h": "7e345c89429c26cf35fc46b08963f6880d8e5313"
+ },
+ "gh15917_69dfc04a00": {
+  "id": "gh15917_69dfc04a00",
+  "title": "GeoFence not being disabled in Auto mission during Vtol Land.: 2020-11-28 09-20-31.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/15917",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/5609882/2020-11-28.09-20-31.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 41.1,
+  "h": "4bf05353f9cdaa51c3a07828238bb7a000ad802a"
+ },
+ "gh4477_e8a4ac6ec4": {
+  "id": "gh4477_e8a4ac6ec4",
+  "title": "Quadplane bug: Qmotors activate with hardware safety switch disarmed. ",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/4477",
+  "log_url": "https://www.dropbox.com/s/d1g789h765phvcv/22_no%20disarm.BIN?dl=0",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 53.0,
+  "h": "7a95ea18aeaae113161b33e9946ec87ccdd499cf"
+ },
+ "gh4144_da57d6eb95": {
+  "id": "gh4144_da57d6eb95",
+  "title": "SITL mission no longer working on current master.: 1.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/4144",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/268229/logs.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 0.7,
+  "h": "e3802435c213ff0f6af82b2173bec5e2010ba4e3"
+ },
+ "gh18500_feef130ffd": {
+  "id": "gh18500_feef130ffd",
+  "title": "Logical bug in avoidance: rover stops and user gets no control",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/18500",
+  "log_url": "https://drive.google.com/drive/folders/1IUvwEqxudSTkzvxOM_KsU8SnddWcsj_s?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 2.9,
+  "h": "3a45202d31093a11dbba5e8f18a10c27adbc6592"
+ },
+ "gh21469_08c3aecdfa": {
+  "id": "gh21469_08c3aecdfa",
+  "title": "Copter: acceleration position targets are not responded to consistently: 2022-08-17 13-11-35.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/21469",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/9359424/2022-08-17.13-11-35.bin.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 3.2,
+  "h": "124c87ebc8b1546e2afdecd85866c342cf9e2386"
+ },
+ "gh11026_266a41569d": {
+  "id": "gh11026_266a41569d",
+  "title": "FlowHold altitude estimate is incorrect - causes unstable flight: flowhold drifting bad height est.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/11026",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/3050051/flowhold.drifting.bad.height.est.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 46.9,
+  "h": "f9ad96af33d044aeab149815366506f0bc4a2220"
+ },
+ "gh12477_8d62e87c6e": {
+  "id": "gh12477_8d62e87c6e",
+  "title": "Step-like offset to IMU2 gyro mid-flight leads to EKF2 destabilization and crash.: 00000326.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/12477",
+  "log_url": "https://www.dropbox.com/sh/w21zej1yw7yhchs/AABwRYyOn3JJXs6A0SUnQonpa?dl=0",
+  "label": "crash",
+  "src": "gh",
+  "mb": 45.9,
+  "h": "3fc7a24963b1b21c5c787699b5ccbabc6dba869c"
+ },
+ "gh12477_a4804c0257": {
+  "id": "gh12477_a4804c0257",
+  "title": "Step-like offset to IMU2 gyro mid-flight leads to EKF2 destabilization and crash.: 00000324.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/12477",
+  "log_url": "https://www.dropbox.com/sh/w21zej1yw7yhchs/AABwRYyOn3JJXs6A0SUnQonpa?dl=0",
+  "label": "crash",
+  "src": "gh",
+  "mb": 33.8,
+  "h": "53758d42de796edfb99f5863b614f238f414b721"
+ },
+ "gh12477_21039f1ef5": {
+  "id": "gh12477_21039f1ef5",
+  "title": "Step-like offset to IMU2 gyro mid-flight leads to EKF2 destabilization and crash.: 00000008.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/12477",
+  "log_url": "https://www.dropbox.com/sh/w21zej1yw7yhchs/AABwRYyOn3JJXs6A0SUnQonpa?dl=0",
+  "label": "crash",
+  "src": "gh",
+  "mb": 30.7,
+  "h": "694241eeab65f283eaf44fe65da70ca3e347c4c6"
+ },
+ "gh12477_444a2c00b0": {
+  "id": "gh12477_444a2c00b0",
+  "title": "Step-like offset to IMU2 gyro mid-flight leads to EKF2 destabilization and crash.: 00000348.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/12477",
+  "log_url": "https://www.dropbox.com/sh/w21zej1yw7yhchs/AABwRYyOn3JJXs6A0SUnQonpa?dl=0",
+  "label": "crash",
+  "src": "gh",
+  "mb": 23.4,
+  "h": "83f5e8da8b35b4b0911ef2fede897f869524d5e4"
+ },
+ "gh12477_6a25a42293": {
+  "id": "gh12477_6a25a42293",
+  "title": "Step-like offset to IMU2 gyro mid-flight leads to EKF2 destabilization and crash.: 20191105_00000124.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/12477",
+  "log_url": "https://www.dropbox.com/sh/w21zej1yw7yhchs/AABwRYyOn3JJXs6A0SUnQonpa?dl=0",
+  "label": "crash",
+  "src": "gh",
+  "mb": 7.8,
+  "h": "31f12eb2e07a29978e6262bad122b1538b746b7e"
+ },
+ "gh24018_f90ef8a62c": {
+  "id": "gh24018_f90ef8a62c",
+  "title": "VISO_ALIGN via LUA leading to EKF variance: 00000047.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/24018",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/11719425/yaw_movement_after_viso_align.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 8.6,
+  "h": "f9b135455f0c085249de323b01bf2c90d4e75bd7"
+ },
+ "gxd394f5330b_1fc9e95f15": {
+  "id": "gxd394f5330b_1fc9e95f15",
+  "title": "Boring \"BAD AHRS\" and \"BAD GPS Health\" during SITL and X-Plane 11: 00000004.BIN",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/2156",
+  "log_url": "https://github.com/ArduPilot/MissionPlanner/files/3260525/00000004.ZIP",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 42.2,
+  "h": "0c9440767cdc22722b38dfc77c968ffdd0c981e5"
+ },
+ "gxd25e7bffc2_fc07c4ad96": {
+  "id": "gxd25e7bffc2_fc07c4ad96",
+  "title": "zoom with mouse hold click drag shows area to be zoomed  outline incorrectly in Mission Planner analyze bin log file window",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/1995",
+  "log_url": "https://drive.google.com/open?id=1OSMxDID3woyCanDjT3ffJnTsk1DiDHs9",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 0.9,
+  "h": "fcbc4c20e8bc6ac2151d6b9303fb66f90cf74b43"
+ },
+ "gxcbf493d2eb_e32419f5d8": {
+  "id": "gxcbf493d2eb_e32419f5d8",
+  "title": "Failed mission upload can result in waypoints from previous mission remaining: 439.BIN",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/1248",
+  "log_url": "https://www.dropbox.com/sh/fm5wozoec9u2dz4/AAAADlixI6Pcsizno5SWkBDva?dl=0",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 33.3,
+  "h": "a04372e06fe29c24fa34c2d68e8eb8a096c5573a"
+ },
+ "gxcbf493d2eb_f812acddc1": {
+  "id": "gxcbf493d2eb_f812acddc1",
+  "title": "Failed mission upload can result in waypoints from previous mission remaining: 441.BIN",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/1248",
+  "log_url": "https://www.dropbox.com/sh/fm5wozoec9u2dz4/AAAADlixI6Pcsizno5SWkBDva?dl=0",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 28.7,
+  "h": "cd6ba487b096ce824dd3ea88d20744f10a401ab8"
+ },
+ "gxcbf493d2eb_d822e41056": {
+  "id": "gxcbf493d2eb_d822e41056",
+  "title": "Failed mission upload can result in waypoints from previous mission remaining: 442.BIN",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/1248",
+  "log_url": "https://www.dropbox.com/sh/fm5wozoec9u2dz4/AAAADlixI6Pcsizno5SWkBDva?dl=0",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 20.5,
+  "h": "42cd7be5312726b516ef2ef6fee531d435e88c3b"
+ },
+ "gxcbf493d2eb_1da6ea8b10": {
+  "id": "gxcbf493d2eb_1da6ea8b10",
+  "title": "Failed mission upload can result in waypoints from previous mission remaining: 443.BIN",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/1248",
+  "log_url": "https://www.dropbox.com/sh/fm5wozoec9u2dz4/AAAADlixI6Pcsizno5SWkBDva?dl=0",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 16.1,
+  "h": "8fa67f7e5c1e86db8c2c57add7b4a4492a10adc7"
+ },
+ "gx8e306fc9ba_e256f82aff": {
+  "id": "gx8e306fc9ba_e256f82aff",
+  "title": "FFT Plot Issues on Linux (Mono)",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/3001",
+  "log_url": "https://drive.google.com/file/d/13U-53dgp_dz9HS8CXjH1LmLlK7IEQDDt/view?usp=sharing",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 5.9,
+  "h": "7a26249da3f7f47e62a920d07ed9dddcb106302d"
+ },
+ "gx9e3c710e5f_457515c847": {
+  "id": "gx9e3c710e5f_457515c847",
+  "title": "DF Log viewer shows mode numbers only",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/2208",
+  "log_url": "https://github.com/vierfuffzig/Chibios-miscellaneous/raw/master/ASW28_omnibus.BIN",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 15.4,
+  "h": "2d7b4b6545c3b8686f2a72381f290b25127eb800"
+ },
+ "gx9e3c710e5f_0372c55050": {
+  "id": "gx9e3c710e5f_0372c55050",
+  "title": "DF Log viewer shows mode numbers only",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/2208",
+  "log_url": "https://github.com/vierfuffzig/Chibios-miscellaneous/raw/master/Talon_MatekF405Wing.BIN",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 20.4,
+  "h": "3a9d72e6ebf67088806045400b261ffcb6d74849"
+ },
+ "gxfc75593877_8e27cd76ee": {
+  "id": "gxfc75593877_8e27cd76ee",
+  "title": "FFT windows can not decode \"batch DF logs\" dataformat: 00000013.bin",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/1747",
+  "log_url": "https://github.com/ArduPilot/MissionPlanner/files/1674320/Documents.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 0.7,
+  "h": "abeb75cec246aabd9fffe3a2b63e6783d3a03c44"
+ },
+ "gxfc75593877_9305a9f6cf": {
+  "id": "gxfc75593877_9305a9f6cf",
+  "title": "FFT windows can not decode \"batch DF logs\" dataformat: 00000012.bin",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/1747",
+  "log_url": "https://github.com/ArduPilot/MissionPlanner/files/1674320/Documents.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 0.6,
+  "h": "bd13d702c57e44e47a3443d3eb6128867856922d"
+ },
+ "gxc10c39ea8e_31813ff875": {
+  "id": "gxc10c39ea8e_31813ff875",
+  "title": "Support requested for graphing FFT from ISB messages in DataFlash files: df-isb-fft-sample.bin",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/1647",
+  "log_url": "https://github.com/ArduPilot/MissionPlanner/files/1323141/df-isb-fft-sample.bin.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 3.5,
+  "h": "e9e67ce388bbefcf012f095960c1a5cb8f4da8d9"
+ },
+ "gx810ffc193a_7fdd032d05": {
+  "id": "gx810ffc193a_7fdd032d05",
+  "title": "Bin file conversion Planes modes determined instead of Copter?: 10.BIN",
+  "url": "https://github.com/ArduPilot/MissionPlanner/issues/1089",
+  "log_url": "https://github.com/diydrones/MissionPlanner/files/67751/10.-.Mission.Planner.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 4.7,
+  "h": "30fd6ddd61f5995f3c7d386bea1896725ce7d4ec"
+ },
+ "gh30232_4ddd381887": {
+  "id": "gh30232_4ddd381887",
+  "title": "Trimble PX-1 GNSS-RTX-INS External AHRS: 00000011.BIN",
+  "url": "https://github.com/ArduPilot/ardupilot/pull/30232",
+  "log_url": "https://github.com/user-attachments/files/20584818/00000011.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 3.9,
+  "h": "dc8c85b88c4a62216182adaab7c94c8124317cb9"
+ },
+ "gh9579_89ca51b5cf": {
+  "id": "gh9579_89ca51b5cf",
+  "title": "AC3.6.0-rc12 UAVCAN Scheduler Issue?: log_46_2018-10-18-10-47-18.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/9579",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/2489446/log_46_2018-10-18-10-47-18.bin.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 2.9,
+  "h": "b7e6647a0bfd7e8f21d6f90dc6173740c9135812"
+ },
+ "gh5638_c7e3884c5a": {
+  "id": "gh5638_c7e3884c5a",
+  "title": "SF11/C issues: 2017-01-27 13-01-23.bin",
+  "url": "https://github.com/ArduPilot/ardupilot/issues/5638",
+  "log_url": "https://github.com/ArduPilot/ardupilot/files/735558/2017-01-27.13-01-23.zip",
+  "label": "unknown",
+  "src": "gh",
+  "mb": 7.9,
+  "h": "7d5e5ed4e729af25b5bd4bb5f5273f0320bff0eb"
+ }
+}
