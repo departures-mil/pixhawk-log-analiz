@@ -12271,6 +12271,20 @@
 "created": "2024-07-10"
 },
 {
+"id": "120770",
+"title": "Need a liitle help to tune my rover",
+"url": "https://discuss.ardupilot.org/t/need-a-liitle-help-to-tune-my-rover/120770",
+"log_url": "https://drive.google.com/drive/folders/1w1q3nY3bWidmbtPt-lUlWTNX6vKd1pc9?usp=sharing",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 168.7,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 2812,
+"created": "2024-07-15"
+},
+{
 "id": "121599",
 "title": "Mission navigation exhibits strange behavior at waypoints",
 "url": "https://discuss.ardupilot.org/t/mission-navigation-exhibits-strange-behavior-at-waypoints/121599",
@@ -12341,6 +12355,20 @@
 "created": "2016-10-21"
 },
 {
+"id": "124046",
+"title": "ArduRover 4.5.4 Boat Loiter Problems",
+"url": "https://discuss.ardupilot.org/t/ardurover-4-5-4-boat-loiter-problems/124046",
+"log_url": "https://drive.google.com/drive/folders/18EH9SaaHOYocapJ4Jlze9-fnFPiaQhqR",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 16.6,
+"vehicle": "Rover",
+"got": "crash",
+"got_cause": "compass",
+"dur": 292,
+"created": "2024-09-22"
+},
+{
 "id": "126416",
 "title": "Mower Rover Drives Opposite / Eratically?",
 "url": "https://discuss.ardupilot.org/t/mower-rover-drives-opposite-eratically/126416",
@@ -12353,6 +12381,20 @@
 "got_cause": "setup",
 "dur": 58,
 "created": "2024-11-16"
+},
+{
+"id": "126586",
+"title": "Rover - acro mode shaking",
+"url": "https://discuss.ardupilot.org/t/rover-acro-mode-shaking/126586",
+"log_url": "https://drive.google.com/drive/folders/1UmSbOielxGrNuWc_YZXiCgVt7ZomcxHh?usp=sharing",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 86.2,
+"vehicle": "Rover",
+"got": "noflight",
+"got_cause": null,
+"dur": 1513,
+"created": "2024-11-20"
 },
 {
 "id": "129748",
@@ -12465,6 +12507,20 @@
 "got_cause": "steering",
 "dur": 8631,
 "created": "2025-07-24"
+},
+{
+"id": "140001",
+"title": "Rover only pivots after compass calibration — no forward/back throttle response",
+"url": "https://discuss.ardupilot.org/t/rover-only-pivots-after-compass-calibration-no-forward-back-throttle-response/140001",
+"log_url": "https://drive.google.com/drive/folders/1Z5bGLIaUQWL7xh_lWDcICDS0utWBz5lN?usp=sharing",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 31.0,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "setup",
+"dur": 401,
+"created": "2025-10-14"
 },
 {
 "id": "141115",
@@ -12817,6 +12873,20 @@
 "created": "2020-07-10"
 },
 {
+"id": "62498",
+"title": "Ardurover Traxxas Nav Tuning",
+"url": "https://discuss.ardupilot.org/t/ardurover-traxxas-nav-tuning/62498",
+"log_url": "https://drive.google.com/drive/folders/1VpXyYuqiFAb9HBCt89wscjb-slNEC6o6?usp=sharing",
+"label": "incident",
+"cause_hint": "nav",
+"mb": 3.7,
+"vehicle": "Rover",
+"got": "incident",
+"got_cause": "nav",
+"dur": 95,
+"created": "2020-10-03"
+},
+{
 "id": "64496",
 "title": "Rover EKF3 yaw inconsistent",
 "url": "https://discuss.ardupilot.org/t/rover-ekf3-yaw-inconsistent/64496",
@@ -13069,6 +13139,34 @@
 "created": "2022-03-30"
 },
 {
+"id": "83697",
+"title": "Rover Spins in Auto Mode",
+"url": "https://discuss.ardupilot.org/t/rover-spins-in-auto-mode/83697",
+"log_url": "https://drive.google.com/drive/folders/1w1bHoHX15cNnvvcT644qoLp5krefLqBT?usp=sharing",
+"label": "incident",
+"cause_hint": "setup",
+"mb": 24.2,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 1132,
+"created": "2022-04-02"
+},
+{
+"id": "86641",
+"title": "Setting up throttle and steering on boat",
+"url": "https://discuss.ardupilot.org/t/setting-up-throttle-and-steering-on-boat/86641",
+"log_url": "https://drive.google.com/drive/folders/10Io4TZ2OZPcHJks75eFHkJzG8ryso3fp?usp=sharing",
+"label": "incident",
+"cause_hint": "motor",
+"mb": 63.0,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 1203,
+"created": "2022-06-08"
+},
+{
 "id": "87543",
 "title": "ArduRover-4.2 doesn't do skid steer in Auto mode",
 "url": "https://discuss.ardupilot.org/t/ardurover-4-2-doesnt-do-skid-steer-in-auto-mode/87543",
@@ -13125,6 +13223,20 @@
 "created": "2022-09-11"
 },
 {
+"id": "91100",
+"title": "Guided Mode Object Avoidance Issue",
+"url": "https://discuss.ardupilot.org/t/guided-mode-object-avoidance-issue/91100",
+"log_url": "https://drive.google.com/drive/folders/1UEajpPrlZqi32F_aJfwlLLkKjWHx6N6w?usp=sharing",
+"label": "incident",
+"cause_hint": "stuck",
+"mb": 9.3,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 477,
+"created": "2022-09-21"
+},
+{
 "id": "91253",
 "title": "Raspberry Pi Cannot Obtain GPS Information from Pixhawk 6C + DroneKit + ArduRover stable-4.2.3",
 "url": "https://discuss.ardupilot.org/t/raspberry-pi-cannot-obtain-gps-information-from-pixhawk-6c-dronekit-ardurover-stable-4-2-3/91253",
@@ -13179,6 +13291,20 @@
 "got_cause": "compass",
 "dur": 23398,
 "created": "2023-04-07"
+},
+{
+"id": "gh18500",
+"title": "Logical bug in avoidance: rover stops and user gets no control",
+"url": "https://github.com/ArduPilot/ardupilot/issues/18500",
+"log_url": "https://drive.google.com/drive/folders/1IUvwEqxudSTkzvxOM_KsU8SnddWcsj_s?usp=sharing",
+"label": "incident",
+"cause_hint": "stuck",
+"mb": 2.9,
+"vehicle": "Rover",
+"got": "normal",
+"got_cause": null,
+"dur": 99,
+"created": "2021-08-29"
 },
 {
 "id": "gh21804",
@@ -13448,26 +13574,26 @@
 }
 ],
 "score_rover": {
-"n": 93,
+"n": 102,
 "n_crash": 0,
-"n_incident": 79,
+"n_incident": 88,
 "n_normal": 14,
-"tp": 52,
-"fn": 27,
+"tp": 55,
+"fn": 33,
 "fp": 0,
 "tn": 14,
-"accuracy": 0.71,
-"recall": 0.658,
+"accuracy": 0.676,
+"recall": 0.625,
 "specificity": 1.0,
 "crash_caught": 0,
 "crash_verdict": 0,
 "false_crash": 0,
-"cause_n": 76,
-"cause_match": 18,
-"cause_acc": 0.237,
-"cause_any": 24,
-"cause_any_acc": 0.316,
+"cause_n": 85,
+"cause_match": 20,
+"cause_acc": 0.235,
+"cause_any": 26,
+"cause_any_acc": 0.306,
 "errors": 0,
-"not_rover": 145
+"not_rover": 150
 }
 }

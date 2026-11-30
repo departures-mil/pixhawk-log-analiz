@@ -1,6 +1,13 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.25',
+     'tr': 'Gerçek Kaza Logları kütüphanesine 23 yeni gerçek Rover/tekne logu eklendi (toplam 102 ölçülen Rover logu). Daha önce indirilemeyen büyük loglar (150–870 MB) ve Google Drive klasörü olarak paylaşılan loglar artık alınıyor\n'
+           'Rover teşhisi yeni loglarla yeniden ölçüldü: sorunlu ↔ normal ayrımında doğruluk %68, normal sürüşü doğru tanıma %100; sonuçlar docs/rover_test_sonuclari.md dosyasında',
+     'en': '23 new real Rover/boat logs were added to the Real Crash Logs library (102 measured Rover logs in total). Large logs (150–870 MB) that could not be downloaded before and logs shared as Google Drive folders are now collected\n'
+           'Rover diagnosis was re-measured with the new logs: 68% accuracy separating problem drives from normal ones, 100% of normal drives recognised correctly; results in docs/rover_test_sonuclari.md',
+     'ar': 'أُضيف 23 سجلاً حقيقياً جديداً للمركبات الأرضية والقوارب إلى مكتبة سجلات الحوادث الحقيقية (102 سجل Rover مقيس إجمالاً). أصبحت السجلات الكبيرة (150–870 ميغابايت) التي تعذّر تنزيلها سابقاً والسجلات المشاركة كمجلدات Google Drive تُجمع الآن\n'
+           'أُعيد قياس تشخيص Rover بالسجلات الجديدة: دقة 68% في التمييز بين السير المضطرب والسير الطبيعي، والتعرف الصحيح على 100% من حالات السير الطبيعي؛ النتائج في الملف docs/rover_test_sonuclari.md'},
     {'v': '1.1.24',
      'tr': 'ArduRover desteği: kara araçları (Ackermann, skid-steer, omni, balancebot) ile tekne ve yelkenlilerin logları artık ayrı kurallarla incelenir. Sürüş bölümleri (seyir, yerinde dönüş, geri, duruş), direksiyon, hız, navigasyon, tahrik ve duruş sağlık kartları, Rover modları ve metinlerde "uçuş" yerine "sürüş"\n'
            'Kaza teşhisi: kaza denetimi (FS_CRASH_CHECK), çarpışma (hız düşüşü + darbe ivmesi, gaz yönü doğrulamalı), devrilme/alabora, kontrolden çıkma, hedef etrafında dönüp durma, rotadan sapma; araç hiç hareket etmediğinde "gaz verildi ama çıkış yok", "gaz çıkışı var ama araç gitmiyor" ve uzun EKF failsafe bulguları\n'
