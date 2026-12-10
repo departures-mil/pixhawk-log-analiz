@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.30',
+     'tr': 'Güncelle düğmesi tek tıklamayla yeni sürümü denetler ve varsa indirmeyi başlatır. Ayarlar’daki güncelleme düğmesi de aynı şekilde çalışır.',
+     'en': 'One click on Update checks for a new version and starts downloading it when available. The update button in Settings works the same way.',
+     'ar': 'تتحقق نقرة واحدة على زر التحديث من وجود إصدار جديد وتبدأ تنزيله عند توفره. ويعمل زر التحديث في الإعدادات بالطريقة نفسها.'},
     {'v': '1.1.29',
      'tr': 'Yeni "Log Bankası" sayfası: herkese açık kaynaklardan (ArduPilot forumu, GitHub, Zenodo, ALFA vb.) toplanan gerçek Plane, Copter ve Rover logları; araç ve sınıfa (kırım / kırım tehlikesi / normal) göre süzülür, tek tıkla indirilip analiz edilir. Her logun yanında kaynak bağlantısı, paylaşan kişi, lisans ve uzman yorumu görünür; kendi logunuzun listelenmesini istemiyorsanız "Kaldırma talebi" düğmesi vardır. '
            'İndirme yüzde, MB, kalan MB ve hızla gösterilir; yalnız seçtiğiniz log iner. Yerel banka klasörünüz (varsayılan D:\\PixhawkLogBankasi) varsa internet olmadan da çalışır; süzgeçtekileri bir klasöre toplu kaydedebilirsiniz. README üç dilde yenilendi.',

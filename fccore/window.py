@@ -246,7 +246,7 @@ class TopBar(QFrame):
             self._hide_t = QTimer(self)
             self._hide_t.setSingleShot(True)
             self._hide_t.timeout.connect(self._auto_hide)
-            self.upd_btn.clicked.connect(self._upd_click)
+            self.upd_btn.clicked.connect(self.request_update)
             update.state_changed.connect(lambda s: self._draw_update())
             self._redraws.append(self._draw_update)
         if theme:
@@ -362,15 +362,12 @@ class TopBar(QFrame):
     def _busy(self, s):
         return s in ('downloading', 'verifying', 'installing', 'restarting')
 
-    def _upd_click(self):
-        st = self.ctl.state
-        if st['status'] in ('available', 'ready'):
-            self.show_result = False
-            self.ctl.run()
-        else:
-            self.show_result = True
-            self.ctl.check()
-        self._draw_update()
+    def request_update(self):
+        self._hide_t.stop()
+        self.show_result = True
+        if self.ctl.state.get('bg'):
+            self._draw_update()
+        self.ctl.run(refresh=True)
 
     def _auto_hide(self):
         self.show_result = False
@@ -383,7 +380,7 @@ class TopBar(QFrame):
         bg = bool(us.get('bg')) and not self.show_result and (self._busy(s) or s == 'queued')   # arka plan indirmesi: rahatsız etme
         av = s in ('available', 'ready')
         cls(b, 'btn small top-act update-act' + (' avail' if av else '') + (' busy' if (self._busy(s) and not bg) or s == 'checking' else ''))
-        b.setEnabled(not self._busy(s) or bool(us.get('bg')))
+        b.setEnabled(s != 'checking' and (not self._busy(s) or bool(us.get('bg'))))
         b.setText(t('fc.update'))
         icons.set_icon(b, 'sync' if s == 'checking' else 'download', 'accent' if av else 'text', 14)
         tip = t('fc.update.ready', {'v': p['version']}) if s == 'ready' and p else t('fc.update.avail', {'v': p['version']}) if s == 'available' and p else t('fc.update.none', {'v': us.get('current')}) if s == 'none' else t('fc.update.check')
@@ -430,7 +427,7 @@ class TopBar(QFrame):
             elif s == 'error' or us.get('error'):
                 box.busy(self.ctl.error_text(us.get('error')))
                 box.bar.hide()
-                fl.add_button(button(t('fc.retry'), 'btn small', slot=lambda: self.ctl.check()))
+                fl.add_button(button(t('fc.retry'), 'btn small', slot=self.request_update))
             if s not in ('checking', 'available'):
                 self._hide_t.start(5000)
         fl.setVisible(show)

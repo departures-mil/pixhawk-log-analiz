@@ -531,11 +531,10 @@ class MainWindow(FcWindow):
         """Ayarlar'daki "Güncellemeleri denetle": üst çubuktaki Güncelle düğmesiyle aynı akış."""
         ctl = self.core.updates if self.core is not None else None
         if ctl is None: return
-        if ctl.state.get('status') == 'available' and not silent:
-            ctl.run()
+        if silent:
+            ctl.check(silent=True)
         else:
-            self.topbar.show_result = not silent
-            ctl.check(silent=silent)
+            self.topbar.request_update()
 
     # ----------------------------------------------------------- eşitleme
     def _draw_sync_state(self, st=None):

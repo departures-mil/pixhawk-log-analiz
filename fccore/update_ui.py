@@ -39,10 +39,10 @@ class UpdateController(QObject):
     def check(self, silent=False):
         self._bg(lambda: self.u.check(silent=silent))
 
-    def run(self):
+    def run(self, refresh=False):
         def w():
             try:
-                self.u.run()
+                self.u.run(refresh=refresh)
             except Exception:
                 pass
         self._bg(w)

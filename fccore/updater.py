@@ -195,8 +195,7 @@ class Updater:
         self.state = {'status': 'idle', 'current': self.cfg['version'], 'plan': None, 'progress': None, 'mode': None,
                       'error': None, 'checkedAt': None, 'fallback': False, 'patchError': None}
         self._subs = []
-        self._lock = threading.Lock()
-        self._running = False
+        self._lock = threading.RLock()
         self._timer = None
         # Otomatik güncelleme: yeni sürüm bulununca sorulmadan arka planda indirilir/hazırlanır (status 'ready');
         # program kapanınca (apply_pending) pencere açmadan kurulur. Güncelle düğmesi → hemen kur + yeniden aç.
@@ -440,11 +439,16 @@ class Updater:
 
     # -------- denetle
     def check(self, silent=False):
-        if self._running or self.state['status'] in ('checking', 'queued', 'ready'):
+        if not self._lock.acquire(blocking=False):
             return self.state['plan']
-        return self._check(silent)
+        try:
+            if self.state['status'] in ('queued', 'ready', 'restarting'):
+                return self.state['plan']
+            return self._check(silent, prepare=True)
+        finally:
+            self._lock.release()
 
-    def _check(self, silent=False):
+    def _check(self, silent=False, prepare=False):
         if not self.cfg['repo'] and not self.cfg['manifestUrl']:
             return None
         prev = self.state['status']
@@ -455,7 +459,7 @@ class Updater:
             p = plan(man, self.cfg) if man else None
             if p:
                 storage.set('whatsnew.pending', {'version': p['version'], 'notes': p['notes']})
-            bg = bool(p) and self.auto_install and self.can_update() and self._pending is None
+            bg = prepare and bool(p) and self.auto_install and self.can_update() and self._pending is None
             self._set(status=('queued' if bg else 'available') if p else 'none', plan=p, current=self.cfg['version'],
                       checkedAt=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), error=None)
             if bg:
@@ -482,16 +486,19 @@ class Updater:
 
     # -------- otomatik (arka plan)
     def _background(self):
-        self._set(bg=True)
-        try:
-            self.run(deferred=True)
-            if self._pending is not None:
-                self._set(status='ready', progress=None)
-        except Exception:
-            self._pending = None
-            self._set(status='available', error=None)
-        finally:
-            self._set(bg=False)
+        with self._lock:
+            if self.state['status'] != 'queued':
+                return
+            self._set(bg=True)
+            try:
+                self.run(deferred=True)
+                if self._pending is not None:
+                    self._set(status='ready', progress=None)
+            except Exception:
+                self._pending = None
+                self._set(status='available', error=None)
+            finally:
+                self._set(bg=False)
 
     def apply_pending(self, relaunch=False):
         """Hazırlanmış güncellemeyi kurar (yardımcı betik program kapanınca çalışır). Program kapanırken (aboutToQuit) çağrılır;
@@ -503,21 +510,24 @@ class Updater:
         return True
 
     # -------- tek tuş
-    def run(self, deferred=False):
+    def run(self, deferred=False, refresh=False):
         """İndir → doğrula → kur. Döner 'patch' | 'full' | 'setup' | 'browser' | None. Hata → UpdateError.
-        deferred=True → yalnız hazırla (program kapanınca apply_pending kurar). Hazır güncelleme varsa run() onu hemen kurar."""
-        if not deferred and self._pending is not None:
-            self._set(status='restarting')
-            self.apply_pending(relaunch=True)
-            self._quit()
-            return 'staged'
-        with self._lock:
-            if self._running:
-                return None
-            self._running = True
-        self._deferred = deferred
+        refresh=True → manifesti yeniden oku. Hazır güncelleme varsa hemen kur.
+        deferred=True → yalnız hazırla (program kapanınca apply_pending kurar)."""
+        if not self._lock.acquire(blocking=False):
+            return None
         try:
-            p = self.state['plan'] or self._check()
+            if self.state['status'] == 'restarting':
+                return None
+            if not deferred and self._pending is not None:
+                self._set(status='restarting')
+                self.apply_pending(relaunch=True)
+                self._quit()
+                return 'staged'
+            self._deferred = deferred
+            p = None if refresh else self.state['plan']
+            if p is None:
+                p = self._check()
             if not p:
                 return None
             if not self.can_update():
@@ -557,7 +567,7 @@ class Updater:
             self._set(status='error', error=code)
             raise
         finally:
-            self._running = False
+            self._lock.release()
 
     # -------- yama
     def _patch(self, p):

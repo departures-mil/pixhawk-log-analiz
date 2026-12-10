@@ -63,3 +63,59 @@ def test_channel_choice(monkeypatch, tmp_path):
     one = tmp_path / 'kurulu'; (one / '_internal').mkdir(parents=True)
     assert kabuk._installed_dir(str(one)) is True
     assert kabuk._installed_dir(str(tmp_path)) is False   # taşınabilir tek exe → win-exe
+
+
+def test_update_button_checks_and_downloads_on_one_click(qapp, monkeypatch, tmp_path):
+    import io
+    import json
+    from threading import Event
+
+    from PySide6.QtWidgets import QWidget
+    from app.ui.kabuk import CORE_APP, REPO
+    from fccore import storage
+    from fccore.update_ui import UpdateController
+    from fccore.updater import Updater
+    from fccore.window import TopBar
+
+    payload = b'win-app'
+    manifest = {'schema': 1, 'app': CORE_APP, 'version': '1.1.30',
+                'assets': {'win-app': {'file': 'app.zip', 'size': len(payload),
+                                        'sha256': hashlib.sha256(payload).hexdigest()}}}
+    releases = 'https://github.com/departures-mil/pixhawk-log-analiz/releases'
+    manifest_url = releases + '/latest/download/latest.json'
+    asset_url = releases + '/download/v1.1.30/app.zip'
+    urls, installs = [], []
+    checking, resume, installed = Event(), Event(), Event()
+
+    def opener(url):
+        urls.append(url)
+        if url == manifest_url:
+            checking.set()
+            assert resume.wait(5)
+            return io.BytesIO(json.dumps(manifest).encode())
+        assert url == asset_url
+        return io.BytesIO(payload)
+
+    def install(plan, path, channel):
+        with open(path, 'rb') as downloaded:
+            installs.append((plan['version'], downloaded.read(), channel))
+        installed.set()
+
+    u = Updater(repo=REPO, app=CORE_APP, version='1.1.29', staging=str(tmp_path), opener=opener, can_update=True)
+    monkeypatch.setattr(u, '_install', install)
+    monkeypatch.setattr(storage, 'set', lambda *args: None)
+    root = QWidget()
+    topbar = TopBar()
+    topbar.setParent(root)
+    topbar.mount(sync=False, lan=False, update=UpdateController(u), theme=False, lang=False, window_controls=False)
+    topbar.upd_btn.click()
+    try:
+        assert checking.wait(5)
+        assert u.check(silent=True) is None
+        assert u.run(refresh=True) is None
+    finally:
+        resume.set()
+    assert installed.wait(5)
+    assert urls == [manifest_url, asset_url]
+    assert installs == [('1.1.30', payload, 'win-app')]
+    qapp.processEvents()
