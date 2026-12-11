@@ -6,7 +6,10 @@ import time
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSizePolicy
 from matplotlib.ticker import FuncFormatter
+import numpy as np
+from .common import button
 from .i18n import lang
+from .tips import tip
 from ..core import viz
 from ..core.analysis import fmt_t
 
@@ -37,18 +40,35 @@ class ChartView(QWidget):
         super().__init__(parent)
         v = QVBoxLayout(self); v.setContentsMargins(0, 0, 0, 0); v.setSpacing(2)
         self.bar = QHBoxLayout(); self.bar.setContentsMargins(0, 0, 0, 0); v.addLayout(self.bar)
+        self.range_btn = button(tip('range'), self._toggle_range)
+        self.range_btn.setCheckable(True); self.range_btn.hide(); self.bar.addWidget(self.range_btn)
+        self.full_btn = button(tip('reset'), self.reset_range)
+        self.full_btn.hide(); self.bar.addWidget(self.full_btn)
+        self.bar.addStretch(1)
+        self.first_tip = QWidget()
+        teach = QHBoxLayout(self.first_tip); teach.setContentsMargins(0, 0, 0, 0)
+        tutorial = QLabel(tip('learn')); tutorial.setWordWrap(True)
+        teach.addWidget(tutorial, 1); teach.addWidget(button(tip('ok'), self._dismiss_tip))
+        self.first_tip.hide(); v.addWidget(self.first_tip)
         self.hint = QLabel(tt('hint')); self.hint.setObjectName('muted'); self.hint.setWordWrap(True)
         v.addWidget(self.hint)
         self.body = QVBoxLayout(); self.body.setContentsMargins(0, 0, 0, 0); v.addLayout(self.body, 1)
         self.status = QLabel(' '); self.status.setObjectName('muted'); self.status.setTextInteractionFlags(Qt.TextSelectableByMouse)
         v.addWidget(self.status)
         self.canvas = None; self.tb = None; self.fig = None; self.A = None
+        self._selectors = []; self._limits = []
         self.msg = QLabel(''); self.msg.setAlignment(Qt.AlignCenter); self.msg.setStyleSheet('background:white;color:#374151;border-radius:8px;font-size:12pt')
         self.body.addWidget(self.msg)
         self.cursor_t = None; self._hover = []; self._cur = []; self._ruler = None; self._rul_art = []; self._last = 0.0; self._segs = []; self.taxes = []
 
     # ---------------------------------------------------------------- içerik
     def _clear(self):
+        for selector in self._selectors:
+            selector.disconnect_events()
+        self._selectors.clear()
+        self._limits.clear()
+        self.range_btn.setChecked(False)
+        self.range_btn.hide(); self.full_btn.hide(); self.first_tip.hide()
         if self.canvas is not None:
             self.body.removeWidget(self.canvas); self.canvas.setParent(None); self.canvas.deleteLater(); self.canvas = None
         if self.tb is not None:
@@ -78,13 +98,25 @@ class ChartView(QWidget):
         self.tb = NavigationToolbar2QT(self.canvas, self, coordinates=False)
         self.tb.setIconSize(self.tb.iconSize() * 0.8)
         self.tb.setStyleSheet('QToolBar{background:#F8FAFC;border-radius:6px} QToolButton{background:transparent}')
-        self.bar.addWidget(self.tb); self.bar.addStretch(1)
+        self.bar.insertWidget(0, self.tb)
         self.canvas.mpl_connect('motion_notify_event', self._move)
         self.canvas.mpl_connect('button_press_event', self._press)
         self.canvas.mpl_connect('scroll_event', self._scroll)
+        self.canvas.mpl_connect('key_press_event', self._key)
         self.taxes = [ax for ax in fig.axes if _is_time_ax(ax)]
+        self._limits = [(ax, ax.get_xlim(), ax.get_ylim()) for ax in self.taxes]
         for ax in self.taxes:
             self._hover.append(ax.axvline(0, color='#0F172A', lw=0.7, alpha=0.0, zorder=20))
+        if self.taxes:
+            from matplotlib.widgets import SpanSelector
+            for ax in self.taxes:
+                selector = SpanSelector(ax, self.focus_range, 'horizontal', button=1, minspan=0.05,
+                                        props={'facecolor': '#0891B2', 'alpha': 0.25})
+                selector.set_active(False)
+                self._selectors.append(selector)
+            self.range_btn.show(); self.full_btn.show()
+            settings = getattr(self.window(), 'settings', None)
+            self.first_tip.setVisible(settings is not None and not settings.get('graph_range_tip_seen'))
         self._draw_cursor()
         self.canvas.draw_idle()
 
@@ -106,6 +138,64 @@ class ChartView(QWidget):
         if not self.taxes: return
         pad = max(1.0, (t1 - t0) * 0.05)
         for ax in self.taxes: ax.set_xlim(t0 - pad, t1 + pad)
+        self.canvas.draw_idle()
+
+    def _dismiss_tip(self):
+        self.first_tip.hide()
+        settings = getattr(self.window(), 'settings', None)
+        if settings is not None:
+            settings['graph_range_tip_seen'] = True
+            settings.save()
+
+    def _toggle_range(self):
+        active = self.range_btn.isChecked()
+        if active and self.tb.mode:
+            (self.tb.pan if self.tb.mode.name == 'PAN' else self.tb.zoom)()
+        for selector in self._selectors:
+            selector.set_active(active)
+        if active:
+            self.canvas.setFocus()
+
+    def _key(self, event):
+        if event.key == 'escape' and self.range_btn.isChecked():
+            self.range_btn.setChecked(False)
+            self._toggle_range()
+
+    def focus_range(self, start, end):
+        if not self.taxes or self.tb.mode or end - start < 0.05:
+            return
+        self.tb.push_current()
+        for ax in self.taxes:
+            ax.set_xlim(start, end)
+            visible = []
+            for line in ax.lines:
+                if line.get_transform() != ax.transData or not line.get_visible():
+                    continue
+                x, y = line.get_xdata(orig=False), line.get_ydata(orig=False)
+                if line.get_drawstyle() == 'steps-post' and len(x):
+                    visible.extend((0.0, 1.0))
+                    continue
+                values = y[(x >= start) & (x <= end) & np.isfinite(y)]
+                if values.size:
+                    visible.extend((float(values.min()), float(values.max())))
+            if visible:
+                bottom, top = min(visible), max(visible)
+                pad = 0.08 * (top - bottom or max(1, abs(top) * 0.1))
+                ax.set_ylim(bottom - pad, top + pad)
+        self.range_btn.setChecked(False)
+        self._toggle_range()
+        self.tb.push_current()
+        self.canvas.draw_idle()
+
+    def reset_range(self):
+        if not self._limits:
+            return
+        self.range_btn.setChecked(False)
+        self._toggle_range()
+        self.tb.push_current()
+        for ax, xlim, ylim in self._limits:
+            ax.set_xlim(*xlim); ax.set_ylim(*ylim)
+        self.tb.push_current()
         self.canvas.draw_idle()
 
     def _describe(self, t):
@@ -137,7 +227,7 @@ class ChartView(QWidget):
 
     def _press(self, e):
         if e.inaxes is None or e.xdata is None or e.inaxes not in self.taxes: return
-        if self.tb is not None and self.tb.mode: return     # yakınlaştırma/kaydırma araçları açıkken imleç koyma
+        if self.range_btn.isChecked() or (self.tb is not None and self.tb.mode): return
         t = float(e.xdata)
         if e.key == 'shift':
             if self._ruler is None:

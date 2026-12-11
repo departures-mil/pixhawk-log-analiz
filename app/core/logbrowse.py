@@ -386,6 +386,12 @@ def tooltip(A, key, lg='tr'):
 # ====================================================================== seri
 def series(L, key):
     """(t, y) ya da None"""
+    if key == 'ARM.ArmState':
+        from .flight_sequence import arm_states
+        states = arm_states(L)
+        if states:
+            states.append((max(states[-1][0], L.duration), states[-1][1]))
+            return np.asarray(states, dtype=float).T
     m, _, f = key.partition('.')
     s = L.msgs.get(m)
     if s is None or f not in s: return None
@@ -735,7 +741,8 @@ def build(A, sel, opts=None, lg='tr'):
         lab = s.get('label') or s['key']
         lab = lab + (f' [{u}]' if u else '') + (' ▶' if side == 'R' else '')
         t, y = r
-        a.plot(*B._dec(t, y), color=col, lw=0.85, label=B.mshape(lab, lg), ls='-' if side == 'L' else '-')
+        a.plot(*B._dec(t, y), color=col, lw=0.85, label=B.mshape(lab, lg),
+               drawstyle='steps-post' if s['key'] == 'ARM.ArmState' else 'default')
         info['lines'].append({'key': s['key'], 'side': side, 'color': col})
         if o['params']:
             for txt, v, c, kind in limit_lines(A, s['key']):

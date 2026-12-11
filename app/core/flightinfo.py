@@ -7,7 +7,9 @@ Kırım yaşandı mı, motor tipi (elektrikli: hücre sayısı / benzinli: cc), 
 - Analiz bu cevaplara göre ayarlanır (profil, titreşim eşikleri, batarya denetimi, kırım kararı, kök neden notları).
 """
 from __future__ import annotations
-import json, re
+import json, math, re
+
+import numpy as np
 
 LI = {'tr': 0, 'en': 1, 'ar': 2}
 
@@ -125,9 +127,6 @@ GROUPS = {
         (('Matek / Beitian', 'Matek / Beitian', 'Matek / Beitian'), ['Matek M10Q-5883', 'Beitian BN-880']),
     ],
 }
-# Aynı uçakta genelde değişmeyen alanlar: bir sonraki logda öneri olarak gelir
-STICKY = {'power', 'gas_cc', 'stroke', 'cells', 'airframe', 'autopilot', 'gps', 'airspeed', 'prop', 'weight', 'pilot', 'location'}
-
 PROFILE_OF = {'conventional': 'plane', 'ttail': 'plane', 'vtail': 'plane', 'elevon': 'plane', 'twinboom': 'plane', 'glider': 'plane',
               'quadplane': 'vtol', 'tiltrotor': 'vtol', 'tailsitter': 'vtol', 'quad': 'copter', 'hexa': 'copter', 'octa': 'copter',
               'x8': 'copter', 'y6': 'copter', 'tri': 'copter', 'heli': 'heli', 'rover': 'rover', 'boat': 'rover', 'sub': 'rover'}
@@ -213,7 +212,9 @@ BOARD_IDS = {9: 'Pixhawk 1 2MB (FMUv3)', 11: 'Pixhawk 4', 50: 'Pixhawk 4', 120: 
              1063: 'Cube Orange+', 53: 'Pixhawk 6X', 56: 'Pixhawk 6C', 1013: 'Matek H743 (Wing/Slim/Mini)'}
 BOARD_PAT = [(r'cube\s*orange\s*(plus|\+)|cubeorangeplus', 'Cube Orange+'), (r'cube\s*orange', 'Cube Orange'),
              (r'cube\s*yellow', 'Cube Yellow'), (r'cube\s*purple', 'Cube Purple'), (r'cube\s*blue', 'Cube Blue'), (r'cube\s*red', 'Cube Red'),
-             (r'cube\s*black|pixhawk\s*2', 'Pixhawk 2.1 / Cube Black'), (r'pixhawk\s*6x', 'Pixhawk 6X'),
+             (r'pixhawk\s*2\.4\.8\b', 'Pixhawk 2.4.8 (klon / clone)'),
+             (r'cube\s*black|pixhawk\s*2\b', 'Pixhawk 2.1 / Cube Black'), (r'pixhawk\s*6x\s*pro', 'Pixhawk 6X Pro'),
+             (r'pixhawk\s*6x', 'Pixhawk 6X'),
              (r'pixhawk\s*6c[\s-]*mini', 'Pixhawk 6C Mini'), (r'pixhawk\s*6c', 'Pixhawk 6C'), (r'pixhawk\s*5x', 'Pixhawk 5X'),
              (r'pixhawk\s*4[\s-]*mini|ph4[\s-]*mini', 'Pixhawk 4 Mini'), (r'pixhawk\s*4|fmuv5', 'Pixhawk 4'), (r'durandal', 'Holybro Durandal'),
              (r'kakuteh7', 'Holybro Kakute H7'), (r'cuav[\s-]*x7|\bx7\b', 'CUAV X7 / X7+'), (r'nora', 'CUAV Nora'),
@@ -224,14 +225,66 @@ BOARD_PAT = [(r'cube\s*orange\s*(plus|\+)|cubeorangeplus', 'Cube Orange+'), (r'c
              (r'pixhawk\s*1[\s-]*1m|fmuv2', 'Pixhawk 1 (FMUv2)'), (r'pixhawk\s*1|fmuv3', 'Pixhawk 1 2MB (FMUv3)')]
 
 
+GPS_TYPES = {2: 'u-blox', 5: 'NMEA', 6: 'SiRF', 8: 'SwiftNav', 9: 'DroneCAN', 10: 'Septentrio SBF',
+             11: 'Trimble GSOF', 14: 'MAVLink', 17: 'u-blox RTK', 18: 'u-blox RTK',
+             22: 'DroneCAN RTK', 23: 'DroneCAN RTK', 24: 'Unicore NMEA', 25: 'Unicore NMEA'}
+GPS_MODELS = [
+    (re.compile(r'(?<!\w)' + re.escape(name).replace(r'\ ', r'[ ._-]*') + r'(?![\w+])', re.I), name)
+    for name, _ in QBYID['gps']['opts'] if name != 'Diğer / Other'
+]
+
+
+def _battery_cells(L):
+    # DataFlash BCL/BCL2 and the tlog reader expose actual per-cell mV.
+    cells = set()
+    for name, start, end in (('BCL', 1, 12), ('BCL2', 13, 14)):
+        s = L.msgs.get(f'{name}[0]', L.s(name) if not any(k.startswith(f'{name}[') for k in L.msgs) else {})
+        for i in range(start, end + 1):
+            volts = np.asarray(s.get(f'V{i}', ()))
+            if np.any((volts >= 2000) & (volts <= 4600)):
+                cells.add(i)
+    if len(cells) >= 2 and cells == set(range(1, len(cells) + 1)):
+        return str(len(cells))
+    return None
+
+
+def _logged_details(texts, out):
+    """Read only explicitly labelled values for fields without standard ArduPilot parameters."""
+    for text in texts:
+        key, sep, value = text.partition(':')
+        if not sep or not value.strip():
+            continue
+        value = value.strip()
+        key = key.strip().casefold()
+        if key in ('propeller size', 'pervane ölçüsü', 'مقاس المروحة'):
+            size = re.fullmatch(r'([0-9]+(?:[.,][0-9]+)?)\s*[x×]\s*([0-9]+(?:[.,][0-9]+)?)(?:\s*(?:in|"))?', value, re.I)
+            if size and all(float(n.replace(',', '.')) > 0 for n in size.groups()):
+                out['prop'] = '×'.join(size.groups()).replace(',', '.')
+        elif key in ('takeoff weight', 'take-off weight', 'kalkış ağırlığı', 'وزن الإقلاع'):
+            weight = re.fullmatch(r'([0-9]+(?:[.,][0-9]+)?)\s*kg', value, re.I)
+            if weight and float(weight[1].replace(',', '.')) > 0:
+                out['weight'] = weight[1].replace(',', '.')
+        elif key in ('flight purpose', 'uçuşun amacı', 'غرض الرحلة'):
+            for name, labels in QBYID['purpose']['opts']:
+                if value.casefold() in (name, *(label.casefold() for label in labels)):
+                    out['purpose'] = name
+                    break
+        elif key in ('flight note', 'uçuş notu', 'ملاحظة الرحلة'):
+            out['notes'] = value
+
+
 def detect(L):
     """Logdan cevap tahmini: (cevaplar, kaynak). Bulunamayan alan boş kalır."""
-    P = L.params; v = L.vehicle; out = {}
+    P = L.params; v = L.vehicle; out = {}; inferred = set()
     def p(k, d=0):
-        try: return float(P.get(k, d) or 0)
-        except Exception: return d
+        try:
+            value = float(P[k])
+            return value if math.isfinite(value) else d
+        except (KeyError, TypeError, ValueError):
+            return d
     # otopilot
-    txt = ' '.join(x for _, x in L.texts[:120]).lower() + ' ' + str(getattr(L, 'version', '') or '').lower()
+    texts = [text.strip() for _, text in L.texts]
+    txt = ' '.join((*texts[:120], L.version or '', str(L.board or ''))).lower()
     for pat, name in BOARD_PAT:
         if re.search(pat, txt): out['autopilot'] = name; break
     if 'autopilot' not in out:
@@ -240,7 +293,7 @@ def detect(L):
             if b in BOARD_IDS: out['autopilot'] = BOARD_IDS[b]
         except Exception: pass
     # gövde
-    fn = {int(p(f'SERVO{i}_FUNCTION')) for i in range(1, 17)}
+    fn = {int(p(f'SERVO{i}_FUNCTION')) for i in range(1, 33)}
     if v == 'Plane':
         if p('Q_ENABLE') >= 1:
             out['airframe'] = 'tailsitter' if p('Q_TAILSIT_ENABLE') >= 1 else ('tiltrotor' if p('Q_TILT_ENABLE') >= 1 or p('Q_TILT_MASK') > 0 else 'quadplane')
@@ -251,7 +304,9 @@ def detect(L):
         if any(k.startswith(('H_SW_', 'H_COL_')) for k in P) or 'heli' in str(getattr(L, 'version', '')).lower():
             out['airframe'] = 'heli'
         else:
-            out['airframe'] = {1: 'quad', 2: 'hexa', 3: 'octa', 4: 'x8', 5: 'y6', 7: 'tri', 6: 'heli', 11: 'heli', 13: 'heli'}.get(int(p('FRAME_CLASS', 1)), 'quad')
+            frame = {1: 'quad', 2: 'hexa', 3: 'octa', 4: 'x8', 5: 'y6', 7: 'tri', 6: 'heli', 11: 'heli', 13: 'heli'}.get(p('FRAME_CLASS'))
+            if frame:
+                out['airframe'] = frame
     elif v == 'Rover':
         out['airframe'] = 'boat' if int(p('FRAME_CLASS')) == 2 else 'rover'
     elif v == 'Sub':
@@ -259,29 +314,52 @@ def detect(L):
     # motor
     ice = p('ICE_ENABLE') >= 1
     if ice: out['power'] = 'hybrid' if p('Q_ENABLE') >= 1 else 'gas'
-    b = L.s('BAT')
-    if b.has('Volt'):
-        try:
-            import numpy as np
-            vm = float(np.nanmax(b['Volt']))
-            if 5 < vm < 110:      # 1S..24S; daha büyükse sensör ölçeği hatalı
-                n = max(1, round(vm / 4.2))
-                if not ice: out.setdefault('power', 'electric')
-                if out.get('power') in ('electric', 'hybrid'): out['cells'] = str(n)
-        except Exception: pass
+    cells = _battery_cells(L)
+    volts = np.asarray(L.msgs.get('BAT[0]', L.s('BAT')).get('Volt', ()))
+    volts = volts[(volts > 5) & (volts < 110)]
+    if not ice and (cells or len(volts)) and p('EFI_TYPE') == 0:
+        out['power'] = 'electric'
+        inferred.add('power')
+    if out.get('power') in ('electric', 'hybrid'):
+        if cells:
+            out['cells'] = cells
+        elif len(volts):
+            out['cells'] = str(round(float(np.percentile(volts, 99)) / 4.2))
+            inferred.add('cells')
     # hava hızı
     if v == 'Plane':
-        at = P.get('ARSPD_TYPE', P.get('ARSPD1_TYPE'))
-        if at is not None:
-            at = int(float(at)); out['airspeed'] = 'no' if at == 0 else ('analog' if at == 2 else 'digital')
+        types = {p('ARSPD_TYPE', p('ARSPD1_TYPE', -1)), p('ARSPD2_TYPE', -1)}
+        active = {value for value in types if value > 0}
+        if active:
+            out['airspeed'] = 'analog' if active == {2} else 'digital'
+        elif 0 in types:
+            out['airspeed'] = 'no'
+    # A reported model is more specific than a configured GPS driver or protocol.
+    for text in texts:
+        if re.search(r'gps|gnss|dronecan|uavcan|cubepilot', text, re.I):
+            model = next((name for pattern, name in GPS_MODELS if pattern.search(text)), None)
+            if model:
+                out['gps'] = model
+                break
+    if 'gps' not in out:
+        gps = GPS_TYPES.get(p('GPS1_TYPE', p('GPS_TYPE')))
+        if gps:
+            out['gps'] = gps
     # kırım (otopilotun kendi kaydı)
     st = L.s('STAT')
-    hard = any(s == 12 and c != 0 for _, s, c in L.errors) or any('crash' in x.lower() for _, x in L.texts)
-    try:
-        if st.has('Crash') and float(st['Crash'].max()) > 0: hard = True
-    except Exception: pass
-    if hard: out['crashed'] = 'yes'
-    return out, {k: 'log' for k in out}
+    crash = next((text for text in texts if re.match(r'^crash(?: detected\b|:\s*(?:disarming|going to hold)\b)', text, re.I)), '')
+    if crash or any(s == 12 and c == 1 for _, s, c in L.errors) or np.any(np.asarray(st.get('Crash', ())) > 0):
+        out['crashed'] = 'yes'
+        if crash:
+            out['notes'] = crash
+    _logged_details(texts, out)
+    from .knowledge import mode_name
+    if 'purpose' not in out and (any((name or mode_name(v, number)).strip().upper() in ('AUTOTUNE', 'QAUTOTUNE')
+                                     for _, number, name, _ in L.modes)
+                                 or any(re.match(r'^autotune:\s*(?:started|starting|success|complete)\b', text, re.I) for text in texts)):
+        out['purpose'] = 'tuning'
+        inferred.add('purpose')
+    return out, {k: 'inferred' if k in inferred else 'log' for k in out}
 
 
 # ------------------------------------------------------------ YZ ile tahmin

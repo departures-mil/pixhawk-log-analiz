@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.31',
+     'tr': 'Uçuş bilgileri formu açılan logun parametreleri ve kayıtlarıyla otomatik doldurulur. Olay Zaman Çizelgesi, ARM, ilk motor testi, kalkış, uçuş ve iniş için kanıtları, ilgili parametre değerlerini ve grafiği gösterir. Grafiklerde sürükleyerek aralık seçin. İlk kullanım yardımı ve Ayarlar’da İpuçları ve Püf Noktaları eklendi.',
+     'en': 'The flight information form fills from the current log. Event Timeline shows evidence, related parameter values and charts for arming, the first motor test, takeoff, flight and landing. Drag to focus a chart range. First-use guidance and Tips and Tricks in Settings are available.',
+     'ar': 'يُملأ نموذج معلومات الرحلة من السجل الحالي. يعرض الخط الزمني أدلة التسليح وأول اختبار للمحرك والإقلاع والطيران والهبوط مع المعاملات والرسوم المرتبطة. اسحب لتحديد نطاق الرسم. أضيف شرح عند أول استخدام وقسم نصائح وحيل في الإعدادات.'},
     {'v': '1.1.30',
      'tr': 'Güncelle düğmesi tek tıklamayla yeni sürümü denetler ve varsa indirmeyi başlatır. Ayarlar’daki güncelleme düğmesi de aynı şekilde çalışır.',
      'en': 'One click on Update checks for a new version and starts downloading it when available. The update button in Settings works the same way.',

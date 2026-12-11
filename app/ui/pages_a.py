@@ -630,6 +630,9 @@ class TimelinePage(Page):
     def __init__(self, win):
         super().__init__(win)
         v = QVBoxLayout(self); v.setContentsMargins(16, 12, 16, 12)
+        from .flight_guide import FlightGuide
+        self.flight_guide = FlightGuide(win)
+        v.addWidget(self.flight_guide)
         bar = QHBoxLayout()
         bar.addWidget(label(t('filter')))
         self.cat = QComboBox(); self.cat.addItem(t('all'), '')
@@ -648,6 +651,7 @@ class TimelinePage(Page):
 
     def on_analysis(self, A):
         self.A = A; lg = lang()
+        self.flight_guide.set_analysis(A)
         run_bg(lambda: charts.chart_timeline(A, lg), on_done=self.img.set_png)
         self.fill()
 

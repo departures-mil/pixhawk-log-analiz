@@ -25,7 +25,9 @@ class SettingsPage(Page):
 
         # Görünüm (ortak çekirdek: renk şeması, koyu/açık/otomatik, yazı boyutu, dil)
         from fccore import cards as FC
+        from .tips import card as tips_card
         v.addWidget(FC.look_card())
+        v.addWidget(tips_card())
 
         # Genel
         g = QGroupBox(t('s_general')); f = QFormLayout(g)

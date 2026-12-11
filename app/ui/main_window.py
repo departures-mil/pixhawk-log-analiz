@@ -345,14 +345,12 @@ class MainWindow(FcWindow):
             prev = {}
             try: prev = json.loads(old.get('info') or '{}')
             except Exception: pass
-            last = {k: v for k, v in (s.get('fi_last') or {}).items() if k in FI.STICKY}
-            ans = {**last, **det, **prev, **(info or {})}
-            srcs = {**{k: 'prev' for k in last}, **src, **{k: 'prev' for k in prev}}
+            ans = {**det, **prev, **(info or {})}
+            srcs = {**src, **{k: 'prev' for k in prev}}
             if info is None and FI.conf(s)['ask']:
                 from .flightform import FlightInfoDialog
                 dl = FlightInfoDialog(self, ans, srcs, L=L)
                 if dl.exec() and not dl.skipped: ans = dl.values()
-            s['fi_last'] = {k: v for k, v in ans.items() if k in FI.STICKY}; s.save()
             cut = (s.get('log_cuts') or {}).get(uid)
             if cut:                                   # bu log daha önce kesildi: aynı aralıkla aç (✂ Geri getir ile tamamı)
                 try:
@@ -409,7 +407,10 @@ class MainWindow(FcWindow):
         """Açık logun uçuş bilgilerini düzenle ve yeniden incele."""
         if not self.A: return error(self, t('no_log'))
         from .flightform import FlightInfoDialog
-        dl = FlightInfoDialog(self, dict(self.A.info or {}), {}, L=self.A.L)
+        from ..core import flightinfo, logcut
+        det, src = flightinfo.detect(logcut.restore(self.A.L))
+        saved = self.A.info or {}
+        dl = FlightInfoDialog(self, {**det, **saved}, {**src, **{k: 'prev' for k in saved}}, L=self.A.L)
         if not dl.exec() or dl.skipped: return
         self._analyze(self.A.L, self.A.L.path, self.uid, dl.values(), self.A.L.path, archive=True)
 

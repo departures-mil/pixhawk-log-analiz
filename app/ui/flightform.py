@@ -9,7 +9,7 @@ from .i18n import t, lang
 from .common import button, label, run_bg, error
 from ..core import flightinfo as FI
 
-BADGE = {'log': '🔎', 'ai': '🤖', 'prev': '↺'}
+BADGE = {'log': '🔎', 'inferred': '≈', 'ai': '🤖', 'prev': '↺'}
 BLANK = '—'
 
 

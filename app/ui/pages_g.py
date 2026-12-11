@@ -604,6 +604,19 @@ class LogBrowserPage(Page):
         self._keep_x = (ct - 30, ct + 30) if ct is not None else None
         self.redraw(keep_x=False)
 
+    def show_flight_phase(self, row, detail):
+        from ..core import flight_sequence
+        from .flight_guide import text
+        self.on_show()
+        self.set_selection(flight_sequence.graph_fields(self.A, row['kind']))
+        self.preset.setCurrentIndex(0)
+        self.info.setHtml(f"<h3>{E(text(row['kind']))}</h3><p>{E(detail).replace(chr(10), '<br>')}</p>")
+        self.tabs.setCurrentIndex(0)
+        start, end = row['start'], row['end']
+        self._keep_x = (max(0, start - 8), max(start + 1, min(self.A.L.duration, end + 8))) if start is not None else None
+        self.view.set_cursor(start)
+        self.redraw(keep_x=False)
+
     def _preset_chosen(self, i):
         pid = self.preset.itemData(i)
         if pid: self.apply_preset(pid); self.tabs.setCurrentIndex(0)

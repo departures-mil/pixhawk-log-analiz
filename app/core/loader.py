@@ -9,7 +9,7 @@ import numpy as np
 
 # Okunacak mesaj türleri ve azami örnekleme hızı (Hz; 0 = hepsi)
 WANT = {
-    'ATT': 25, 'AHR2': 5, 'POS': 10, 'GPS': 10, 'GPA': 5, 'BARO': 10, 'BAT': 10, 'CURR': 10,
+    'ATT': 25, 'AHR2': 5, 'POS': 10, 'GPS': 10, 'GPA': 5, 'BARO': 10, 'BAT': 10, 'BCL': 2, 'BCL2': 2, 'CURR': 10,
     'CTUN': 10, 'NTUN': 10, 'TECS': 10, 'AETR': 10, 'ARSP': 10, 'AOA': 5, 'VIBE': 10, 'IMU': 25,
     'MAG': 10, 'RCIN': 10, 'RCOU': 10, 'RSSI': 2, 'POWR': 2, 'PM': 0, 'STAT': 0, 'XKF4': 5, 'NKF4': 5,
     'XKF1': 5, 'XKF3': 5, 'XKFS': 0, 'MODE': 0, 'MSG': 0, 'ERR': 0, 'EV': 0, 'ARM': 0, 'PARM': 0,
@@ -99,7 +99,7 @@ def _vehicle_from(text):
 
 NONE_KEY = ('ATT', 'POS', 'CTUN', 'NTUN', 'TECS', 'AETR', 'RCIN', 'RCOU', 'PM', 'STAT', 'AHR2', 'AOA', 'POWR', 'RSSI', 'DSF', 'ORGN', 'RATE',
             'CMD', 'PIDR', 'PIDP', 'PIDY', 'RAD', 'MAV', 'PIDS', 'PIDA', 'STER', 'THR', 'SRTL', 'GUIP', 'WNDD', 'SAIL')
-LOADER_VER = 10
+LOADER_VER = 12
 
 
 def _fix_vehicle(L):
@@ -215,7 +215,7 @@ def _load_bin_fast(path, progress=None, cancel=None) -> LogData:
     for n, (f, a) in arrs.items():
         t = tsec(f, a)
         cols = [c for c in a.dtype.names if c not in ('TimeUS', 'TimeMS')]
-        kf = None if n in NONE_KEY else next((k for k in ('I', 'C', 'Instance') if k in a.dtype.names and a.dtype[k].kind in 'iuf'), None)
+        kf = None if n in NONE_KEY else next((k for k in ('I', 'C', 'Instance', 'Inst') if k in a.dtype.names and a.dtype[k].kind in 'iuf'), None)
         keys = np.unique(a[kf]) if kf else [None]
         for k in keys:
             m = (a[kf] == k) if kf else slice(None)
@@ -366,7 +366,7 @@ def _load_bin(path, progress=None, cancel=None) -> LogData:
             except Exception:
                 pass
         rate = WANT.get(name, 0)
-        key = d.get('I', d.get('C', d.get('Instance', None)))
+        key = d.get('I', d.get('C', d.get('Instance', d.get('Inst'))))
         if name in NONE_KEY:
             key = None
         if rate:
@@ -407,8 +407,9 @@ def _load_tlog(path, progress=None, cancel=None) -> LogData:
     t0 = None
     types = ['HEARTBEAT', 'GLOBAL_POSITION_INT', 'ATTITUDE', 'VFR_HUD', 'SYS_STATUS', 'GPS_RAW_INT',
              'STATUSTEXT', 'PARAM_VALUE', 'RC_CHANNELS', 'SERVO_OUTPUT_RAW', 'VIBRATION', 'BATTERY_STATUS',
-             'EKF_STATUS_REPORT', 'NAV_CONTROLLER_OUTPUT', 'AUTOPILOT_VERSION', 'RADIO_STATUS']
+             'EKF_STATUS_REPORT', 'NAV_CONTROLLER_OUTPUT', 'AUTOPILOT_VERSION', 'RADIO_STATUS', 'COMMAND_ACK']
     last_mode = None; last_armed = None
+    autopilot = None
     def add(name, t, **kw):
         inst = acc.setdefault(name, {}).setdefault(None, {'t': []})
         inst['t'].append(t)
@@ -418,7 +419,6 @@ def _load_tlog(path, progress=None, cancel=None) -> LogData:
         for lst in inst.values():
             if len(lst) < ln: lst.extend([math.nan] * (ln - len(lst)))
     n = 0; last_prog = 0
-    from pymavlink.mavutil import mode_mapping_apm, mode_mapping_acm
     while True:
         m = mlog.recv_match(type=types)
         if m is None: break
@@ -434,7 +434,12 @@ def _load_tlog(path, progress=None, cancel=None) -> LogData:
         t = ts - t0
         k = m.get_type()
         if k == 'HEARTBEAT':
-            if m.type in (6,):  # GCS
+            if m.type == 6 or m.autopilot == mavutil.mavlink.MAV_AUTOPILOT_INVALID:
+                continue
+            source = (m.get_srcSystem(), m.get_srcComponent())
+            if autopilot is None:
+                autopilot = source
+            if source != autopilot:
                 continue
             if m.type == 1: L.vehicle = 'Plane'
             elif m.type in (2, 3, 4, 13, 14, 15): L.vehicle = 'Copter'
@@ -452,8 +457,16 @@ def _load_tlog(path, progress=None, cancel=None) -> LogData:
             add('CTUN', t, ThO=m.throttle, As=m.airspeed, GSpd=m.groundspeed, Climb=m.climb)
             add('ARSP', t, Airspeed=m.airspeed)
         elif k == 'SYS_STATUS':
-            add('BAT', t, Volt=m.voltage_battery / 1000.0, Curr=(m.current_battery / 100.0 if m.current_battery >= 0 else math.nan), RemPct=m.battery_remaining)
+            add('BAT', t, Volt=m.voltage_battery / 1000.0 if m.voltage_battery != 65535 else math.nan,
+                Curr=(m.current_battery / 100.0 if m.current_battery >= 0 else math.nan), RemPct=m.battery_remaining)
             add('PM', t, Load=m.load)
+        elif k == 'BATTERY_STATUS' and m.id == 0:
+            volts = [*m.voltages, *getattr(m, 'voltages_ext', ())]
+            cells = {f'V{i}': mv for i, mv in enumerate(volts, 1) if 2000 <= mv <= 4600}
+            if len(cells) >= 2:
+                add('BCL', t, **{f'V{i}': cells[f'V{i}'] for i in range(1, 13) if f'V{i}' in cells})
+                if 'V13' in cells:
+                    add('BCL2', t, **{f'V{i}': cells[f'V{i}'] for i in (13, 14) if f'V{i}' in cells})
         elif k == 'GPS_RAW_INT':
             add('GPS', t, Status=m.fix_type, NSats=m.satellites_visible, HDop=m.eph / 100.0, Lat=m.lat / 1e7, Lng=m.lon / 1e7, Alt=m.alt / 1000.0, Spd=m.vel / 100.0)
         elif k == 'STATUSTEXT':
@@ -462,6 +475,10 @@ def _load_tlog(path, progress=None, cancel=None) -> LogData:
             if v and not L.version: L.version = m.text.strip(); L.vehicle = v
         elif k == 'PARAM_VALUE':
             L.params[m.param_id] = float(m.param_value)
+        elif k == 'COMMAND_ACK' and (m.get_srcSystem(), m.get_srcComponent()) == autopilot:
+            if m.command == mavutil.mavlink.MAV_CMD_DO_MOTOR_TEST and m.result == mavutil.mavlink.MAV_RESULT_ACCEPTED:
+                from .flight_sequence import MOTOR_TEST_ACK
+                L.texts.append((t, MOTOR_TEST_ACK))
         elif k == 'RC_CHANNELS':
             add('RCIN', t, **{f'C{i}': getattr(m, f'chan{i}_raw') for i in range(1, 17)})
             add('RSSI', t, RXRSSI=m.rssi / 255.0)
