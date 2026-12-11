@@ -2,6 +2,7 @@ from pathlib import Path
 import struct
 
 import numpy as np
+import pytest
 
 from app.core import flight_sequence, flightinfo, loader
 
@@ -93,7 +94,8 @@ def test_chart_drag_focuses_visible_data_and_restores_extent(qapp):
     view.close()
 
 
-def test_open_log_prefills_dialog_from_current_log(win, monkeypatch, tmp_path):
+@pytest.mark.parametrize('automatic', [False, True])
+def test_open_log_prefills_dialog_from_current_log(win, monkeypatch, tmp_path, automatic):
     from types import SimpleNamespace
     from app.ui import main_window
     from app.ui.flightform import FlightInfoDialog
@@ -112,6 +114,9 @@ def test_open_log_prefills_dialog_from_current_log(win, monkeypatch, tmp_path):
         return SimpleNamespace()
 
     def confirm(dialog):
+        if automatic:
+            assert dialog.values() == {'gps': 'Here 2', 'prop': '15×5.5', 'weight': '99'}
+            dialog.b_auto.click()
         assert dialog.rows['gps'][2].text() == '🔎'
         info.append(dialog.values())
         return 1
@@ -120,6 +125,8 @@ def test_open_log_prefills_dialog_from_current_log(win, monkeypatch, tmp_path):
     monkeypatch.setattr(loader, 'load', lambda *_a, **_kw: log)
     monkeypatch.setattr(FlightInfoDialog, 'exec', confirm)
     monkeypatch.setattr(win, '_analyze', lambda _L, _real, _uid, values, *_a: info.append(values))
+    if automatic:
+        monkeypatch.setattr(win.archive, 'get', lambda _uid: {'info': '{"gps":"Here 2","weight":"99"}'})
     try:
         win.open_log(str(path), archive=False)
         job, loaded = jobs.pop(0)
@@ -127,6 +134,29 @@ def test_open_log_prefills_dialog_from_current_log(win, monkeypatch, tmp_path):
         assert info == [{'gps': 'DroneCAN', 'prop': '15×5.5'}] * 2
     finally:
         win.pages['analysis'].set_busy(False)
+
+
+def test_clear_all_empties_fields_and_ignores_pending_ai(win, monkeypatch):
+    from app.core import ai
+    from app.ui import flightform
+
+    callbacks = {}
+    monkeypatch.setattr(ai, 'available', lambda _settings: True)
+    monkeypatch.setattr(flightform, 'run_bg', lambda _job, **kw: callbacks.update(kw))
+    dlg = flightform.FlightInfoDialog(win, {'power': 'gas', 'gas_cc': '28', 'cells': '8', 'notes': 'notes',
+                                           'autopilot': 'custom board', 'crashed': 'yes'},
+                                     {'power': 'prev', 'cells': 'log', 'notes': 'ai'}, L=loader.LogData())
+    dlg.b_ai.click()
+    dlg.b_clear.click()
+    assert dlg.values() == {}
+    assert all(not badge.text() and not badge.toolTip() for _, _, badge in dlg.rows.values())
+    assert dlg.secs['event'].count.text() == '0 / 3'
+    assert dlg.b_ai.isEnabled()
+    callbacks['on_done']({'airframe': 'quadplane', 'power': 'electric'})
+    assert dlg.values() == {}
+    dlg.done(dlg.DialogCode.Accepted)
+    assert dlg.values() == {}
+    dlg.deleteLater()
 
 
 def test_timeline_opens_arm_chart_with_related_parameters(win, monkeypatch):

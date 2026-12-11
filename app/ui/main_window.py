@@ -349,7 +349,7 @@ class MainWindow(FcWindow):
             srcs = {**src, **{k: 'prev' for k in prev}}
             if info is None and FI.conf(s)['ask']:
                 from .flightform import FlightInfoDialog
-                dl = FlightInfoDialog(self, ans, srcs, L=L)
+                dl = FlightInfoDialog(self, ans, srcs, L=L, detected=(det, src))
                 if dl.exec() and not dl.skipped: ans = dl.values()
             cut = (s.get('log_cuts') or {}).get(uid)
             if cut:                                   # bu log daha önce kesildi: aynı aralıkla aç (✂ Geri getir ile tamamı)
@@ -408,9 +408,11 @@ class MainWindow(FcWindow):
         if not self.A: return error(self, t('no_log'))
         from .flightform import FlightInfoDialog
         from ..core import flightinfo, logcut
-        det, src = flightinfo.detect(logcut.restore(self.A.L))
+        full_log = logcut.restore(self.A.L)
+        det, src = flightinfo.detect(full_log)
         saved = self.A.info or {}
-        dl = FlightInfoDialog(self, {**det, **saved}, {**src, **{k: 'prev' for k in saved}}, L=self.A.L)
+        dl = FlightInfoDialog(self, {**det, **saved}, {**src, **{k: 'prev' for k in saved}},
+                              L=full_log, detected=(det, src))
         if not dl.exec() or dl.skipped: return
         self._analyze(self.A.L, self.A.L.path, self.uid, dl.values(), self.A.L.path, archive=True)
 

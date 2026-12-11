@@ -1,6 +1,6 @@
 """Uçuş bilgileri formu (log incelemeden önce) ve Ayarlar > Log soruları düzenleyicisi."""
 from __future__ import annotations
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtGui import QStandardItemModel, QStandardItem, QFont, QFontMetrics, QColor
 from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel, QComboBox, QLineEdit, QCompleter, QToolButton,
                                QCheckBox, QScrollArea, QWidget, QListWidget, QListWidgetItem, QGroupBox, QInputDialog,
@@ -64,7 +64,11 @@ class ChoiceBox(QComboBox):
         return self.currentData(Qt.UserRole) or ''
 
     def set_value(self, val):
-        if val in (None, ''): self.setCurrentIndex(0); return
+        if val in (None, ''):
+            self.setCurrentIndex(0)
+            if self.isEditable():
+                self.clearEditText()
+            return
         m = self.model()
         for i in range(1, m.rowCount()):
             if m.item(i).isEnabled() and m.item(i).data(Qt.UserRole) == val: self.setCurrentIndex(i); return
@@ -109,15 +113,20 @@ class Section(QFrame):
 
 
 class FlightInfoDialog(QDialog):
-    def __init__(self, win, info, src, parent=None, L=None):
+    def __init__(self, win, info, src, parent=None, L=None, detected=None):
         super().__init__(parent or win)
         self.win = win; self.s = win.settings; self.L = L; self.src = dict(src or {})
+        self.detected = detected
+        self._ai_request = None
         lg = lang(); self.setWindowTitle(t('fi_title')); self.setMinimumSize(860, 680)
         if lg == 'ar': self.setLayoutDirection(Qt.RightToLeft)
         v = QVBoxLayout(self)
         v.addWidget(label(t('fi_intro'), 'muted', wrap=True))
         tools = QHBoxLayout()
         tools.addWidget(label(t('fi_badges'), 'muted', wrap=True), 1)
+        self.b_clear = button(t('fi_clear_all'), self._clear_all, tip=t('fi_clear_all_tip'))
+        self.b_clear.setAutoDefault(False)
+        tools.addWidget(self.b_clear)
         self.b_all = button('', self._toggle_all); tools.addWidget(self.b_all)
         v.addLayout(tools)
         sa = QScrollArea(); sa.setWidgetResizable(True); sa.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); sa.setFrameShape(QFrame.NoFrame)
@@ -152,6 +161,10 @@ class FlightInfoDialog(QDialog):
         self.b_ai = button('🤖 ' + t('fi_ai'), self._ai); self.b_ai.setEnabled(AI.available(self.s) and L is not None)
         if not AI.available(self.s): self.b_ai.setToolTip(t('fi_ai_off'))
         bot.addWidget(self.b_ai)
+        self.b_auto = button(t('fi_auto_analyze'), self._auto_analyze, tip=t('fi_auto_analyze_tip'))
+        self.b_auto.setAutoDefault(False)
+        self.b_auto.setEnabled(L is not None)
+        bot.addWidget(self.b_auto)
         bot.addWidget(button(t('fi_skip'), self._skip))
         bot.addWidget(button('✔ ' + t('fi_ok'), self.accept, primary=True))
         v.addLayout(bot)
@@ -179,11 +192,27 @@ class FlightInfoDialog(QDialog):
     def set_values(self, info):
         for qid, (kind, w) in self.w.items():
             val = (info or {}).get(qid)
-            if kind == 'combo': w.set_value(val)
-            else: w.setText(str(val or ''))
-            b = self.src.get(qid); self.rows[qid][2].setText(BADGE.get(b, ''))
+            with QSignalBlocker(w):
+                if kind == 'combo': w.set_value(val)
+                else: w.setText(str(val or ''))
+            b = self.src.get(qid) if val not in (None, '') else None
+            self.rows[qid][2].setText(BADGE.get(b, ''))
             self.rows[qid][2].setToolTip(t('fi_badges') if b else '')
         self._dep()
+
+    def _clear_all(self):
+        self._reset_ai_request()
+        self.src.clear()
+        self.set_values({})
+
+    def _auto_analyze(self):
+        if self.L is None:
+            return
+        self._reset_ai_request()
+        values, sources = self.detected if self.detected is not None else FI.detect(self.L)
+        self.src = dict(sources)
+        self.set_values(values)
+        self.accept()
 
     def values(self):
         out = {}
@@ -202,23 +231,38 @@ class FlightInfoDialog(QDialog):
         self._count()
 
     # ------------------------------------------------------------ YZ
+    def _reset_ai_request(self):
+        if self._ai_request is not None:
+            self._ai_request = None
+            self.b_ai.setText('🤖 ' + t('fi_ai'))
+            self.b_ai.setEnabled(True)
+
     def _ai(self):
-        cur = self.values(); self.b_ai.setEnabled(False); self.b_ai.setText('🤖 …')
+        initial = self.values()
+        request = self._ai_request = object()
+        self.b_ai.setEnabled(False); self.b_ai.setText('🤖 …')
         def job():
-            return FI.ai_fill(self.L, self.s, self.win.usage, cur)
+            return FI.ai_fill(self.L, self.s, self.win.usage, initial)
         def ok(d):
-            self.b_ai.setText('🤖 ' + t('fi_ai')); self.b_ai.setEnabled(True)
+            if self._ai_request is not request:
+                return
+            self._reset_ai_request()
             if not d: return error(self, t('fi_ai_none'))
-            for k in d: self.src[k] = 'ai'
-            self.set_values({**cur, **d})
+            current = self.values()
+            additions = {k: v for k, v in d.items() if current.get(k) in (None, '', 'unknown')}
+            self.src.update(dict.fromkeys(additions, 'ai'))
+            self.set_values({**current, **additions})
         def fail(e):
-            self.b_ai.setText('🤖 ' + t('fi_ai')); self.b_ai.setEnabled(True); error(self, e)
+            if self._ai_request is request:
+                self._reset_ai_request()
+                error(self, e)
         run_bg(job, on_done=ok, on_fail=fail)
 
     def _skip(self):
         self.skipped = True; self.accept()
 
     def done(self, r):
+        self._reset_ai_request()
         c = FI.conf(self.s); c['ask'] = self.ask.isChecked()
         c['closed'] = [k for k, sec in self.secs.items() if not sec.is_open()]; self.s['fi'] = c
         try: self.win.settings.save()

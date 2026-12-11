@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.32',
+     'tr': 'Uçuş bilgileri formunda Tümünü temizle, cevapları ve notu tek tıkla boşaltır. Otomatik analiz, formu açık logdan yeniden doldurup analizi başlatır.',
+     'en': 'In Flight Information, Clear all empties the answers and note in one click. Automatic analysis refills the form from the open log and starts analysis.',
+     'ar': 'في نموذج معلومات الرحلة، يمسح زر مسح الكل الإجابات والملاحظة بنقرة واحدة. يعيد التحليل التلقائي تعبئة النموذج من السجل المفتوح ويبدأ التحليل.'},
     {'v': '1.1.31',
      'tr': 'Uçuş bilgileri formu açılan logun parametreleri ve kayıtlarıyla otomatik doldurulur. Olay Zaman Çizelgesi, ARM, ilk motor testi, kalkış, uçuş ve iniş için kanıtları, ilgili parametre değerlerini ve grafiği gösterir. Grafiklerde sürükleyerek aralık seçin. İlk kullanım yardımı ve Ayarlar’da İpuçları ve Püf Noktaları eklendi.',
      'en': 'The flight information form fills from the current log. Event Timeline shows evidence, related parameter values and charts for arming, the first motor test, takeoff, flight and landing. Drag to focus a chart range. First-use guidance and Tips and Tricks in Settings are available.',
