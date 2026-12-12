@@ -70,8 +70,12 @@ def publish_release(version):
     print(f'Yayın hattı · {head[:12]} · v{version}', flush=True)
     deadline = time.monotonic() + 1800
     while time.monotonic() < deadline:
-        runs = json.loads(command('gh', '-R', REPO, 'run', 'list', '--workflow', 'release.yml', '--commit', head,
-                                  '--branch', 'main', '--limit', '5', '--json', 'databaseId,status,conclusion,url'))
+        try:
+            runs = json.loads(command('gh', '-R', REPO, 'run', 'list', '--workflow', 'release.yml', '--commit', head,
+                                      '--branch', 'main', '--limit', '5', '--json', 'databaseId,status,conclusion,url'))
+        except subprocess.CalledProcessError:
+            time.sleep(20)
+            continue
         if runs:
             run = runs[0]
             if run['status'] == 'completed':
@@ -148,8 +152,11 @@ def main():
             report['workflow'] = publish_release(version)
         elif action == 'verify_manifest':
             for attempt in range(12):
-                if current_manifest(updater)['version'] == version:
-                    break
+                try:
+                    if current_manifest(updater)['version'] == version:
+                        break
+                except updater.UpdateError:
+                    pass
                 time.sleep(10)
             else:
                 raise RuntimeError('Güncelleme adresi yeni sürümü göstermiyor.')
