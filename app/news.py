@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': "1.1.33",
+     'tr': "Ayarlar’daki güncelleme düğmesi artık tek tıkla denetim yapılıp varsa güncellemenin indirileceğini belirtiyor.",
+     'en': "The update button in Settings now explicitly states that it checks for updates and downloads them on a single click.",
+     'ar': "يشير زر التحديث في الإعدادات الآن بوضوح إلى أنه يقوم بالتحقق من التحديثات وحمّلها عند النقر مرة واحدة."},
     {'v': '1.1.32',
      'tr': 'Uçuş bilgileri formunda Tümünü temizle, cevapları ve notu tek tıkla boşaltır. Otomatik analiz, formu açık logdan yeniden doldurup analizi başlatır.',
      'en': 'In Flight Information, Clear all empties the answers and note in one click. Automatic analysis refills the form from the open log and starts analysis.',
