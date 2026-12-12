@@ -7,6 +7,7 @@
 Kullanıcının özel logları bankaya hiç girmez; banka yalnız herkese açık kaynaklardan toplanan loglardan oluşur."""
 from __future__ import annotations
 import csv, hashlib, json, os, time, urllib.request, zlib
+from urllib.parse import urlsplit
 from .paths import data_dir
 
 REPO = 'departures-mil/pixhawk-log-analiz'
@@ -14,6 +15,7 @@ INDEX_URL = f'https://github.com/{REPO}/releases/download/logbank/index.json'
 ISSUES_URL = f'https://github.com/{REPO}/issues/new?title='
 VEHICLES = ('Plane', 'Copter', 'Rover')
 CLASSES = ('kirim', 'kirim_tehlikesi', 'normal')
+CLASS_PREFIX = dict(zip(CLASSES, ('KIRIM_', 'KIRIM_TEHLIKESI_', 'NORMAL_')))
 DEFAULT_LOCAL = r'D:\PixhawkLogBankasi'
 UA = {'User-Agent': 'PixhawkLogAnaliz'}
 
@@ -34,6 +36,40 @@ def class_of(name):
     return n if n in CLASSES else None
 
 
+def classified_name(name, cls):
+    return CLASS_PREFIX[cls] + bare_name(name)
+
+
+def bare_name(name):
+    for prefix in sorted(CLASS_PREFIX.values(), key=len, reverse=True):
+        if name.startswith(prefix):
+            return name[len(prefix):]
+    return name
+
+
+def sha256_file(path):
+    with open(path, 'rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def comparison_candidates(selected, rows):
+    """Opposite outcome, same vehicle. A shared thread is a lead for review."""
+    def topic(row):
+        source = urlsplit(row.get('source') or '')
+        if source.hostname == 'discuss.ardupilot.org':
+            parts = source.path.split('/')
+            return next((part for part in parts[2:] if part.isdigit()), '') if parts[:2] == ['', 't'] else ''
+        return ''
+
+    selected_topic = topic(selected)
+    pair = selected.get('airframe_pair')
+    normal = selected['cls'] == 'normal'
+    candidates = [(row, bool(pair and row.get('airframe_pair') == pair), bool(selected_topic and selected_topic == topic(row)))
+                  for row in rows if row['vehicle'] == selected['vehicle'] and (row['cls'] == 'normal') != normal
+                  and not (selected.get('sha256') and row.get('sha256') == selected['sha256'])]
+    return sorted(candidates, key=lambda x: (not x[1], not x[2], x[0].get('where') != 'local', x[0]['name'].casefold()))
+
+
 def local_root(settings=None):
     """Kullanıcının seçtiği ya da varsayılan yerel banka klasörü (yoksa None)."""
     p = (settings.get('logbank_dir') if settings is not None else '') or DEFAULT_LOCAL
@@ -48,7 +84,9 @@ def _meta(root):
         if not os.path.isfile(p): continue
         try:
             with open(p, encoding='utf-8-sig', newline='') as f:
-                rd = csv.DictReader(f)
+                header = f.readline()
+                f.seek(0)
+                rd = csv.DictReader(f, delimiter=';' if header.count(';') > header.count(',') else ',')
                 for r in rd:
                     r = {_norm(k): (v or '').strip() for k, v in r.items() if k}
                     name = r.get('dosya') or r.get('file') or r.get('ad') or r.get('name') or r.get('dosya_adi')
@@ -57,7 +95,9 @@ def _meta(root):
                         'source': r.get('kaynak') or r.get('source') or r.get('url') or r.get('baglanti') or '',
                         'author': r.get('yazar') or r.get('author') or r.get('paylasan') or r.get('kullanici') or '',
                         'license': r.get('lisans') or r.get('license') or '',
-                        'comment': r.get('yorum') or r.get('comment') or r.get('uzman') or ''}
+                        'comment': r.get('yorum') or r.get('comment') or r.get('not') or r.get('uzman') or '',
+                        'airframe_pair': r.get('airframe_pair') or '',
+                        'sha256': r.get('sha256') or ''}
         except Exception:
             pass
         break
@@ -73,13 +113,14 @@ def scan_local(root):
         for c in os.listdir(os.path.join(root, v)):
             cls = class_of(c); d = os.path.join(root, v, c)
             if not cls or not os.path.isdir(d): continue
-            meta = {**meta0, **_meta(os.path.join(root, v)), **_meta(d)}
+            meta = {**_meta(os.path.join(root, v)), **_meta(d), **meta0}
             for fn in sorted(os.listdir(d)):
                 if not fn.lower().endswith('.bin'): continue
                 p = os.path.join(d, fn); m = meta.get(fn, {})
                 rows.append({'id': f'{veh}/{cls}/{fn}', 'vehicle': veh, 'cls': cls, 'name': fn, 'size': os.path.getsize(p), 'path': p,
                              'source': m.get('source', ''), 'author': m.get('author', ''), 'license': m.get('license', ''),
-                             'comment': m.get('comment', ''), 'where': 'local'})
+                             'comment': m.get('comment', ''), 'airframe_pair': m.get('airframe_pair', ''),
+                             'sha256': m.get('sha256', ''), 'where': 'local'})
     return rows
 
 
@@ -94,17 +135,25 @@ def fetch_index(url=INDEX_URL, timeout=30):
 
 def load(settings=None, online=True):
     """(kayıtlar, notlar): yerel varsa yerel kayıtlar; çevrimiçi dizinde olup yerelde olmayanlar eklenir. Hatalar notlara yazılır."""
-    rows, notes, seen = [], [], set()
+    rows, notes, seen, hashes = [], [], set(), set()
     root = local_root(settings)
     if root:
         try:
-            rows = scan_local(root); seen = {(x['vehicle'], x['name']) for x in rows}
+            rows = scan_local(root)
+            seen = {(x['vehicle'], bare_name(x['name']).casefold()) for x in rows}
+            hashes = {x['sha256'] for x in rows if x['sha256']}
         except Exception as e:
             notes.append(str(e))
     if online:
         try:
             for x in fetch_index():
-                if (x.get('vehicle'), x.get('name')) not in seen: rows.append(x)
+                key = x.get('vehicle'), bare_name(x['name']).casefold()
+                digest = x.get('sha256')
+                if key not in seen and (not digest or digest not in hashes):
+                    rows.append(x)
+                    seen.add(key)
+                    if digest:
+                        hashes.add(digest)
         except Exception as e:
             notes.append(str(e))
     return rows, notes
@@ -128,7 +177,9 @@ def get_log(x, progress=None):
     progress(done_bytes, total_bytes, bytes_per_sec)"""
     if x.get('path') and os.path.isfile(x['path']): return x['path']
     dst = cache_path(x)
-    if os.path.isfile(dst) and os.path.getsize(dst) == x.get('size'): return dst
+    if os.path.isfile(dst) and os.path.getsize(dst) == x.get('size') and (
+            not x.get('sha256') or sha256_file(dst) == x['sha256']):
+        return dst
     off, clen, total = int(x['off']), int(x['clen']), int(x['size'])
     req = urllib.request.Request(x['asset'], headers={**UA, 'Range': f'bytes={off}-{off + clen - 1}'})
     deflate = x.get('comp', 'deflate') == 'deflate'

@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.34',
+     'tr': 'Log Bankası’nda normal ve olaylı uçuşları yan yana açın. Grafikler kalkışa veya seçtiğiniz mod geçişine hizalanır. Dosya adlarında uçuş sınıfı görünür ve aynı boyuttaki farklı dosyalar korunur.',
+     'en': 'Compare normal and incident flights side by side in the Log Bank. Align charts on takeoff or a selected mode transition. Exported filenames show the flight outcome, and distinct same-size logs are retained.',
+     'ar': 'قارن الرحلات العادية ورحلات الحوادث جنبًا إلى جنب في بنك السجلات. حاذِ الرسوم عند الإقلاع أو عند تغيير الوضع المختار. تعرض أسماء الملفات المصدّرة فئة الرحلة، وتُحفظ السجلات المختلفة المتساوية في الحجم.'},
     {'v': "1.1.33",
      'tr': "Ayarlar’daki güncelleme düğmesi artık tek tıkla denetim yapılıp varsa güncellemenin indirileceğini belirtiyor.",
      'en': "The update button in Settings now explicitly states that it checks for updates and downloads them on a single click.",

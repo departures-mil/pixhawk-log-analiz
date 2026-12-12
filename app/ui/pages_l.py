@@ -10,6 +10,7 @@ from .i18n import t, lang
 from .common import label, button, run_bg, error, info, open_path
 from .pages_a import Page
 from .pages_p import _tbl, _it
+from .log_compare import LogCompareDialog, tt as compare_text
 from ..core import logbank as LB
 
 E = html.escape
@@ -30,6 +31,8 @@ class LogBankPage(Page):
         self.sum = label('', 'h2', wrap=True); v.addWidget(self.sum)
         bar = QHBoxLayout()
         self.b_open = button('⬇ ' + t('lb_open'), self.open_one, primary=True); bar.addWidget(self.b_open)
+        self.b_compare = button(compare_text('compare'), self.compare_flights); bar.addWidget(self.b_compare)
+        self.b_compare.setEnabled(False)
         bar.addWidget(button('🌐 ' + t('lb_src'), self.open_src))
         bar.addWidget(button('📦 ' + t('lb_pack'), self.save_pack))
         bar.addWidget(button('🗑 ' + t('lb_remove'), self.remove_req))
@@ -95,6 +98,7 @@ class LogBankPage(Page):
 
     def show_one(self):
         x = self._cur()
+        self.b_compare.setEnabled(bool(x))
         if not x: return self.det.clear()
         d = '<div dir="rtl" style="text-align:right">' if lang() == 'ar' else '<div>'
         h = [d, f"<h3>{E(x['name'])}</h3>",
@@ -109,6 +113,15 @@ class LogBankPage(Page):
         self.det.setHtml(''.join(h))
 
     # ------------------------------------------------------------------ işlemler
+    def compare_flights(self):
+        selected = self._cur()
+        if not selected:
+            return
+        candidates = LB.comparison_candidates(selected, self.all)
+        if not candidates:
+            return info(self, compare_text('none'))
+        LogCompareDialog(self, selected, candidates).exec()
+
     def open_one(self):
         x = self._cur()
         if not x: return
@@ -146,11 +159,23 @@ class LogBankPage(Page):
             n = 0
             for i, x in enumerate(rows):
                 out = os.path.join(dst, x['vehicle'], x['cls']); os.makedirs(out, exist_ok=True)
-                o = os.path.join(out, x['name'])
-                if not (os.path.isfile(o) and os.path.getsize(o) == x.get('size')):
-                    p = LB.get_log(x)
-                    if os.path.abspath(p) != os.path.abspath(o): shutil.copyfile(p, o)
-                    n += 1
+                p = LB.get_log(x)
+                o = os.path.join(out, LB.classified_name(x['name'], x['cls']))
+                if os.path.normcase(os.path.abspath(p)) == os.path.normcase(os.path.abspath(o)):
+                    continue
+                digest = None
+                if os.path.isfile(o):
+                    digest = LB.sha256_file(p)
+                    if LB.sha256_file(o) == digest:
+                        continue
+                    stem, ext = os.path.splitext(o)
+                    o = f'{stem}_{digest}{ext}'
+                    if os.path.isfile(o):
+                        if LB.sha256_file(o) != digest:
+                            raise FileExistsError(o)
+                        continue
+                shutil.copyfile(p, o)
+                n += 1
                 w.progress.emit((i + 1, len(rows), 0))
             return n, dst
 
