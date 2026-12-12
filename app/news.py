@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.35',
+     'tr': 'Windows yayın akışı LM Studio GLM ile yerelden başlatılıp doğrulanabilir. Üst şeritteki Güncelle düğmesi tek tıkla yeni sürümü kontrol eder ve indirmeyi başlatır.',
+     'en': 'The Windows release workflow can start locally with LM Studio GLM. The top-bar Update button checks for a new version and starts downloading in one click.',
+     'ar': 'يمكن بدء نشر نسخة ويندوز محليًا عبر GLM في LM Studio. يتحقق زر التحديث في الشريط العلوي من الإصدار الجديد ويبدأ تنزيله بنقرة واحدة.'},
     {'v': '1.1.34',
      'tr': 'Log Bankası’nda normal ve olaylı uçuşları yan yana açın. Grafikler kalkışa veya seçtiğiniz mod geçişine hizalanır. Dosya adlarında uçuş sınıfı görünür ve aynı boyuttaki farklı dosyalar korunur.',
      'en': 'Compare normal and incident flights side by side in the Log Bank. Align charts on takeoff or a selected mode transition. Exported filenames show the flight outcome, and distinct same-size logs are retained.',
