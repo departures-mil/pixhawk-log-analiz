@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': "1.1.36",
+     'tr': "Ayarlar menüsündeki güncelleme düğmesi artık 'Check and download if available' olarak güncellendi.",
+     'en': "The update button in the Settings menu has been changed to 'Check and download if available'.",
+     'ar': "تم تغيير زر التحديث في قائمة الإعدادات إلى 'Check and download if available'."},
     {'v': '1.1.35',
      'tr': 'Windows yayın akışı LM Studio GLM ile yerelden başlatılıp doğrulanabilir. Üst şeritteki Güncelle düğmesi tek tıkla yeni sürümü kontrol eder ve indirmeyi başlatır.',
      'en': 'The Windows release workflow can start locally with LM Studio GLM. The top-bar Update button checks for a new version and starts downloading in one click.',

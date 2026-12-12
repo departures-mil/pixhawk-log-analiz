@@ -151,7 +151,7 @@ TEXTS = {
            'px.crash.toast': 'An unexpected error occurred; it was reported to the administrator if you allowed it in settings.',
            'px.sync.backup': 'Sync backup: {n} records (conflict losers or remotely deleted and archived)',
            'px.sync.export': 'Export backup (JSON)', 'px.sync.saved': 'Backup saved: {p}',
-           'fc.update.check': "Check and download on click",
+           'fc.update.check': "Check and download if available",
            'px.auto_upd': 'Check for updates when the program starts'},
     'ar': {'px.tag': 'تحليل سجلات طيران ArduPilot', 'px.grp.analysis': 'التحليل', 'px.grp.learn': 'التدريب', 'px.grp.records': 'السجلات',
            'px.grp.library': 'المكتبة', 'px.grp.system': 'النظام', 'fc.ai.pollinations.note': 'نموذج مجاني بلا مفتاح (Pollinations)',
