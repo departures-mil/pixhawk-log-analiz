@@ -58,6 +58,8 @@ class MainWindow(FcWindow):
         self.setWindowIcon(app_icon())
         self.lan_merged.connect(self._lan_merged)
         self._shell()
+        from .page_find import install_find
+        self.find_panel = install_find(self, lang)
         # v1.1.26 çevrimdışı paket bekçisi (doğrulama + onarım + eksik paketleri arka planda indirme)
         try:
             from .paketler_ui import start_watch

@@ -1,6 +1,7 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.37', 'tr': 'Windows uygulamasında Ctrl+F ile ekrandaki kelimeleri arayabilirsiniz.', 'en': 'Use Ctrl+F to find words on the current screen in the Windows app.', 'ar': 'يمكنك البحث عن الكلمات في الشاشة الحالية لتطبيق ويندوز باستخدام Ctrl+F.'},
     {'v': "1.1.36",
      'tr': "Ayarlar menüsündeki güncelleme düğmesi artık 'Check and download if available' olarak güncellendi.",
      'en': "The update button in the Settings menu has been changed to 'Check and download if available'.",
