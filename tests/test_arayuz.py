@@ -22,6 +22,41 @@ def test_topbar_order(win):
     assert names == ['minimize', 'half', 'fullscreen', 'close']
 
 
+def test_narrow_and_paired_titlebar_keeps_window_controls(win, qapp, monkeypatch):
+    from PySide6.QtTest import QTest
+    from app.core import mpreview
+
+    bar = win.topbar
+    try:
+        win.showNormal()
+        win.resize(620, 580)
+        qapp.processEvents()
+        for button in (bar.b_min, bar.b_full, bar.b_close):
+            assert button.isVisible()
+            assert bar.rect().contains(button.mapTo(bar, button.rect().bottomRight()))
+        assert bar.b_half.isHidden() and win.q_open.isHidden()
+        assert bar.b_min.x() < bar.b_full.x() < bar.b_close.x()
+
+        QTest.mouseDClick(bar, Qt.LeftButton, pos=bar.title.geometry().center())
+        qapp.processEvents()
+        assert win.isFullScreen()
+        # Paired layout stays compact on a screen wide enough for the entire toolbar.
+        win.showNormal()
+        win.resize(1600, 800)
+        qapp.processEvents()
+        monkeypatch.setattr(mpreview, 'arrange', lambda *args: True)
+        page = win.pages['mp_companion']
+        monkeypatch.setattr(page, 'hwnd', 1)
+        page.side_by_side()
+        qapp.processEvents()
+        assert win.q_open.isHidden() and bar.b_full.isVisible()
+        QTest.mouseClick(bar.b_full, Qt.LeftButton)
+        qapp.processEvents()
+        assert win.isFullScreen() and not bar.paired
+    finally:
+        win.start()
+
+
 def test_settings_contact_last_and_core_cards(win):
     from PySide6.QtWidgets import QScrollArea, QFrame
     sa = win.pages['settings'].findChild(QScrollArea)

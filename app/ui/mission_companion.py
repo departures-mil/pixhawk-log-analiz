@@ -202,7 +202,8 @@ class MissionCompanionPage(Page):
     def side_by_side(self):
         if self.hwnd:
             self.win.showNormal()
-            mpreview.arrange(self.hwnd, int(self.win.winId()))
+            if mpreview.arrange(self.hwnd, int(self.win.winId())):
+                self.win.topbar.set_paired(True)
         else:
             self.arrange_on_match = True
             self.scan()

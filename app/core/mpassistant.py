@@ -170,7 +170,7 @@ def local_answer(A, question, lang, history):
         program = Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs' / 'LM Studio' / 'LM Studio.exe'
         if not config.get('autoStart', True) or not program.is_file():
             return '', ''
-        subprocess.Popen([str(program)], creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        subprocess.Popen([str(program)], cwd=program.parent, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         for _ in range(4):
             time.sleep(1)
             try:

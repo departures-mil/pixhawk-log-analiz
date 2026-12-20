@@ -4,7 +4,7 @@ from __future__ import annotations
 import json, os, sys, time
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QStackedWidget, QFrame, QScrollArea,
-                               QFileDialog, QDialog, QFormLayout, QComboBox, QCheckBox, QProgressBar, QLabel, QApplication)
+                               QFileDialog, QDialog, QFormLayout, QComboBox, QCheckBox, QProgressBar, QLabel, QApplication, QSizePolicy)
 from fccore import i18n as fi18n, icons as ficons
 from fccore.window import FcWindow, TopBar
 from fccore.widgets import button as fbutton, label as flabel, toast
@@ -34,6 +34,112 @@ NAV = [('analysis', '🔎', 'nav_analysis', PA.AnalysisPage),
        ('settings', '🛠', 'nav_settings', SettingsPage)]
 # kenar çubuğu grupları (ilk anahtar → grup başlığı)
 GROUPS = {'analysis': 'px.grp.analysis', 'practice': 'px.grp.learn', 'batch': 'px.grp.records', 'msgs': 'px.grp.library', 'verify': 'px.grp.system'}
+
+
+class PixhawkTopBar(TopBar):
+    """Keep window controls usable in a snapped or paired Pixhawk window."""
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.paired = False
+        self._compact = False
+        self._title_texts = ('', '')
+        self._press = None
+        self.h.setSpacing(12)
+        for label in (self.title, self.sub):
+            label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+            label.setAttribute(Qt.WA_TransparentForMouseEvents)
+        self._fit_timer = QTimer(self, singleShot=True, interval=0)
+        self._fit_timer.timeout.connect(self._fit_title)
+        self.win.state_changed.connect(self._window_state)
+
+    def mount(self, **kwargs):
+        super().mount(**kwargs)
+        self._controls = self.b_min.parentWidget()
+        self._tools = [self.al.itemAt(i).widget() for i in range(self.al.count())]
+        self._tools = [widget for widget in self._tools if widget is not None and widget is not self._controls]
+        self._fit_bar()
+
+    def set_title(self, title, sub=''):
+        self._title_texts = (title, sub or '')
+        super().set_title(title, sub)
+        for label, value in zip((self.title, self.sub), self._title_texts):
+            label.setToolTip(value)
+        self._fit_timer.start()
+
+    def set_paired(self, paired):
+        self.paired = paired
+        self._fit_bar()
+
+    def _window_state(self, state):
+        if state['fullscreen'] or self.win.isMaximized():
+            self.paired = False
+        self._fit_bar()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._fit_bar()
+
+    def _draw_update(self):
+        super()._draw_update()
+        if self._compact:
+            self.float.hide()
+
+    def _fit_bar(self):
+        if not hasattr(self, '_controls'):
+            return
+        window_buttons = (self.b_min, self.b_half, self.b_full, self.b_close)
+        items = (*self._tools, *window_buttons)
+        full_width = (sum(max(w.sizeHint().width(), w.minimumWidth()) for w in items)
+                      + self._controls.layout().spacing() * (len(window_buttons) - 1)
+                      + self.al.spacing() * (len(self._tools) + 2))
+        margins = self.h.contentsMargins()
+        room = self.width() - margins.left() - margins.right() - self.h.spacing()
+        compact = self.paired or room < full_width + 180
+        if compact != self._compact:
+            self._compact = compact
+            for widget in (*self._tools, self.b_half):
+                widget.setVisible(not compact)
+            if compact and hasattr(self, 'float'):
+                self.float.hide()
+        self._fit_timer.start()
+
+    def _fit_title(self):
+        for label, value in zip((self.title, self.sub), self._title_texts):
+            label.setText(label.fontMetrics().elidedText(value, Qt.ElideRight, label.width()))
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self._press = event.globalPosition().toPoint()
+            if self.show_result_visible():
+                self._auto_hide()
+            event.accept()
+        else:
+            super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if self._press is not None and event.buttons() & Qt.LeftButton and not self.win.isFullScreen():
+            delta = event.globalPosition().toPoint() - self._press
+            if delta.manhattanLength() >= QApplication.startDragDistance():
+                handle = self.win.windowHandle()
+                if handle is None or not handle.startSystemMove():
+                    self._drag = self._press - self.win.frameGeometry().topLeft()
+                self._press = None
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        self._press = None
+        super().mouseReleaseEvent(event)
+
+    def mouseDoubleClickEvent(self, event):
+        if event.button() != Qt.LeftButton:
+            return
+        self._press = self._drag = None
+        if self.win.isFullScreen():
+            self.win.toggle_half()
+        else:
+            self.win.toggle_fullscreen()
+        event.accept()
 
 
 def _upper(s):
@@ -203,7 +309,7 @@ class MainWindow(FcWindow):
         lay.addWidget(self.sidebar)
         # ana sütun: üst çubuk + sayfalar + durum çubuğu
         main = QWidget(); mv = QVBoxLayout(main); mv.setContentsMargins(0, 0, 0, 0); mv.setSpacing(0)
-        self.topbar = TopBar(self)
+        self.topbar = PixhawkTopBar(self)
         self.topbar.h.setContentsMargins(24, 12, 16, 12)
         self.q_open = fbutton('📂', 'icon-btn', slot=lambda: self.pick_log())
         self.q_info = fbutton('✈', 'icon-btn', slot=lambda: self.edit_flight_info())

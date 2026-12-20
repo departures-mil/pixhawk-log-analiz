@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.40',
+     'tr': 'Üst şeride çift tıklayarak pencereyi tam ekrana alabilirsiniz. Dar ve Mission Planner ile yan yana görünümde pencere düğmeleri sağ üstte belirgin kalır.',
+     'en': 'Double-click the title bar to go fullscreen. Window controls stay visible in narrow and Mission Planner side-by-side layouts.',
+     'ar': 'انقر نقرًا مزدوجًا على شريط العنوان لعرض ملء الشاشة. تبقى أزرار النافذة ظاهرة في العرض الضيق وعند العمل بجانب Mission Planner.'},
     {'v': '1.1.39',
      'tr': 'Log asistanı kalkış sayısını ve her kalkışın saatini gösterir. Yeni soru Mission Planner grafiğini yeniler. LM Studio yanıtlarında kullanılan model yazılır.',
      'en': 'The log assistant shows the takeoff count and each takeoff time. New questions refresh the Mission Planner chart. LM Studio responses show the model used.',
