@@ -1,5 +1,7 @@
 """The read-only companion for Mission Planner Review a Log."""
 from datetime import datetime
+from concurrent.futures import CancelledError
+from math import ceil
 from pathlib import Path
 import json
 import os
@@ -13,7 +15,7 @@ from .common import button, label, run_bg
 from .flight_guide import FlightGuide, text as phase_text
 from .i18n import lang, t
 from .pages_a import Page
-from ..core import flight_sequence, mpassistant, mpreview
+from ..core import flight_sequence, mpassistant, mpreview, response_time
 from ..core.advisor import LogTools
 from ..core.analysis import fmt_t
 
@@ -32,6 +34,12 @@ TEXT = {
     'handoff': ('ChatGPT için bağlamı kopyala', 'Copy context for ChatGPT', 'انسخ السياق لـ ChatGPT'),
     'copied': ('Bağlam panoda. Açık ChatGPT sohbetine yapıştırabilirsin.', 'Context copied. Paste it into your open ChatGPT conversation.', 'نُسخ السياق. ألصقه في محادثة ChatGPT.'),
     'built': ('Yerleşik log analizi', 'Built-in log analysis', 'تحليل السجل المدمج'),
+    'cancelled': ('Yanıt iptal edildi. Yeni bir soru sorabilirsin.', 'Response cancelled. You can ask a new question.', 'أُلغي الرد. يمكنك طرح سؤال جديد.'),
+    'elapsed': ('Geçen', 'Elapsed', 'المنقضي'),
+    'initial': ('İlk tahmin', 'Initial estimate', 'تقدير أولي'),
+    'samples': ('{count} yanıta göre', 'Based on {count} replies', 'بناءً على {count} إجابات'),
+    'remaining': ('Tahmini kalan', 'Estimated remaining', 'المتبقي المتوقع'),
+    'over': ('Tahmin aşıldı, yanıt bekleniyor', 'Taking longer than estimated, still waiting', 'تجاوز الوقت التقدير، ما زلنا ننتظر الرد'),
     'takeoff_count': ('Logda belirlenen kalkış sayısı · {count}', 'Takeoffs identified in the log · {count}', 'عدد مرات الإقلاع المحددة في السجل · {count}'),
     'no_clock': ('GPS saat bilgisi yok', 'GPS clock unavailable', 'وقت GPS غير متاح'),
     'table_field': ('Log alanı', 'Log field', 'حقل السجل'),
@@ -51,6 +59,7 @@ _AI_PROGRESS = {
     'checking': ('LM Studio bağlantısı denetleniyor', 'Checking the LM Studio connection', 'يجري التحقق من اتصال LM Studio'),
     'starting': ('LM Studio açılıyor', 'Starting LM Studio', 'يجري تشغيل LM Studio'),
     'loading': ('Model yükleniyor veya sunucudan yanıt bekleniyor', 'Waiting for model loading or a server response', 'بانتظار تحميل النموذج أو استجابة الخادم'),
+    'reloading': ('Model bellekten çıkarıldı (HTTP 400), bir kez daha deneniyor', 'Model unloaded (HTTP 400), retrying once', 'أُزيل النموذج من الذاكرة (HTTP 400)، تجري إعادة المحاولة مرة واحدة'),
     'waiting': ('Modelden yanıt bekleniyor', 'Waiting for the model to answer', 'بانتظار إجابة النموذج'),
 }
 _AI_ISSUES = {
@@ -70,7 +79,7 @@ def text(key):
 
 
 class MissionCompanionPage(Page):
-    ai_progress = Signal(int, str, str, str)
+    ai_progress = Signal(int, str, str, str, object)
 
     def __init__(self, win):
         super().__init__(win)
@@ -88,6 +97,8 @@ class MissionCompanionPage(Page):
         self.last_question = ''
         self._ai_turn = 0
         self._ai_start = None
+        self._control = None
+        self._estimate = None
         self._ai_stage = ''
         self._ai_timer = QTimer(self, interval=1000)
         self._ai_timer.timeout.connect(self._draw_ai_progress)
@@ -126,11 +137,17 @@ class MissionCompanionPage(Page):
         self.question = QLineEdit(placeholderText=t('ask'))
         self.question.returnPressed.connect(lambda: self.ask(self.question.text()))
         self.send = button(t('send'), lambda: self.ask(self.question.text()), primary=True)
+        self.cancel_button = button(t('cancel'), self.cancel_answer, primary=True)
+        self.cancel_button.hide()
         entry.addWidget(self.question, 1)
         entry.addWidget(self.send)
+        entry.addWidget(self.cancel_button)
         layout.addLayout(entry)
-        self.provider = label(text('built'), 'muted')
+        self.provider = label(text('built'), 'muted', wrap=True)
         layout.addWidget(self.provider)
+        self.timing = label('', 'muted', wrap=True)
+        self.timing.hide()
+        layout.addWidget(self.timing)
         self.ai_issues = label('', 'muted', wrap=True, sel=True)
         self.ai_issues.hide()
         layout.addWidget(self.ai_issues)
@@ -157,7 +174,6 @@ class MissionCompanionPage(Page):
         self._reset_ai_status()
         self.evidence.setRowCount(0)
         self.evidence.hide()
-        self.send.setEnabled(True)
         self.provider.setText(text('built'))
         self.plot_status.clear()
         self.output.clear()
@@ -358,24 +374,57 @@ class MissionCompanionPage(Page):
 
     def _reset_ai_status(self):
         self._ai_turn += 1
+        if self._control is not None:
+            self._control.cancel()
         self._finish_ai_status()
         self.ai_issues.clear()
         self.ai_issues.hide()
 
+    def cancel_answer(self):
+        if self._control is None:
+            return
+        self._reset_ai_status()
+        self.provider.setText(text('cancelled'))
+        self.question.setFocus()
+
     def _finish_ai_status(self):
         self._ai_timer.stop()
         self._ai_start = None
+        self._control = None
+        self._estimate = None
+        self.timing.clear()
+        self.timing.hide()
+        self.cancel_button.hide()
+        self.send.show()
+        self.send.setEnabled(True)
 
     def _draw_ai_progress(self):
         if self._ai_start is not None:
-            elapsed = int(monotonic() - self._ai_start)
-            self.provider.setText(f'{self._ai_stage} · {elapsed // 60:02d}:{elapsed % 60:02d}')
+            now = monotonic()
+            elapsed = int(now - self._ai_start)
+            self.provider.setText(self._ai_stage)
+            line = f'{text("elapsed")} {elapsed // 60:02d}:{elapsed % 60:02d}'
+            if self._estimate:
+                deadline, count = self._estimate
+                left = ceil(deadline - now)
+                if left > 0:
+                    source = text('samples').format(count=count) if count else text('initial')
+                    line += f' · {text("remaining")} {left // 60:02d}:{left % 60:02d} · {source}'
+                else:
+                    line += ' · ' + text('over')
+            self.timing.setText(line)
+            self.timing.show()
 
-    def _ai_update(self, turn, status, model='', detail=''):
+    def _ai_update(self, turn, status, model='', detail='', attempt=None):
         if turn != self._ai_turn or self._ai_start is None:
             return
         i = {'tr': 0, 'en': 1, 'ar': 2}.get(lang(), 1)
         if status in _AI_PROGRESS:
+            self._estimate = None
+            if attempt and status in ('waiting', 'loading', 'reloading'):
+                name, warm, size, start = attempt
+                seconds, count = response_time.estimate(name, warm, size)
+                self._estimate = (start + seconds, count)
             message = _AI_PROGRESS[status][i]
             self._ai_stage = f'{model} · {message}' if model else message
             self._draw_ai_progress()
@@ -407,8 +456,8 @@ class MissionCompanionPage(Page):
             self.reply(text('built'), mpassistant.built_in(self.A, question, lang()))
             return
         phases = mpassistant.phase_query(question)
-        timing_words = ('ne zaman', 'kaçta', 'anı', 'saniyesi', 'when', 'متى')
-        if phases and (question == text('phase') or any(word in question.casefold() for word in timing_words)):
+        timing_words = ('ne zaman', 'kaçta', ' anı', 'saniyesi', 'when', 'متى')
+        if phases and (question == text('phase') or any(word in ' ' + question.casefold() for word in timing_words)):
             self.reply(text('built'), self.phase_answer(phases))
             return
         A, lg, history = self.A, lang(), tuple(self.history)
@@ -416,34 +465,49 @@ class MissionCompanionPage(Page):
         if fields and any(word in question.casefold() for word in ('göster', 'çiz', 'grafik', 'aç', 'plot', 'show', 'اعرض')):
             fallback_question = ' '.join(fields)
         self.send.setEnabled(False)
+        self.send.hide()
+        self.cancel_button.show()
+        self._control = control = mpassistant.RequestControl()
         turn = self._ai_turn
         self._ai_start = monotonic()
         self._ai_update(turn, 'checking')
         self._ai_timer.start()
 
         def report(status, model='', detail=''):
-            self.ai_progress.emit(turn, status, model, detail)
+            self.ai_progress.emit(turn, status, model, detail, control.attempt)
 
         def job():
             if not _AI_LOCK.acquire(blocking=False):
                 report('queued')
-                _AI_LOCK.acquire()
+                while not _AI_LOCK.acquire(timeout=.1):
+                    if control.cancelled.is_set():
+                        return
             try:
-                answer, model = mpassistant.local_answer(A, question, lg, history, report=report)
+                control.check()
+                answer, model = mpassistant.local_answer(A, question, lg, history, report=report, control=control)
+                control.check()
                 answer, suggested = mpassistant.unpack_model_answer(A, answer)
                 if answer:
-                    return f'LM Studio · {model}', answer, suggested
+                    sample = None
+                    if control.attempt:
+                        name, warm, size, start = control.attempt
+                        sample = (name, warm, size, monotonic() - start)
+                    return f'LM Studio · {model}', answer, suggested, sample
+            except CancelledError:
+                return
             except (ValueError, OSError, RuntimeError, KeyError, IndexError):
                 report('unexpected')
             finally:
                 _AI_LOCK.release()
-            return text('built'), mpassistant.built_in(A, fallback_question, lg), []
+            if not control.cancelled.is_set():
+                return text('built'), mpassistant.built_in(A, fallback_question, lg), [], None
 
         def ready(result):
-            if self.A is A and turn == self._ai_turn:
+            if self.A is A and turn == self._ai_turn and result:
                 self._finish_ai_status()
-                self.send.setEnabled(True)
-                provider, answer, suggested = result
+                provider, answer, suggested, sample = result
+                if sample:
+                    response_time.record(*sample)
                 self.reply(provider, answer)
                 if suggested and not fields:
                     self.show_evidence(suggested)
@@ -453,7 +517,6 @@ class MissionCompanionPage(Page):
             if self.A is A and turn == self._ai_turn:
                 self._ai_update(turn, 'unexpected')
                 self._finish_ai_status()
-                self.send.setEnabled(True)
                 self.provider.setText(text('built'))
 
         run_bg(job, on_done=ready, on_fail=fail)

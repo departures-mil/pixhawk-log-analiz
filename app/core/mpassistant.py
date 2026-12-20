@@ -1,5 +1,7 @@
 """Grounded log questions for the Mission Planner companion."""
 from datetime import datetime
+from concurrent.futures import CancelledError
+from http.client import HTTPConnection, HTTPSConnection, HTTPException
 import ipaddress
 import json
 import os
@@ -8,11 +10,13 @@ from pathlib import Path
 import numpy as np
 import re
 import subprocess
+import socket
+from threading import Event, Lock
 import time
 import unicodedata
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+from urllib.request import HTTPHandler, HTTPSHandler, HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from .advisor import LogTools, offline_answer
 from . import logbrowse
@@ -196,6 +200,59 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
+class RequestControl:
+    """One turn owns its connection, including discovery and any retry."""
+    def __init__(self):
+        self.cancelled = Event()
+        self._lock = Lock()
+        self._socket = None
+        self.attempt = None
+
+    def check(self):
+        if self.cancelled.is_set():
+            raise CancelledError
+
+    def cancel(self):
+        self.cancelled.set()
+        with self._lock:
+            sock = self._socket
+        if sock is not None:
+            try:
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass  # The response may have closed just before the click.
+
+    def opener(self):
+        control = self
+
+        class Interruptible:
+            def connect(self):
+                control.check()
+                super().connect()
+                with control._lock:
+                    control._socket = self.sock
+                    control.check()
+                    if control.attempt is not None:
+                        # Bound connection setup only. A slow generation ends on reply or cancel.
+                        self.sock.settimeout(None)
+
+        class Http(Interruptible, HTTPConnection):
+            pass
+
+        class Https(Interruptible, HTTPSConnection):
+            pass
+
+        class LocalHTTP(HTTPHandler):
+            def http_open(self, req):
+                return self.do_open(Http, req)
+
+        class LocalHTTPS(HTTPSHandler):
+            def https_open(self, req):
+                return self.do_open(Https, req, context=self._context)
+
+        return build_opener(ProxyHandler({}), _NoRedirect(), LocalHTTP(), LocalHTTPS())
+
+
 def unpack_model_answer(A, answer):
     requested = [f'{msg}.{field}' for line in _MODEL_FIELDS.findall(answer) for msg, field in _KEY.findall(line)]
     fields = [key for key in dict.fromkeys(requested) if logbrowse.series(A.L, key) is not None]
@@ -222,7 +279,32 @@ def _report_lm_error(report, model, error):
         report('invalid', model)
 
 
-def local_answer(A, question, lang, history, report=None):
+def _completion(opener, req, control, report, model):
+    # Cancelling a cold start can leave the next request on a disappearing instance.
+    try:
+        with opener.open(req, timeout=10) as stream:
+            return json.load(stream)
+    except HTTPError as exc:
+        if exc.code != 400:
+            raise
+        with exc:
+            reason = exc.read(8192).lower()
+        if not any(msg in reason for msg in (b'model is unloaded', b'model unloaded',
+                                             b'model was unloaded', b'startup was aborted')):
+            raise
+    control.check()
+    _, _, size, _ = control.attempt
+    control.attempt = (model, False, size, time.monotonic())
+    report('reloading', model)
+    if control.cancelled.wait(1):
+        raise CancelledError
+    with opener.open(req, timeout=10) as stream:
+        return json.load(stream)
+
+
+def local_answer(A, question, lang, history, report=None, control=None):
+    control = control or RequestControl()
+    control.check()
     report = report or (lambda *args: None)
     report('checking')
     config = _local_config()
@@ -242,7 +324,7 @@ def local_answer(A, question, lang, history, report=None):
     base = endpoint.rstrip('/')
     if not base.endswith('/v1'):
         base += '/v1'
-    opener = build_opener(ProxyHandler({}), _NoRedirect())
+    opener = control.opener()
 
     def models():
         with opener.open(base + '/models', timeout=2) as stream:
@@ -250,7 +332,8 @@ def local_answer(A, question, lang, history, report=None):
 
     try:
         available = models()
-    except (OSError, ValueError, KeyError) as error:
+    except (OSError, ValueError, KeyError, HTTPException) as error:
+        control.check()
         program = Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs' / 'LM Studio' / 'LM Studio.exe'
         if isinstance(error, (HTTPError, ValueError, KeyError)) or not config.get('autoStart', True) or not program.is_file():
             _report_lm_error(report, '', error)
@@ -262,11 +345,13 @@ def local_answer(A, question, lang, history, report=None):
             _report_lm_error(report, '', exc)
             return '', ''
         for _ in range(4):
-            time.sleep(1)
+            if control.cancelled.wait(1):
+                raise CancelledError
             try:
                 available = models()
                 break
-            except (OSError, ValueError, KeyError) as exc:
+            except (OSError, ValueError, KeyError, HTTPException) as exc:
+                control.check()
                 error = exc
         else:
             _report_lm_error(report, '', error)
@@ -282,8 +367,9 @@ def local_answer(A, question, lang, history, report=None):
     try:
         with opener.open(base[:-3] + '/api/v1/models', timeout=2) as stream:
             loaded = {m['key'] for m in json.load(stream)['models'] if m.get('loaded_instances')}
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError, HTTPException):
         loaded = set()
+    control.check()
     order = list(dict.fromkeys([*companion_choice, *preference, *fallback]))
     glm = [m for m in order if m in available and _GLM.search(m)]
     alternatives = [m for m in order if m in fallback and not _GLM.search(m)]
@@ -322,20 +408,23 @@ def local_answer(A, question, lang, history, report=None):
               'Keep the GRAPH_FIELDS label in English.')
     prompt = json.dumps({'facts': facts, 'previous_turns': [(q[:180], a[:280]) for q, a in history[-2:]], 'question': question}, ensure_ascii=False, default=str)
     for model in candidates[:2]:
+        control.check()
+        control.attempt = (model, model in loaded, len(prompt), time.monotonic())
         report('waiting' if model in loaded else 'loading', model)
         req = Request(base + '/chat/completions', data=json.dumps({
             'model': model, 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': prompt}],
             'max_tokens': 480, 'temperature': 0.2, 'reasoning_effort': 'none',
         }).encode(), headers={'Content-Type': 'application/json'})
         try:
-            with opener.open(req, timeout=120 if model in loaded else 150) as stream:
-                result = json.load(stream)
+            result = _completion(opener, req, control, report, model)
+            control.check()
             answer = (result['choices'][0]['message'].get('content') or '').strip()
             if _MODEL_FIELDS.sub('', answer).strip():
                 _glm_retry_at.pop(model, None)
                 return answer, result.get('model') or model
             report('empty', model)
-        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, HTTPException) as exc:
+            control.check()
             _report_lm_error(report, model, exc)
         if _GLM.search(model):
             _glm_retry_at[model] = time.monotonic() + 600

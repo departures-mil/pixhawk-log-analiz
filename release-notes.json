@@ -1,5 +1,5 @@
 {
- "tr": "Mission Planner ile Beraber Aç sekmesi Review a Log kaydını eşleştirir ve soruya uygun eğrileri Mission Planner grafiğine ekler. PID sağlığı hedef ve gerçek değerleri gösterir. Güncelleme uygulama içinden yapılır ve doğrulanmış yerel paketler yeniden kullanılır.",
- "en": "Open with Mission Planner follows the Review a Log file and adds the requested curves directly to its chart. PID health compares target and actual values. Updates run in the app and reuse verified local packages.",
- "ar": "يتابع تبويب «افتح مع Mission Planner» السجل المفتوح ويضيف المنحنيات المطلوبة إلى الرسم. تقارن صحة PID القيم المطلوبة والفعلية. تجري التحديثات داخل التطبيق مع إعادة استخدام الحزم المحلية المتحقّق منها."
+ "tr": "Log asistanında İptal ile bekleyen yanıtı durdurup hemen yeni bir soru sorabilirsiniz. Geçen süre ve başarılı yanıtlarınızdan öğrenilen tahmini kalan süre gösterilir. LM Studio yanıtı için sabit süre sınırı kaldırıldı. Model bellekten çıkarılırsa aynı istek bir kez daha denenir.",
+ "en": "In the log assistant, cancel a pending answer and ask another question immediately. Elapsed time and an estimate based on successful replies are shown. LM Studio replies have no fixed time limit. If the model is unloaded, the assistant retries once.",
+ "ar": "يمكنك إلغاء الرد المنتظر وطرح سؤال آخر فورًا في مساعد السجل. يظهر الوقت المنقضي وتقدير للوقت المتبقي بناءً على الردود الناجحة. أُزيل الحد الزمني لردود LM Studio وتُعاد المحاولة مرة واحدة إذا أُزيل النموذج من الذاكرة."
 }
