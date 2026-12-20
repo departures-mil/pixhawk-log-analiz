@@ -3,8 +3,10 @@ from datetime import datetime
 from pathlib import Path
 import json
 import os
+from threading import Lock
+from time import monotonic
 
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import QTimer, Signal
 from PySide6.QtWidgets import QApplication, QFileDialog, QHBoxLayout, QLineEdit, QPlainTextEdit, QTabWidget, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget
 
 from .common import button, label, run_bg
@@ -43,11 +45,33 @@ TEXT = {
 }
 
 
+_AI_LOCK = Lock()
+_AI_PROGRESS = {
+    'queued': ('Önceki LM Studio isteğinin bitmesi bekleniyor', 'Waiting for the previous LM Studio request', 'بانتظار انتهاء طلب LM Studio السابق'),
+    'checking': ('LM Studio bağlantısı denetleniyor', 'Checking the LM Studio connection', 'يجري التحقق من اتصال LM Studio'),
+    'starting': ('LM Studio açılıyor', 'Starting LM Studio', 'يجري تشغيل LM Studio'),
+    'loading': ('Model yükleniyor veya sunucudan yanıt bekleniyor', 'Waiting for model loading or a server response', 'بانتظار تحميل النموذج أو استجابة الخادم'),
+    'waiting': ('Modelden yanıt bekleniyor', 'Waiting for the model to answer', 'بانتظار إجابة النموذج'),
+}
+_AI_ISSUES = {
+    'disabled': ('LM Studio ayarlarda kapalı', 'LM Studio is disabled in settings', 'LM Studio معطّل في الإعدادات'),
+    'invalid_endpoint': ('LM Studio yerel bağlantı adresi geçersiz', 'The local LM Studio address is invalid', 'عنوان LM Studio المحلي غير صالح'),
+    'timeout': ('Yanıt süresi doldu', 'The request timed out', 'انتهت مهلة الطلب'),
+    'connection': ('LM Studio bağlantısı kurulamadı veya kesildi', 'LM Studio could not be reached or disconnected', 'تعذّر الاتصال بـ LM Studio أو انقطع الاتصال'),
+    'http_error': ('LM Studio sunucu hatası (HTTP {detail})', 'LM Studio server error (HTTP {detail})', 'خطأ في خادم LM Studio ‏(HTTP {detail})'),
+    'invalid': ('LM Studio geçersiz yanıt döndürdü', 'LM Studio returned an invalid response', 'أعاد LM Studio استجابة غير صالحة'),
+    'empty': ('Model görüntülenebilir bir metin döndürmedi', 'The model returned no displayable text', 'لم يُرجع النموذج نصًا قابلاً للعرض'),
+    'no_model': ('Uygun sohbet modeli bulunamadı', 'No suitable chat model was available', 'لم يتوفر نموذج محادثة مناسب'),
+    'unexpected': ('LM Studio isteği tamamlanamadı', 'The LM Studio request could not be completed', 'تعذّر إكمال طلب LM Studio'),
+}
+
 def text(key):
     return TEXT[key][{'tr': 0, 'en': 1, 'ar': 2}.get(lang(), 1)]
 
 
 class MissionCompanionPage(Page):
+    ai_progress = Signal(int, str, str, str)
+
     def __init__(self, win):
         super().__init__(win)
         self.A = None
@@ -62,6 +86,12 @@ class MissionCompanionPage(Page):
         self.plotting = False
         self.next_plot = None
         self.last_question = ''
+        self._ai_turn = 0
+        self._ai_start = None
+        self._ai_stage = ''
+        self._ai_timer = QTimer(self, interval=1000)
+        self._ai_timer.timeout.connect(self._draw_ai_progress)
+        self.ai_progress.connect(self._ai_update)
         self.timer = QTimer(self, interval=2500)
         self.timer.timeout.connect(self.scan)
         root = QVBoxLayout(self)
@@ -101,6 +131,9 @@ class MissionCompanionPage(Page):
         layout.addLayout(entry)
         self.provider = label(text('built'), 'muted')
         layout.addWidget(self.provider)
+        self.ai_issues = label('', 'muted', wrap=True, sel=True)
+        self.ai_issues.hide()
+        layout.addWidget(self.ai_issues)
         self.plot_status = label('', 'muted', wrap=True, sel=True)
         layout.addWidget(self.plot_status)
         tabs.addTab(page, text('chat'))
@@ -121,6 +154,7 @@ class MissionCompanionPage(Page):
         self.A = A
         self.history = []
         self.last_question = ''
+        self._reset_ai_status()
         self.evidence.setRowCount(0)
         self.evidence.hide()
         self.send.setEnabled(True)
@@ -322,10 +356,41 @@ class MissionCompanionPage(Page):
         if self.last_question:
             self.history.append((self.last_question, answer[:2000]))
 
+    def _reset_ai_status(self):
+        self._ai_turn += 1
+        self._finish_ai_status()
+        self.ai_issues.clear()
+        self.ai_issues.hide()
+
+    def _finish_ai_status(self):
+        self._ai_timer.stop()
+        self._ai_start = None
+
+    def _draw_ai_progress(self):
+        if self._ai_start is not None:
+            elapsed = int(monotonic() - self._ai_start)
+            self.provider.setText(f'{self._ai_stage} · {elapsed // 60:02d}:{elapsed % 60:02d}')
+
+    def _ai_update(self, turn, status, model='', detail=''):
+        if turn != self._ai_turn or self._ai_start is None:
+            return
+        i = {'tr': 0, 'en': 1, 'ar': 2}.get(lang(), 1)
+        if status in _AI_PROGRESS:
+            message = _AI_PROGRESS[status][i]
+            self._ai_stage = f'{model} · {message}' if model else message
+            self._draw_ai_progress()
+        else:
+            message = _AI_ISSUES[status][i].format(detail=detail)
+            line = f'{model} · {message}' if model else message
+            previous = self.ai_issues.text()
+            self.ai_issues.setText(f'{previous}\n{line}' if previous else line)
+            self.ai_issues.show()
+
     def ask(self, question):
         question = question.strip()
         if not question or self.A is None or not self.send.isEnabled():
             return
+        self._reset_ai_status()
         self.last_question = question
         self.question.clear()
         self.output.setPlainText(f'{t("you")}\n{question}\n')
@@ -351,20 +416,32 @@ class MissionCompanionPage(Page):
         if fields and any(word in question.casefold() for word in ('göster', 'çiz', 'grafik', 'aç', 'plot', 'show', 'اعرض')):
             fallback_question = ' '.join(fields)
         self.send.setEnabled(False)
-        self.provider.setText('LM Studio…')
+        turn = self._ai_turn
+        self._ai_start = monotonic()
+        self._ai_update(turn, 'checking')
+        self._ai_timer.start()
+
+        def report(status, model='', detail=''):
+            self.ai_progress.emit(turn, status, model, detail)
 
         def job():
+            if not _AI_LOCK.acquire(blocking=False):
+                report('queued')
+                _AI_LOCK.acquire()
             try:
-                answer, model = mpassistant.local_answer(A, question, lg, history)
+                answer, model = mpassistant.local_answer(A, question, lg, history, report=report)
                 answer, suggested = mpassistant.unpack_model_answer(A, answer)
                 if answer:
                     return f'LM Studio · {model}', answer, suggested
             except (ValueError, OSError, RuntimeError, KeyError, IndexError):
-                pass
+                report('unexpected')
+            finally:
+                _AI_LOCK.release()
             return text('built'), mpassistant.built_in(A, fallback_question, lg), []
 
         def ready(result):
-            if self.A is A:
+            if self.A is A and turn == self._ai_turn:
+                self._finish_ai_status()
                 self.send.setEnabled(True)
                 provider, answer, suggested = result
                 self.reply(provider, answer)
@@ -373,9 +450,11 @@ class MissionCompanionPage(Page):
                     self.plot(suggested, replace=True)
 
         def fail(message):
-            if self.A is A:
+            if self.A is A and turn == self._ai_turn:
+                self._ai_update(turn, 'unexpected')
+                self._finish_ai_status()
                 self.send.setEnabled(True)
-                self.provider.setText(message)
+                self.provider.setText(text('built'))
 
         run_bg(job, on_done=ready, on_fail=fail)
 

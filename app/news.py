@@ -2,9 +2,9 @@
 
 NEWS = [
     {'v': '1.1.40',
-     'tr': 'Üst şeride çift tıklayarak pencereyi tam ekrana alabilirsiniz. Dar ve Mission Planner ile yan yana görünümde pencere düğmeleri sağ üstte belirgin kalır. GPS durumu soruları logdan doğrudan yanıtlanır.',
-     'en': 'Double-click the title bar to go fullscreen. Window controls stay visible in narrow and Mission Planner side-by-side layouts. GPS status questions are answered directly from the log.',
-     'ar': 'انقر نقرًا مزدوجًا على شريط العنوان لعرض ملء الشاشة. تبقى أزرار النافذة ظاهرة في العرض الضيق وعند العمل بجانب Mission Planner. تتم الإجابة عن حالة GPS مباشرةً من السجل.'},
+     'tr': 'Üst şeride çift tıklayarak pencereyi tam ekrana alabilirsiniz. Dar ve Mission Planner ile yan yana görünümde pencere düğmeleri sağ üstte belirgin kalır. GPS durumu soruları logdan doğrudan yanıtlanır. Log asistanı LM Studio bekleme durumunu ve deneme hatalarını gösterir.',
+     'en': 'Double-click the title bar to go fullscreen. Window controls stay visible in narrow and Mission Planner side-by-side layouts. GPS status questions are answered directly from the log. The log assistant shows LM Studio wait status and request errors.',
+     'ar': 'انقر نقرًا مزدوجًا على شريط العنوان لعرض ملء الشاشة. تبقى أزرار النافذة ظاهرة في العرض الضيق وعند العمل بجانب Mission Planner. تتم الإجابة عن حالة GPS مباشرةً من السجل. يعرض مساعد السجل حالة انتظار LM Studio وأخطاء الطلبات.'},
     {'v': '1.1.39',
      'tr': 'Log asistanı kalkış sayısını ve her kalkışın saatini gösterir. Yeni soru Mission Planner grafiğini yeniler. LM Studio yanıtlarında kullanılan model yazılır.',
      'en': 'The log assistant shows the takeoff count and each takeoff time. New questions refresh the Mission Planner chart. LM Studio responses show the model used.',

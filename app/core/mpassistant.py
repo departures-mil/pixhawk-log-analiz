@@ -10,6 +10,7 @@ import re
 import subprocess
 import time
 import unicodedata
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
@@ -209,16 +210,34 @@ def _local_config():
         return {}
 
 
-def local_answer(A, question, lang, history):
+def _report_lm_error(report, model, error):
+    reason = error.reason if isinstance(error, URLError) and not isinstance(error, HTTPError) else error
+    if isinstance(error, HTTPError):
+        report('http_error', model, str(error.code))
+    elif isinstance(reason, TimeoutError):
+        report('timeout', model)
+    elif isinstance(error, OSError):
+        report('connection', model)
+    else:
+        report('invalid', model)
+
+
+def local_answer(A, question, lang, history, report=None):
+    report = report or (lambda *args: None)
+    report('checking')
     config = _local_config()
     if config.get('enabled', True) is False:
+        report('disabled')
         return '', ''
     endpoint = config.get('endpoint') or 'http://127.0.0.1:1234/v1'
-    parsed = urlsplit(endpoint)
-    address = parsed.hostname or ''
-    if parsed.scheme not in ('http', 'https') or not (
-        address == 'localhost' or ipaddress.ip_address(address).is_loopback
-    ):
+    try:
+        parsed = urlsplit(endpoint)
+        address = parsed.hostname or ''
+        loopback = address == 'localhost' or ipaddress.ip_address(address).is_loopback
+    except ValueError:
+        loopback = False
+    if not loopback or parsed.scheme not in ('http', 'https'):
+        report('invalid_endpoint')
         return '', ''
     base = endpoint.rstrip('/')
     if not base.endswith('/v1'):
@@ -231,19 +250,26 @@ def local_answer(A, question, lang, history):
 
     try:
         available = models()
-    except OSError:
+    except (OSError, ValueError, KeyError) as error:
         program = Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs' / 'LM Studio' / 'LM Studio.exe'
-        if not config.get('autoStart', True) or not program.is_file():
+        if isinstance(error, (HTTPError, ValueError, KeyError)) or not config.get('autoStart', True) or not program.is_file():
+            _report_lm_error(report, '', error)
             return '', ''
-        subprocess.Popen([str(program)], cwd=program.parent, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        report('starting')
+        try:
+            subprocess.Popen([str(program)], cwd=program.parent, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        except OSError as exc:
+            _report_lm_error(report, '', exc)
+            return '', ''
         for _ in range(4):
             time.sleep(1)
             try:
                 available = models()
                 break
-            except OSError:
-                continue
+            except (OSError, ValueError, KeyError) as exc:
+                error = exc
         else:
+            _report_lm_error(report, '', error)
             return '', ''
     tasks = config.get('tasks', {})
     companion_choice = tasks.get('mission_planner') or []
@@ -269,6 +295,7 @@ def local_answer(A, question, lang, history):
     explicit = [m for m in companion_choice if m in fallback]
     candidates = list(dict.fromkeys([*explicit, *tested, *warm, *ready_glm, *alternatives, *glm]))
     if not candidates:
+        report('no_model')
         return '', ''
     facts = context(A, question)
     if is_field_stat(question):
@@ -295,6 +322,7 @@ def local_answer(A, question, lang, history):
               'Keep the GRAPH_FIELDS label in English.')
     prompt = json.dumps({'facts': facts, 'previous_turns': [(q[:180], a[:280]) for q, a in history[-2:]], 'question': question}, ensure_ascii=False, default=str)
     for model in candidates[:2]:
+        report('waiting' if model in loaded else 'loading', model)
         req = Request(base + '/chat/completions', data=json.dumps({
             'model': model, 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': prompt}],
             'max_tokens': 480, 'temperature': 0.2, 'reasoning_effort': 'none',
@@ -303,11 +331,12 @@ def local_answer(A, question, lang, history):
             with opener.open(req, timeout=120 if model in loaded else 150) as stream:
                 result = json.load(stream)
             answer = (result['choices'][0]['message'].get('content') or '').strip()
-            if answer:
+            if _MODEL_FIELDS.sub('', answer).strip():
                 _glm_retry_at.pop(model, None)
                 return answer, result.get('model') or model
-        except (OSError, ValueError, KeyError, IndexError):
-            pass
+            report('empty', model)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+            _report_lm_error(report, model, exc)
         if _GLM.search(model):
             _glm_retry_at[model] = time.monotonic() + 600
     return '', ''

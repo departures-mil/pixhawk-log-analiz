@@ -67,3 +67,35 @@ def test_gps_status_uses_in_flight_samples_for_each_receiver():
     answer = gps_status(a, 'tr')
     assert '1/2' in answer and '2/2' in answer and '10–15' in answer and 'max 1.90' in answer
     assert '99' not in answer
+
+
+def test_lm_studio_reports_timeout_and_successful_fallback(monkeypatch):
+    from io import BytesIO
+    import json
+    from app.core import mpassistant
+
+    primary, fallback = 'qwen/qwen3-32b', 'qwen3.5-9b'
+    monkeypatch.setattr(mpassistant, '_local_config', lambda: {
+        'tasks': {'mission_planner': [primary, fallback]},
+    })
+    monkeypatch.setattr(mpassistant, 'context', lambda *_: {
+        'requested_fields': [], 'available_fields': {}, 'events': [], 'modes': [], 'tracking': [],
+    })
+
+    def response(value):
+        return BytesIO(json.dumps(value).encode())
+
+    def open_request(request, timeout):
+        if isinstance(request, str):
+            if request.endswith('/api/v1/models'):
+                return response({'models': [{'key': primary, 'loaded_instances': ['active']}]})
+            return response({'data': [{'id': primary}, {'id': fallback}]})
+        if json.loads(request.data)['model'] == primary:
+            raise TimeoutError
+        return response({'model': fallback, 'choices': [{'message': {'content': 'Log özeti'}}]})
+
+    monkeypatch.setattr(mpassistant, 'build_opener', lambda *_: SimpleNamespace(open=open_request))
+    stages = []
+    answer = mpassistant.local_answer(None, 'Logu özetle', 'tr', (), report=lambda *stage: stages.append(stage))
+    assert answer == ('Log özeti', fallback)
+    assert stages == [('checking',), ('waiting', primary), ('timeout', primary), ('loading', fallback)]
