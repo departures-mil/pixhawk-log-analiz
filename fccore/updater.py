@@ -352,7 +352,7 @@ class Updater:
             for app in dict.fromkeys((self.cfg.get('app'), self.cfg.get('repo'))):
                 version = planned.get('version', '')
                 if re.fullmatch(r'[a-zA-Z0-9_.-]+', app or '') and parse(version):
-                    candidates.append(os.path.join(root, 'GitHub', app, version, _safe_name(item['file'])))
+                    candidates.append(os.path.join(root, 'GitHub', app, version, _safe_name(item.get('file') or os.path.basename(dest))))
         for candidate in dict.fromkeys(candidates):
             try:
                 if os.path.getsize(candidate) != total or sha256_file(candidate)[1] != digest:

@@ -13,6 +13,10 @@ class Resp:
     def __init__(self, data, status=200, hang_after=None, ev=None):
         self.b = io.BytesIO(data); self.status = status; self.hang_after = hang_after; self.sent = 0
         self.ev = ev or threading.Event()
+        self.headers = {}
+        if status == 206:
+            total = len(DATA)
+            self.headers['Content-Range'] = f'bytes {total - len(data)}-{total - 1}/{total}'
 
     def read(self, n):
         if self.hang_after is not None and self.sent >= self.hang_after:
