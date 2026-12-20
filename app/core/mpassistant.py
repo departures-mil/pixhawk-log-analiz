@@ -25,6 +25,7 @@ _PHASE = {
 _COUNT = re.compile(r'\b(?:ka[çc]|how many|count)\b|كم', re.I)
 _GLM = re.compile(r'(?:^|[/_-])glm[._-]?\d', re.I)
 _KEY = re.compile(r'\b([a-z][a-z0-9_]*(?:\[\d+\])?)\.([a-z][a-z0-9_]+)\b', re.I)
+_glm_retry_at = {}
 _MODEL_FIELDS = re.compile(r'^GRAPH_FIELDS:[^\S\r\n]*([^\r\n]*)$', re.I | re.M)
 _STAT = re.compile(r'\b(?:max|min|en yüksek|en fazla|en düşük|en az|ortalama|average)\b', re.I)
 _GRAPH_FIELD = re.compile(r'\b([a-z][a-z0-9_]*(?:\[\d+\])?)\s*(?:\.|-|→|>)\s*([a-z][a-z0-9_]+)\b', re.I)
@@ -192,16 +193,26 @@ def local_answer(A, question, lang, history):
     glm = [m for m in order if m in available and _GLM.search(m)]
     alternatives = [m for m in order if m in fallback and not _GLM.search(m)]
     alternatives.sort(key=lambda model: model not in loaded)
-    candidates = [*glm, *alternatives]
+    now = time.monotonic()
+    ready_glm = [m for m in glm if _glm_retry_at.get(m, 0) <= now]
+    candidates = [*ready_glm, *alternatives, *(m for m in glm if m not in ready_glm)]
     if not candidates:
         return '', ''
     facts = context(A, question)
     if is_field_stat(question):
         facts = {key: facts[key] for key in ('vehicle', 'firmware', 'requested_fields')}
     else:
-        facts['available_fields'] = [f'{msg}: {", ".join(data["fields"])}'
-                                     for msg, data in facts['available_fields'].items()]
-        facts['events'] = facts['events'][-18:]
+        requested_msgs = {row.get('msg', '').split('[')[0] for row in facts['requested_fields']}
+        important = requested_msgs | {'ATT', 'ARSP', 'BAT', 'GPS', 'POS', 'CTUN', 'RCOU', 'VIBE'}
+        catalog = facts.pop('available_fields')
+        available_names = ', '.join(catalog)
+        facts['message_groups'] = available_names[:900]
+        if not requested_msgs:
+            facts['available_fields'] = [f'{msg}: {", ".join(catalog[msg]["fields"][:20])}'
+                                         for msg in sorted(important.intersection(catalog))]
+        facts['events'] = facts['events'][-8:]
+        facts['modes'] = facts['modes'][-10:]
+        facts['tracking'] = facts['tracking'][:3]
     language = {'tr': 'Turkish', 'ar': 'Arabic'}.get(lang, 'English')
     system = (f'Answer in {language} as a post-flight log reviewer. Cite observed fields and log seconds. '
               'Identify estimates and unknowns. Do not infer a confirmed landing from the end of flight. '
@@ -209,20 +220,23 @@ def local_answer(A, question, lang, history):
               'Answer concisely and lead with the result. If chart fields would help, end with a separate line '
               'GRAPH_FIELDS: MSG.Field, MSG.Field using only exact available log fields. '
               'Keep the GRAPH_FIELDS label in English.')
-    prompt = json.dumps({'facts': facts, 'previous_turns': history[-4:], 'question': question}, ensure_ascii=False, default=str)
+    prompt = json.dumps({'facts': facts, 'previous_turns': [(q[:180], a[:280]) for q, a in history[-2:]], 'question': question}, ensure_ascii=False, default=str)
     for model in candidates[:2]:
         req = Request(base + '/chat/completions', data=json.dumps({
             'model': model, 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': prompt}],
-            'max_tokens': 950, 'temperature': 0.2, 'reasoning_effort': 'none',
+            'max_tokens': 280, 'temperature': 0.2, 'reasoning_effort': 'none',
         }).encode(), headers={'Content-Type': 'application/json'})
         try:
-            with opener.open(req, timeout=65 if _GLM.search(model) else 35) as stream:
+            with opener.open(req, timeout=95 if _GLM.search(model) else 45) as stream:
                 result = json.load(stream)
             answer = (result['choices'][0]['message'].get('content') or '').strip()
             if answer:
+                _glm_retry_at.pop(model, None)
                 return answer, result.get('model') or model
         except (OSError, ValueError, KeyError, IndexError):
-            continue
+            pass
+        if _GLM.search(model):
+            _glm_retry_at[model] = time.monotonic() + 600
     return '', ''
 
 
