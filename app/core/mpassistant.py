@@ -180,7 +180,11 @@ def local_answer(A, question, lang, history):
                 continue
         else:
             return '', ''
-    preference = config.get('tasks', {}).get('analysis', [])
+    tasks = config.get('tasks', {})
+    companion_choice = tasks.get('mission_planner') or []
+    if isinstance(companion_choice, str):
+        companion_choice = [companion_choice]
+    preference = tasks.get('analysis') or []
     if isinstance(preference, str):
         preference = [preference]
     fallback = [m for m in available if not re.search(r'embedding|ocr|reranker|whisper', m, re.I)]
@@ -189,13 +193,16 @@ def local_answer(A, question, lang, history):
             loaded = {m['key'] for m in json.load(stream)['models'] if m.get('loaded_instances')}
     except (OSError, ValueError, KeyError):
         loaded = set()
-    order = list(dict.fromkeys([*preference, *fallback]))
+    order = list(dict.fromkeys([*companion_choice, *preference, *fallback]))
     glm = [m for m in order if m in available and _GLM.search(m)]
     alternatives = [m for m in order if m in fallback and not _GLM.search(m)]
     now = time.monotonic()
     ready_glm = [m for m in glm if _glm_retry_at.get(m, 0) <= now]
     warm = [m for m in [*ready_glm, *alternatives] if m in loaded]
-    candidates = list(dict.fromkeys([*warm, *ready_glm, *alternatives, *glm]))
+    # The compact Qwen model preserved flight boundaries better in the local log review comparison.
+    tested = [m for m in fallback if m.casefold().rsplit('/', 1)[-1] == 'qwen3.5-9b']
+    explicit = [m for m in companion_choice if m in fallback]
+    candidates = list(dict.fromkeys([*explicit, *tested, *warm, *ready_glm, *alternatives, *glm]))
     if not candidates:
         return '', ''
     facts = context(A, question)
@@ -225,10 +232,10 @@ def local_answer(A, question, lang, history):
     for model in candidates[:2]:
         req = Request(base + '/chat/completions', data=json.dumps({
             'model': model, 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': prompt}],
-            'max_tokens': 280, 'temperature': 0.2, 'reasoning_effort': 'none',
+            'max_tokens': 480, 'temperature': 0.2, 'reasoning_effort': 'none',
         }).encode(), headers={'Content-Type': 'application/json'})
         try:
-            with opener.open(req, timeout=32 if model in loaded else 50) as stream:
+            with opener.open(req, timeout=120 if model in loaded else 150) as stream:
                 result = json.load(stream)
             answer = (result['choices'][0]['message'].get('content') or '').strip()
             if answer:
@@ -242,16 +249,24 @@ def local_answer(A, question, lang, history):
 
 
 def built_in(A, question, lang):
-    if _KEY.search(question):
+    requested = _KEY.findall(question)
+    if requested:
+        tools = LogTools(A)
         lines = []
-        for row in context(A, question)['requested_fields']:
-            if row.get('missing'):
-                detail = {'tr': 'Logda alan bulunamadı', 'ar': 'الحقل غير مسجّل'}.get(lang, 'Field not recorded')
-                lines.append(f'{row["missing"]} · {detail}')
-            elif 'min' in row:
+        names = {name.casefold(): name for name in A.L.msgs}
+        for message, field in dict.fromkeys(requested):
+            msg = names.get(message.casefold(), message)
+            key = next((name for name in A.L.s(msg) if name.casefold() == field.casefold()), field)
+            try:
+                row = tools.field_stats(msg, key)
+            except KeyError:
+                row = {}
+            if 'min' in row:
                 average = {'tr': 'ortalama', 'ar': 'المتوسط'}.get(lang, 'average')
-                lines.append(f'{row["msg"]}.{row["field"]} · min {row["min"]:.4g} ({row["t_min"]:.2f} s) · '
-                             f'max {row["max"]:.4g} ({row["t_max"]:.2f} s) · {average} {row["mean"]:.4g}')
-        if lines:
-            return '\n'.join(lines)
+                lines.append(f'{msg}.{key} · min {row["min"]:.6g} (T+{row["t_min"]:.2f} s) · '
+                             f'max {row["max"]:.6g} (T+{row["t_max"]:.2f} s) · {average} {row["mean"]:.6g}')
+            else:
+                detail = {'tr': 'Logda ölçüm bulunamadı', 'ar': 'القياس غير مسجّل'}.get(lang, 'No recorded measurement')
+                lines.append(f'{msg}.{key} · {detail}')
+        return '\n'.join(lines)
     return offline_answer(A, question, lang)

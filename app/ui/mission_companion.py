@@ -334,14 +334,18 @@ class MissionCompanionPage(Page):
         if mpassistant.is_takeoff_count(question):
             self.reply(text('built'), self.takeoff_count_answer())
             return
+        if mpassistant.is_field_stat(question):
+            self.reply(text('built'), mpassistant.built_in(self.A, question, lang()))
+            return
         phases = mpassistant.phase_query(question)
         timing_words = ('ne zaman', 'kaçta', 'anı', 'saniyesi', 'when', 'متى')
-        phase_timing = phases and (question == text('phase') or any(word in question.casefold() for word in timing_words))
+        if phases and (question == text('phase') or any(word in question.casefold() for word in timing_words)):
+            self.reply(text('built'), self.phase_answer(phases))
+            return
         A, lg, history = self.A, lang(), tuple(self.history)
         fallback_question = question
         if fields and any(word in question.casefold() for word in ('göster', 'çiz', 'grafik', 'aç', 'plot', 'show', 'اعرض')):
             fallback_question = ' '.join(fields)
-        phase_fallback = self.phase_answer(phases) if phase_timing else ''
         self.send.setEnabled(False)
         self.provider.setText('LM Studio…')
 
@@ -353,7 +357,7 @@ class MissionCompanionPage(Page):
                     return f'LM Studio · {model}', answer, suggested
             except (ValueError, OSError, RuntimeError, KeyError, IndexError):
                 pass
-            return text('built'), phase_fallback or mpassistant.built_in(A, fallback_question, lg), []
+            return text('built'), mpassistant.built_in(A, fallback_question, lg), []
 
         def ready(result):
             if self.A is A:
