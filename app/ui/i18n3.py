@@ -133,6 +133,8 @@ U3 = {
                  'Accuracy: {a:.0f}% · crash recall {r:.0f}% · normal specificity {s:.0f}% · root-cause match {c:.0f}% · {n} logs',
                  'الدقة: {a:.0f}% · اكتشاف التحطم {r:.0f}% · تمييز الطبيعي {s:.0f}% · تطابق السبب {c:.0f}% · {n} سجل'),
     'cl_title': ('Konu', 'Topic', 'الموضوع'), 'cl_label': ('Forum etiketi', 'Forum label', 'تصنيف المنتدى'), 'cl_got': ('Program', 'Program', 'البرنامج'),
+    'cl_fc': ('Otopilot (FC)', 'Flight controller (FC)', 'وحدة التحكم بالطيران (FC)'),
+    'cl_search': ('Konu veya otopilot ara…', 'Search topic or FC…', 'ابحث عن موضوع أو وحدة تحكم…'),
     'cl_cause': ('Kök neden', 'Root cause', 'السبب الجذري'), 'cl_hint': ('Başlıktaki ipucu', 'Title hint', 'تلميح العنوان'),
     'cl_empty': ('Liste henüz boş.', 'The list is empty yet.', 'القائمة فارغة حالياً.'),
     'cl_dl': ('İndiriliyor… {d:.1f} MB', 'Downloading… {d:.1f} MB', 'جارٍ التنزيل… {d:.1f} م.ب'),

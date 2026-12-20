@@ -10,6 +10,15 @@ def load():
     except Exception:
         return {'score': None, 'cases': []}
     if isinstance(d, list): d = {'score': None, 'cases': d}
+    try:
+        with open(res('data', 'crash_fc.json'), encoding='utf-8') as stream:
+            boards = json.load(stream)
+    except (OSError, ValueError):
+        boards = {}
+    for case in d.get('cases') or ():
+        board = boards.get(str(case.get('id')))
+        if board and board['mb'] == case.get('mb'):
+            case.update(fc=board['fc'], fc_source=board['source'])
     return d
 
 

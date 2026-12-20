@@ -2,9 +2,9 @@
 
 NEWS = [
     {'v': '1.1.41',
-     'tr': 'Log asistanında İptal ile bekleyen yanıtı durdurup hemen yeni bir soru sorabilirsiniz. Geçen süre ve başarılı yanıtlarınızdan öğrenilen tahmini kalan süre gösterilir. LM Studio yanıtı için sabit süre sınırı kaldırıldı. Model bellekten çıkarılırsa aynı istek bir kez daha denenir.',
-     'en': 'In the log assistant, cancel a pending answer and ask another question immediately. Elapsed time and an estimate based on successful replies are shown. LM Studio replies have no fixed time limit. If the model is unloaded, the assistant retries once.',
-     'ar': 'يمكنك إلغاء الرد المنتظر وطرح سؤال آخر فورًا في مساعد السجل. يظهر الوقت المنقضي وتقدير للوقت المتبقي بناءً على الردود الناجحة. أُزيل الحد الزمني لردود LM Studio وتُعاد المحاولة مرة واحدة إذا أُزيل النموذج من الذاكرة.'},
+     'tr': 'Log asistanında İptal ile bekleyen yanıtı durdurup hemen yeni bir soru sorabilirsiniz. Geçen süre ve başarılı yanıtlarınızdan öğrenilen tahmini kalan süre gösterilir. LM Studio yanıtı için sabit süre sınırı kaldırıldı. Model bellekten çıkarılırsa aynı istek bir kez daha denenir. Gerçek Kaza Logları tablosunda otopilot (FC) modeline göre sıralama ve arama yapabilirsiniz.',
+     'en': 'In the log assistant, cancel a pending answer and ask another question immediately. Elapsed time and an estimate based on successful replies are shown. LM Studio replies have no fixed time limit. If the model is unloaded, the assistant retries once. Sort and search Real Crash Logs by flight controller (FC).',
+     'ar': 'يمكنك إلغاء الرد المنتظر وطرح سؤال آخر فورًا في مساعد السجل. يظهر الوقت المنقضي وتقدير للوقت المتبقي بناءً على الردود الناجحة. أُزيل الحد الزمني لردود LM Studio وتُعاد المحاولة مرة واحدة إذا أُزيل النموذج من الذاكرة. يمكنك فرز سجلات الحوادث الحقيقية والبحث فيها حسب وحدة التحكم بالطيران (FC).'},
     {'v': '1.1.40',
      'tr': 'Üst şeride çift tıklayarak pencereyi tam ekrana alabilirsiniz. Dar ve Mission Planner ile yan yana görünümde pencere düğmeleri sağ üstte belirgin kalır. GPS durumu soruları logdan doğrudan yanıtlanır. Log asistanı LM Studio bekleme durumunu ve deneme hatalarını gösterir.',
      'en': 'Double-click the title bar to go fullscreen. Window controls stay visible in narrow and Mission Planner side-by-side layouts. GPS status questions are answered directly from the log. The log assistant shows LM Studio wait status and request errors.',

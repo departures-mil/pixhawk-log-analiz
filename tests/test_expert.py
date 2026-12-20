@@ -56,8 +56,19 @@ def test_crashlib_page(win):
 def test_crashlib_sort_filter(win):
     win.goto('crashlib'); pg = win.pages['crashlib']; pg.clear_filters()
     n = len(pg.rows)
-    pg.sort_by(6); mb = [float(c.get('mb') or 0) for c in pg.rows]; assert mb == sorted(mb)
-    pg.sort_by(6); mb = [float(c.get('mb') or 0) for c in pg.rows]; assert mb == sorted(mb, reverse=True)
+    pg.sort_by(7); mb = [float(c.get('mb') or 0) for c in pg.rows]; assert mb == sorted(mb)
+    pg.sort_by(7); mb = [float(c.get('mb') or 0) for c in pg.rows]; assert mb == sorted(mb, reverse=True)
+    assert 'FC' in pg.tb.horizontalHeaderItem(2).text()
+    for descending in (False, True):
+        pg.tb.horizontalHeader().sectionClicked.emit(2)
+        boards = [c['fc'].lower() for c in pg.rows if c.get('fc')]
+        assert len(boards) > 700 and boards == sorted(boards, reverse=descending)
+        assert all(not c.get('fc') for c in pg.rows[len(boards):])
+        assert pg.tb.item(0, 2).text() == pg.rows[0]['fc']
+        assert pg.rows[0]['fc'] in pg.det.toPlainText()
+    pg.q.setText('CubeOrangePlus')
+    assert pg.rows and all('Cube Orange+' in c['fc'] for c in pg.rows)
+    pg.clear_filters()
     pg.sort_by(0); tt = [(c.get('title') or '').lower() for c in pg.rows]; assert tt == sorted(tt)
     pg.f_veh.setCurrentIndex(pg.f_veh.findData('Plane')); assert pg.rows and all(c['vehicle'] == 'Plane' for c in pg.rows)
     pg.f_lab.setCurrentIndex(pg.f_lab.findData('crash')); assert all(c['label'] == 'crash' for c in pg.rows)

@@ -860,7 +860,7 @@ class CrashLibPage(Page):
         self.f_les = QComboBox(); self.f_les.addItem('🎓 ' + t('ex_all'), None)
         for k in self._lesson_keys(): self.f_les.addItem(f"{EX.L[k]['icon']} {EX.txt(k, 'title', lang())}", k)
         self.f_les.currentIndexChanged.connect(self.fill); bar.addWidget(self.f_les)
-        self.q = QLineEdit(); self.q.setPlaceholderText(t('search')); self.q.textChanged.connect(self.fill); bar.addWidget(self.q, 1)
+        self.q = QLineEdit(); self.q.setPlaceholderText(t('cl_search')); self.q.textChanged.connect(self.fill); bar.addWidget(self.q, 1)
         self.st = label('', 'muted'); bar.addWidget(self.st)
         v1.addLayout(bar)
         # süzgeçler: araç · uzman etiketi · kök neden (uzman/program) · programın sonucu — birlikte çalışır
@@ -882,7 +882,8 @@ class CrashLibPage(Page):
         fb.addWidget(button('✖ ' + t('clf_clear'), self.clear_filters)); fb.addStretch(1)
         v1.addLayout(fb)
         sp = QSplitter(Qt.Horizontal)
-        self.tb = _tbl([t('cl_title'), 'Araç' if lang() == 'tr' else 'Vehicle' if lang() == 'en' else 'المركبة', t('cl_label'), t('cl_got'), t('cl_cause'), t('cl_hint'), 'MB'], 0)
+        self.tb = _tbl([t('cl_title'), 'Araç' if lang() == 'tr' else 'Vehicle' if lang() == 'en' else 'المركبة',
+                        t('cl_fc'), t('cl_label'), t('cl_got'), t('cl_cause'), t('cl_hint'), 'MB'], 0)
         self.tb.cellDoubleClicked.connect(lambda *_: self.open_case())
         self.sort_col, self.sort_desc = None, False
         hh = self.tb.horizontalHeader(); hh.setSectionsClickable(True); hh.sectionClicked.connect(self.sort_by)
@@ -945,20 +946,28 @@ class CrashLibPage(Page):
         return ''.join(h)
 
     # ---------------------------------------------------------------- sekme 1
+    @staticmethod
+    def _fc_key(name):
+        return (name or '').casefold().replace('+', 'plus').replace(' ', '').replace('_', '').replace('-', '')
+
     def fill(self, *_):
         q = self.q.text().strip().lower(); les = self.f_les.currentData()
+        fc_query = self._fc_key(q)
         veh, lab, cz, czw, res = (w_.currentData() for w_ in (self.f_veh, self.f_lab, self.f_cz, self.f_czw, self.f_res))
 
         def cz_ok(c):
             if not cz: return True
             e, p_ = c.get('cause_hint') == cz, (c.get('got_cause') or 'unknown') == cz
             return {'exp': e, 'prog': p_, 'both': e and p_}.get(czw, e or p_)
-        self.rows = [c for c in self.cases if (not q or q in (c.get('title') or '').lower() or q in str(c.get('got_cause')).lower())
+        self.rows = [c for c in self.cases if (not q or q in (c.get('title') or '').lower() or q in str(c.get('got_cause')).lower()
+                     or (fc_query and fc_query in self._fc_key(c.get('fc') or t('clf_unknown'))))
                      and (not les or les in (self.EX.case_lessons(c.get('id')).get('lessons') or []))
                      and (not veh or c.get('vehicle') == veh) and (not lab or c.get('label') == lab) and cz_ok(c)
                      and (not res or (self._ok(c) == (res == 'ok')))]
         if self.sort_col is not None:
             self.rows.sort(key=lambda c: self._skey(c, self.sort_col), reverse=self.sort_desc)
+            if self.sort_col == 2:
+                self.rows.sort(key=lambda c: not c.get('fc'))
             self.tb.horizontalHeader().setSortIndicatorShown(True)
             self.tb.horizontalHeader().setSortIndicator(self.sort_col, Qt.DescendingOrder if self.sort_desc else Qt.AscendingOrder)
         self.tb.setRowCount(len(self.rows))
@@ -969,11 +978,15 @@ class CrashLibPage(Page):
             ok = self._ok(c)
             self.tb.setItem(i, 0, _it(c.get('title')))
             self.tb.setItem(i, 1, _it(c.get('vehicle')))
-            self.tb.setItem(i, 2, _it(lbl.get(c.get('label'), ('', '', ''))[li]))
-            self.tb.setItem(i, 3, _it(('✅ ' if ok else '❌ ') + lbl.get(c.get('got'), (str(c.get('got')),) * 3)[li], '#34D399' if ok else '#F87171'))
-            self.tb.setItem(i, 4, _it(self._cz(c.get('got_cause'))))
-            self.tb.setItem(i, 5, _it(self._cz(c.get('cause_hint'))))
-            self.tb.setItem(i, 6, _it(c.get('mb')))
+            fc = _it(c.get('fc') or t('clf_unknown'))
+            if c.get('fc_source'):
+                fc.setToolTip(f"{c['fc']} · {c['fc_source']}")
+            self.tb.setItem(i, 2, fc)
+            self.tb.setItem(i, 3, _it(lbl.get(c.get('label'), ('', '', ''))[li]))
+            self.tb.setItem(i, 4, _it(('✅ ' if ok else '❌ ') + lbl.get(c.get('got'), (str(c.get('got')),) * 3)[li], '#34D399' if ok else '#F87171'))
+            self.tb.setItem(i, 5, _it(self._cz(c.get('got_cause'))))
+            self.tb.setItem(i, 6, _it(self._cz(c.get('cause_hint'))))
+            self.tb.setItem(i, 7, _it(c.get('mb')))
         self.st.setText(t('cl_empty') if not self.rows else str(len(self.rows)))
         self.tb.resizeColumnsToContents(); self.tb.setColumnWidth(0, min(360, self.tb.columnWidth(0)))
         if self.rows: self.tb.setCurrentCell(0, 0)
@@ -984,11 +997,11 @@ class CrashLibPage(Page):
         return (c.get('got') in ('crash', 'incident')) == (c.get('label') == 'crash')
 
     def _skey(self, c, col):
-        if col == 6:
+        if col == 7:
             try: return (0, float(c.get('mb') or 0))
             except Exception: return (1, 0.0)
-        v = {0: c.get('title'), 1: c.get('vehicle'), 2: c.get('label'), 3: ('0' if self._ok(c) else '1') + str(c.get('got')),
-             4: self._cz(c.get('got_cause')) if c.get('got_cause') else '', 5: self._cz(c.get('cause_hint')) if c.get('cause_hint') else ''}.get(col)
+        v = {0: c.get('title'), 1: c.get('vehicle'), 2: c.get('fc'), 3: c.get('label'), 4: ('0' if self._ok(c) else '1') + str(c.get('got')),
+             5: self._cz(c.get('got_cause')) if c.get('got_cause') else '', 6: self._cz(c.get('cause_hint')) if c.get('cause_hint') else ''}.get(col)
         v = (v or '').lower()
         return (v == '' or v == '-', v)          # boşlar her zaman sonda (artan sırada)
 
@@ -1008,6 +1021,8 @@ class CrashLibPage(Page):
         from ..core import texts as TX
         EX = self.EX; lg = lang(); x = EX.case_lessons(c.get('id'))
         h = [self._dir(), f"<h3>{E(c.get('title') or '')}</h3>"]
+        if c.get('fc'):
+            h.append(f"<p><b>{E(t('cl_fc'))}</b> · {E(c['fc'])} · {E(c['fc_source'])}</p>")
         if x.get('experts'): h.append(f"<i>👥 {E(t('ex_experts_n', n=x['experts']))}</i><br>")
         if c.get('label') == 'crash':
             if c.get('cause_hint'):
