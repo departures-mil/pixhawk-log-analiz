@@ -5,13 +5,14 @@ import json
 import os
 
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QApplication, QFileDialog, QHBoxLayout, QLineEdit, QPlainTextEdit, QTabWidget, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QFileDialog, QHBoxLayout, QLineEdit, QPlainTextEdit, QTabWidget, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget
 
 from .common import button, label, run_bg
 from .flight_guide import FlightGuide, text as phase_text
 from .i18n import lang, t
 from .pages_a import Page
 from ..core import flight_sequence, mpassistant, mpreview
+from ..core.advisor import LogTools
 from ..core.analysis import fmt_t
 
 
@@ -29,6 +30,11 @@ TEXT = {
     'handoff': ('ChatGPT için bağlamı kopyala', 'Copy context for ChatGPT', 'انسخ السياق لـ ChatGPT'),
     'copied': ('Bağlam panoda. Açık ChatGPT sohbetine yapıştırabilirsin.', 'Context copied. Paste it into your open ChatGPT conversation.', 'نُسخ السياق. ألصقه في محادثة ChatGPT.'),
     'built': ('Yerleşik log analizi', 'Built-in log analysis', 'تحليل السجل المدمج'),
+    'takeoff_count': ('Logda belirlenen kalkış sayısı · {count}', 'Takeoffs identified in the log · {count}', 'عدد مرات الإقلاع المحددة في السجل · {count}'),
+    'no_clock': ('GPS saat bilgisi yok', 'GPS clock unavailable', 'وقت GPS غير متاح'),
+    'table_field': ('Log alanı', 'Log field', 'حقل السجل'),
+    'table_mean': ('Ortalama', 'Average', 'المتوسط'),
+    'no_fields': ('Bu soru için çizilecek log alanı bulunamadı.', 'No chart fields found for this question.', 'لم يُعثر على حقول لرسمها لهذا السؤال.'),
     'no_touch': ('Bu uçuş için normal iniş doğrulanamadı.', 'A normal landing could not be confirmed for this flight.', 'تعذّر تأكيد هبوط طبيعي لهذه الرحلة.'),
     'plot_ok': ('Mission Planner grafiğinde açık', 'Open on the Mission Planner chart', 'معروض في رسم Mission Planner'),
     'plot_missing': ('Review a Log ağacında açılamayan alanlar', 'Fields unavailable in Review a Log', 'الحقول غير المتاحة في Review a Log'),
@@ -74,6 +80,13 @@ class MissionCompanionPage(Page):
         self.output = QPlainTextEdit(readOnly=True)
         self.output.setPlaceholderText(text('wait'))
         layout.addWidget(self.output, 1)
+        self.evidence = QTableWidget(0, 4, editTriggers=QTableWidget.EditTrigger.NoEditTriggers)
+        self.evidence.setHorizontalHeaderLabels([text('table_field'), 'Min · T+s', 'Max · T+s', text('table_mean')])
+        self.evidence.verticalHeader().setVisible(False)
+        self.evidence.horizontalHeader().setStretchLastSection(True)
+        self.evidence.setMaximumHeight(200)
+        self.evidence.hide()
+        layout.addWidget(self.evidence)
         quick = QHBoxLayout()
         quick.addWidget(button(text('phase'), lambda: self.ask(text('phase'))))
         quick.addWidget(button(text('pid'), self.pid))
@@ -108,6 +121,8 @@ class MissionCompanionPage(Page):
         self.A = A
         self.history = []
         self.last_question = ''
+        self.evidence.setRowCount(0)
+        self.evidence.hide()
         self.send.setEnabled(True)
         self.provider.setText(text('built'))
         self.plot_status.clear()
@@ -213,12 +228,12 @@ class MissionCompanionPage(Page):
         if self._bind_graph():
             self.win.pages['logbrowser'].show_flight_phase(row, detail)
 
-    def plot(self, keys):
-        if not keys or self.A is None:
+    def plot(self, keys, replace=False):
+        if (not keys and not replace) or self.A is None:
             return
         A = self.A
         if self.plotting:
-            self.next_plot = (A, keys)
+            self.next_plot = (A, keys, replace)
             return
         self.plotting = True
         self.plot_status.setText(text('plot_wait'))
@@ -235,12 +250,12 @@ class MissionCompanionPage(Page):
                         lines.append(text('plot_ok') + ' · ' + ', '.join(added))
                     if missing:
                         lines.append(text('plot_missing') + ' · ' + ', '.join(missing))
-                    self.plot_status.setText('\n'.join(lines))
+                    self.plot_status.setText('\n'.join(lines) or text('no_fields'))
             pending, self.next_plot = self.next_plot, None
             if pending and pending[0] is self.A:
-                self.plot(pending[1])
+                self.plot(pending[1], replace=pending[2])
 
-        run_bg(mpreview.plot_fields, A.L.path, self.hwnd, keys, on_done=complete, on_fail=lambda _: complete())
+        run_bg(mpreview.plot_fields, A.L.path, self.hwnd, keys, replace, on_done=complete, on_fail=lambda _: complete())
 
     def phase_answer(self, requested, include_all=False):
         rows = flight_sequence.sequence(self.A)
@@ -266,6 +281,40 @@ class MissionCompanionPage(Page):
                 output.append(text('no_touch'))
         return '\n'.join(output)
 
+    def show_evidence(self, fields):
+        self.evidence.setRowCount(0)
+        tools = LogTools(self.A)
+        for key in fields:
+            msg, field = key.split('.', 1)
+            try:
+                stats = tools.field_stats(msg, field)
+            except KeyError:
+                continue
+            if 'min' not in stats:
+                continue
+            values = (key, f'{stats["min"]:.4g} · {stats["t_min"]:.2f}',
+                      f'{stats["max"]:.4g} · {stats["t_max"]:.2f}', f'{stats["mean"]:.4g}')
+            row = self.evidence.rowCount()
+            self.evidence.insertRow(row)
+            for column, value in enumerate(values):
+                self.evidence.setItem(row, column, QTableWidgetItem(value))
+        self.evidence.resizeColumnsToContents()
+        self.evidence.setVisible(self.evidence.rowCount() > 0)
+
+    def takeoff_count_answer(self):
+        takeoffs = [row for row in flight_sequence.sequence(self.A)
+                    if row['kind'] == 'takeoff' and row['start'] is not None]
+        lines = [text('takeoff_count').format(count=len(takeoffs))]
+        for index, row in enumerate(takeoffs, 1):
+            start = row['start']
+            unix = self.A.L.unix_at(start)
+            clock = (datetime.fromtimestamp(unix).strftime('%H:%M:%S.%f')[:-3]
+                     if unix is not None else text('no_clock'))
+            evidence = phase_text(row['evidence'])
+            source = ' · ' + row['source'] if row['source'] else ''
+            lines.append(f'{index}. {clock} · {fmt_t(start)} (T+{start:.2f} s) · {evidence}{source}')
+        return '\n'.join(lines)
+
     def reply(self, provider, answer):
         self.provider.setText(provider)
         self.output.appendPlainText(f'{provider}\n{answer}\n')
@@ -278,37 +327,42 @@ class MissionCompanionPage(Page):
             return
         self.last_question = question
         self.question.clear()
-        self.output.appendPlainText(f'{t("you")}\n{question}\n')
+        self.output.setPlainText(f'{t("you")}\n{question}\n')
         fields = mpassistant.graph_fields(self.A, question)
-        self.plot(fields)
+        self.show_evidence(fields)
+        self.plot(fields, replace=True)
+        if mpassistant.is_takeoff_count(question):
+            self.reply(text('built'), self.takeoff_count_answer())
+            return
         phases = mpassistant.phase_query(question)
         timing_words = ('ne zaman', 'kaçta', 'anı', 'saniyesi', 'when', 'متى')
-        if phases and (question == text('phase') or any(word in question.casefold() for word in timing_words)):
-            self.reply(text('built'), self.phase_answer(phases))
-            return
-        if mpassistant.is_field_stat(question):
-            self.reply(text('built'), mpassistant.built_in(self.A, question, lang()))
-            return
-        if fields and any(word in question.casefold() for word in ('göster', 'çiz', 'grafik', 'aç', 'plot', 'show', 'اعرض')):
-            self.reply(text('built'), mpassistant.built_in(self.A, ' '.join(fields), lang()))
-            return
+        phase_timing = phases and (question == text('phase') or any(word in question.casefold() for word in timing_words))
         A, lg, history = self.A, lang(), tuple(self.history)
+        fallback_question = question
+        if fields and any(word in question.casefold() for word in ('göster', 'çiz', 'grafik', 'aç', 'plot', 'show', 'اعرض')):
+            fallback_question = ' '.join(fields)
+        phase_fallback = self.phase_answer(phases) if phase_timing else ''
         self.send.setEnabled(False)
         self.provider.setText('LM Studio…')
 
         def job():
             try:
                 answer, model = mpassistant.local_answer(A, question, lg, history)
+                answer, suggested = mpassistant.unpack_model_answer(A, answer)
                 if answer:
-                    return f'LM Studio · {model}', answer
+                    return f'LM Studio · {model}', answer, suggested
             except (ValueError, OSError, RuntimeError, KeyError, IndexError):
                 pass
-            return text('built'), mpassistant.built_in(A, question, lg)
+            return text('built'), phase_fallback or mpassistant.built_in(A, fallback_question, lg), []
 
         def ready(result):
             if self.A is A:
                 self.send.setEnabled(True)
-                self.reply(*result)
+                provider, answer, suggested = result
+                self.reply(provider, answer)
+                if suggested and not fields:
+                    self.show_evidence(suggested)
+                    self.plot(suggested, replace=True)
 
         def fail(message):
             if self.A is A:

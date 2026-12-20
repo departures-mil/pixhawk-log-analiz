@@ -1,13 +1,15 @@
-param ([long]$Window, [string]$LogName, [string]$Fields)
+param ([long]$Window, [string]$LogName, [string]$Fields, [switch]$ReplaceGraph)
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName Accessibility
-Add-Type -ReferencedAssemblies Accessibility -TypeDefinition @'
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, WindowsBase
+Add-Type -ReferencedAssemblies Accessibility, UIAutomationClient, UIAutomationTypes, WindowsBase -TypeDefinition @'
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Windows.Automation;
 using Accessibility;
 
 public static class PixhawkReviewPlot
@@ -75,7 +77,7 @@ public static class PixhawkReviewPlot
         return String.Join(".", segments);
     }
 
-    public static string[] Plot(long handle, string file, string fields)
+    public static string[] Plot(long handle, string file, string fields, bool replace)
     {
         IntPtr window = new IntPtr(handle);
         Verify(window, file);
@@ -89,6 +91,18 @@ public static class PixhawkReviewPlot
             return false;
         }, IntPtr.Zero);
         if (tree == IntPtr.Zero) throw new InvalidOperationException("Review a Log message tree was not found.");
+        if (replace)
+        {
+            var root = AutomationElement.FromHandle(window);
+            var clear = root.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.AutomationIdProperty, "BUT_cleargraph"))
+                ?? root.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, "Clear Graph"));
+            if (clear == null) throw new InvalidOperationException("Review a Log Clear Graph control was not found.");
+            Verify(window, file);
+            ((InvokePattern)clear.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+            // Give WinForms' asynchronous Invoke its turn before checking the new fields.
+            Send(tree, 0, 0, IntPtr.Zero);
+        }
+        if (String.IsNullOrEmpty(fields)) return new string[0];
         IAccessible access;
         Guid iid = typeof(IAccessible).GUID;
         Marshal.ThrowExceptionForHR(AccessibleObjectFromWindow(tree, unchecked((uint)-4), ref iid, out access));
@@ -133,4 +147,4 @@ public static class PixhawkReviewPlot
 }
 '@
 
-[PixhawkReviewPlot]::Plot($Window, $LogName, $Fields)
+[PixhawkReviewPlot]::Plot($Window, $LogName, $Fields, $ReplaceGraph.IsPresent)

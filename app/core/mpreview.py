@@ -96,18 +96,23 @@ def arrange(mission, pixhawk):
     return True
 
 
-def plot_fields(path, preferred, fields):
+def plot_fields(path, preferred, fields, replace=False):
     """Check matching field nodes in the Review a Log window for this exact file."""
     match = active_log(preferred)
     if not match or not match[2] or not os.path.samefile(path, match[2]):
         raise RuntimeError('The same log must be open in Mission Planner Review a Log.')
     valid = [field for field in fields if re.fullmatch(r'\w+(?:\[\d+\])?\.\w+', field, re.ASCII)]
-    if not valid:
+    if not valid and not replace:
         return []
     script = Path(__file__).resolve().parents[1] / 'data' / 'mp_review_plot.ps1'
     shell = Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
-    result = subprocess.run([str(shell), '-NoProfile', '-NonInteractive', '-File', str(script),
-                             '-Window', str(match[0]), '-LogName', match[1], '-Fields', ';'.join(valid)],
+    args = [str(shell), '-NoProfile', '-NonInteractive', '-File', str(script),
+            '-Window', str(match[0]), '-LogName', match[1]]
+    if valid:
+        args.extend(('-Fields', ';'.join(valid)))
+    if replace:
+        args.append('-ReplaceGraph')
+    result = subprocess.run(args,
                             capture_output=True, text=True, errors='replace', timeout=22,
                             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     if result.returncode:

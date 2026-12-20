@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.39',
+     'tr': 'Log asistanı kalkış sayısını ve her kalkışın saatini gösterir. Yeni soru Mission Planner grafiğini yeniler. LM Studio yanıtlarında kullanılan model yazılır.',
+     'en': 'The log assistant shows the takeoff count and each takeoff time. New questions refresh the Mission Planner chart. LM Studio responses show the model used.',
+     'ar': 'يعرض مساعد السجل عدد مرات الإقلاع ووقت كل إقلاع. يحدّث السؤال الجديد رسم Mission Planner. تعرض الإجابات اسم نموذج LM Studio المستخدم.'},
     {'v': '1.1.38',
      'tr': 'Mission Planner ile Beraber Aç sekmesi Review a Log kaydını eşleştirir ve soruya uygun eğrileri Mission Planner grafiğine ekler. PID sağlığı hedef ve gerçek değerleri gösterir. Güncelleme uygulama içinden yapılır ve doğrulanmış yerel paketler yeniden kullanılır.',
      'en': 'Open with Mission Planner follows the Review a Log file and adds the requested curves directly to its chart. PID health compares target and actual values. Updates run in the app and reuse verified local packages.',
