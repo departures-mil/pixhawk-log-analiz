@@ -40,7 +40,11 @@ class AnalysisPage(Page):
         from PySide6.QtWidgets import QSizePolicy
         self.lbl.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.b_cut = button(t('cut_btn'), win.cut_log); self.b_cut.setToolTip(t('cut_tip')); self.b_cut.setEnabled(False)
-        top.addWidget(self.b_open); top.addWidget(self.b_cut); top.addWidget(self.b_rep); top.addWidget(self.lbl, 1)
+        from .pid_panel import text as pid_text
+        self.b_pid = button(pid_text('title'), self._open_pid_health)
+        self.b_pid.setEnabled(False)
+        top.addWidget(self.b_open); top.addWidget(self.b_cut); top.addWidget(self.b_rep)
+        top.addWidget(self.b_pid); top.addWidget(self.lbl, 1)
         v.addLayout(top)
         # ✂ kesim şeridi: yalnız aralık inceleniyorsa görünür
         self.cutbar = QWidget(); self.cutbar.setObjectName('cutbar'); self.cutbar.setAttribute(Qt.WA_StyledBackground, True)
@@ -158,8 +162,17 @@ class AnalysisPage(Page):
     def set_progress(self, p, text):
         self.prog.setValue(int(p * 100)); self.prog.setFormat(text + '  %p%')
 
+    def _open_pid_health(self):
+        self.win.goto('logbrowser')
+        self.win.pages['logbrowser'].show_pid_health()
+
     def on_analysis(self, A):
+        from .pid_panel import text as pid_text
         L = A.L
+        warnings = sum(row.status in ('tracking', 'oscillation', 'limited') for row in A.pid_health)
+        title = pid_text('title')
+        self.b_pid.setText(f'{title} · {warnings}' if warnings else title)
+        self.b_pid.setEnabled(True)
         self.lbl.setText(f'{os.path.basename(L.path)}  ·  {L.size / 1e6:.1f} MB  ·  {A.vehicle} {L.version or ""}')
         self.view.setHtml(summary_html.build(A, lang()))
         self.b_cut.setEnabled(True)

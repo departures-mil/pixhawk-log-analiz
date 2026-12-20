@@ -63,6 +63,26 @@ def _landing_estimate(A, start, end):
             np.median(np.abs(after)) < 3 and len(slow) >= 3 and np.median(slow) < 3)
 
 
+def _takeoff_estimate(A, start, end):
+    altitude = A.L.s('POS')
+    if not altitude.has('RelHomeAlt'):
+        return start, ''
+    times = altitude.t
+    values = altitude['RelHomeAlt']
+    search = np.flatnonzero((times >= start) & (times <= min(end, start + 18)) & np.isfinite(values))
+    if len(search) < 5:
+        return start, ''
+    initial = np.median(values[search[(times[search] - times[search[0]]) <= 0.7]])
+    # Don't infer a new takeoff if the log segment already begins well above home.
+    if abs(initial) > 3:
+        return None, ''
+    for i in search[values[search] >= initial + 1.5]:
+        later = (times >= times[i] + 1) & (times <= times[i] + 3)
+        if np.count_nonzero(later) >= 3 and np.nanmedian(values[later]) >= initial + 3:
+            return float(times[i]), 'POS.RelHomeAlt'
+    return None, ''
+
+
 def sequence(A):
     L = A.L
     rows = [
@@ -79,15 +99,17 @@ def sequence(A):
         t, msg = first_test
         rows.append(dict(kind='motor', start=t, end=t, evidence='record', source=msg))
 
-    for a, b in flights:
+    for index, (a, b) in enumerate(flights):
         launch = next((t for t, event in L.events if event == 28 and a - 3 <= t <= a + 3), None)
         touch = next((t for t, event in L.events if event == 18 and b - 5 <= t <= b + 5), None)
-        rows.append(dict(kind='takeoff', start=a if launch is None else launch, end=a if launch is None else launch,
-                         evidence='estimate' if launch is None else 'record', source='EV.Id=28' if launch is not None else ''))
+        estimated, source = _takeoff_estimate(A, a, b) if launch is None else (launch, 'EV.Id=28')
+        if estimated is not None:
+            rows.append(dict(kind='takeoff', start=estimated, end=estimated,
+                             evidence='estimate' if launch is None else 'record', source=source))
         rows.append(dict(kind='flight', start=a, end=b, evidence='estimate', source=''))
         if touch is not None:
             rows.append(dict(kind='landing', start=touch, end=touch, evidence='record', source='EV.Id=18'))
-        elif A.verdict.get('kind') not in ('crash', 'incident') and _landing_estimate(A, a, b):
+        elif (index < len(flights) - 1 or A.verdict.get('kind') not in ('crash', 'incident')) and _landing_estimate(A, a, b):
             rows.append(dict(kind='landing', start=b, end=b, evidence='estimate', source='GPS.Spd + altitude'))
         else:
             rows.append(dict(kind='flight_end', start=b, end=b, evidence='estimate', source=''))

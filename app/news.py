@@ -1,6 +1,10 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.38',
+     'tr': 'Mission Planner ile Beraber Aç sekmesi Review a Log kaydını eşleştirir ve soruya uygun eğrileri Mission Planner grafiğine ekler. PID sağlığı hedef ve gerçek değerleri gösterir. Güncelleme uygulama içinden yapılır ve doğrulanmış yerel paketler yeniden kullanılır.',
+     'en': 'Open with Mission Planner follows the Review a Log file and adds the requested curves directly to its chart. PID health compares target and actual values. Updates run in the app and reuse verified local packages.',
+     'ar': 'يتابع تبويب «افتح مع Mission Planner» السجل المفتوح ويضيف المنحنيات المطلوبة إلى الرسم. تقارن صحة PID القيم المطلوبة والفعلية. تجري التحديثات داخل التطبيق مع إعادة استخدام الحزم المحلية المتحقّق منها.'},
     {'v': '1.1.37', 'tr': 'Windows uygulamasında Ctrl+F ile ekrandaki kelimeleri arayabilirsiniz.', 'en': 'Use Ctrl+F to find words on the current screen in the Windows app.', 'ar': 'يمكنك البحث عن الكلمات في الشاشة الحالية لتطبيق ويندوز باستخدام Ctrl+F.'},
     {'v': "1.1.36",
      'tr': "Ayarlar menüsündeki güncelleme düğmesi artık 'Check and download if available' olarak güncellendi.",

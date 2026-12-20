@@ -12,12 +12,15 @@ from .i18n import t, lang, set_lang
 from .common import label, button, run_bg, error, info, open_path, app_icon
 from . import pages_a as PA, pages_b as PB, pages_c as PC, pages_p as PP, pages_s as PS, pages_v as PV, pages_q as PQ, pages_g as PG, pages_m as PM, pages_t as PT, pages_l as PL
 from .settings_page import SettingsPage
+from .mission_companion import MissionCompanionPage
 from ..core.settings import Settings
 from ..core.archive import Archive, file_uid
 from ..core.advisor import Usage
 from ..core.paths import data_dir
 
-NAV = [('analysis', '🔎', 'nav_analysis', PA.AnalysisPage), ('solver', '🩺', 'nav_solver', PS.SolverPage), ('charts', '📈', 'nav_charts', PA.ChartsPage),
+NAV = [('analysis', '🔎', 'nav_analysis', PA.AnalysisPage),
+       ('mp_companion', '⇄', 'nav_mp_companion', MissionCompanionPage),
+       ('solver', '🩺', 'nav_solver', PS.SolverPage), ('charts', '📈', 'nav_charts', PA.ChartsPage),
        ('map', '🗺', 'nav_map', PA.MapPage), ('logbrowser', '🧭', 'nav_logbrowser', PG.LogBrowserPage), ('custom', '📐', 'nav_custom', PV.CustomChartPage),
        ('video', '🎞', 'nav_video', PV.VideoPage), ('timeline', '🕒', 'nav_timeline', PA.TimelinePage),
        ('advisor', '🤖', 'nav_advisor', PA.AdvisorPage), ('practice', '🎓', 'nav_practice', PA.PracticePage),
@@ -147,7 +150,19 @@ class MainWindow(FcWindow):
         if p.startswith('bundle:'):
             from .paketler_ui import run_import
             run_import(self, p[7:]); return
+        if p == 'mp-companion:':
+            self.open_companion()
+            return
+        if p == 'apply-update:':
+            self.do_update()
+            return
         if p and os.path.isfile(p): self.open_log(p)
+
+    def open_companion(self):
+        page = self.pages['mp_companion']
+        page.arrange_on_match = True
+        page.following = True
+        self.goto('mp_companion')
 
     def _flush_feedback(self):
         """İnternetsizken sıraya alınmış teşhis geri bildirimlerini arka planda gönder."""
@@ -195,9 +210,10 @@ class MainWindow(FcWindow):
         self.q_solve = fbutton('🩺', 'icon-btn', slot=lambda: self.goto('solver'))
         self.q_rep = fbutton('📄', 'icon-btn', slot=lambda: self.export_report())
         self.q_cut = fbutton('✂', 'icon-btn', slot=lambda: self.cut_log())
+        self.q_companion = fbutton('⇄', 'icon-btn', slot=self.open_companion)
         try: self.q_cut.setToolTip(t('cut_tip'))
         except Exception: pass
-        quick = [self.q_open, self.q_info, self.q_cut, self.q_solve, self.q_rep]
+        quick = [self.q_open, self.q_companion, self.q_info, self.q_cut, self.q_solve, self.q_rep]
         upd = self.core.updates if self.core is not None else None
         self.topbar.mount(sync={'on_click': lambda st: self.do_sync()}, lan={'on_click': lambda st: self.do_lan()},
                           update=upd, before=quick)
@@ -239,6 +255,8 @@ class MainWindow(FcWindow):
         if old_stack is not None:
             self.stack_l.removeWidget(old_stack); old_stack.deleteLater()
         self.q_open.setToolTip(t('open_log')); self.q_info.setToolTip(t('fi_title')); self.q_solve.setToolTip(t('nav_solver'))
+        self.q_companion.setToolTip(t('nav_mp_companion'))
+        self.q_companion.setAccessibleName(t('nav_mp_companion'))
         self.q_rep.setToolTip(t('export'))
         self._row = -1
         self.setCurrentRow(0)

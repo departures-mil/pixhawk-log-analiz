@@ -68,6 +68,20 @@ def test_sequence_uses_real_events_and_does_not_invent_landing():
     assert any(row['kind'] == 'landing' and row['source'] == 'EV.Id=18' for row in flight_sequence.sequence(analysis))
 
 
+def test_estimated_takeoff_follows_sustained_altitude_rise():
+    from types import SimpleNamespace
+
+    log = loader.LogData()
+    times = np.arange(0.0, 30.0, 0.25)
+    log.arm = [(5.0, True)]
+    log.msgs['POS'] = loader.Series(t=times, RelHomeAlt=np.maximum(0, times - 7.0) * 2)
+    analysis = SimpleNamespace(L=log, vehicle='Plane', flights=[(5.0, 25.0)], track=None, verdict={'kind': 'crash'})
+    rows = {r['kind']: r for r in flight_sequence.sequence(analysis)}
+    assert rows['takeoff']['start'] == 7.75
+    assert rows['takeoff']['source'] == 'POS.RelHomeAlt'
+    assert rows['landing']['start'] is None
+
+
 def test_chart_drag_focuses_visible_data_and_restores_extent(qapp):
     from matplotlib.backend_bases import MouseEvent
     from matplotlib.figure import Figure

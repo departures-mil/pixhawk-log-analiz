@@ -96,6 +96,8 @@ class Analysis(ExtMixin):
         self._crash()
         self._root_cause()
         self._refine_severity()
+        from . import pid_health
+        self.pid_health = pid_health.evaluate(self) if self.extras else []
         self._params()
         self._facts()
         self.facts.update({('phys_' + k): v for k, v in (getattr(self, 'physics', None) or {}).items()})

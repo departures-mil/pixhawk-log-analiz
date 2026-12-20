@@ -54,9 +54,10 @@ def text(key):
 
 
 class FlightGuide(QGroupBox):
-    def __init__(self, win):
+    def __init__(self, win, open_phase=None):
         super().__init__(text('title'))
         self.win = win
+        self.open_phase = open_phase
         self.A = None
         self.rows = []
         layout = QVBoxLayout(self)
@@ -115,5 +116,8 @@ class FlightGuide(QGroupBox):
         i = self.table.currentRow()
         if 0 <= i < len(self.rows) and self.graph.isEnabled():
             row = self.rows[i]
+            if self.open_phase:
+                self.open_phase(row, self.detail.text())
+                return
             self.win.goto('logbrowser')
             self.win.pages['logbrowser'].show_flight_phase(row, self.detail.text())

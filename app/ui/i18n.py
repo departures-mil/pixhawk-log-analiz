@@ -292,3 +292,4 @@ from .i18n18 import U18 as _U18  # noqa: E402
 U.update(_U18)
 from .i18n19 import U19 as _U19  # noqa: E402
 U.update(_U19)
+U['nav_mp_companion'] = ('Mission Planner ile Beraber Aç', 'Open with Mission Planner', 'افتح مع Mission Planner')

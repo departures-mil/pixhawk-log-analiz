@@ -204,6 +204,28 @@ def _mark_installed_version():
         pass
 
 
+def _open_installed_update(plan):
+    """Development windows hand off updates to the installed Windows app."""
+    from fccore.updater import UpdateError, cmp, _spawn_detached
+    if not sys.platform.startswith('win'):
+        raise UpdateError('NOT_PACKAGED')
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, INNO_KEY) as key:
+            directory = winreg.QueryValueEx(key, 'InstallLocation')[0]
+            version = winreg.QueryValueEx(key, 'DisplayVersion')[0]
+        target = os.path.join(directory, 'PixhawkLogAnaliz.exe')
+        if not os.path.isfile(target):
+            raise UpdateError('NOT_PACKAGED')
+        args = [target]
+        if cmp(version, plan['version']) < 0:
+            args.append('--apply-update')
+        _spawn_detached(args, cwd=directory)
+        return version
+    except OSError as exc:
+        raise UpdateError('NOT_PACKAGED') from exc
+
+
 # ---------------------------------------------------------------- kurulum
 class Core:
     updates = None
@@ -237,7 +259,8 @@ def init(app, settings, auto_update=True):
     staging = os.path.join(data_dir(), 'guncelleme')
     os.makedirs(staging, exist_ok=True)
     u = Updater(repo=REPO, app=CORE_APP, version=VERSION, channel='win-app', setup_channel='win-setup', staging=staging,
-                spawn=_spawn(staging), setup_args=None)   # Inno kurulumu: sessiz kurulum + yeniden açma _spawn'da (SETUP_ARGS)
+                spawn=_spawn(staging), setup_args=None, allow_network=lambda: settings.get('online', True),
+                unsupported=_open_installed_update)  # Inno kurulumu _spawn'da
     if getattr(sys, 'frozen', False) and not _installed_dir(os.path.dirname(sys.executable)):
         u.cfg['channel'] = 'win-exe'          # taşınabilir tek exe
     confirm_started(staging, VERSION)

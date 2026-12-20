@@ -1,0 +1,328 @@
+"""The read-only companion for Mission Planner Review a Log."""
+from datetime import datetime
+from pathlib import Path
+import json
+import os
+
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QApplication, QFileDialog, QHBoxLayout, QLineEdit, QPlainTextEdit, QTabWidget, QVBoxLayout, QWidget
+
+from .common import button, label, run_bg
+from .flight_guide import FlightGuide, text as phase_text
+from .i18n import lang, t
+from .pages_a import Page
+from ..core import flight_sequence, mpassistant, mpreview
+from ..core.analysis import fmt_t
+
+
+TEXT = {
+    'sync': ('Açık logu eşleştir', 'Sync open log', 'زامن السجل المفتوح'),
+    'side': ('Yan yana yerleştir', 'Arrange side by side', 'رتّب جنبًا إلى جنب'),
+    'choose': ('Log seç', 'Choose log', 'اختر سجلًا'),
+    'wait': ('Mission Planner → Review a Log içinde bir kayıt aç.', 'Open a file in Mission Planner → Review a Log.', 'افتح ملفًا في Review a Log في Mission Planner.'),
+    'manual': ('Dosya yolu doğrulanamadı. Log seç ile aynı dosyayı açabilirsin.', 'File path could not be confirmed. Select the same file with Choose log.', 'تعذّر التحقق من مسار الملف. اختر الملف نفسه.'),
+    'loaded': ('Eşleşen kayıt', 'Matched log', 'السجل المطابق'),
+    'loading': ('Log okunuyor…', 'Reading log…', 'تجري قراءة السجل…'),
+    'chat': ('Log asistanı', 'Log assistant', 'مساعد السجل'),
+    'phase': ('Kalkış ve iniş ne zaman?', 'When did takeoff and landing happen?', 'متى كان الإقلاع والهبوط؟'),
+    'pid': ('PID grafikleri', 'PID charts', 'رسوم PID'),
+    'handoff': ('ChatGPT için bağlamı kopyala', 'Copy context for ChatGPT', 'انسخ السياق لـ ChatGPT'),
+    'copied': ('Bağlam panoda. Açık ChatGPT sohbetine yapıştırabilirsin.', 'Context copied. Paste it into your open ChatGPT conversation.', 'نُسخ السياق. ألصقه في محادثة ChatGPT.'),
+    'built': ('Yerleşik log analizi', 'Built-in log analysis', 'تحليل السجل المدمج'),
+    'no_touch': ('Bu uçuş için normal iniş doğrulanamadı.', 'A normal landing could not be confirmed for this flight.', 'تعذّر تأكيد هبوط طبيعي لهذه الرحلة.'),
+    'plot_ok': ('Mission Planner grafiğinde açık', 'Open on the Mission Planner chart', 'معروض في رسم Mission Planner'),
+    'plot_missing': ('Review a Log ağacında açılamayan alanlar', 'Fields unavailable in Review a Log', 'الحقول غير المتاحة في Review a Log'),
+    'plot_wait': ('Mission Planner grafiği hazırlanıyor…', 'Preparing the Mission Planner chart…', 'يجري تجهيز رسم Mission Planner…'),
+    'plot_failed': ('Grafiği açmak için aynı dosya Mission Planner → Review a Log’da açık olmalı.', 'To plot these fields, open the same file in Mission Planner → Review a Log.', 'لعرض الرسم، افتح الملف نفسه في Review a Log.'),
+}
+
+
+def text(key):
+    return TEXT[key][{'tr': 0, 'en': 1, 'ar': 2}.get(lang(), 1)]
+
+
+class MissionCompanionPage(Page):
+    def __init__(self, win):
+        super().__init__(win)
+        self.A = None
+        self.history = []
+        self.current = None
+        self.pending = None
+        self.scanning = False
+        self.following = True
+        self.failed = None
+        self.hwnd = 0
+        self.arrange_on_match = False
+        self.plotting = False
+        self.next_plot = None
+        self.last_question = ''
+        self.timer = QTimer(self, interval=2500)
+        self.timer.timeout.connect(self.scan)
+        root = QVBoxLayout(self)
+        controls = QHBoxLayout()
+        controls.addWidget(button(text('sync'), self.sync))
+        controls.addWidget(button(text('side'), self.side_by_side))
+        controls.addWidget(button(text('choose'), self.choose))
+        controls.addStretch()
+        root.addLayout(controls)
+        self.status = label(text('wait'), 'muted', wrap=True, sel=True)
+        root.addWidget(self.status)
+
+        tabs = QTabWidget()
+        page = QWidget()
+        layout = QVBoxLayout(page)
+        self.output = QPlainTextEdit(readOnly=True)
+        self.output.setPlaceholderText(text('wait'))
+        layout.addWidget(self.output, 1)
+        quick = QHBoxLayout()
+        quick.addWidget(button(text('phase'), lambda: self.ask(text('phase'))))
+        quick.addWidget(button(text('pid'), self.pid))
+        quick.addWidget(button(text('handoff'), self.copy_context))
+        layout.addLayout(quick)
+        entry = QHBoxLayout()
+        self.question = QLineEdit(placeholderText=t('ask'))
+        self.question.returnPressed.connect(lambda: self.ask(self.question.text()))
+        self.send = button(t('send'), lambda: self.ask(self.question.text()), primary=True)
+        entry.addWidget(self.question, 1)
+        entry.addWidget(self.send)
+        layout.addLayout(entry)
+        self.provider = label(text('built'), 'muted')
+        layout.addWidget(self.provider)
+        self.plot_status = label('', 'muted', wrap=True, sel=True)
+        layout.addWidget(self.plot_status)
+        tabs.addTab(page, text('chat'))
+        self.guide = FlightGuide(win, self.show_phase)
+        tabs.addTab(self.guide, phase_text('title'))
+        root.addWidget(tabs, 1)
+
+    def on_show(self):
+        if not self.timer.isActive():
+            self.timer.start()
+        self.scan()
+
+    def on_analysis(self, A):
+        if self.current is None:
+            self.set_analysis(A)
+
+    def set_analysis(self, A):
+        self.A = A
+        self.history = []
+        self.last_question = ''
+        self.send.setEnabled(True)
+        self.provider.setText(text('built'))
+        self.plot_status.clear()
+        self.output.clear()
+        self.guide.set_analysis(A)
+
+    def sync(self):
+        self.failed = None
+        self.following = True
+        self.scan()
+
+    def scan(self):
+        if not self.following or self.scanning or self.pending:
+            return
+        self.scanning = True
+
+        def found(match):
+            self.scanning = False
+            if not self.following:
+                return
+            if not match:
+                self.status.setText(text('wait'))
+                return
+            self.hwnd, name, path = match
+            if self.arrange_on_match:
+                self.arrange_on_match = False
+                self.side_by_side()
+            if not path:
+                self.status.setText(f'{name}\n{text("manual")}')
+                return
+            self.load(path)
+
+        def scan_failed(_):
+            self.scanning = False
+            self.status.setText(text('manual'))
+
+        run_bg(mpreview.active_log, self.hwnd, on_done=found, on_fail=scan_failed)
+
+    def choose(self):
+        path, _ = QFileDialog.getOpenFileName(self, text('choose'), '', 'DataFlash (*.bin *.BIN *.log);;MAVLink (*.tlog)')
+        if path:
+            self.following = False
+            self.failed = None
+            self.load(path)
+
+    def load(self, path):
+        try:
+            stat = os.stat(path)
+        except OSError:
+            return
+        stamp = (os.path.normcase(path), stat.st_size, stat.st_mtime_ns)
+        if stamp == self.current or stamp == self.failed or self.pending:
+            return
+        self.pending = stamp
+        self.status.setText(f'{text("loading")} {Path(path).name}')
+
+        def job():
+            from ..core import analysis, flightinfo, loader
+            loaded = loader.load(path)
+            detected, _ = flightinfo.detect(loaded)
+            return analysis.Analysis(loaded, info=detected)
+
+        def ready(A):
+            self.pending = None
+            self.current = stamp
+            self.set_analysis(A)
+            self.status.setText(f'{text("loaded")} · {Path(path).name}\n{A.vehicle} · {A.L.version}')
+            self.reply(text('built'), self.phase_answer(['takeoff', 'landing'], include_all=True))
+
+        def fail(message):
+            self.pending = None
+            self.failed = stamp
+            self.status.setText(f'{Path(path).name}\n{message}')
+
+        run_bg(job, on_done=ready, on_fail=fail)
+
+    def side_by_side(self):
+        if self.hwnd:
+            self.win.showNormal()
+            mpreview.arrange(self.hwnd, int(self.win.winId()))
+        else:
+            self.arrange_on_match = True
+            self.scan()
+
+    def _bind_graph(self):
+        if self.A is None:
+            return False
+        browser = self.win.pages['logbrowser']
+        self.win.goto('logbrowser')
+        if browser.A is not self.A:
+            browser.on_analysis(self.A)
+        return True
+
+    def pid(self):
+        if self.A and getattr(self.A, 'pid_health', ()):
+            self.plot(list(self.A.pid_health[0].loop.fields))
+        if self._bind_graph():
+            self.win.pages['logbrowser'].show_pid_health()
+
+    def show_phase(self, row, detail):
+        keys = [item['key'] for item in flight_sequence.graph_fields(self.A, row['kind'])]
+        self.plot(keys)
+        if self._bind_graph():
+            self.win.pages['logbrowser'].show_flight_phase(row, detail)
+
+    def plot(self, keys):
+        if not keys or self.A is None:
+            return
+        A = self.A
+        if self.plotting:
+            self.next_plot = (A, keys)
+            return
+        self.plotting = True
+        self.plot_status.setText(text('plot_wait'))
+
+        def complete(added=None):
+            self.plotting = False
+            if self.A is A:
+                if added is None:
+                    self.plot_status.setText(text('plot_failed'))
+                else:
+                    missing = [key for key in keys if key not in added]
+                    lines = []
+                    if added:
+                        lines.append(text('plot_ok') + ' · ' + ', '.join(added))
+                    if missing:
+                        lines.append(text('plot_missing') + ' · ' + ', '.join(missing))
+                    self.plot_status.setText('\n'.join(lines))
+            pending, self.next_plot = self.next_plot, None
+            if pending and pending[0] is self.A:
+                self.plot(pending[1])
+
+        run_bg(mpreview.plot_fields, A.L.path, self.hwnd, keys, on_done=complete, on_fail=lambda _: complete())
+
+    def phase_answer(self, requested, include_all=False):
+        rows = flight_sequence.sequence(self.A)
+        if include_all:
+            requested = ['arm', 'motor', 'takeoff', 'flight', 'landing', 'flight_end', 'disarm']
+        output = []
+        for row in rows:
+            kind, start, end = row['kind'], row['start'], row['end']
+            if kind not in requested and not (kind == 'flight_end' and 'landing' in requested):
+                continue
+            evidence = phase_text(row['evidence'])
+            when = '—'
+            if start is not None:
+                when = fmt_t(start)
+                if end > start:
+                    when += ' – ' + fmt_t(end)
+                unix = self.A.L.unix_at(start)
+                if unix is not None:
+                    when += ' · ' + datetime.fromtimestamp(unix).strftime('%H:%M:%S')
+            source = f' · {row["source"]}' if row['source'] else ''
+            output.append(f'{phase_text(kind)} · {when} · {evidence}{source}')
+            if kind == 'flight_end':
+                output.append(text('no_touch'))
+        return '\n'.join(output)
+
+    def reply(self, provider, answer):
+        self.provider.setText(provider)
+        self.output.appendPlainText(f'{provider}\n{answer}\n')
+        if self.last_question:
+            self.history.append((self.last_question, answer[:2000]))
+
+    def ask(self, question):
+        question = question.strip()
+        if not question or self.A is None or not self.send.isEnabled():
+            return
+        self.last_question = question
+        self.question.clear()
+        self.output.appendPlainText(f'{t("you")}\n{question}\n')
+        fields = mpassistant.graph_fields(self.A, question)
+        self.plot(fields)
+        phases = mpassistant.phase_query(question)
+        timing_words = ('ne zaman', 'kaçta', 'anı', 'saniyesi', 'when', 'متى')
+        if phases and (question == text('phase') or any(word in question.casefold() for word in timing_words)):
+            self.reply(text('built'), self.phase_answer(phases))
+            return
+        if mpassistant.is_field_stat(question):
+            self.reply(text('built'), mpassistant.built_in(self.A, question, lang()))
+            return
+        if fields and any(word in question.casefold() for word in ('göster', 'çiz', 'grafik', 'aç', 'plot', 'show', 'اعرض')):
+            self.reply(text('built'), mpassistant.built_in(self.A, ' '.join(fields), lang()))
+            return
+        A, lg, history = self.A, lang(), tuple(self.history)
+        self.send.setEnabled(False)
+        self.provider.setText('LM Studio…')
+
+        def job():
+            try:
+                answer, model = mpassistant.local_answer(A, question, lg, history)
+                if answer:
+                    return f'LM Studio · {model}', answer
+            except (ValueError, OSError, RuntimeError, KeyError, IndexError):
+                pass
+            return text('built'), mpassistant.built_in(A, question, lg)
+
+        def ready(result):
+            if self.A is A:
+                self.send.setEnabled(True)
+                self.reply(*result)
+
+        def fail(message):
+            if self.A is A:
+                self.send.setEnabled(True)
+                self.provider.setText(message)
+
+        run_bg(job, on_done=ready, on_fail=fail)
+
+    def copy_context(self):
+        if self.A is None:
+            return
+        q = self.question.text().strip() or self.last_question or text('phase')
+        facts = mpassistant.context(self.A, q)
+        facts.pop('available_fields', None)
+        facts.pop('events', None)
+        QApplication.clipboard().setText(q + '\n\n' + json.dumps(facts, ensure_ascii=False, indent=2))
+        self.provider.setText(text('copied'))

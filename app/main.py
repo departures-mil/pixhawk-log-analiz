@@ -23,12 +23,19 @@ def main():
     files = [a for a in sys.argv[1:] if os.path.isfile(a) and a.lower().endswith(('.bin', '.tlog', '.pxloc'))]
     # v1.1.26: kurulum taşıma paketinden yapıldıysa (Setup [Run]) paketler + veriler açılışta yüklenir
     bundle = sys.argv[sys.argv.index('--import-bundle') + 1] if '--import-bundle' in sys.argv[:-1] else None
+    companion = '--mp-companion' in sys.argv
+    apply_update = '--apply-update' in sys.argv
+    companion_dev = os.getenv('PIXHAWK_MP_DEV') == '1' and not getattr(sys, 'frozen', False)
     # Tek örnek: program açıksa dosyayı mevcut pencereye gönder
     from PySide6.QtNetwork import QLocalServer, QLocalSocket
     sname = 'PixhawkLogAnaliz-' + (os.environ.get('USERNAME') or os.environ.get('USER') or 'u')
+    if companion_dev:
+        sname += '-MP-dev'
     sock = QLocalSocket(); sock.connectToServer(sname)
     if sock.waitForConnected(300):
-        sock.write(((('bundle:' + bundle) if bundle else (files[0] if files else '')) + '\n').encode('utf-8')); sock.flush(); sock.waitForBytesWritten(1000); sock.disconnectFromServer()
+        request = ('bundle:' + bundle if bundle else 'mp-companion:' if companion else
+                   'apply-update:' if apply_update else files[0] if files else '')
+        sock.write((request + '\n').encode('utf-8')); sock.flush(); sock.waitForBytesWritten(1000); sock.disconnectFromServer()
         return
     QLocalServer.removeServer(sname)
     server = QLocalServer(); server.listen(sname)
@@ -37,7 +44,7 @@ def main():
     crash.install()                       # yerel kayıt; fccore.crash bunu sarar (kabuk.init)
     settings = Settings()
     from app.ui import kabuk
-    core = kabuk.init(app, settings, auto_update=bool(settings.get('auto_update_check', True)))
+    core = kabuk.init(app, settings, auto_update=not companion_dev and bool(settings.get('auto_update_check', True)))
     from app.ui.main_window import MainWindow
     from app.ui import ajan
     ajan.kur()
@@ -56,6 +63,11 @@ def main():
     w.apply_role(); w.show_start()
     kabuk.after_show(core, w)
     ajan.baslat(app, w)
+    if companion:
+        w.open_companion()
+    if apply_update:
+        from PySide6.QtCore import QTimer
+        QTimer.singleShot(0, w.do_update)
     for a in files:
         w.open_log(a); break
     if bundle:

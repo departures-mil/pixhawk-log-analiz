@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineE
 from .i18n import lang
 from .common import label, button, run_bg
 from .pages_a import Page
+from .pid_panel import PIDPanel, text as pid_text
 from ..core import viz
 
 E = html.escape
@@ -148,6 +149,8 @@ class LogBrowserPage(Page):
         qh = QHBoxLayout(); qh.addWidget(QLabel(tx('pr_guess'))); self.guess = QComboBox(); qh.addWidget(self.guess, 1)
         qh.addWidget(button(tx('pr_check'), self.check_guess, primary=True)); qv.addLayout(qh)
         self.gres = QTextBrowser(); qv.addWidget(self.gres, 1); self.tabs.addTab(qw, tx('t_practice'))
+        self.pid_panel = PIDPanel(self._show_pid_graph)
+        self.tabs.addTab(self.pid_panel, pid_text('title'))
         self.tabs.currentChanged.connect(lambda *_: self._tab_changed())
         lsp.addWidget(self.tabs); lsp.setSizes([620, 260])
         sp.addWidget(lsp)
@@ -180,6 +183,7 @@ class LogBrowserPage(Page):
     # ================================================================ log
     def on_analysis(self, A):
         self.A = A; self.sel = []; self.extra_params = []; self._steps = []; self._revealed = False; self._keep_x = None
+        self.pid_panel.set_analysis(A)
         self._dirty = True
         if self.isVisible(): self.on_show()
 
@@ -192,6 +196,8 @@ class LogBrowserPage(Page):
         self.sel = LB.preset_sel(A, LB.PRESETS[0])
         self._build_tree()
         self.redraw()
+        if self.tabs.currentWidget() is self.pid_panel:
+            self.pid_panel.selected(self.pid_panel.picker.currentIndex())
         miss = LB.missing(A.L)
         if miss and A.L.kind == 'bin' and not getattr(A.L, '_browse_done', False):
             self._read_rest(len(miss))
@@ -490,6 +496,24 @@ class LogBrowserPage(Page):
 
     def _tab_changed(self):
         self._xlim_changed()
+        if self.tabs.currentWidget() is self.pid_panel:
+            self.pid_panel.selected(self.pid_panel.picker.currentIndex())
+
+    def show_pid_health(self):
+        self.on_show()
+        already_selected = self.tabs.currentWidget() is self.pid_panel
+        self.tabs.setCurrentWidget(self.pid_panel)
+        if already_selected:
+            self.pid_panel.selected(self.pid_panel.picker.currentIndex())
+
+    def _show_pid_graph(self, row):
+        if self.A is None or self.tabs.currentWidget() is not self.pid_panel:
+            return
+        self.set_selection([{'key': key, 'side': 'L'} for key in row.loop.fields])
+        self.preset.setCurrentIndex(0)
+        self._keep_x = (max(0, row.start - 2), min(self.A.L.duration, row.end + 2))
+        self.view.set_cursor(row.moment)
+        self.redraw(keep_x=False)
 
     def zoom_all(self):
         self._keep_x = None
