@@ -332,6 +332,9 @@ class MissionCompanionPage(Page):
         fields = mpassistant.graph_fields(self.A, question)
         self.show_evidence(fields)
         self.plot(fields, replace=True)
+        if mpassistant.is_gps_status(question):
+            self.reply(text('built'), mpassistant.gps_status(self.A, lang()))
+            return
         if mpassistant.is_takeoff_count(question):
             self.reply(text('built'), self.takeoff_count_answer())
             return

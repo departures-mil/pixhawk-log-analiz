@@ -4,6 +4,8 @@ import ipaddress
 import json
 import os
 from pathlib import Path
+
+import numpy as np
 import re
 import subprocess
 import time
@@ -30,6 +32,66 @@ _MODEL_FIELDS = re.compile(r'^GRAPH_FIELDS:[^\S\r\n]*([^\r\n]*)$', re.I | re.M)
 _STAT = re.compile(r'\b(?:max|min|en yüksek|en fazla|en düşük|en az|ortalama|average)\b', re.I)
 _GRAPH_FIELD = re.compile(r'\b([a-z][a-z0-9_]*(?:\[\d+\])?)\s*(?:\.|-|→|>)\s*([a-z][a-z0-9_]+)\b', re.I)
 
+
+_GPS_QUALITY = re.compile(r'\b(?:gps|gnss|hdop|nsats|uydu|satellites?)\b|الأقمار|حالة gps', re.I)
+_GPS_OTHER = re.compile(r'hız|speed|irtifa|altitude|rota|route|koordinat|coordinates|cep telefonu', re.I)
+_GPS_INTERPRET = re.compile(r'\b(?:neden|niye|sebep\w*|why|cause\w*)\b|لماذا', re.I)
+
+
+def is_gps_status(question):
+    return bool(_GPS_QUALITY.search(question) and not _KEY.search(question)
+                and not _GPS_OTHER.search(question) and not _GPS_INTERPRET.search(question))
+
+
+def _gps_receivers(A):
+    names = sorted((name for name in A.L.msgs if re.fullmatch(r'GPS\[\d+\]', name)),
+                   key=lambda name: int(name[4:-1]))
+    return names or (['GPS'] if 'GPS' in A.L.msgs else [])
+
+
+def gps_status(A, language):
+    """Summarize recorded receiver quality, scoped to analyzed flights when sampled."""
+    tr, en, ar = 0, 1, 2
+    i = {'tr': tr, 'en': en, 'ar': ar}.get(language, en)
+    lines = []
+    for name in _gps_receivers(A)[:2]:
+        series = A.L.s(name)
+        times = series.t
+        if not len(times):
+            continue
+        in_flight = np.zeros(len(times), dtype=bool)
+        for start, end in A.flights:
+            in_flight |= (times >= start) & (times <= end)
+        scope = ('Uçuş aralıkları', 'Flight intervals', 'فترات الرحلة')[i]
+        if not in_flight.any():
+            in_flight = np.isfinite(times)
+            scope = ('Tüm kayıt', 'Entire log', 'السجل كاملاً')[i]
+        details = []
+        for field in ('Status', 'NSats', 'HDop'):
+            if not series.has(field):
+                continue
+            raw = series[field]
+            valid = in_flight & np.isfinite(raw)
+            if not valid.any():
+                continue
+            values, seconds = raw[valid], times[valid]
+            if field == 'Status':
+                # Only recorded samples count. Gaps in logging cannot establish fix state.
+                low = np.flatnonzero(values < 3)
+                summary = ('3B veya üzeri konum çözümü', '3D fix or better', 'تثبيت ثلاثي الأبعاد أو أفضل')[i]
+                details.append(f'{name}.{field} · {summary} · {len(values)-len(low)}/{len(values)}')
+                if len(low):
+                    first = ('İlk 3B altı örnek', 'First sample below 3D fix', 'أول عينة دون التثبيت الثلاثي')[i]
+                    details.append(f'{first} · T+{seconds[low[0]]:.2f} s')
+            elif field == 'NSats':
+                details.append(f'{name}.{field} · {values.min():.0f}–{values.max():.0f} · min T+{seconds[values.argmin()]:.2f} s')
+            else:
+                details.append(f'{name}.{field} · max {values.max():.2f} · T+{seconds[values.argmax()]:.2f} s')
+        if details:
+            lines.append(f'{name} · {scope}\n' + '\n'.join(details))
+    return '\n\n'.join(lines) or ('Bu logda sayısal GPS durum alanı yok.',
+                                   'This log has no numeric GPS quality fields.',
+                                   'لا توجد حقول رقمية لجودة GPS في هذا السجل.')[i]
 
 def graph_fields(A, question):
     """Map current-log questions to real graph fields before model inference."""
@@ -61,6 +123,9 @@ def graph_fields(A, question):
             add(r'yuksekli[kg]|irtifa|altitude|\bheight\b|relalt?home|relhomealt|ارتفاع', ('POS.RelHomeAlt|QTUN.Alt|BARO.Alt',))
     add(r'hava hizi|airspeed|سرعة جوية', ('ARSP.Airspeed|CTUN.Aspd|CTUN.As',))
     add(r'yer hizi|ground speed|gps hizi|سرعة أرضية', ('GPS.Spd',))
+    if is_gps_status(question):
+        candidates.extend(key for name in _gps_receivers(A)[:2] for field in ('Status', 'NSats', 'HDop')
+                          for key in logbrowse.resolve(A, f'{name}.{field}'))
     if not any(key.startswith(('ARSP.', 'GPS.')) or key in ('CTUN.Aspd', 'CTUN.As') for key in candidates):
         add(r'\bhiz(?:i|ini|in)?\b|\bspeed\b', ('GPS.Spd|ARSP.Airspeed',))
     add(r'akim|\bcurrent\b|\bamper|التيار', ('BAT.Curr',))

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from app.core.loader import LogData, Series
-from app.core.mpassistant import graph_fields, is_takeoff_count, phase_query, unpack_model_answer
+from app.core.mpassistant import gps_status, graph_fields, is_gps_status, is_takeoff_count, phase_query, unpack_model_answer
 
 
 @pytest.mark.parametrize(('question', 'expected'), [
@@ -51,3 +51,19 @@ def test_model_chart_fields_are_validated_against_the_current_log():
                                         'Answer.\nGRAPH_FIELDS: POS.RelHomeAlt, BAT[1].Curr')
     assert answer == 'Answer.'
     assert fields == ['POS.RelHomeAlt']
+
+
+def test_gps_status_uses_in_flight_samples_for_each_receiver():
+    log = LogData()
+    t = np.array([0., 1., 2., 3.])
+    log.msgs['GPS'] = log.msgs['GPS[0]'] = Series(t=t, Status=np.array([0., 3., 2., 1.]),
+                                                  NSats=np.array([0., 15., 10., 2.]),
+                                                  HDop=np.array([99., 1., 1.9, 8.]))
+    log.msgs['GPS[1]'] = Series(t=t, Status=np.array([1., 3., 6., 1.]))
+    a = SimpleNamespace(L=log, flights=[(1., 2.)])
+    assert is_gps_status('GPS durumu nasıl?') and not is_gps_status('GPS hızı ne?')
+    assert not is_gps_status('GPS neden koptu?')
+    assert graph_fields(a, 'GPS durumu nasıl?') == ['GPS[0].Status', 'GPS[0].NSats', 'GPS[0].HDop', 'GPS[1].Status']
+    answer = gps_status(a, 'tr')
+    assert '1/2' in answer and '2/2' in answer and '10–15' in answer and 'max 1.90' in answer
+    assert '99' not in answer
