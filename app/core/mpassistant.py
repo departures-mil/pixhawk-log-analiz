@@ -79,7 +79,7 @@ def graph_fields(A, question):
 
 
 def phase_query(question):
-    q = question.casefold()
+    q = question.casefold().replace("i\u0307", "i")
     return [kind for kind, pattern in _PHASE.items() if re.search(pattern, q)]
 
 

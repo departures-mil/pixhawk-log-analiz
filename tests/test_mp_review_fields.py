@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from app.core.loader import LogData, Series
-from app.core.mpassistant import graph_fields
+from app.core.mpassistant import graph_fields, phase_query
 
 
 @pytest.mark.parametrize(('question', 'expected'), [
@@ -14,6 +14,7 @@ from app.core.mpassistant import graph_fields
     ('POS.RelOriginAlt çiz', ['POS.RelOriginAlt']),
     ('Hava hızı ve batarya akımını göster', ['ARSP.Airspeed', 'BAT.Curr']),
     ('BAT[1].Curr çiz', ['BAT[1].Curr']),
+    ('İniş ne zaman?', ['POS.RelHomeAlt', 'ARSP.Airspeed']),
 ])
 def test_question_selects_matching_real_series(question, expected):
     log = LogData()
@@ -26,3 +27,8 @@ def test_question_selects_matching_real_series(question, expected):
     }.items():
         log.msgs[message] = Series(t=times, **dict.fromkeys(names, times))
     assert graph_fields(SimpleNamespace(L=log), question) == expected
+
+
+@pytest.mark.parametrize('question', ['İniş ne zaman?', 'iniş ne zaman?', 'When was landing?', 'متى الهبوط؟'])
+def test_landing_question_recognizes_phase(question):
+    assert phase_query(question) == ['landing']
