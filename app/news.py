@@ -1,6 +1,7 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.42', 'tr': 'Yeni sürüm bulunduğunda açılışta güncelleme veya erteleme seçeneği gösterilir.', 'en': 'Choose to install or defer a new update at startup.', 'ar': 'اختر تثبيت التحديث الجديد أو تأجيله عند بدء التشغيل.'},
     {'v': '1.1.41',
      'tr': 'Log asistanında İptal ile bekleyen yanıtı durdurup hemen yeni bir soru sorabilirsiniz. Geçen süre ve başarılı yanıtlarınızdan öğrenilen tahmini kalan süre gösterilir. LM Studio yanıtı için sabit süre sınırı kaldırıldı. Model bellekten çıkarılırsa aynı istek bir kez daha denenir. Gerçek Kaza Logları tablosunda otopilot (FC) modeline göre sıralama ve arama yapabilirsiniz.',
      'en': 'In the log assistant, cancel a pending answer and ask another question immediately. Elapsed time and an estimate based on successful replies are shown. LM Studio replies have no fixed time limit. If the model is unloaded, the assistant retries once. Sort and search Real Crash Logs by flight controller (FC).',

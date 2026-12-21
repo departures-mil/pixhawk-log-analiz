@@ -5,8 +5,9 @@ TopBar'daki Güncelle düğmesi ve açılan Falcon tarzı ilerleme penceresi bun
 import threading
 
 from PySide6.QtCore import QObject, QTimer, Signal, Slot, Qt
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QMessageBox, QMainWindow, QToolBar
 
+from . import i18n
 from .updater import Updater, error_text
 
 
@@ -22,6 +23,10 @@ class UpdateController(QObject):
             self.u.on_quit = self._quit_sig.emit
         self._relay.connect(self._on_state, Qt.QueuedConnection)
         self._quit_sig.connect(self._do_quit, Qt.QueuedConnection)
+        self._notice_versions = set()
+        self._notice = None
+        self._notice_bar = None
+        self.u.auto_install = False
         self.state = self.u.snapshot()
         self.u.subscribe(lambda s: self._relay.emit(s))
         app = QApplication.instance()
@@ -32,6 +37,36 @@ class UpdateController(QObject):
     def _on_state(self, s):
         self.state = s
         self.state_changed.emit(s)
+        if s.get('status') in ('none', 'done', 'restarting') and self._notice_bar:
+            self._notice_bar.hide()
+        version = (s.get('plan') or {}).get('version')
+        if s.get('status') not in ('available', 'ready') or not version or version in self._notice_versions:
+            return
+        self._notice_versions.add(version)
+        box = QMessageBox(QApplication.activeWindow())
+        box.setWindowModality(Qt.ApplicationModal)
+        title, action, defer = {
+            'en': ('Update available', 'Update now', 'Later'),
+            'ar': ('يتوفر تحديث', 'حدّث الآن', 'لاحقًا'),
+        }.get(i18n.lang(), ('Güncelleme var', 'Şimdi güncelle', 'Daha sonra'))
+        main = next((w for w in QApplication.topLevelWidgets()
+                     if isinstance(w, QMainWindow) and w.isVisible()), None)
+        if main:
+            if self._notice_bar is None:
+                self._notice_bar = QToolBar(main)
+                self._notice_bar.setMovable(False)
+                main.addToolBar(Qt.TopToolBarArea, self._notice_bar)
+            self._notice_bar.clear()
+            self._notice_bar.addAction(f'{title} · v{version} · {action}', self.run)
+            self._notice_bar.show()
+        box.setWindowTitle(title)
+        box.setText(f'{title} · v{version}')
+        apply = box.addButton(action, QMessageBox.AcceptRole)
+        later = box.addButton(defer, QMessageBox.RejectRole)
+        box.setDefaultButton(later)
+        box.buttonClicked.connect(lambda button: self.run() if button == apply else None)
+        self._notice = box
+        box.show()
 
     def _bg(self, fn):
         threading.Thread(target=fn, name='fc-update', daemon=True).start()
