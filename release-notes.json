@@ -1,5 +1,5 @@
 {
-  "tr": "Yeni sürüm bulunduğunda açılışta güncelleme veya erteleme seçeneği gösterilir.",
-  "en": "Choose to install or defer a new update at startup.",
-  "ar": "اختر تثبيت التحديث الجديد أو تأجيله عند بدء التشغيل."
+ "tr": "Pusula grafiğinde EKF’nin seçtiği pusulayı manyetik alan ve batarya akımıyla aynı zaman ekseninde izleyebilirsiniz.",
+ "en": "The compass chart now shows the compass selected by the EKF alongside magnetic field strength and battery current.",
+ "ar": "يعرض مخطط البوصلة البوصلة التي اختارها مرشح EKF مع شدة المجال المغناطيسي وتيار البطارية."
 }

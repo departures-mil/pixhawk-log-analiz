@@ -643,12 +643,50 @@ def chart_ekf(A, lg):
 
 
 # ------------------------------------------------------------------ pusula
+def _active_compass(L):
+    """Match the primary EKF lane to its last reported compass selection."""
+    primary = L.s('XKF4')
+    if not primary.has('PI'):
+        return None
+    lanes = {}
+    for lane in np.unique(primary['PI'][np.isfinite(primary['PI'])]):
+        series = L.s(f'XKFS[{int(lane)}]')
+        if series.has('MI'):
+            lanes[lane] = series
+    if not lanes:
+        return None
+    times = np.unique(np.concatenate([primary.t] + [series.t for series in lanes.values()]))
+    index = np.searchsorted(primary.t, times, side='right') - 1
+    selected = np.full(times.size, np.nan)
+    for lane, series in lanes.items():
+        sample = np.searchsorted(series.t, times, side='right') - 1
+        mask = (index >= 0) & (primary['PI'][index] == lane) & (sample >= 0)
+        selected[mask] = series['MI'][sample[mask]]
+    selected[selected < 0] = np.nan
+    if np.isfinite(selected).any():
+        return times, selected
+
 def chart_mag(A, lg):
     L = A.L
     ms = [(i, L.s(f'MAG[{i}]')) for i in range(3) if L.s(f'MAG[{i}]').has('MagX')]
     if not ms and L.s('MAG').has('MagX'): ms = [(0, L.s('MAG'))]
     if not ms: return None
-    fig = B._fig(3.0); ax = fig.add_subplot(111); _base(ax, A, lg)
+    selection = _active_compass(L)
+    fig = B._fig(4.4 if selection is not None else 3.0)
+    if selection is None:
+        ax = fig.add_subplot(111)
+    else:
+        grid = fig.add_gridspec(2, 1, height_ratios=[3, 1])
+        ax = fig.add_subplot(grid[0])
+        sensor = fig.add_subplot(grid[1], sharex=ax)
+        times, selected = selection
+        sensor.step(times, selected, where='post', color=C['teal'], lw=1.1)
+        sensor.set_yticks(np.unique(selected[np.isfinite(selected)]))
+        sensor.set_ylabel(_t(('Seçili pusula', 'Selected compass', 'البوصلة المختارة'), lg), fontsize=8)
+        sensor.set_title('XKFS.MI · XKF4.PI', fontsize=8, loc='left')
+        B._style(sensor, lg)
+        ax.tick_params(labelbottom=False)
+    _base(ax, A, lg)
     pal = [C['teal'], C['purple'], C['gray']]
     for j, (i, m) in enumerate(ms):
         fm = np.sqrt(m['MagX'] ** 2 + m['MagY'] ** 2 + m['MagZ'] ** 2)

@@ -1,6 +1,7 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.43', 'tr': 'Pusula grafiğinde EKF’nin seçtiği pusulayı manyetik alan ve batarya akımıyla aynı zaman ekseninde izleyebilirsiniz.', 'en': 'The compass chart now shows the compass selected by the EKF alongside magnetic field strength and battery current.', 'ar': 'يعرض مخطط البوصلة البوصلة التي اختارها مرشح EKF مع شدة المجال المغناطيسي وتيار البطارية.'},
     {'v': '1.1.42', 'tr': 'Yeni sürüm bulunduğunda açılışta güncelleme veya erteleme seçeneği gösterilir.', 'en': 'Choose to install or defer a new update at startup.', 'ar': 'اختر تثبيت التحديث الجديد أو تأجيله عند بدء التشغيل.'},
     {'v': '1.1.41',
      'tr': 'Log asistanında İptal ile bekleyen yanıtı durdurup hemen yeni bir soru sorabilirsiniz. Geçen süre ve başarılı yanıtlarınızdan öğrenilen tahmini kalan süre gösterilir. LM Studio yanıtı için sabit süre sınırı kaldırıldı. Model bellekten çıkarılırsa aynı istek bir kez daha denenir. Gerçek Kaza Logları tablosunda otopilot (FC) modeline göre sıralama ve arama yapabilirsiniz.',
