@@ -2,6 +2,12 @@
 
 NEWS = [
     {
+        'v': '1.1.51',
+        'tr': 'Telemetri bağlantısı düğmesinden Pixhawk’a doğrudan USB, standart telemetri (SiK) veya RFD modemle bağlanabilirsiniz. COM portunu ve seri hızı seçin. Araçtan gelen MAVLink paketlerini kaydedip kaydı analiz ekranında açabilirsiniz.',
+        'en': 'Connect to Pixhawk over USB, standard telemetry (SiK), or an RFD modem from Telemetry connection. Select the serial port and baud rate, record incoming MAVLink packets, and open the recording for analysis.',
+        'ar': 'يمكن الاتصال بـ Pixhawk عبر USB أو مودم SiK أو RFD من زر اتصال القياس عن بعد. اختر المنفذ التسلسلي وسرعته، ثم سجّل حزم MAVLink الواردة وافتح التسجيل للتحليل.',
+    },
+    {
         'v': '1.1.50',
         'tr': (
             'MagFit, seçilen aralıkta motor etkisini değerlendirmek için yeterli veri bulamazsa erişilebilen '
