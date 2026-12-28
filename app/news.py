@@ -2,6 +2,29 @@
 
 NEWS = [
     {
+        'v': '1.1.50',
+        'tr': (
+            'MagFit, seçilen aralıkta motor etkisini değerlendirmek için yeterli veri bulamazsa erişilebilen '
+            'orijinal kaydın tamamını da inceler. İki aralığın sonuçları ayrı gösterilir ve grafik seçilen aralığı izler.\n\n'
+            'Akım ve devir kaynağı taraması eski CURR alanlarını ve ESC akımını da kapsar. İtki koluyla eşleştirilmemiş '
+            'ölçümler gözlemsel karşılaştırma olarak sunulur. MagFit, eksik MAG, GPS veya ATT verisini ve zaman '
+            'bakımından eşleşen örnek sayısını belirtir.'
+        ),
+        'en': (
+            'When the selected interval has insufficient evidence to assess motor interference, MagFit also checks '
+            'the complete original recording if available. The results are shown separately, and the plot follows '
+            'the selected interval.\n\nSignal discovery includes legacy CURR fields and ESC current. Measurements '
+            'without a propulsion assignment are reported as observations. MagFit identifies missing MAG, GPS or ATT '
+            'data and reports the number of samples that overlap in time.'
+        ),
+        'ar': (
+            'عندما لا تكفي بيانات الفترة المحددة لتقييم تأثير المحرك، يفحص MagFit التسجيل الأصلي الكامل إذا كان متاحًا. '
+            'تُعرض نتائج الفترتين بشكل منفصل، ويظل الرسم مرتبطًا بالفترة المحددة.\n\n'
+            'يشمل البحث حقول CURR القديمة وتيار وحدة التحكم في سرعة المحرك. تُعرض القياسات غير المرتبطة بمنظومة دفع '
+            'محددة كملاحظات. يوضح MagFit بيانات MAG أو GPS أو ATT المفقودة ويعرض عدد العينات المتزامنة.'
+        ),
+    },
+    {
         'v': '1.1.49',
         'tr': (
             'Çevrimdışı MagFit, benzinli ve elektrikli itkiyi ayrı değerlendirir. Hibrit VTOL araçlarda '
