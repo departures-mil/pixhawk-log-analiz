@@ -5,20 +5,37 @@ from . import magfit_bank
 
 
 def instances(log, base):
-    return sorted(k for k in log.msgs if k.startswith(base+'[')) or ([base] if log.s(base) else [])
+    indexed = sorted(k for k in log.msgs if k.startswith(base+'['))
+    if log.s(base) and all(log.s(base) is not log.s(key) for key in indexed):
+        indexed.append(base)
+    return indexed
 
 
 def sources(log):
-    return [k+'.'+f for base, fields in [('BAT',['Curr']), ('CTUN',['ThO']),
-            ('RPM',['rpm1','rpm2','RPM1','RPM2','RPM','Rpm']), ('ESC',['RPM']),
-            ('VIBE',['VibeX','VibeY','VibeZ'])]
-            for k in instances(log,base) for f in fields if log.s(k).has(f)]
+    return list(dict.fromkeys(_source_aliases(log).values()))
+
+
+def _source_aliases(log):
+    aliases, seen = {}, {}
+    for base, fields in [('BAT',['Curr']), ('CURR',['Curr']), ('CTUN',['ThO','ThrOut']),
+            ('RPM',['rpm1','rpm2','RPM1','RPM2','RPM','Rpm','rpm']), ('ESC',['RPM','Curr']),
+            ('VIBE',['VibeX','VibeY','VibeZ'])]:
+        for key in dict.fromkeys([*instances(log, base), base]):
+            series = log.s(key)
+            for field in fields:
+                if field in series:
+                    name = f'{key}.{field}'
+                    aliases[name] = seen.setdefault((id(series), field), name)
+    return aliases
 
 
 def sample(s, key, t, gap=.45):
-    if not s.has(key):
+    if not t.size or not s.has(key) or len(s[key]) != len(s.t):
         return np.full(t.shape, np.nan)
-    order = np.argsort(s.t)
+    finite = np.flatnonzero(np.isfinite(s.t))
+    if not finite.size:
+        return np.full(t.shape, np.nan)
+    order = finite[np.argsort(s.t[finite], kind='stable')]
     a = s.t[order]
     j = np.searchsorted(a,t).clip(0,len(a)-1)
     i = np.maximum(0,j-1)
@@ -85,23 +102,27 @@ def _fit(x, err, yaw):
             (coef[0]-coef[1]*lo/(hi-lo),coef[1]/(hi-lo),before,after), None)
 
 
-def analyze(log,mag,source,start,end,*,activity=None,source_notes=True):
+def analyze(log,mag,source,start,end,*,activity=None,source_notes=True,allow_sparse=False):
     s = log.s(mag)
-    if not all(s.has('Mag'+a) for a in 'XYZ'):
+    if not all(('Mag'+a in s if allow_sparse else s.has('Mag'+a)) for a in 'XYZ'):
         raise ValueError('Üç eksenli MAG kaydı bulunamadı. DataFlash BIN seçin.')
     use = (s.t>=start)&(s.t<=end)
     xyz = np.column_stack([s['Mag'+a] for a in 'XYZ']).astype(float)
     ok = use & np.isfinite(xyz).all(axis=1)&(np.linalg.norm(xyz,axis=1)>0)
     if s.has('Health'):
         ok &= s['Health']==1
-    if ok.sum()<10:
+    if ok.sum()<10 and not allow_sparse:
         raise ValueError('Bu aralıkta en az 10 geçerli MAG örneği gerekli.')
     t,xyz = s.t[ok],xyz[ok]
+    order = np.argsort(t, kind='stable')
+    t, xyz = t[order], xyz[order]
     norm = np.linalg.norm(xyz,axis=1)
-    notes = [f'{len(t):,} örnek • {use.sum()-ok.sum()} geçersiz • Alan medyanı {np.median(norm):.1f} mG']
+    notes = [f'{len(t):,} geçerli MAG örneği • {use.sum()-ok.sum()} geçersiz']
+    if len(norm):
+        notes[0] += f' • Alan medyanı {np.median(norm):.1f} mG'
     x = sample(log.s(source.rsplit('.',1)[0]),source.rsplit('.',1)[1],t) if source else np.full(t.shape,np.nan)
     if activity is not None:
-        x[~activity[ok]] = np.nan
+        x[~activity[ok][order]] = np.nan
     if '[' in mag:
         selection = active_compass(log)
         if selection:
@@ -116,9 +137,11 @@ def analyze(log,mag,source,start,end,*,activity=None,source_notes=True):
             notes.append('EKF pusula seçimi kayıttan doğrulanamadı.')
     ref = np.full_like(xyz,np.nan)
     model = None
+    reference_error = ''
     try:
         ref,yaw = reference(log,t)
     except (ValueError,ImportError,IndexError) as exc:
+        reference_error = str(exc)
         notes.append(f'Alan referansı yok. {exc}')
     residual = np.linalg.norm(xyz-ref,axis=1)
     if np.isfinite(residual).any():
@@ -126,11 +149,20 @@ def analyze(log,mag,source,start,end,*,activity=None,source_notes=True):
         notes.append(f'En büyük vektör farkı {residual[i]:.1f} mG • T+{t[i]:.2f} s • ATT ve GPS kaydını da inceleyin.')
     ix = np.isfinite(x)
     motor_fit_blocker = None
-    if ix.sum()<30 or np.ptp(x[ix])<1e-5:
+    matched = ix & np.isfinite(residual)
+    if len(t) < 10:
+        motor_fit_blocker = 'sparse_mag'
+    elif not ix.any():
+        motor_fit_blocker = 'missing_input'
+    elif not np.isfinite(residual).any():
+        motor_fit_blocker = 'reference'
+    elif matched.sum() < MIN_MATCHES:
+        motor_fit_blocker = 'too_few_matches'
+    elif np.ptp(x[matched])<1e-5:
+        motor_fit_blocker = 'variation'
+    if motor_fit_blocker is not None:
         if source or source_notes:
-            notes.append('Kaynak kaydı eksik veya sabit. İlişki hesaplanamadı.')
-        motor_fit_blocker = ('missing_input' if not ix.any() else
-                             'too_few_matches' if ix.sum() < 30 else 'variation')
+            notes.append('Bu aralıkta kaynakla ilişki hesaplanamadı.')
     else:
         if np.std(norm[ix])>1e-6:
             notes.append(f'Kaynak ile alan büyüklüğü arasındaki korelasyon r = {np.corrcoef(x[ix],norm[ix])[0,1]:+.2f}.')
@@ -150,7 +182,8 @@ def analyze(log,mag,source,start,end,*,activity=None,source_notes=True):
         test = good[len(good)*2//3:]
         preview[test] = np.linalg.norm(ref[test]-xyz[test]-model[0]-x[test,None]*model[1],axis=1)
     return dict(preview=preview,t=t,xyz=xyz,norm=norm,x=x,ref=ref,residual=residual,
-                model=model,notes=notes,motor_fit_blocker=motor_fit_blocker)
+                model=model,notes=notes,motor_fit_blocker=motor_fit_blocker,
+                reference_error=reference_error, matched_samples=int(matched.sum()))
 
 AUTO_SOURCE = 'Otomatik'
 SYSTEMS = {'auto': 'Otomatik', 'electric': 'Elektrikli', 'gas': 'Benzinli itici',
@@ -160,7 +193,9 @@ NO_MAPPING = 'disabled'
 
 def source_kind(key):
     family = key.partition('.')[0].partition('[')[0]
-    return {'BAT': 'current', 'RPM': 'rpm', 'ESC': 'rpm',
+    if family == 'ESC' and key.endswith('.Curr'):
+        return 'esc_current'
+    return {'BAT': 'current', 'CURR': 'current', 'RPM': 'rpm', 'ESC': 'rpm',
             'CTUN': 'command', 'VIBE': 'vibration'}.get(family, '')
 
 
@@ -223,16 +258,69 @@ def _rotation_activity(log, times, keys, threshold=0):
     return active, periods
 
 
+def fit_supported(data):
+    model = data['model']
+    if model is None or not 0 <= model[3] < .8*model[2]:
+        return False
+    valid = np.isfinite(data['x']) & np.isfinite(data['residual'])
+    if valid.sum() < MIN_MATCHES:
+        return False
+    low, high = np.percentile(data['x'][valid], [20, 80])
+    return high > low
+
+
+def _observation(log, mag, keys, start, end):
+    best = None
+    for key in keys:
+        candidate = analyze(log, mag, key, start, end, source_notes=False, allow_sparse=True)
+        candidate['source'] = key
+        valid = np.isfinite(candidate['x'])
+        matched = valid & np.isfinite(candidate['residual'])
+        # Prefer usable evidence, then a calculated model, then temporal coverage.
+        score = (fit_supported(candidate), candidate['model'] is not None, matched.sum(), valid.sum())
+        if best is None or score > best_score:
+            best, best_score = candidate, score
+    return compare_whole_log(log, best, start, end) if best is not None else None
+
+
 def analyze_propulsion(log, mag, source, start, end, *, system='auto', info=None, mappings=None):
-    """MagFit tab entry point. Keep unassigned signals separate from mapped evidence."""
-    available = sources(log)
-    mappings = mappings or {}
+    """Assess the selection and, when needed, the available original recording."""
+    data = _propulsion_scope(log, mag, source, start, end, system, info, mappings)
+    if data['motor_assessed'] and not data['requested_missing']:
+        return data
+    cut = getattr(log, 'cut', None)
+    original = cut.get('full') if cut else log
+    if original is None:
+        data['full_note'] = 'Orijinal tam kayıt açık değil. Tam .BIN kaydını açın.'
+    elif original.truncated:
+        data['full_note'] = 'Okuma tamamlanmadığı için orijinal kaydın tamamı değerlendirilemedi.'
+    elif not np.isfinite(original.duration) or original.duration <= 0:
+        data['full_note'] = 'Orijinal tam kayıt için geçerli bir süre bulunamadı.'
+    elif original is not log or start > 0 or end < log.duration:
+        if all('Mag'+axis in original.s(mag) for axis in 'XYZ'):
+            data['full_recording'] = _propulsion_scope(
+                original, mag, source, 0, original.duration, system, info, mappings)
+        else:
+            data['full_note'] = f'Orijinal kayıtta {mag} pusulasına ait üç eksenli veri bulunamadı.'
+    return data
+
+
+def _propulsion_scope(log, mag, source, start, end, system, info, mappings):
+    aliases = _source_aliases(log)
+    available = list(dict.fromkeys(aliases.values()))
+    mappings = {role: aliases.get(key, key) for role, key in (mappings or {}).items()}
+    source = aliases.get(source, source)
     electric = _electric_outputs(log, available)
     system, reason = propulsion_system(log, system, info or {}, electric)
     displayed = source if source in available else ''
-    data = analyze(log, mag, '', start, end, source_notes=False)
+    data = analyze(log, mag, '', start, end, source_notes=False, allow_sparse=True)
+    offset = (getattr(log, 'cut', None) or {}).get('t0', 0)
     data.update(source='', system=system, system_reason=reason,
-                evidence=[], bank_comparison=None, unassigned=[])
+                evidence=[], bank_comparison=None, unassigned=[], requested_source=source,
+                requested_missing=source != AUTO_SOURCE and not displayed,
+                bounds=(start+offset, min(end, log.duration)+offset if log.duration > 0 else end+offset),
+                time_offset=offset,
+                measured_sources=[key for key in available if source_kind(key) in ('current', 'esc_current', 'rpm')])
     times = log.s(mag).t
     selected = (times >= start) & (times <= end)
     configured_ice = _ice_rpm(log, available)
@@ -264,8 +352,10 @@ def analyze_propulsion(log, mag, source, start, end, *, system='auto', info=None
         fits = []
         for key in keys:
             fit_data = analyze(log, mag, key, start, end, activity=mask if activity_keys else None,
-                               source_notes=False)
+                               source_notes=False, allow_sparse=True)
             fit_data.update(source=key, bank_comparison=None)
+            if activity_keys and not visible_periods and len(fit_data['t']) >= 10:
+                fit_data['motor_fit_blocker'] = 'no_rotation'
             if not activity_keys or (selected.any() and mask[selected].all()):
                 compare_whole_log(log, fit_data, start, end)
             fits.append(fit_data)
@@ -293,34 +383,41 @@ def analyze_propulsion(log, mag, source, start, end, *, system='auto', info=None
         data['unassigned'].append('İtici RPM kaydı yok veya ICE_RPM_CHAN ile eşleştirilemedi. '
                                   'Uçuş modu ve gaz komutu RPM kanalının hangi motora ait olduğunu göstermez.')
     if system == 'gas' and any(source_kind(key) == 'current' for key in available):
-        data['unassigned'].append('BAT.Curr yardımcı elektrik devresi verisidir. Motor veya ateşleme etkisi bu akımdan çıkarılamaz.')
+        data['unassigned'].append('Batarya akımı ölçülmüş. Kayıt, yardımcı elektrik devresi ile ateşleme veya itki yükünü ayırmaya yetmiyor.')
     if system == 'hybrid':
         data['unassigned'].append('İki kol eşzamanlı çalışabilir. Kaynakla eşzamanlı sapma, nedeni tek başına ayırmaz.')
     if system in ('gas', 'hybrid') and pusher and not conflict:
         data['unassigned'].append('İtici devri dönmeyi gösterir. Yanma veya ateşleme durumu bu ölçümden doğrulanamaz.')
     fits = [fit_data for entry in data['evidence'] for fit_data in entry['fits']]
+    assessed = [any(fit_supported(fit) for fit in entry['fits']) for entry in data['evidence']]
+    data['motor_assessed'] = bool(assessed) and all(assessed)
+    mapped = {fit['source'] for fit in fits}
+    measured_kinds = ('rpm',) if system == 'gas' else ('current', 'esc_current', 'rpm')
+    candidates = [key for key in data['measured_sources']
+                  if key not in mapped and source_kind(key) in measured_kinds
+                  and (source == AUTO_SOURCE or key == source)]
     observation = None
-    if source == AUTO_SOURCE and not fits:
-        measured_kinds = ('rpm',) if system == 'gas' else ('current', 'rpm')
-        candidate = _analyze_selection(log, mag, source, start, end, measured_kinds=measured_kinds)
-        if candidate['source']:
-            observation = compare_whole_log(log, candidate, start, end)
-            displayed = observation['source']
+    if not data['motor_assessed'] or (displayed and displayed in candidates):
+        observation = _observation(log, mag, candidates, start, end)
+        if observation is not None:
             data['observation'] = observation
-    if not displayed and fits:
-        displayed = next((fit_data['source'] for fit_data in fits if fit_data['model'] is not None),
+    if source == AUTO_SOURCE and not displayed and fits:
+        displayed = next((fit_data['source'] for fit_data in fits if fit_supported(fit_data)),
                          fits[0]['source'])
-    if not displayed and system in ('electric', 'gas'):
+    if source == AUTO_SOURCE and not displayed and observation is not None:
+        displayed = observation['source']
+    if source == AUTO_SOURCE and not displayed and system in ('electric', 'gas'):
         context = [key for key in available if source_kind(key) == 'current']
-        displayed = ('CTUN.ThO' if system == 'gas' and 'CTUN.ThO' in available else
+        command = next((key for key in available if source_kind(key) == 'command'), '')
+        displayed = (command if system == 'gas' and command else
                      context[0] if len(context) == 1 else '')
     if displayed:
-        trace = observation or next((fit_data for fit_data in fits if fit_data['source'] == displayed), None)
+        trace = (observation if observation is not None and observation['source'] == displayed else
+                 next((fit_data for fit_data in fits if fit_data['source'] == displayed), None))
         if trace is None:
-            trace = analyze(log, mag, displayed, start, end, source_notes=False)
-            if system == 'gas' and source_kind(displayed) in ('current', 'command'):
-                trace['model'] = None
-                trace['preview'][:] = np.nan
+            trace = analyze(log, mag, displayed, start, end, source_notes=False, allow_sparse=True)
+            trace['model'] = None
+            trace['preview'][:] = np.nan
             data['context'] = True
         for field in ('x', 'model', 'preview'):
             data[field] = trace[field]

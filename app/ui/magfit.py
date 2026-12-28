@@ -34,7 +34,7 @@ def motor_summary(data):
         if not source:
             count += ' Kaynak seçilmediği için hiçbir örnek eşleştirilmedi.'
         basis = '\n'.join(filter(None, (*reasons, source_note, count)))
-        return 'Bu uçuşta motorun pusulayı etkilediği doğrulanamadı.', 'Belirlenemedi', basis
+        return 'Seçilen aralıkta motor etkisi değerlendirilemedi.', 'Belirlenemedi', basis
 
     blocker = data.get('motor_fit_blocker')
     if source.startswith('VIBE'):
@@ -43,9 +43,13 @@ def motor_summary(data):
     if model is None:
         reasons = []
         if not reference_ok.any():
-            reasons.append('Beklenen manyetik alan hesaplanamadı. Uygulama konumu GPS’ten, aracın baktığı yönü '
-                           've eğimini ATT kaydından alır. İkisinin de pusula ölçümleriyle örtüştüğü bir aralık seçin.')
+            reasons.append(' '.join(filter(None, ('Beklenen manyetik alan hesaplanamadı.', data.get('reference_error'),
+                           'GPS ve ATT verilerinin pusula ölçümleriyle örtüştüğü bir aralık seçin.'))))
         input_reason = {
+            'sparse_mag': ('Aralıkta 10 geçerli pusula örneği bulunamadı. '
+                           'Geçerli MAG ölçümlerinin bulunduğu bir aralık seçin.'),
+            'no_rotation': ('Seçilen aralıkta eşlenen RPM kanalında sürekli dönme doğrulanamadı. '
+                            'Devir kaydının sürekli olduğu aralığı seçin ve kanal eşlemesini kontrol edin.'),
             'missing_input': ('Seçilen aralıkta pusula ile eşleşen akım, devir veya gaz komutu verisi bulunamadı. '
                               'Kaynak listesini ve kayıt aralığını kontrol edin.'),
             'auto_sparse': ('Otomatik seçim, pusula ölçümleriyle yeterince örtüşen bir kaynak bulamadı. '
@@ -60,14 +64,15 @@ def motor_summary(data):
                                            'düşük ve yüksek değerler gerekir.'),
         }.get(blocker)
         if input_reason:
-            reasons.append(input_reason)
+            reasons.insert(0, input_reason)
         return unknown(*reasons)
     if model[2] <= 0 or model[3] >= .8*model[2]:
         before, after = model[2:4]
         return unknown('Uygulama ilişkiyi ilk üçte ikide hesapladı ve modelin daha önce görmediği son üçte birde sınadı. '
                        f'Kontrol bölümünde ortanca hata yalnız sabit düzeltmeyle {before:.1f} mG, '
                        f'kaynak da hesaba katıldığında {after:.1f} mG oldu. Bu kontrol, motor etkisini '
-                       'derecelendirmek için gereken %20’den fazla hata azalmasını göstermedi.')
+                       'derecelendirmek için gereken %20’den fazla hata azalmasını göstermedi. '
+                       'Başka bir kayıt veya ikinci pusula ile karşılaştırın.')
     if matched < mf.MIN_MATCHES:
         return unknown('Geçerli kaynak ve referansın örtüştüğü daha uzun bir aralık seçin.')
     low, high = np.percentile(data['x'][valid],[20,80])
@@ -76,8 +81,8 @@ def motor_summary(data):
         return unknown('Kaynak değerlerinin tipik aralığından güvenilir bir etki derecesi hesaplanamadı.')
     degree = 'Az' if ratio < .10 else 'Orta' if ratio < .30 else 'Çok'
     headline = ('Gaz komutu değişirken pusula ölçümü de değişti.' if throttle else
-                'Motor devri değişirken pusula ölçümü de değişti.' if source.startswith('RPM') else
-                'Motor yükü değişirken pusula ölçümü de değişti.')
+                'Ölçülen devir değişirken pusula ölçümü de değişti.' if mf.source_kind(source) == 'rpm' else
+                'Ölçülen akım değişirken pusula ölçümü de değişti.')
     basis = (f'Modelin tahmin ettiği değişim yerel manyetik alanın %{100*ratio:.1f} kadarıdır. '
              'Gösterim ölçeği: %10 altı az, %10–30 arası orta, %30 ve üzeri çok. Bu sınırlar uygulamanın tarama ölçeğidir.')
     return headline, degree, '\n'.join(filter(None, (basis, source_note)))
@@ -98,9 +103,26 @@ def bank_description(comparison):
             'Motorun sapmaya neden olup olmadığını ve pusulanın durumunu değerlendirmek için ayrı kanıt gerekir.')
 
 
-def propulsion_description(data):
+def propulsion_description(data, *, full=False):
     heading = mf.SYSTEMS[data['system']] + ' • ' + data['system_reason']
-    summaries, details = [heading], []
+    start, end = data['bounds']
+    scope = 'Orijinal kaydın tamamı' if full else 'Seçilen aralık'
+    if data['time_offset']:
+        scope += ' (orijinal kayıt zamanıyla)'
+    assessment = ('Ölçülen kaynakla ilişki bulundu.' if data['motor_assessed'] else
+                  'Motor etkisi değerlendirilemedi.')
+    summaries = [f'{scope} • T+{start:.2f}–{end:.2f} s • {assessment}', heading]
+    details = []
+    if data['measured_sources']:
+        summaries.append('Kayıtlı akım ve devir alanları • ' + ', '.join(data['measured_sources']))
+    else:
+        summaries.append('Kayıtlı akım veya devir alanı bulunamadı. Akım veya RPM telemetrisi içeren kaydı açın.')
+    if len(data['t']) < 10:
+        summaries.append(f'{len(data["t"])} geçerli MAG örneği var. En az 10 örnek içeren bir aralık seçin.')
+    elif data['reference_error']:
+        summaries.append(data['reference_error'] + ' GPS ve ATT verilerinin örtüştüğü bir aralık seçin.')
+    if data['requested_missing']:
+        summaries.append(f'{data["requested_source"]} bu kayıt kapsamında bulunamadı.')
     for branch in data['evidence']:
         label = branch['label']
         summaries.append(label)
@@ -114,14 +136,17 @@ def propulsion_description(data):
             result = ('Alanla ilişki hesaplanamadı.' if model is None else
                       f'Ayrı kontrol bölümünde ortanca vektör hatası {model[2]:.1f} → {model[3]:.1f} mG.')
             _, degree, basis = motor_summary(fit)
-            rating = (f'Etki derecesi belirlenemedi. {basis.splitlines()[0]}' if degree == 'Belirlenemedi'
+            rating = (f'Etki derecesi belirlenemedi. {basis.splitlines()[0]} '
+                      f'Eşleşen örnek {fit["matched_samples"]}/{len(fit["t"])}.'
+                      if degree == 'Belirlenemedi'
                       else f'Etki derecesi: {degree} (bu kaynakla ilişkili tahmini değişim).')
             summaries.append(f'{source} • {kind}. {rating}')
             details.extend(filter(None, [f'{label} • {source}. {result}',
                                           basis, bank_description(fit.get('bank_comparison')), *fit['notes'][1:]]))
         if branch['fits']:
             summaries.append(branch['scope'])
-            periods = ', '.join(f'T+{a:.1f}–{b:.1f} s' for a, b in branch['periods'][:8])
+            offset = data['time_offset']
+            periods = ', '.join(f'T+{a+offset:.1f}–{b+offset:.1f} s' for a, b in branch['periods'][:8])
             if len(branch['periods']) > 8:
                 periods += f" ve {len(branch['periods']) - 8} aralık daha"
             if branch['origin']:
@@ -130,16 +155,22 @@ def propulsion_description(data):
     if observation := data.get('observation'):
         summaries.append(f"Gözlemsel karşılaştırma • {observation['source']}. "
                          'Ölçüm herhangi bir motora veya itki koluna atanmadı.')
-        if observation['model'] is None:
-            summaries.append('Ölçüm ile pusula verisi arasında bir model hesaplanamadı.')
+        _, degree, basis = motor_summary(observation)
+        if degree == 'Belirlenemedi':
+            summaries.append(f'{basis.splitlines()[0]} '
+                             f'Eşleşen örnek {observation["matched_samples"]}/{len(observation["t"])}.')
         else:
             before, after = observation['model'][2:]
-            summaries.append(f'Ayrı kontrol bölümünde ortanca vektör hatası {before:.1f} → {after:.1f} mG.')
+            summaries.append(f'Kayıtlı kaynakla ilişki görüldü. Ayrı kontrol bölümünde ortanca '
+                             f'vektör hatası {before:.1f} → {after:.1f} mG.')
+        if degree == 'Belirlenemedi':
+            details.append(basis)
         details.extend(filter(None, [bank_description(observation['bank_comparison']), *observation['notes'][1:]]))
     if data.get('context'):
         kind = mf.source_kind(data['source'])
-        context = {'command': 'CTUN.ThO gaz komutudur. Ölçülen akımı, devri veya gücü göstermez.',
+        context = {'command': f'{data["source"]} gaz komutudur. Ölçülen akımı, devri veya gücü göstermez.',
                    'current': 'Batarya akımı elektrik devresi verisidir. Belirli bir motora atanmadı.',
+                   'esc_current': 'ESC akımı ölçülmüş. Kanal bir itki koluna atanmadı.',
                    'rpm': 'RPM dönme ölçümüdür. Kanal bir itki koluna atanmadı.',
                    'vibration': 'VIBE gövde titreşimini ölçer.'}[kind]
         summaries.append(context)
@@ -364,7 +395,7 @@ class MagFitPage(QWidget):
             return
         self.invalidate()
         if not self.mag.count():
-            self.show_unavailable('Bu logda üç eksenli pusula ölçümü bulunmuyor.')
+            self.show_unavailable('Bu logda üç eksenli pusula ölçümü bulunmuyor. MAG kaydı içeren bir DataFlash dosyası açın.')
             return
         if self.start.value()>=self.end.value():
             self.result.setText('Bitiş başlangıçtan sonra olmalı.')
@@ -378,8 +409,6 @@ class MagFitPage(QWidget):
         self.log_options[key] = dict(mappings, system=system, source=self.source.currentText())
         self.result.setText('Alan ve yük ilişkisi hesaplanıyor…')
         def analyze():
-            if args[0].vehicle in ('Copter', 'Rover') and system == 'auto' and not any(mappings.values()):
-                return mf.analyze_selection(*args)
             return mf.analyze_propulsion(*args, system=system, info=info, mappings=mappings)
 
         run_bg(analyze,
@@ -407,8 +436,13 @@ class MagFitPage(QWidget):
         from ..core.chart_status import compass_status, protection_assessment
         source = data['source']
         status, _, _, captions = compass_status(data,source)
-        protection, _ = (('KARAR İÇİN VERİ YETERSİZ', '') if 'system' in data else
-                         data.get('decision') or protection_assessment(data,source))
+        protection = 'KARAR İÇİN VERİ YETERSİZ'
+        if self.log.vehicle in ('Copter', 'Rover') and data.get('motor_assessed'):
+            for branch in data['evidence']:
+                current = next((fit for fit in branch['fits']
+                                if mf.source_kind(fit['source']) == 'current' and mf.fit_supported(fit)), None)
+                if current is not None:
+                    protection, _ = protection_assessment(current, current['source'])
         if protection == 'KARAR İÇİN VERİ YETERSİZ':
             protection = 'Değişim gerekliliği bu kayıttan belirlenemedi.'
         calibration = ('Pusula kalibrasyonunun kontrol edilmesi iyi olur.' if status=='BELİRGİN SAPMA'
@@ -418,6 +452,12 @@ class MagFitPage(QWidget):
         bank = bank_description(data.get('bank_comparison'))
         if 'system' in data:
             summaries, details = propulsion_description(data)
+            if full := data.get('full_recording'):
+                full_summaries, full_details = propulsion_description(full, full=True)
+                summaries.extend(['', *full_summaries])
+                details.extend(['Orijinal kaydın tamamı', *full_details])
+            if note := data.get('full_note'):
+                summaries.append(note)
             headline = '<br>'.join(escape(line) for line in summaries)
         else:
             motor, degree, basis = motor_summary(data)
@@ -426,6 +466,8 @@ class MagFitPage(QWidget):
         self.result.setText('\n'.join(filter(None,[f'Grafik kaynağı: {source}' if source else '',peak,*details,*data['notes']])))
         self.why.show()
         color = {'İYİ UYUM':'#126448','İNCELEYİN':'#824a08','BELİRGİN SAPMA':'#932d36'}.get(status,'#435267')
+        if color == '#126448' and not data.get('motor_assessed', False):
+            color = '#435267'
         self.summary.setStyleSheet(f'background:{color}; color:white; padding:10px; font-size:11pt; font-weight:600')
         self.summary.setText(f'{headline}<br>'
                              f'Kalibrasyon: {escape(calibration)}<br>Manyetik koruma: {escape(protection)}<br>'
@@ -458,7 +500,7 @@ class MagFitPage(QWidget):
         axes[1].set_title('Toplam alan • mG',fontsize=10,loc='left')
         axes[2].plot(t,data['x'],color='#7850a8')
         src = data['source']
-        unit = {'current':'A', 'rpm':'dev/dk', 'vibration':'m/s²',
+        unit = {'current':'A', 'esc_current':'A', 'rpm':'dev/dk', 'vibration':'m/s²',
                 'command':'gaz komutu'}.get(mf.source_kind(src), 'log ölçeği')
         axes[2].set_title((src+' • '+unit) if src else 'Yük kaydı yok',fontsize=10,loc='left')
         axes[3].plot(t,data['residual'],color='#cc571a')
@@ -466,10 +508,11 @@ class MagFitPage(QWidget):
         if data['model'] is not None:
             axes[3].plot(t,data['preview'],color='#006994',lw=1)
             axes[3].set_title('Vektör farkı • mG   |   Turuncu ölçüm · Mavi model denemesi',fontsize=9,loc='left')
-        axes[3].set_xlabel('Log başlangıcından itibaren saniye',fontsize=9)
+        axes[3].set_xlabel('Kesit başlangıcından itibaren saniye' if getattr(self.log, 'cut', None)
+                           else 'Log başlangıcından itibaren saniye', fontsize=9)
         for ax,caption in zip(axes,captions):
             ax.set_title(ax.get_title(loc='left')+'  |  '+caption,loc='left',fontsize=8,wrap=True)
-        if t.max()>t.min():
+        if t.size and t.max()>t.min():
             axes[0].set_xlim(t.min(),t.max())
         valid = np.flatnonzero(np.isfinite(data['residual']))
         if valid.size and t.max()>t.min():

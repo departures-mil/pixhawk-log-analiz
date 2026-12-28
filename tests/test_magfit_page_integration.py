@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QApplication
 
 from app.core import magfit as mf
 from app.core.loader import LogData, Series
+from app.core.logcut import crop
 from app.ui.magfit import MagFitPage
 
 
@@ -45,7 +46,10 @@ def test_automatic_page_compares_archive_without_form_or_mapping(page, recording
     recording.vehicle = vehicle
     page.bind(recording)
 
-    assert 'Etki derecesi:' in page.summary.text()
+    assert 'Motor etkisi değerlendirilemedi' in page.summary.text()
+    assert 'Gözlemsel karşılaştırma • BAT.Curr' in page.summary.text()
+    assert 'Etki derecesi:' not in page.summary.text()
+    assert '#126448' not in page.summary.styleSheet()
     assert 'Grafik kaynağı: BAT.Curr' in page.result.text()
     assert 'Arşiv karşılaştırması •' in page.result.text()
 
@@ -63,7 +67,9 @@ def test_unmapped_plane_uses_observational_comparison_only_for_whole_log(page, r
     page.start.setValue(1)
     page.refresh()
     assert 'Gözlemsel karşılaştırma • BAT.Curr' in page.summary.text()
-    assert 'Arşiv karşılaştırması •' not in page.result.text()
+    selected, full = page.result.text().split('Orijinal kaydın tamamı', 1)
+    assert 'Arşiv karşılaştırması •' not in selected
+    assert 'Arşiv karşılaştırması •' in full
     t = recording.s('MAG').t
     recording.msgs['RPM'] = Series(t=t, rpm1=2500 + 300*np.sin(t))
     recording.msgs['BAT']['Curr'][:] = 15
@@ -71,8 +77,50 @@ def test_unmapped_plane_uses_observational_comparison_only_for_whole_log(page, r
     assert 'Gözlemsel karşılaştırma • RPM.rpm1' in page.summary.text()
     del recording.msgs['RPM']
     page.refresh()
-    assert 'Gözlemsel karşılaştırma' not in page.summary.text()
+    assert 'Gözlemsel karşılaştırma • BAT.Curr' in page.summary.text()
+    assert 'Kaynak değeri sabit kaldı' in page.summary.text()
     assert 'Grafik kaynağı: CTUN.ThO' not in page.result.text()
+
+
+def test_short_crop_keeps_full_mapped_fit_out_of_selected_rating_and_plot(page, recording):
+    cut = crop(recording, 15, 20)
+    page.bind(cut)
+    page.system.setCurrentIndex(page.system.findData('electric'))
+    control = page.mappings['lift_current']
+    control.setCurrentIndex(control.findData('BAT.Curr'))
+    page.refresh()
+
+    selected, full = page.summary.text().split('Orijinal kaydın tamamı', 1)
+    assert 'T+15.00–20.00 s' in selected
+    assert 'Motor etkisi değerlendirilemedi' in selected
+    assert 'Üç veri aynı anda çok az kez' in selected
+    assert 'T+0.00–89.90 s' in full
+    assert re.search(r'Etki derecesi: (Az|Orta|Çok)', full)
+    assert '#126448' not in page.summary.styleSheet()
+    residual_lines = page.canvas.figure.axes[-1].lines
+    assert len(residual_lines) == 2  # Selected raw residual and peak marker.
+    assert max(residual_lines[0].get_xdata()) <= 5
+
+
+def test_full_evidence_displays_when_the_crop_has_no_mag_samples(page, recording):
+    mag = recording.s('MAG')
+    recording.msgs['MAG'] = Series({column: values[100:] for column, values in mag.items()})
+    page.bind(crop(recording, 0, 5))
+
+    selected, full = page.summary.text().split('Orijinal kaydın tamamı', 1)
+    assert '0 geçerli MAG örneği' in selected
+    assert 'Kayıtlı kaynakla ilişki görüldü' in full
+    assert not len(page.canvas.figure.axes[-1].lines[0].get_xdata())
+
+
+def test_incomplete_original_is_not_reported_as_full(page, recording):
+    recording.truncated = True
+    page.bind(recording)
+    page.end.setValue(5)
+    page.refresh()
+
+    assert 'Okuma tamamlanmadığı için' in page.summary.text()
+    assert 'Orijinal kaydın tamamı •' not in page.summary.text()
 
 
 def test_petrol_avionics_current_and_throttle_remain_graph_context(page, recording):

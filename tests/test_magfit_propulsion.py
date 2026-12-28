@@ -35,6 +35,41 @@ def test_auto_does_not_identify_power_from_battery_rpm_or_q_mode(log):
     assert calculate(log, info={'power': 'electric', 'power_confirmed': 'electric'})['system'] == 'electric'
 
 
+def test_auto_checks_legacy_current_and_distinct_indexed_esc(log):
+    t = log.s('MAG').t
+    log.msgs['BAT[0]'] = log.msgs['BAT']
+    log.msgs['BAT']['Curr'] = np.full_like(t, 15)
+    log.msgs['CURR[1]'] = Series(t=t, Curr=15 + 8*np.sin(t))
+    log.msgs['ESC'] = Series(t=t, RPM=np.full_like(t, 2000))
+    log.msgs['ESC[1]'] = Series(t=t, RPM=np.full_like(t, 2200), Curr=np.full_like(t, 3))
+
+    data = calculate(log)
+    assert data['measured_sources'] == ['BAT[0].Curr', 'CURR[1].Curr', 'ESC[1].RPM',
+                                        'ESC[1].Curr', 'ESC.RPM']
+    assert data['observation']['source'] == 'CURR[1].Curr'
+    assert mf.fit_supported(data['observation'])
+    assert not data['motor_assessed']
+
+
+def test_alias_mapping_preserves_hybrid_conflict(log):
+    t = log.s('MAG').t
+    log.msgs['RPM[0]'] = log.msgs['RPM'] = Series(t=t, rpm1=2500 + 300*np.sin(t))
+    data = calculate(log, system='hybrid',
+                     mappings={'lift_rpm': 'RPM.rpm1', 'pusher_rpm': 'RPM[0].rpm1'})
+    assert not any(branch['fits'] for branch in data['evidence'])
+    assert 'Aynı RPM kanalı iki kola eşlendi' in ' '.join(data['unassigned'])
+
+
+def test_no_source_overlap_can_find_measured_evidence_in_original(log):
+    t = log.s('MAG').t
+    log.msgs['BAT'] = Series(t=t[300:], Curr=15 + 8*np.sin(t[300:]))
+    data = mf.analyze_propulsion(log, 'MAG', mf.AUTO_SOURCE, 0, 20)
+    assert data['observation']['motor_fit_blocker'] == 'missing_input'
+    assert np.isnan(data['x']).all()
+    assert data['model'] is None
+    assert mf.fit_supported(data['full_recording']['observation'])
+
+
 def test_vtol_mode_prevents_petrol_only_inference_when_configuration_is_incomplete(log):
     log.params['ICE_ENABLE'] = 1
     log.modes = [(5, 18, '', 0)]
