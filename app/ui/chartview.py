@@ -52,6 +52,11 @@ class ChartView(QWidget):
         self.first_tip.hide(); v.addWidget(self.first_tip)
         self.hint = QLabel(tt('hint')); self.hint.setObjectName('muted'); self.hint.setWordWrap(True)
         v.addWidget(self.hint)
+        self.assessment = QLabel()
+        self.assessment.setWordWrap(True)
+        self.assessment.setStyleSheet('font-weight:600; padding:7px; border-left:4px solid #3097ae')
+        self.assessment.hide()
+        v.addWidget(self.assessment)
         self.body = QVBoxLayout(); self.body.setContentsMargins(0, 0, 0, 0); v.addLayout(self.body, 1)
         self.status = QLabel(' '); self.status.setObjectName('muted'); self.status.setTextInteractionFlags(Qt.TextSelectableByMouse)
         v.addWidget(self.status)
@@ -63,6 +68,7 @@ class ChartView(QWidget):
 
     # ---------------------------------------------------------------- içerik
     def _clear(self):
+        self.assessment.hide()
         for selector in self._selectors:
             selector.disconnect_events()
         self._selectors.clear()
@@ -87,6 +93,9 @@ class ChartView(QWidget):
         if fig is None:
             self.msg.setText(tt('empty')); self.msg.show(); return
         self.msg.hide()
+        from ..core.chart_status import chart_status
+        self.assessment.setText(chart_status(A,getattr(fig,"analysis_key","")))
+        self.assessment.show()
         self.fig = fig; self.A = A
         self._segs = viz.segments(A, lang()) if A is not None else []
         for ax in fig.axes:

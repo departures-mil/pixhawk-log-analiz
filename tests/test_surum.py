@@ -46,7 +46,8 @@ def test_release_workflow_gates():
     assert 'reusable-release.yml@main' in s
     assert re.search(r'needs:\s*\[test,\s*build\]', s)
     assert 'selftest.py' in s and 'unins000.exe' in s and 'pytest' in s
-    assert 'win-app=' in s and 'win-setup=' in s and 'win-exe=' in s
+    assert 'win-app=' in s and 'win-setup=' in s and 'win-exe=' not in s
+    assert 'PixhawkLogAnaliz.spec' not in s
 
 
 def test_notes_json_tool(tmp_path):

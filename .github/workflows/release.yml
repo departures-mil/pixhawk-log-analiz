@@ -1,6 +1,6 @@
 name: release
 
-# Her gönderimde: test (öz-test + pytest/offscreen Qt) → build (Windows: PyInstaller tek exe + klasör, Inno Setup,
+# Her gönderimde: test (öz-test + pytest/offscreen Qt) → build (Windows: PyInstaller klasör, Inno Setup,
 # sessiz kur/yükselt/kaldır duman testi, win-app zip'inin kurulu klasörden bayt bayt yeniden üretilebildiği denetimi).
 # Yalnız main'de: ortak reusable-release (latest.json + son 5 sürümden FCD1 yamaları, SHA-256) ile v<sürüm> yayınlanır.
 # Kurulu v1.0.x programları GitHub API releases/latest'teki "…Setup….exe"yi bulup sessiz kurar (köprü; bkz. tests/test_kopru.py).
@@ -81,11 +81,9 @@ jobs:
           Get-ChildItem $src -Filter 'LICENSE*' | Copy-Item -Destination llama-bin/
           & llama-bin/llama-server.exe --version
 
-      - name: Build exe (portable, win-exe)
-        run: pyinstaller --noconfirm --clean PixhawkLogAnaliz.spec
 
       - name: Build folder (win-app + Setup)
-        run: pyinstaller --noconfirm PixhawkLogAnaliz_dir.spec
+        run: python -m PyInstaller --clean --noconfirm PixhawkLogAnaliz_dir.spec
 
       - name: Build Setup (Inno Setup, per-user)
         shell: pwsh
@@ -146,7 +144,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory release | Out-Null
-          Copy-Item dist\PixhawkLogAnaliz-win-app.zip, dist\PixhawkLogAnaliz.exe, "dist\PixhawkLogAnaliz_Setup_${{ steps.ver.outputs.version }}.exe" release\
+          Copy-Item dist\PixhawkLogAnaliz-win-app.zip, "dist\PixhawkLogAnaliz_Setup_${{ steps.ver.outputs.version }}.exe" release\
           python tools_ci/release_notes.py release/release-notes.json
           Get-ChildItem release | Format-Table Name, Length
 
@@ -166,11 +164,9 @@ jobs:
       app_id: pixhawk-log-analiz
       version: ${{ needs.build.outputs.version }}
       file_prefix: PixhawkLogAnaliz
-      # Asset adları sabit: eski (v1.0.x) güncelleyiciler 'setup' içeren .exe'yi, v1.0.0 ilk .exe'yi (taşınabilir) alır.
       files: |
         win-app=PixhawkLogAnaliz-win-app.zip=PixhawkLogAnaliz-{version}-win-app.zip
         win-setup=PixhawkLogAnaliz_Setup_*.exe=PixhawkLogAnaliz_Setup_{version}.exe
-        win-exe=PixhawkLogAnaliz.exe=PixhawkLogAnaliz.exe
       notes_json: release-notes.json
       # v1.1.3–1.1.5 takas betiği konsolsuz (DETACHED) başlıyor, Windows Terminal'de `find` penceresi açılıp takılıyordu.
       # 1.1.6'dan eskiler gizli konsollu Setup yolundan güncellensin (minVersion → win-setup).

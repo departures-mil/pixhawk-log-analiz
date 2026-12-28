@@ -188,8 +188,13 @@ class LogCompareDialog(QDialog):
                 ax.grid(alpha=.22)
                 if col == 0:
                     ax.set_ylabel(tt(key))
+            for line, samples in enumerate(signals.values()):
+                if samples is not None:
+                    times,values = samples
+                    peak = int(np.argmax(np.abs(values)))
+                    axes[line,col].set_xlabel(f'En büyük mutlak değer {values[peak]:.1f} · hizalamaya göre {times[peak]-origin:+.1f} s',fontsize=7)
             axes[0, col].set_title(f"{t('lb_cls_' + row['cls'])}\n{row['name']}", fontsize=9, wrap=True)
-            axes[-1, col].set_xlabel(tt('seconds'))
+            axes[-1, col].set_xlabel(axes[-1,col].get_xlabel()+'  ·  '+tt('seconds'))
         self.axis = axes[0, 0]
         self._focus()
 

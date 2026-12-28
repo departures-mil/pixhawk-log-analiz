@@ -585,6 +585,9 @@ class LogBrowserPage(Page):
             if ct is not None:
                 i = int(np.clip(np.searchsorted(t, ct), 0, len(t) - 1)); ax.plot([lo[i] * k], [la[i]], 'X', color='#DC2626', ms=10)
             ax.set_aspect('equal', adjustable='datalim'); ax.set_xticks([]); ax.set_yticks([])
+        from ..core.chart_status import chart_status
+        if tr is not None:
+            ax.set_title(chart_status(A,'c_map'),fontsize=8,wrap=True)
         fig.tight_layout()
         self.map_canvas = FigureCanvasQTAgg(fig); self.map_canvas.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.map_l.addWidget(self.map_canvas, 1)

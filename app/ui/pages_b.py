@@ -286,6 +286,8 @@ class ArchivePage(Page):
         x = range(len(rows))
         cols = [VERDICT_COL.get(r['verdict'], '#64748B') for r in rows]
         ax.bar(x, [r['overall'] for r in rows], color=cols, alpha=0.85)
+        latest = rows[-1]
+        ax.set_title(f"Son kayıt • {texts.T('v_'+str(latest['verdict']),lang())} · {latest['overall']}/100",loc='left',fontsize=10)
         ax.set_ylim(0, 105); ax.set_ylabel('Score / Puan')
         ax2 = ax.twinx(); ax2.plot(list(x), [(r['flight_time'] or 0) / 60 for r in rows], 'o-', color='#2563EB', lw=1.2, ms=3)
         ax2.set_ylabel('min')

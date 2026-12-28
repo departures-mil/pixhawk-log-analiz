@@ -554,6 +554,8 @@ class MapPage(Page):
     # ------------------------------------------------------------- 3B tekrar
     def _setup3d(self):
         A = self.A; self.fig.clear(); self.tr = None
+        from ..core.chart_status import chart_status
+        self.fig.suptitle(chart_status(A,'c_map') if A.track is not None else 'VERİ YETERSİZ · Konum izi bulunamadı.',fontsize=8,wrap=True,color='#e2e8f0')
         if A.track is None:
             self.canvas.draw_idle(); return
         tr = A.track

@@ -90,6 +90,7 @@ class LogCutDialog(QDialog):
             ax.axvspan(r['t0'], r['t1'], color='#F59E0B', alpha=0.10, lw=0)
             ax.text((r['t0'] + r['t1']) / 2, 0.98, str(r['i']), transform=ax.get_xaxis_transform(), ha='center', va='top',
                     fontsize=12, fontweight='bold', color='#B45309')
+        ax.set_title(f'Kayıt süresi {L.duration:.0f} s · İncelemek istediğiniz bölümün başını ve sonunu seçin.',fontsize=9,wrap=True)
         ax.set_xlim(0, max(1.0, float(L.duration)))
         from matplotlib.ticker import FuncFormatter
         ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: LC.fmt(x)))

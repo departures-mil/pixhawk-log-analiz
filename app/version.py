@@ -1,4 +1,4 @@
-VERSION = "1.1.44"
+VERSION = "1.1.45"
 APP_NAME = "Pixhawk Log Analiz"
 APP_ID = "PixhawkLogAnaliz"
 REPO = "departures-mil/pixhawk-log-analiz"

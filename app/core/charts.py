@@ -131,6 +131,7 @@ def _src_footer(fig):
     src = getattr(_TL, 'src', None)
     if not src or getattr(fig, '_src_done', False): return
     A, key, lang = src
+    fig.analysis_key = key
     try:
         from . import sources
         txt = sources.footer(A, key, lang, width=int(fig.get_figwidth() * 19))
