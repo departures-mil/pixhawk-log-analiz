@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 )
 
 
-def install_find(window, language, prefer_existing=None):
+def install_find(window, language, prefer_existing=None, *, trigger=None):
     panel = QDialog(window)
     row = QHBoxLayout(panel)
     query, status = QLineEdit(panel), QLabel(panel)
@@ -150,4 +150,6 @@ def install_find(window, language, prefer_existing=None):
                           ("Shift+F3", lambda: search(-1)), ("Ctrl+F", open_panel)):
         QShortcut(QKeySequence(key), panel, activated=callback)
     QShortcut(QKeySequence.StandardKey.Find, window, activated=open_panel)
+    if trigger is not None:
+        trigger.clicked.connect(open_panel)
     return panel

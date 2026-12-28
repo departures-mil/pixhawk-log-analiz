@@ -117,6 +117,7 @@ class FlightInfoDialog(QDialog):
         super().__init__(parent or win)
         self.win = win; self.s = win.settings; self.L = L; self.src = dict(src or {})
         self.detected = detected
+        self._confirmed_power = ''
         self._ai_request = None
         lg = lang(); self.setWindowTitle(t('fi_title')); self.setMinimumSize(860, 680)
         if lg == 'ar': self.setLayoutDirection(Qt.RightToLeft)
@@ -143,6 +144,8 @@ class FlightInfoDialog(QDialog):
                 badge = QLabel(''); badge.setObjectName('muted'); badge.setAlignment(Qt.AlignCenter)
                 if q['kind'] in ('choice', 'edit'):
                     wid = ChoiceBox(FI.grouped(qid, self.s, lg), editable=q['kind'] == 'edit', on_change=self._dep)
+                    if qid == 'power':
+                        wid.activated.connect(lambda _, box=wid: self._confirm_power(box.value()))
                     self.w[qid] = ('combo', wid)
                 else:
                     wid = QLineEdit(); wid.setPlaceholderText(q.get('ph', '')); wid.setMinimumWidth(300)
@@ -190,6 +193,7 @@ class FlightInfoDialog(QDialog):
 
     # ------------------------------------------------------------ değerler
     def set_values(self, info):
+        self._confirmed_power = (info or {}).get('power_confirmed', '')
         for qid, (kind, w) in self.w.items():
             val = (info or {}).get(qid)
             with QSignalBlocker(w):
@@ -199,6 +203,9 @@ class FlightInfoDialog(QDialog):
             self.rows[qid][2].setText(BADGE.get(b, ''))
             self.rows[qid][2].setToolTip(t('fi_badges') if b else '')
         self._dep()
+
+    def _confirm_power(self, power):
+        self._confirmed_power = power
 
     def _clear_all(self):
         self._reset_ai_request()
@@ -219,6 +226,8 @@ class FlightInfoDialog(QDialog):
         for qid, (kind, w) in self.w.items():
             v = w.value() if kind == 'combo' else w.text().strip()
             if v not in (None, ''): out[qid] = v
+        if self._confirmed_power and self._confirmed_power == out.get('power'):
+            out['power_confirmed'] = self._confirmed_power
         return out
 
     def _dep(self):

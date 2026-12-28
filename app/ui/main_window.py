@@ -1,11 +1,11 @@
-"""Ana pencere (ortak çekirdek fccore): çerçevesiz, her açılışta tam ekran; Falcon kenar çubuğu + üst çubuk
-(Eşitle · Wi-Fi · Güncelle · tema · dil | Küçült · Orta · Tam ekran · Kapat)."""
+"""Ana pencere ve Falcon Ofis çubuğu."""
 from __future__ import annotations
 import json, os, sys, time
 from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QStackedWidget, QFrame, QScrollArea,
-                               QFileDialog, QDialog, QFormLayout, QComboBox, QCheckBox, QProgressBar, QLabel, QApplication, QSizePolicy)
-from fccore import i18n as fi18n, icons as ficons
+                               QFileDialog, QDialog, QFormLayout, QComboBox, QCheckBox, QProgressBar, QLabel, QApplication, QSizePolicy, QMenu)
+from fccore import i18n as fi18n, icons as ficons, style as fstyle
 from fccore.window import FcWindow, TopBar
 from fccore.widgets import button as fbutton, label as flabel, toast
 from .i18n import t, lang, set_lang
@@ -44,10 +44,9 @@ class PixhawkTopBar(TopBar):
     def __init__(self, win):
         super().__init__(win)
         self.paired = False
-        self._compact = False
         self._title_texts = ('', '')
         self._press = None
-        self.h.setSpacing(12)
+        self.h.setSpacing(6)
         for label in (self.title, self.sub):
             label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
             label.setAttribute(Qt.WA_TransparentForMouseEvents)
@@ -55,12 +54,89 @@ class PixhawkTopBar(TopBar):
         self._fit_timer.timeout.connect(self._fit_title)
         self.win.state_changed.connect(self._window_state)
 
-    def mount(self, **kwargs):
-        super().mount(**kwargs)
+    def mount(self, *, quick, primary, **kwargs):
+        super().mount(before=list(quick.values()), **kwargs)
         self._controls = self.b_min.parentWidget()
-        self._tools = [self.al.itemAt(i).widget() for i in range(self.al.count())]
-        self._tools = [widget for widget in self._tools if widget is not None and widget is not self._controls]
+        for i in reversed(range(self.al.count())):
+            if self.al.itemAt(i).spacerItem() is not None:
+                self.al.takeAt(i)
+        tools = [self.al.itemAt(i).widget() for i in range(self.al.count() - 1)]
+        self._divider = next(w for w in tools if w.property('fc') == 'topbar-sep')
+        self._lang_switcher = next(w for w in tools if w.property('fc') == 'lang-switch')
+        self._window_buttons = (self.b_min, self.b_half, self.b_full, self.b_close)
+        self._primary = (*primary, getattr(self, 'upd_btn', None))
+        self._secondary = [w for w in (*tools, self.b_half) if w is not self._divider and w not in self._primary]
+        self.more = fbutton('', 'icon-btn', icon='menu', role='muted')
+        self.more.setObjectName('pxToolbarMore')
+        self.more_menu = QMenu(self.more)
+        self.more.setMenu(self.more_menu)
+        self.more_menu.aboutToShow.connect(self._fill_more_menu)
+        self.al.insertWidget(0, self.more)
+        self.buttons = {
+            **quick, 'sync': self.sync_btn, 'network': self.lan_btn,
+            'update': getattr(self, 'upd_btn', None), 'theme': self.theme_btn,
+            **{f'language_{code}': b for code, b in self.lang_btns.items()},
+            **{b.property('fcWin'): b for b in self._window_buttons},
+            'more': self.more,
+        }
+        self.buttons = {key: b for key, b in self.buttons.items() if b is not None}
+        saved = self.win.settings.get('toolbar_hidden')
+        self._hidden = {key for key in self.buttons if key in saved} if isinstance(saved, list) else set()
+        self.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.customContextMenuRequested.connect(self._open_context_menu)
+        for b in self.actions.findChildren(type(self.more)):
+            b.setFocusPolicy(Qt.TabFocus)
+        unsubscribe = fstyle.on_change(lambda _: self._fit_bar())
+        self.destroyed.connect(lambda *_: unsubscribe())
         self._fit_bar()
+        return self
+
+    def is_enabled_in_toolbar(self, key):
+        return key not in self._hidden
+
+    def set_enabled_in_toolbar(self, key, enabled):
+        if enabled:
+            self._hidden.discard(key)
+        else:
+            self._hidden.add(key)
+        self.win.settings['toolbar_hidden'] = sorted(self._hidden)
+        self.win.settings.save()
+        self._fit_bar()
+
+    def button_label(self, key):
+        core_key = {'sync': 'fc.sync', 'network': 'fc.lan', 'update': 'fc.update',
+                    'half': 'fc.win.half'}.get(key)
+        return fi18n.t(core_key) if core_key else self.buttons[key].toolTip()
+
+    def redraw(self):
+        super().redraw()
+        self._fit_bar()
+
+    def _fill_more_menu(self):
+        self.more_menu.clear()
+        enabled = {b for key, b in self.buttons.items() if self.is_enabled_in_toolbar(key)}
+        for b in self._secondary:
+            if b is self._lang_switcher:
+                languages = [(code, btn) for code, btn in self.lang_btns.items() if btn in enabled]
+                if not languages:
+                    continue
+                menu = self.more_menu.addMenu(ficons.icon('globe'), fi18n.t('fc.lang'))
+                for code, lang_button in languages:
+                    action = menu.addAction(fi18n.NAMES[code], lang_button.click)
+                    action.setCheckable(True)
+                    action.setChecked(lang_button.isChecked())
+                continue
+            if b not in enabled:
+                continue
+            title = b.toolTip() or b.accessibleName() or b.text()
+            action = self.more_menu.addAction(b.icon(), title.replace('&', '&&'), b.click)
+            action.setEnabled(b.isEnabled())
+
+    def _open_context_menu(self, pos):
+        if self._compact and self.more.isHidden():
+            self._fill_more_menu()
+            if not self.more_menu.isEmpty():
+                self.more_menu.popup(self.mapToGlobal(pos))
 
     def set_title(self, title, sub=''):
         self._title_texts = (title, sub or '')
@@ -84,31 +160,45 @@ class PixhawkTopBar(TopBar):
 
     def _draw_update(self):
         super()._draw_update()
-        if self._compact:
-            self.float.hide()
+        self.upd_btn.setText('')
+        self.upd_btn.setAccessibleName(fi18n.t('fc.update') + ' · ' + self.upd_btn.toolTip())
+        self._fit_timer.start()
 
     def _fit_bar(self):
-        if not hasattr(self, '_controls'):
+        if not hasattr(self, 'buttons'):
             return
-        window_buttons = (self.b_min, self.b_half, self.b_full, self.b_close)
-        items = (*self._tools, *window_buttons)
-        full_width = (sum(max(w.sizeHint().width(), w.minimumWidth()) for w in items)
-                      + self._controls.layout().spacing() * (len(window_buttons) - 1)
-                      + self.al.spacing() * (len(self._tools) + 2))
+        enabled = {b for key, b in self.buttons.items() if self.is_enabled_in_toolbar(key)}
+        languages = [b for b in self.lang_btns.values() if b in enabled]
+        for b in self.lang_btns.values():
+            b.setVisible(b in enabled)
+        wide = [b for b in (*self._primary, *self._secondary) if b in enabled and b is not self.b_half]
+        if languages:
+            wide.append(self._lang_switcher)
+        window_buttons = [b for b in self._window_buttons if b in enabled]
+        groups = [*wide, *([self._divider] if wide and window_buttons else [])]
+        full_width = (sum(max(w.sizeHint().width(), w.minimumWidth()) for w in (*groups, *window_buttons))
+                      + self._controls.layout().spacing() * max(0, len(window_buttons) - 1)
+                      + self.al.spacing() * max(0, len(groups) + bool(window_buttons) - 1))
         margins = self.h.contentsMargins()
         room = self.width() - margins.left() - margins.right() - self.h.spacing()
-        compact = self.paired or room < full_width + 180
-        if compact != self._compact:
-            self._compact = compact
-            for widget in (*self._tools, self.b_half):
-                widget.setVisible(not compact)
-            if compact and hasattr(self, 'float'):
-                self.float.hide()
+        self._compact = self.paired or room < full_width + 180
+        secondary = bool(languages or any(b in enabled for b in self._secondary))
+        self.more.setVisible(self._compact and self.more in enabled and secondary)
+        for b in (*self._primary, *self._secondary, *self._window_buttons):
+            if b is not None:
+                visible = b in enabled and (not self._compact or b not in self._secondary)
+                b.setVisible(visible)
+        self._lang_switcher.setVisible(bool(languages) and not self._compact)
+        self._controls.setVisible(any(not b.isHidden() for b in self._window_buttons))
+        self._divider.setVisible(not self._compact and bool(wide and window_buttons))
         self._fit_timer.start()
 
     def _fit_title(self):
         for label, value in zip((self.title, self.sub), self._title_texts):
             label.setText(label.fontMetrics().elidedText(value, Qt.ElideRight, label.width()))
+        if hasattr(self, 'float') and self.float.isVisible():
+            anchor = self if self.upd_btn.isHidden() else self.upd_btn
+            self.float.place(anchor, self.window_root())
 
     def mousePressEvent(self, event):
         if event.button() == Qt.LeftButton:
@@ -169,8 +259,9 @@ class MainWindow(FcWindow):
         self.setWindowIcon(app_icon())
         self.lan_merged.connect(self._lan_merged)
         self._shell()
+        QShortcut(QKeySequence('Ctrl+,'), self, activated=lambda: self.goto('settings'))
         from .page_find import install_find
-        self.find_panel = install_find(self, lang)
+        self.find_panel = install_find(self, lang, trigger=self.q_find)
         # v1.1.26 çevrimdışı paket bekçisi (doğrulama + onarım + eksik paketleri arka planda indirme)
         try:
             from .paketler_ui import start_watch
@@ -201,11 +292,13 @@ class MainWindow(FcWindow):
         except Exception:
             pass
 
-    def login(self):
-        """Giriş gerekiyorsa sor. False: kullanıcı vazgeçti."""
+    def login(self, *, allow_prompt=True):
+        """Giriş gerekiyorsa ve izin varsa sor. False: giriş tamamlanmadı."""
         from ..core import security
         us = security.users(self.archive)
         if not (self.settings.get('require_login') and us): return True
+        if not allow_prompt:
+            return False
         from PySide6.QtWidgets import QLineEdit
         while True:
             dl = QDialog(); dl.setWindowTitle(t('login_title')); dl.setWindowIcon(app_icon()); dl.setMinimumWidth(380); f = QFormLayout(dl)
@@ -253,6 +346,14 @@ class MainWindow(FcWindow):
         if p: self.open_log(p)
 
     def _open_req(self, p):
+        if p == 'apply-update:':
+            self.apply_update_request()
+            return
+        if p == 'update-relaunch:':
+            return
+        self.setAttribute(Qt.WA_ShowWithoutActivating, False)
+        if not self.isVisible():
+            self.show_start(windowed=p == 'mp-companion:')
         if self.isMinimized(): self.setWindowState(self.windowState() & ~Qt.WindowMinimized)
         self.raise_(); self.activateWindow()
         if p.startswith('bundle:'):
@@ -263,9 +364,6 @@ class MainWindow(FcWindow):
             return
         if p == 'mp-companion:':
             self.open_companion()
-            return
-        if p == 'apply-update:':
-            self.do_update()
             return
         if p and os.path.isfile(p): self.open_log(p)
 
@@ -292,8 +390,9 @@ class MainWindow(FcWindow):
 
     # ------------------------------------------------------------ kabuk (bir kez)
     def _shell(self):
-        lay = QHBoxLayout(self.root); lay.setSizeConstraint(QHBoxLayout.SetNoConstraint)
+        lay = QVBoxLayout(self.root); lay.setSizeConstraint(QVBoxLayout.SetNoConstraint)
         lay.setContentsMargins(0, 0, 0, 0); lay.setSpacing(0)
+        body = QHBoxLayout(); body.setContentsMargins(0, 0, 0, 0); body.setSpacing(0)
         # kenar çubuğu
         self.sidebar = QFrame(); self.sidebar.setObjectName('fcSidebar'); self.sidebar.setFixedWidth(264)
         sv = QVBoxLayout(self.sidebar); sv.setContentsMargins(0, 0, 0, 0); sv.setSpacing(0)
@@ -311,24 +410,29 @@ class MainWindow(FcWindow):
         self.nav_scroll = QScrollArea(); self.nav_scroll.setObjectName('fcNavScroll'); self.nav_scroll.setWidgetResizable(True)
         self.nav_scroll.setFrameShape(QFrame.NoFrame); self.nav_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         sv.addWidget(self.nav_scroll, 1)
-        lay.addWidget(self.sidebar)
-        # ana sütun: üst çubuk + sayfalar + durum çubuğu
+        body.addWidget(self.sidebar)
+        # ana sütun: sayfalar + durum çubuğu
         main = QWidget(); mv = QVBoxLayout(main); mv.setContentsMargins(0, 0, 0, 0); mv.setSpacing(0)
         self.topbar = PixhawkTopBar(self)
-        self.topbar.h.setContentsMargins(24, 12, 16, 12)
+        self.topbar.h.setContentsMargins(8, 8, 8, 8)
+        self.topbar.al.setSpacing(6)
+        self.q_find = fbutton('', 'icon-btn', icon='search', role='muted')
+        self.q_settings = fbutton('', 'icon-btn', icon='settings', role='muted', slot=lambda: self.goto('settings'))
         self.q_open = fbutton('📂', 'icon-btn', slot=lambda: self.pick_log())
         self.q_info = fbutton('✈', 'icon-btn', slot=lambda: self.edit_flight_info())
         self.q_solve = fbutton('🩺', 'icon-btn', slot=lambda: self.goto('solver'))
         self.q_rep = fbutton('📄', 'icon-btn', slot=lambda: self.export_report())
         self.q_cut = fbutton('✂', 'icon-btn', slot=lambda: self.cut_log())
         self.q_companion = fbutton('⇄', 'icon-btn', slot=self.open_companion)
-        try: self.q_cut.setToolTip(t('cut_tip'))
-        except Exception: pass
-        quick = [self.q_open, self.q_companion, self.q_info, self.q_cut, self.q_solve, self.q_rep]
+        quick = {
+            'open': self.q_open, 'companion': self.q_companion, 'flight_info': self.q_info,
+            'cut': self.q_cut, 'solver': self.q_solve, 'report': self.q_rep,
+            'find': self.q_find, 'settings': self.q_settings,
+        }
         upd = self.core.updates if self.core is not None else None
         self.topbar.mount(sync={'on_click': lambda st: self.do_sync()}, lan={'on_click': lambda st: self.do_lan()},
-                          update=upd, before=quick)
-        mv.addWidget(self.topbar)
+                          update=upd, quick=quick, primary=(self.q_find, self.q_settings))
+        lay.addWidget(self.topbar)
         self.stack_host = QWidget(); self.stack_l = QVBoxLayout(self.stack_host); self.stack_l.setContentsMargins(0, 0, 0, 0)
         mv.addWidget(self.stack_host, 1)
         sbw = QWidget(); sbw.setObjectName('statusbar'); sbw.setAttribute(Qt.WA_StyledBackground, True)
@@ -338,13 +442,20 @@ class MainWindow(FcWindow):
         self.upd_bar = QProgressBar(); self.upd_bar.setObjectName('appbar'); self.upd_bar.setVisible(False); self.upd_bar.setFixedWidth(560)
         sb.addWidget(self.upd_bar)
         mv.addWidget(sbw)
-        lay.addWidget(main, 1)
+        body.addWidget(main, 1)
+        lay.addLayout(body, 1)
         self.titlebar = self   # eski kod uyumu: self.titlebar.set_log(...)
 
     # ------------------------------------------------------------ sayfalar (dil değişince yeniden)
     def build(self):
         self.setWindowTitle(t('app'))
         self.brand_name.setText(t('app')); self.brand_tag.setText(fi18n.t('px.tag'))
+        for b, key in ((self.q_open, 'open_log'), (self.q_info, 'fi_title'),
+                       (self.q_solve, 'nav_solver'), (self.q_companion, 'nav_mp_companion'),
+                       (self.q_rep, 'export'), (self.q_cut, 'cut_tip'), (self.q_find, 'toolbar_find'),
+                       (self.q_settings, 'nav_settings'), (self.topbar.more, 'toolbar_more')):
+            b.setToolTip(t(key))
+            b.setAccessibleName(t(key))
         old_nav = self.nav_scroll.takeWidget()
         nav = QWidget(); nav.setObjectName('fcNav'); nl = QVBoxLayout(nav); nl.setContentsMargins(12, 12, 12, 20); nl.setSpacing(2)
         old_stack = getattr(self, 'stack', None)
@@ -365,10 +476,6 @@ class MainWindow(FcWindow):
         self.stack_l.addWidget(self.stack)
         if old_stack is not None:
             self.stack_l.removeWidget(old_stack); old_stack.deleteLater()
-        self.q_open.setToolTip(t('open_log')); self.q_info.setToolTip(t('fi_title')); self.q_solve.setToolTip(t('nav_solver'))
-        self.q_companion.setToolTip(t('nav_mp_companion'))
-        self.q_companion.setAccessibleName(t('nav_mp_companion'))
-        self.q_rep.setToolTip(t('export'))
         self._row = -1
         self.setCurrentRow(0)
         self.apply_role()
@@ -436,8 +543,20 @@ class MainWindow(FcWindow):
         if self._row >= 0: self.topbar.set_title(t(NAV[self._row][2]), self._loginfo)
 
     # ----------------------------------------------------- pencere düğmeleri
-    def show_start(self):
-        self.start()
+    def show_start(self, *, windowed=False):
+        if windowed:
+            self.showNormal()
+        else:
+            self.start()
+
+    def restore_after_update(self, posture):
+        self.setAttribute(Qt.WA_ShowWithoutActivating)
+        if posture is None:
+            self.start()
+        else:
+            self.setWindowState(Qt.WindowState(posture['state']))
+            if posture['visible']:
+                self.show()
 
     # ------------------------------------------------------------ log açma
     def pick_log(self):
@@ -669,6 +788,17 @@ class MainWindow(FcWindow):
             ctl.check(silent=True)
         else:
             self.topbar.request_update()
+
+    def apply_update_request(self, *, exit_when_hidden=False):
+        ctl = self.core.updates
+        if exit_when_hidden:
+            def finished():
+                ctl.background_finished.disconnect(finished)
+                if not self.isVisible() and ctl.state['status'] != 'restarting':
+                    QApplication.quit()
+
+            ctl.background_finished.connect(finished, Qt.QueuedConnection)
+        ctl.run(refresh=True, background=True)
 
     # ----------------------------------------------------------- eşitleme
     def _draw_sync_state(self, st=None):

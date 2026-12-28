@@ -13,6 +13,8 @@ from .updater import Updater, error_text
 
 class UpdateController(QObject):
     state_changed = Signal(dict)
+    background_finished = Signal()
+    restart_requested = Signal()
     _relay = Signal(dict)
     _quit_sig = Signal()
 
@@ -23,6 +25,9 @@ class UpdateController(QObject):
             self.u.on_quit = self._quit_sig.emit
         self._relay.connect(self._on_state, Qt.QueuedConnection)
         self._quit_sig.connect(self._do_quit, Qt.QueuedConnection)
+        self.background_finished.connect(self._background_done, Qt.QueuedConnection)
+        self._background_run = False
+        self.notice_allowed = lambda: True
         self._notice_versions = set()
         self._notice = None
         self._notice_bar = None
@@ -41,6 +46,8 @@ class UpdateController(QObject):
             self._notice_bar.hide()
         version = (s.get('plan') or {}).get('version')
         if s.get('status') not in ('available', 'ready') or not version or version in self._notice_versions:
+            return
+        if self._background_run or not self.notice_allowed():
             return
         self._notice_versions.add(version)
         box = QMessageBox(QApplication.activeWindow())
@@ -74,13 +81,25 @@ class UpdateController(QObject):
     def check(self, silent=False):
         self._bg(lambda: self.u.check(silent=silent))
 
-    def run(self, refresh=False):
+    def run(self, refresh=False, *, background=False):
+        if background:
+            if self._background_run:
+                return
+            self._background_run = True
+
         def w():
             try:
                 self.u.run(refresh=refresh)
             except Exception:
                 pass
+            finally:
+                if background:
+                    self.background_finished.emit()
         self._bg(w)
+
+    @Slot()
+    def _background_done(self):
+        self._background_run = False
 
     def start(self, interval_hours=6, first_delay_ms=6000):
         QTimer.singleShot(first_delay_ms, lambda: self.check(silent=True))
@@ -93,4 +112,8 @@ class UpdateController(QObject):
         return error_text(code)
 
     def _do_quit(self):
-        QTimer.singleShot(900, QApplication.quit)
+        QTimer.singleShot(900, self._restart)
+
+    def _restart(self):
+        self.restart_requested.emit()
+        QApplication.quit()

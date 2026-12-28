@@ -1,5 +1,7 @@
 """Passive DataFlash diagnosis. All vectors in body axes, mG."""
 import numpy as np
+from .compass_selection import active_compass
+from . import magfit_bank
 
 
 def instances(log, base):
@@ -8,7 +10,8 @@ def instances(log, base):
 
 def sources(log):
     return [k+'.'+f for base, fields in [('BAT',['Curr']), ('CTUN',['ThO']),
-            ('RPM',['rpm1','rpm2','RPM','Rpm']), ('VIBE',['VibeX','VibeY','VibeZ'])]
+            ('RPM',['rpm1','rpm2','RPM1','RPM2','RPM','Rpm']), ('ESC',['RPM']),
+            ('VIBE',['VibeX','VibeY','VibeZ'])]
             for k in instances(log,base) for f in fields if log.s(k).has(f)]
 
 
@@ -42,17 +45,27 @@ def reference(log,t):
     return field,y
 
 
+MIN_MATCHES = 150
+
+
 def fit(x, err, yaw):
+    message, model, _ = _fit(x, err, yaw)
+    return message, model
+
+
+def _fit(x, err, yaw):
     # Compare constant offset against offset + load on later, unseen samples.
     mask = np.isfinite(x)&np.isfinite(err).all(axis=1)
     x,err,yaw = x[mask],err[mask],yaw[mask]
     split = len(x)*2//3
-    if len(x)<150 or len(np.unique(np.floor(np.rad2deg(yaw)%360/45)))<6:
-        return 'Farklı yönlerde daha uzun kayıt gerekli.',None
+    if len(x) < MIN_MATCHES:
+        return 'Farklı yönlerde daha uzun kayıt gerekli.', None, 'too_few_matches'
+    if len(np.unique(np.floor(np.rad2deg(yaw)%360/45))) < 6:
+        return 'Farklı yönlerde daha uzun kayıt gerekli.', None, 'heading_coverage'
     train,test = x[:split],x[split:]
     lo,hi = np.percentile(train,[10,90])
     if hi-lo<1e-5 or np.ptp(np.percentile(test,[10,90]))<.15*(hi-lo):
-        return 'İki bölümde de değişen yük gerekli.',None
+        return 'İki bölümde de kaynak değerinin değişmesi gerekli.', None, 'variation_between_sections'
     z = (x-lo)/(hi-lo)
     X = np.column_stack((np.ones(split),z[:split]))
     weights = np.ones(split)
@@ -66,13 +79,13 @@ def fit(x, err, yaw):
         return np.median(np.linalg.norm(v,axis=1))
     before = score(err[split:]-base)
     after = score(err[split:]-coef[0]-z[split:,None]*coef[1])
-    msg = ('Yük modeli hatayı azalttı.' if after<before else 'Yük modeli iyileşme sağlamadı.')
+    msg = ('Kaynaklı model hatayı azalttı.' if after<before else 'Kaynaklı model iyileşme sağlamadı.')
     return (f'{msg} Son üçte birde medyan vektör hatası  {before:.1f} → {after:.1f} mG. '
             f'İlk bölümde {lo:.2f} → {hi:.2f} arası tahmini değişim {np.linalg.norm(coef[1]):.1f} mG.',
-            (coef[0]-coef[1]*lo/(hi-lo),coef[1]/(hi-lo),before,after))
+            (coef[0]-coef[1]*lo/(hi-lo),coef[1]/(hi-lo),before,after), None)
 
 
-def analyze(log,mag,source,start,end):
+def analyze(log,mag,source,start,end,*,activity=None,source_notes=True):
     s = log.s(mag)
     if not all(s.has('Mag'+a) for a in 'XYZ'):
         raise ValueError('Üç eksenli MAG kaydı bulunamadı. DataFlash BIN seçin.')
@@ -87,9 +100,10 @@ def analyze(log,mag,source,start,end):
     norm = np.linalg.norm(xyz,axis=1)
     notes = [f'{len(t):,} örnek • {use.sum()-ok.sum()} geçersiz • Alan medyanı {np.median(norm):.1f} mG']
     x = sample(log.s(source.rsplit('.',1)[0]),source.rsplit('.',1)[1],t) if source else np.full(t.shape,np.nan)
+    if activity is not None:
+        x[~activity[ok]] = np.nan
     if '[' in mag:
-        from .charts2 import _active_compass
-        selection = _active_compass(log)
+        selection = active_compass(log)
         if selection:
             times,values = selection
             idx = np.searchsorted(times,t,side='right')-1
@@ -111,31 +125,234 @@ def analyze(log,mag,source,start,end):
         i = np.nanargmax(residual)
         notes.append(f'En büyük vektör farkı {residual[i]:.1f} mG • T+{t[i]:.2f} s • ATT ve GPS kaydını da inceleyin.')
     ix = np.isfinite(x)
+    motor_fit_blocker = None
     if ix.sum()<30 or np.ptp(x[ix])<1e-5:
-        notes.append('Yük kaydı eksik veya sabit. İlişki hesaplanamadı.')
+        if source or source_notes:
+            notes.append('Kaynak kaydı eksik veya sabit. İlişki hesaplanamadı.')
+        motor_fit_blocker = ('missing_input' if not ix.any() else
+                             'too_few_matches' if ix.sum() < 30 else 'variation')
     else:
         if np.std(norm[ix])>1e-6:
             notes.append(f'Kaynak ile alan büyüklüğü arasındaki korelasyon r = {np.corrcoef(x[ix],norm[ix])[0,1]:+.2f}.')
         if np.isfinite(residual).any():
-            msg,model = fit(x,ref-xyz,yaw)
+            msg,model,motor_fit_blocker = _fit(x,ref-xyz,yaw)
             notes.append(msg)
-    if source.endswith('.Curr') and model is not None and model[3]<model[2]:
-        notes.append('Önce kablo güzergâhını ve pusula konumunu kontrol edin. Akım ilişkisini başka logda doğrulayın.')
-    elif source.startswith('VIBE'):
-        notes.append('Titreşimle eşzamanlılık için montajı ve RPM kaydını karşılaştırın.')
-    else:
-        notes.append('Diğer pusulayı, BAT.Curr ve varsa RPM kaydını aynı aralıkta karşılaştırın.')
+    if source_notes:
+        if source.endswith('.Curr') and model is not None and model[3]<model[2]:
+            notes.append('Önce kablo güzergâhını ve pusula konumunu kontrol edin. Akım ilişkisini başka logda doğrulayın.')
+        elif source.startswith('VIBE'):
+            notes.append('Titreşimle eşzamanlılık için montajı ve RPM kaydını karşılaştırın.')
+        else:
+            notes.append('Diğer pusulayı, BAT.Curr ve varsa RPM kaydını aynı aralıkta karşılaştırın.')
     preview = np.full_like(residual,np.nan)
     if model is not None:
         good = np.flatnonzero(np.isfinite(residual)&np.isfinite(x))
         test = good[len(good)*2//3:]
         preview[test] = np.linalg.norm(ref[test]-xyz[test]-model[0]-x[test,None]*model[1],axis=1)
-    return dict(preview=preview,t=t,xyz=xyz,norm=norm,x=x,ref=ref,residual=residual,model=model,notes=notes)
+    return dict(preview=preview,t=t,xyz=xyz,norm=norm,x=x,ref=ref,residual=residual,
+                model=model,notes=notes,motor_fit_blocker=motor_fit_blocker)
 
 AUTO_SOURCE = 'Otomatik'
+SYSTEMS = {'auto': 'Otomatik', 'electric': 'Elektrikli', 'gas': 'Benzinli itici',
+           'hybrid': 'Hibrit VTOL', 'unknown': 'Belirlenemedi'}
+NO_MAPPING = 'disabled'
+
+
+def source_kind(key):
+    family = key.partition('.')[0].partition('[')[0]
+    return {'BAT': 'current', 'RPM': 'rpm', 'ESC': 'rpm',
+            'CTUN': 'command', 'VIBE': 'vibration'}.get(family, '')
+
+
+def _electric_outputs(log, available):
+    from .motorguide import esc_field
+    motors = {*range(33, 41), *range(82, 86)}
+    return [esc_field(ch) for ch in range(1, 33)
+            if log.params.get(f'SERVO{ch}_FUNCTION') in motors and esc_field(ch) in available]
+
+
+def propulsion_system(log, selected, info, electric_outputs):
+    from .profiles import Q_MODES
+
+    if selected in ('electric', 'gas', 'hybrid'):
+        return selected, 'Bu log için MagFit seçimi'
+    power = info.get('power')
+    if info.get('power_confirmed') == power and power in ('electric', 'gas', 'hybrid'):
+        return power, 'Uçuş bilgileri formunda seçilen motor tipi'
+    ice, vtol = (log.params.get(k) for k in ('ICE_ENABLE', 'Q_ENABLE'))
+    if ice == 1 and vtol in (1, 2):
+        return 'hybrid', f'ICE_ENABLE=1 ve Q_ENABLE={vtol:g}'
+    q_seen = log.vehicle == 'Plane' and any(number in Q_MODES for _, number, _, _ in log.modes)
+    if ice == 1 and (vtol == 0 or vtol is None) and not q_seen and not electric_outputs:
+        return 'gas', 'ICE_ENABLE=1, etkin VTOL kaydı bulunmadı'
+    if ice == 0 and vtol not in (1, 2) and not q_seen and electric_outputs and not log.params.get('EFI_TYPE'):
+        return 'electric', 'ICE_ENABLE=0 ve motor çıkışlarına eşlenmiş ESC telemetrisi'
+    return 'unknown', ('İtki türünü doğrulayan uçuş bilgisi veya yeterli yapılandırma kaydı yok. '
+                       'Batarya, RPM ve VTOL modu tek başına güç sistemini belirlemez. Bu log için sistemi seçin.')
+
+
+def _ice_rpm(log, available):
+    channel = log.params.get('ICE_RPM_CHAN')
+    if log.params.get('ICE_ENABLE') != 1 or channel not in (1, 2):
+        return ''
+    # Older logs contain two named fields, newer logs carry a zero-based instance.
+    indexed = f'RPM[{int(channel)-1}].'
+    named = f'rpm{int(channel)}'
+    candidates = [key for key in available if key.lower() == f'rpm.{named}'
+                  or (key.startswith(indexed) and key.split('.')[1].lower() in ('rpm', named))]
+    return candidates[0] if len(candidates) == 1 else ''
+
+
+def _rotation_activity(log, times, keys, threshold=0):
+    active = np.zeros(len(times), dtype=bool)
+    if not len(times):
+        return active, []
+    for key in keys:
+        group, field = key.split('.')
+        active |= sample(log.s(group), field, times) > threshold
+    # Break runs at recording gaps and ignore isolated positive readings.
+    cuts = np.flatnonzero((active[1:] != active[:-1]) | (np.diff(times) > .9)) + 1
+    periods = []
+    for first, last in zip(np.r_[0, cuts], np.r_[cuts, len(times)]):
+        if not active[first]:
+            continue
+        if times[last-1] - times[first] < 1:
+            active[first:last] = False
+        else:
+            periods.append((times[first], times[last-1]))
+    return active, periods
+
+
+def analyze_propulsion(log, mag, source, start, end, *, system='auto', info=None, mappings=None):
+    """MagFit tab entry point. Keep unassigned signals separate from mapped evidence."""
+    available = sources(log)
+    mappings = mappings or {}
+    electric = _electric_outputs(log, available)
+    system, reason = propulsion_system(log, system, info or {}, electric)
+    displayed = source if source in available else ''
+    data = analyze(log, mag, '', start, end, source_notes=False)
+    data.update(source='', system=system, system_reason=reason,
+                evidence=[], bank_comparison=None, unassigned=[])
+    times = log.s(mag).t
+    selected = (times >= start) & (times <= end)
+    configured_ice = _ice_rpm(log, available)
+
+    def override(role, kind):
+        key = mappings.get(role)
+        return key if key in available and source_kind(key) == kind else ''
+
+    lift_rpm = override('lift_rpm', 'rpm')
+    pusher = ('' if mappings.get('pusher_rpm') == NO_MAPPING else
+              override('pusher_rpm', 'rpm') or configured_ice)
+    shared_outputs = system == 'hybrid' and any(log.params.get(key, 0) > 0
+                     for key in ('Q_TAILSIT_ENABLE', 'Q_TILT_ENABLE', 'Q_TILT_MASK'))
+    lift_keys = ([lift_rpm] if lift_rpm else
+                 [] if shared_outputs or mappings.get('lift_rpm') == NO_MAPPING else electric)
+    current = override('lift_current', 'current')
+    conflict = system == 'hybrid' and pusher in lift_keys
+    if conflict:
+        lift_keys = [key for key in lift_keys if key != pusher]
+
+    def branch(label, keys, activity_keys, origin, threshold=0):
+        mask, periods = _rotation_activity(log, times, activity_keys, threshold)
+        visible_periods = [(max(a, start), min(b, end)) for a, b in periods if b >= start and a <= end]
+        scope = ('RPM ile belirlenen dönme aralıkları' if visible_periods else
+                 'Seçilen aralıkta sürekli dönme kaydı bulunamadı' if activity_keys else
+                 'Etkinlik aralığı doğrulanamadı, seçilen aralık kullanıldı')
+        if threshold and visible_periods:
+            scope += f' (ICE_RPM_THRESH={threshold:g} dev/dk üzeri)'
+        fits = []
+        for key in keys:
+            fit_data = analyze(log, mag, key, start, end, activity=mask if activity_keys else None,
+                               source_notes=False)
+            fit_data.update(source=key, bank_comparison=None)
+            if not activity_keys or (selected.any() and mask[selected].all()):
+                compare_whole_log(log, fit_data, start, end)
+            fits.append(fit_data)
+        data['evidence'].append(dict(label=label, scope=scope, periods=visible_periods, fits=fits, origin=origin))
+
+    if system in ('electric', 'hybrid'):
+        branch('Elektrikli kaldırma' if system == 'hybrid' else 'Elektrikli itki',
+               [key for key in [current, *lift_keys] if key], lift_keys,
+               'Kullanıcı eşlemesi' if lift_rpm else 'SERVOn_FUNCTION ve karşılık gelen ESC kanalı' if lift_keys else '')
+    if system in ('gas', 'hybrid'):
+        threshold = (log.params.get('ICE_RPM_THRESH') or 0) if pusher == configured_ice else 0
+        threshold = threshold if np.isfinite(threshold) and threshold > 0 else 0
+        pusher_keys = [pusher] if pusher and not conflict else []
+        branch('Benzinli itici', pusher_keys, pusher_keys,
+               'Kullanıcı eşlemesi' if override('pusher_rpm', 'rpm') else 'ICE_RPM_CHAN', threshold)
+    if conflict:
+        data['unassigned'].append('Aynı RPM kanalı iki kola eşlendi. Her kol için ayrı kanal doğrulayın.')
+    if system in ('electric', 'hybrid') and not current:
+        data['unassigned'].append('Kaldırma/itki devresini ölçen BAT.Curr kanalı doğrulanmadı. Toplam akım bir motora atanamaz.')
+    if system in ('electric', 'hybrid') and not lift_keys:
+        data['unassigned'].append(
+            'Tiltrotor/tailsitter çıkışları birden fazla uçuş evresinde kullanılabilir. Kaldırma devrini doğrulayın.'
+            if shared_outputs else 'Elektrikli kolun RPM kaydı yok veya motor çıkışıyla eşleştirilemedi.')
+    if system in ('gas', 'hybrid') and (not pusher or conflict):
+        data['unassigned'].append('İtici RPM kaydı yok veya ICE_RPM_CHAN ile eşleştirilemedi. '
+                                  'Uçuş modu ve gaz komutu RPM kanalının hangi motora ait olduğunu göstermez.')
+    if system == 'gas' and any(source_kind(key) == 'current' for key in available):
+        data['unassigned'].append('BAT.Curr yardımcı elektrik devresi verisidir. Motor veya ateşleme etkisi bu akımdan çıkarılamaz.')
+    if system == 'hybrid':
+        data['unassigned'].append('İki kol eşzamanlı çalışabilir. Kaynakla eşzamanlı sapma, nedeni tek başına ayırmaz.')
+    if system in ('gas', 'hybrid') and pusher and not conflict:
+        data['unassigned'].append('İtici devri dönmeyi gösterir. Yanma veya ateşleme durumu bu ölçümden doğrulanamaz.')
+    fits = [fit_data for entry in data['evidence'] for fit_data in entry['fits']]
+    observation = None
+    if source == AUTO_SOURCE and not fits:
+        measured_kinds = ('rpm',) if system == 'gas' else ('current', 'rpm')
+        candidate = _analyze_selection(log, mag, source, start, end, measured_kinds=measured_kinds)
+        if candidate['source']:
+            observation = compare_whole_log(log, candidate, start, end)
+            displayed = observation['source']
+            data['observation'] = observation
+    if not displayed and fits:
+        displayed = next((fit_data['source'] for fit_data in fits if fit_data['model'] is not None),
+                         fits[0]['source'])
+    if not displayed and system in ('electric', 'gas'):
+        context = [key for key in available if source_kind(key) == 'current']
+        displayed = ('CTUN.ThO' if system == 'gas' and 'CTUN.ThO' in available else
+                     context[0] if len(context) == 1 else '')
+    if displayed:
+        trace = observation or next((fit_data for fit_data in fits if fit_data['source'] == displayed), None)
+        if trace is None:
+            trace = analyze(log, mag, displayed, start, end, source_notes=False)
+            if system == 'gas' and source_kind(displayed) in ('current', 'command'):
+                trace['model'] = None
+                trace['preview'][:] = np.nan
+            data['context'] = True
+        for field in ('x', 'model', 'preview'):
+            data[field] = trace[field]
+        data['source'] = displayed
+    return data
 
 
 def analyze_selection(log, mag, source, start, end):
+    data = _analyze_selection(log, mag, source, start, end)
+    return compare_whole_log(log, data, start, end)
+
+
+def compare_whole_log(log, data, start, end):
+    data['bank_comparison'] = None
+    if (data['model'] is not None and not log.truncated and not getattr(log, 'cut', None)
+            and start <= 0 < log.duration <= end and np.isfinite(log.duration)):
+        groups = magfit_bank.read_bank()
+        source = data['source']
+        vehicle = log.vehicle
+        if vehicle == 'Plane' and log.params.get('Q_ENABLE') in (1, 2):
+            vehicle = 'QuadPlane'
+        if magfit_bank.reference_group(vehicle, source, groups) is None:
+            data['notes'].append('Arşiv karşılaştırması yapılamadı. Aynı araç türü ve veri kaynağı ailesi '
+                                 'için yeterli referans log kaydı yok.')
+        else:
+            data['bank_comparison'] = magfit_bank.compare_model(vehicle, source, data['model'], groups)
+            if vehicle == 'QuadPlane' and data['bank_comparison'] is not None:
+                data['notes'].append('VTOL Plane arşiv grubu kullanıldı.')
+    return data
+
+
+def _analyze_selection(log, mag, source, start, end, *, measured_kinds=()):
     """Choose by sensor type, overlap and usable variation, independent of anomaly size."""
     from .chart_status import protection_assessment
     if source != AUTO_SOURCE:
@@ -145,25 +362,30 @@ def analyze_selection(log, mag, source, start, end):
     times = log.s(mag).t
     times = times[(times >= start) & (times <= end)]
     ranked = []
+    auto_blocker = 'missing_input'
     for key in sources(log):
         group, column = key.rsplit('.',1)
-        if group.startswith('VIBE') or not len(times):
+        kind = source_kind(key)
+        if kind == 'vibration' or (measured_kinds and kind not in measured_kinds) or not len(times):
             continue
         values = sample(log.s(group),column,times)
         valid = values[np.isfinite(values)]
         if len(valid) < 30:
+            if auto_blocker == 'missing_input':
+                auto_blocker = 'auto_sparse'
             continue
         low, high = np.percentile(valid,[5,95])
-        minimum = 1. if column == 'Curr' or group.startswith('RPM') else .01
+        minimum = 1. if kind in ('current', 'rpm') else .01
         if high-low < minimum:
+            auto_blocker = 'variation'
             continue
-        priority = 0 if column == 'Curr' else 1 if group.startswith('RPM') else 2
+        priority = {'current': 0, 'rpm': 1}.get(kind, 2)
         ranked.append((priority,-len(valid),key))
     fallback = None
     for priority, _, key in sorted(ranked):
-        data = analyze(log, mag, key, start, end)
+        data = analyze(log, mag, key, start, end, source_notes=not measured_kinds)
         data['source'] = key
-        if priority == 0:
+        if priority == 0 and not measured_kinds:
             # Exclude ground/disarmed periods from the maintenance decision when logged.
             boundaries = sorted((float(t),bool(state)) for t,state in log.arm)
             boundaries = [item for i,item in enumerate(boundaries) if i == 0 or item[1] != boundaries[i-1][1]]
@@ -190,4 +412,5 @@ def analyze_selection(log, mag, source, start, end):
         return fallback
     data = analyze(log,mag,'',start,end)
     data['source'] = ''
+    data['motor_fit_blocker'] = auto_blocker
     return data

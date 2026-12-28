@@ -1,6 +1,36 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {
+        'v': '1.1.49',
+        'tr': (
+            'Çevrimdışı MagFit, benzinli ve elektrikli itkiyi ayrı değerlendirir. Hibrit VTOL araçlarda '
+            'elektrikli kaldırma ve benzinli ileri itki kollarını ayrı gösterir. Doğrulanmış RPM kanalları '
+            'varsa sürekli dönme aralıklarını kullanır ve hangi ölçümlerin eksik olduğunu belirtir.\n\n'
+            'Uygun tam loglarda modelin, uyarlamada kullanılmayan bölümde sağladığı pusula hatası azalmasını aynı '
+            'araç türü ve veri kaynağı ailesindeki arşiv kayıtlarının ortancası ve çeyrekleriyle karşılaştırır.\n\n'
+            'Ana pencere normal açılışta tam ekran başlar. Ayarlar > Üst şerit bölümünde her düğmeyi '
+            'ayrı ayrı gizleyip geri ekleyebilirsiniz. Dar pencerede sığmayan düğmeler menüye taşınır.'
+        ),
+        'en': (
+            'Offline MagFit handles gasoline and electric propulsion separately. For hybrid VTOL aircraft, '
+            'it reports electric lift and gasoline forward propulsion separately. It uses sustained rotation '
+            'periods when verified RPM channels are available and identifies missing measurements.\n\n'
+            'For eligible full logs, it compares the model’s compass error reduction on data held out '
+            'from fitting with the archive median and quartiles for the same vehicle type and signal family.\n\n'
+            'The main window starts in fullscreen on normal launch. In Settings > Toolbar, you can hide '
+            'and restore each button individually. Buttons that don’t fit in narrow windows move to a menu.'
+        ),
+        'ar': (
+            'يحلّل MagFit دون اتصال الدفع بالبنزين والدفع الكهربائي كلًّا على حدة. وفي طائرات VTOL الهجينة، '
+            'يعرض نتائج الرفع الكهربائي والدفع الأمامي بالبنزين كلًّا على حدة. ويستخدم فترات الدوران المستمر عند '
+            'توفر قنوات موثّقة لسرعة الدوران ويبيّن القياسات الناقصة.\n\n'
+            'في السجلات الكاملة المؤهلة، يقارن مقدار انخفاض خطأ البوصلة في جزء من البيانات خُصّص للتقييم '
+            'بوسيط الأرشيف وربيعياته لنوع المركبة نفسه وعائلة الإشارات نفسها.\n\n'
+            'تفتح النافذة الرئيسية بملء الشاشة عند التشغيل العادي. من الإعدادات > شريط الأدوات يمكنك إخفاء '
+            'كل زر وإعادته على حدة. وتنتقل الأزرار التي لا تتّسع لها النافذة الضيقة إلى قائمة.'
+        ),
+    },
     {'v': '1.1.48', 'tr': '1.1.48: MagFit sonuçları sade bir dille açıklanıyor. Ayrıntıları açarak dayanakları görebilir ve grafiklerde doğrudan tepe noktasına gidebilirsiniz.', 'en': '1.1.48: MagFit results are explained in plain language. Expand the supporting evidence and jump directly to the peak in charts.', 'ar': '1.1.48: تُشرح نتائج MagFit بلغة مبسطة. يمكنك توسيع قسم الأدلة الداعمة والانتقال مباشرةً إلى نقطة الذروة في الرسوم البيانية.'},
     {'v': '1.1.47', 'tr': '1.1.47 sürümünde MagFit sonuçları üç başlık altında gösterilir.\n\n1. Pusula sapması ve tepe zamanı\nÖlçülen pusula sapması ve sapmanın en yüksek değere ulaştığı zaman gösterilir. GPS zamanı mevcutsa tepe zamanı UTC olarak gösterilir.\n\n2. Motor etkisi\nMotorların pusula ölçümleri üzerindeki etkisi gösterilir.\n\n3. Manyetik koruma kararı\nManyetik korumaya ilişkin karar gösterilir.', 'en': 'In 1.1.47, MagFit presents its results under three headings.\n\n1. Compass deviation and peak time\nShows the measured compass deviation and when it peaked. The peak time is shown in UTC when GPS time is available.\n\n2. Motor influence\nShows the effect of the motors on compass readings.\n\n3. Magnetic protection decision\nShows the decision on magnetic protection.', 'ar': 'يعرض MagFit في الإصدار 1.1.47 نتائجه تحت ثلاثة عناوين.\n\n1. انحراف البوصلة ووقت الذروة\nيعرض الانحراف المقاس للبوصلة والوقت الذي بلغ فيه أقصى قيمة. يُعرض وقت الذروة بالتوقيت العالمي المنسق (UTC) عند توفر توقيت GPS.\n\n2. تأثير المحركات\nيعرض تأثير المحركات على قراءات البوصلة.\n\n3. قرار الحماية المغناطيسية\nيعرض القرار المتعلق بالحماية المغناطيسية.'},
     {'v': '1.1.46', 'tr': 'MagFit akım, gaz ve devir kayıtlarını otomatik inceler ve pusula ile manyetik koruma sonucunu gösterir.', 'en': 'Pixhawk now automatically selects the log source for offline MagFit. Manual source selection is no longer needed.', 'ar': 'يختار Pixhawk الآن مصدر السجل تلقائيًا لـ MagFit في وضع عدم الاتصال. لم يعد اختيار المصدر يدويًا ضروريًا.'},

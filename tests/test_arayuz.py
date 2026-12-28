@@ -12,7 +12,9 @@ def test_topbar_order(win):
     tb = win.topbar
     al = tb.al
     ws = [al.itemAt(i).widget() for i in range(al.count()) if al.itemAt(i).widget() is not None]
-    quick = [win.q_open, win.q_companion, win.q_info, win.q_cut, win.q_solve, win.q_rep]
+    assert ws.pop(0) is tb.more
+    quick = [win.q_open, win.q_companion, win.q_info, win.q_cut, win.q_solve, win.q_rep,
+             win.q_find, win.q_settings]
     assert ws[:len(quick)] == quick
     rest = ws[len(quick):]
     assert rest[0] is tb.sync_btn and rest[1] is tb.lan_btn and rest[2] is tb.upd_btn and rest[3] is tb.theme_btn
@@ -27,15 +29,43 @@ def test_narrow_and_paired_titlebar_keeps_window_controls(win, qapp, monkeypatch
     from app.core import mpreview
 
     bar = win.topbar
+    page = win.pages['mp_companion']
+    monkeypatch.setattr(page, 'scan', lambda: None)
+    monkeypatch.setattr(page, 'following', page.following)
+    monkeypatch.setattr(page, 'arrange_on_match', page.arrange_on_match)
+    monkeypatch.setattr(mpreview, 'arrange', lambda *args: True)
     try:
         win.showNormal()
-        win.resize(620, 580)
-        qapp.processEvents()
-        for button in (bar.b_min, bar.b_full, bar.b_close):
-            assert button.isVisible()
-            assert bar.rect().contains(button.mapTo(bar, button.rect().bottomRight()))
+        controls = (bar.more, win.q_find, win.q_settings, bar.upd_btn, bar.b_min, bar.b_full, bar.b_close)
+        for width in (620, 320):
+            win.resize(width, 580)
+            qapp.processEvents()
+            assert bar.width() == width
+            for button in controls:
+                assert button.isVisible()
+                assert bar.rect().contains(button.mapTo(bar, button.rect().topLeft()))
+                assert bar.rect().contains(button.mapTo(bar, button.rect().bottomRight()))
         assert bar.b_half.isHidden() and win.q_open.isHidden()
         assert bar.b_min.x() < bar.b_full.x() < bar.b_close.x()
+        bar._fill_more_menu()
+        actions = {a.text(): a for a in bar.more_menu.actions()}
+        assert bar.sync_btn.toolTip() in actions and bar.lan_btn.toolTip() in actions
+        assert any(a.menu() and len(a.menu().actions()) == 3 for a in actions.values())
+        actions[win.q_companion.toolTip()].trigger()
+        assert win.stack.currentWidget() is win.pages['mp_companion']
+        win.q_settings.click()
+        assert win.stack.currentWidget() is win.pages['settings']
+        win.q_find.click()
+        assert win.find_panel.isVisible()
+        win.find_panel.close()
+        calls = []
+        monkeypatch.setattr(bar.ctl, 'run', lambda **kw: calls.append(kw))
+        bar.upd_btn.click()
+        assert calls == [{'refresh': True}]
+        bar.b_min.click()
+        assert win.isMinimized()
+        win.showNormal()
+        qapp.processEvents()
 
         QTest.mouseDClick(bar, Qt.LeftButton, pos=bar.title.geometry().center())
         qapp.processEvents()
@@ -44,16 +74,17 @@ def test_narrow_and_paired_titlebar_keeps_window_controls(win, qapp, monkeypatch
         win.showNormal()
         win.resize(1600, 800)
         qapp.processEvents()
-        monkeypatch.setattr(mpreview, 'arrange', lambda *args: True)
-        page = win.pages['mp_companion']
+        assert win.q_open.isVisible() and bar.lang_btns['tr'].isVisible()
         monkeypatch.setattr(page, 'hwnd', 1)
         page.side_by_side()
         qapp.processEvents()
-        assert win.q_open.isHidden() and bar.b_full.isVisible()
+        assert win.q_open.isHidden() and all(b.isVisible() for b in controls)
         QTest.mouseClick(bar.b_full, Qt.LeftButton)
         qapp.processEvents()
         assert win.isFullScreen() and not bar.paired
     finally:
+        page.timer.stop()
+        win.goto('analysis')
         win.start()
 
 
@@ -69,6 +100,39 @@ def test_settings_contact_last_and_core_cards(win):
     assert keys[-1] == 'contact' and ws[-1].property('fcCard') == 'contact'      # Admin ile iletişim EN SONDA
 
 
+def test_toolbar_buttons_can_be_removed_and_restored(win, qapp):
+    from PySide6.QtTest import QTest
+    from app.core.settings import Settings
+
+    win.goto('settings')
+    bar = win.topbar
+    checks = win.pages['settings'].toolbar_checks
+    assert checks.keys() == bar.buttons.keys()
+    try:
+        bar.set_paired(True)
+        for key, checkbox in checks.items():
+            assert checkbox.text()
+            checkbox.setChecked(False)
+            assert not bar.is_enabled_in_toolbar(key)
+            assert bar.buttons[key].isHidden()
+        assert set(Settings()['toolbar_hidden']) == checks.keys()
+        bar._fill_more_menu()
+        assert bar.more_menu.isEmpty()
+        win.goto('analysis')
+        QTest.keyClick(win, Qt.Key_Comma, Qt.ControlModifier)
+        assert win.stack.currentWidget() is win.pages['settings']
+        for checkbox in checks.values():
+            checkbox.setChecked(True)
+        qapp.processEvents()
+        assert Settings()['toolbar_hidden'] == []
+        assert all(bar.buttons[key].isVisible() for key in ('settings', 'update', 'minimize', 'fullscreen', 'close'))
+    finally:
+        for checkbox in checks.values():
+            checkbox.setChecked(True)
+        bar.set_paired(False)
+        win.goto('analysis')
+
+
 def test_klasik_scheme_is_old_look(win):
     from fccore import style
     assert 'klasik' in style.schemes() and style.schemes()[0] == 'falcon'
@@ -76,6 +140,40 @@ def test_klasik_scheme_is_old_look(win):
     style.set_scheme('klasik')
     assert style.tok('bg').lower() == '#0f172a' and style.tok('sidebar-bg').lower() == '#0b1222'
     style.set_scheme('falcon')
+
+
+def test_appearance_selection_persists_and_recolors(win, qapp, tmp_path):
+    from PySide6.QtWidgets import QDialog
+    from fccore import storage, style
+    from fccore.scheme_picker import SchemePicker
+
+    original = storage.path()
+    dialog = QDialog(win)
+    dialog.resize(100, 100)
+    try:
+        storage.use(str(tmp_path))
+        style.apply()
+        picker = win.pages['settings'].findChild(SchemePicker)
+        schemes = {b.sid: b for b in picker.btns}
+        assert schemes['falcon'].isChecked() and style.theme() == 'dark'
+        dialog.show()
+        qapp.processEvents()
+        surfaces = (win.topbar, win.root, dialog)
+        before = [w.grab().toImage() for w in surfaces]
+        schemes['klasik'].click()
+        assert schemes['klasik'].isChecked()
+        assert all(w.grab().toImage() != old for w, old in zip(surfaces, before))
+        style.set_theme('light')
+        storage.use(str(tmp_path))
+        style.apply()
+        assert style.scheme() == 'klasik' and style.theme() == 'light'
+        assert schemes['klasik'].isChecked()
+        schemes['falcon'].click()
+        assert storage.get('scheme') == 'falcon'
+    finally:
+        dialog.close()
+        storage.use(original)
+        style.apply()
 
 
 def test_language_switch_rtl_and_rebuild(win, qapp):

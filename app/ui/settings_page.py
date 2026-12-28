@@ -27,6 +27,17 @@ class SettingsPage(Page):
         from fccore import cards as FC
         from .tips import card as tips_card
         v.addWidget(FC.look_card())
+        toolbar = QGroupBox(t('toolbar_settings'))
+        toolbar_layout = QVBoxLayout(toolbar)
+        toolbar_layout.addWidget(label(t('toolbar_help'), 'muted', wrap=True))
+        self.toolbar_checks = {}
+        for key in win.topbar.buttons:
+            checkbox = QCheckBox(win.topbar.button_label(key))
+            checkbox.setChecked(win.topbar.is_enabled_in_toolbar(key))
+            checkbox.toggled.connect(lambda visible, key=key: win.topbar.set_enabled_in_toolbar(key, visible))
+            toolbar_layout.addWidget(checkbox)
+            self.toolbar_checks[key] = checkbox
+        v.addWidget(toolbar)
         v.addWidget(tips_card())
 
         # Genel

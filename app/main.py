@@ -15,7 +15,7 @@ def main():
     if '--check-modules' in sys.argv:
         return check_modules(sys.argv)
     from PySide6.QtWidgets import QApplication
-    from PySide6.QtCore import Qt
+    from PySide6.QtCore import QTimer, Qt
     from app.ui.common import app_icon
     from app.version import APP_NAME
     app = QApplication(sys.argv)
@@ -25,6 +25,8 @@ def main():
     bundle = sys.argv[sys.argv.index('--import-bundle') + 1] if '--import-bundle' in sys.argv[:-1] else None
     companion = '--mp-companion' in sys.argv
     apply_update = '--apply-update' in sys.argv
+    relaunch = any(a.partition('=')[0] in ('--fc-updated', '--fc-update-failed')
+                   for a in sys.argv[1:])
     companion_dev = os.getenv('PIXHAWK_MP_DEV') == '1' and not getattr(sys, 'frozen', False)
     # Tek örnek: program açıksa dosyayı mevcut pencereye gönder
     from PySide6.QtNetwork import QLocalServer, QLocalSocket
@@ -36,8 +38,9 @@ def main():
         sname += '-MP-dev'
     sock = QLocalSocket(); sock.connectToServer(sname)
     if sock.waitForConnected(300):
-        request = ('bundle:' + bundle if bundle else 'mp-companion:' if companion else
-                   'apply-update:' if apply_update else 'magfit:' if magdev and not files else files[0] if files else '')
+        request = ('apply-update:' if apply_update else 'update-relaunch:' if relaunch else
+                   'bundle:' + bundle if bundle else 'mp-companion:' if companion else
+                   'magfit:' if magdev and not files else files[0] if files else '')
         sock.write((request + '\n').encode('utf-8')); sock.flush(); sock.waitForBytesWritten(1000); sock.disconnectFromServer()
         return
     QLocalServer.removeServer(sname)
@@ -47,38 +50,53 @@ def main():
     crash.install()                       # yerel kayıt; fccore.crash bunu sarar (kabuk.init)
     settings = Settings()
     from app.ui import kabuk
-    core = kabuk.init(app, settings, auto_update=not magdev and not companion_dev and bool(settings.get('auto_update_check', True)))
+    background = apply_update or relaunch
+    core = kabuk.init(app, settings, auto_update=not apply_update and not magdev and not companion_dev
+                      and bool(settings.get('auto_update_check', True)), startup_dialogs=not background)
     from app.ui.main_window import MainWindow
     from app.ui import ajan
     ajan.kur()
     w = MainWindow(settings, core)
+    if background:
+        core.updates.notice_allowed = lambda: w.isVisible() and not w.isMinimized() and (
+            not w.testAttribute(Qt.WA_ShowWithoutActivating) or w.isActiveWindow())
     crash.set_callback(lambda p: w.crashed.emit(p))
 
     def incoming():
-        c = server.nextPendingConnection()
-        if not c: return
-        c.waitForReadyRead(1000)
-        p = bytes(c.readAll()).decode('utf-8', 'replace').strip()
-        w.open_req.emit(p)
-    server.newConnection.connect(incoming)
-    if not w.login():
+        while server.hasPendingConnections():
+            c = server.nextPendingConnection()
+            if not c.bytesAvailable():
+                c.waitForReadyRead(1000)
+            data = bytes(c.readAll())
+            c.deleteLater()
+            if data:
+                w.open_req.emit(data.decode('utf-8', 'replace').strip())
+
+    if not w.login(allow_prompt=not background):
         crash.shutdown(); return
-    w.apply_role(); w.show_start()
-    kabuk.after_show(core, w)
+    w.apply_role()
+    if relaunch and not apply_update:
+        w.restore_after_update(kabuk.take_update_window_state())
+    elif not apply_update:
+        w.show_start(windowed=companion)
+    if not apply_update:
+        kabuk.after_show(core, w, startup_dialogs=not relaunch)
     ajan.baslat(app, w)
-    if '--magfit' in sys.argv:
-        w.goto('magfit')
-    elif companion:
-        w.open_companion()
     if apply_update:
-        from PySide6.QtCore import QTimer
-        QTimer.singleShot(0, w.do_update)
-    for a in files:
-        w.open_log(a); break
-    if bundle:
-        from PySide6.QtCore import QTimer
+        QTimer.singleShot(0, lambda: w.apply_update_request(exit_when_hidden=True))
+    elif not relaunch and '--magfit' in sys.argv:
+        w.goto('magfit')
+    elif not relaunch and companion:
+        w.open_companion()
+    if files and not background:
+        w.open_log(files[0])
+    if bundle and not background:
         from app.ui.paketler_ui import run_import
         QTimer.singleShot(1500, lambda: run_import(w, bundle))
+    core.updates.restart_requested.connect(lambda: kabuk.save_update_window_state(w))
+    server.newConnection.connect(incoming)
+    if server.hasPendingConnections():
+        QTimer.singleShot(0, incoming)
     rc = app.exec()
     crash.shutdown()
     sys.exit(rc)

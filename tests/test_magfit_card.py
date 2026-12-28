@@ -24,5 +24,14 @@ class TestResultCard(unittest.TestCase):
         for slope, expected in [(1,'Az'),(5,'Orta'),(10,'Çok')]:
             data['model']=(0,np.array([slope,0,0]),60,20)
             self.assertEqual(motor_summary(data)[1],expected)
-        data['model']=(0,np.array([10,0,0]),60,59)
-        self.assertEqual(motor_summary(data)[1],'Belirlenemedi')
+        data['model']=(0,np.array([10,0,0]),60,48)
+        _, degree, basis = motor_summary(data)
+        self.assertEqual(degree,'Belirlenemedi')
+        self.assertIn('daha önce görmediği son üçte birde',basis)
+        self.assertIn('60.0 mG',basis)
+        self.assertIn('48.0 mG',basis)
+        self.assertIn('%20',basis)
+        self.assertIn('200 eşleşen örnek',basis)
+
+        data['source'] = 'CTUN.ThO'
+        self.assertIn('gaz komutudur',motor_summary(data)[2])

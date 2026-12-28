@@ -64,6 +64,10 @@ QWidget#fcNav {{ background: transparent; }}
 QLabel#pxLogInfo {{ color: {muted}; }}
 QPushButton[fc~="nav-item"] {{ padding-top: {navp}; padding-bottom: {navp}; }}
 QLabel#fcBrandName {{ font-size: {brand}; }}
+QPushButton#pxToolbarMore::menu-indicator {{ image: none; width: 0; }}
+QFrame#fcTopbar QPushButton[fc~="update-act"] {{
+    padding: 0; min-width: 34px; max-width: 34px; min-height: 34px; max-height: 34px;
+}}
 '''.format(onacc=q(T['on-accent']), grad=grad, focus=q(T['focus']), h1=px(20), h2=px(15), label=q(T['label']), muted=q(T['muted']),
            topbar=q(T['topbar-bg']), navp=px(7), brand=px(15), border=q(T['border']), text=q(T['text']), pbh=px(18), fs12=px(12))
 
@@ -217,10 +221,8 @@ def _open_installed_update(plan):
         target = os.path.join(directory, 'PixhawkLogAnaliz.exe')
         if not os.path.isfile(target):
             raise UpdateError('NOT_PACKAGED')
-        args = [target]
         if cmp(version, plan['version']) < 0:
-            args.append('--apply-update')
-        _spawn_detached(args, cwd=directory)
+            _spawn_detached([target, '--apply-update'], cwd=directory)
         return version
     except OSError as exc:
         raise UpdateError('NOT_PACKAGED') from exc
@@ -231,7 +233,7 @@ class Core:
     updates = None
 
 
-def init(app, settings, auto_update=True):
+def init(app, settings, auto_update=True, startup_dialogs=True):
     """storage → dil → şemalar/QSS → iletişim → çökme → güncelleme → neler yeni. Döner: Core."""
     from fccore import contact, crash as fcrash, whatsnew, onboarding
     old_user = os.path.isfile(settings.path)
@@ -273,7 +275,11 @@ def init(app, settings, auto_update=True):
         # (Ayarlar → Hakkında → "Rehberi yeniden aç" ile her zaman açılabilir)
         storage.set('whatsnew.seen', '1.0.0')
         storage.set('onboarding.done', True)
-    core.whatsnew_shown = whatsnew.start(VERSION, notes=notes_for)
+    if startup_dialogs:
+        core.whatsnew_shown = whatsnew.start(VERSION, notes=notes_for)
+    else:
+        whatsnew.cfg.update(version=VERSION, notes=notes_for)
+        core.whatsnew_shown = False
     core.onboarding = {'firebase': False, 'ai': True, 'on_ai': lambda v: _on_ai(settings, v)}
     return core
 
@@ -294,12 +300,28 @@ def _on_ai(settings, v):
     settings.save()
 
 
-def after_show(core, parent=None):
+def save_update_window_state(window):
+    from PySide6.QtCore import Qt
+    storage.set('update.window', {
+        'visible': window.isVisible(),
+        'state': (window.windowState() & ~Qt.WindowActive).value,
+    })
+
+
+def take_update_window_state():
+    state = storage.get('update.window')
+    if state is not None:
+        storage.remove('update.window')
+    return state
+
+
+def after_show(core, parent=None, startup_dialogs=True):
     from PySide6.QtCore import QTimer
     failed = [a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--fc-update-failed=')]
     if failed:
         from fccore.widgets import toast
-        QTimer.singleShot(1200, lambda: toast(fi18n.t('fc.update.failed', {'e': 'v' + failed[0]}), 'error', 9000))
-    if not core.whatsnew_shown:
+        QTimer.singleShot(1200, lambda: toast(fi18n.t('fc.update.failed', {'e': 'v' + failed[0]}), 'error', 9000,
+                                             parent=parent))
+    if startup_dialogs and not core.whatsnew_shown:
         from fccore import onboarding as ob
         QTimer.singleShot(700, lambda: ob.maybe_start(**core.onboarding))
