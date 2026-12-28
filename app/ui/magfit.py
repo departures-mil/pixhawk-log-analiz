@@ -14,6 +14,26 @@ def result_card(deviation, motor, protection):
     return '<br>'.join(f'<b>{title}</b> — {escape(value)}' for title,value in rows)
 
 
+def motor_summary(data):
+    source = data['source']
+    model = data['model']
+    unknown = ('Bu uçuşta motorun pusulayı etkilediği doğrulanamadı.', 'Belirlenemedi', '')
+    if model is None or source.startswith('VIBE') or model[2] <= 0 or model[3] >= .8*model[2]:
+        return unknown
+    field = np.linalg.norm(data['ref'],axis=1)
+    valid = np.isfinite(data['x']) & np.isfinite(field) & (field > 0) & np.isfinite(data['residual'])
+    if valid.sum() < 150:
+        return unknown
+    low, high = np.percentile(data['x'][valid],[20,80])
+    ratio = (high-low)*np.linalg.norm(model[1])/np.median(field[valid])
+    if not np.isfinite(ratio) or high<=low:
+        return unknown
+    degree = 'Az' if ratio < .10 else 'Orta' if ratio < .30 else 'Çok'
+    return ('Motor yükü değişirken pusula ölçümü de değişti.',degree,
+            f'Modelin tahmin ettiği değişim yerel manyetik alanın %{100*ratio:.1f} kadarıdır. '
+            'Gösterim ölçeği: %10 altı az, %10–30 arası orta, %30 ve üzeri çok. Bu sınırlar uygulamanın tarama ölçeğidir.')
+
+
 def peak_description(data, log):
     residual = data['residual']
     valid = np.flatnonzero(np.isfinite(residual))
@@ -103,6 +123,16 @@ class MagFitPage(QWidget):
         self.result.setWordWrap(True)
         self.result.setStyleSheet("padding: 8px; border-left: 3px solid #0799b3; background: rgba(0,155,183,0.07)")
         body.addWidget(self.result)
+        actions = QHBoxLayout()
+        self.why = QPushButton('Neden?')
+        self.why.setCheckable(True)
+        self.why.toggled.connect(self.result.setVisible)
+        self.peak_btn = QPushButton('Grafikte göster')
+        self.peak_btn.clicked.connect(self.focus_peak)
+        for button in (self.why,self.peak_btn):
+            actions.addWidget(button)
+            button.hide()
+        body.addLayout(actions)
         self.chart = QVBoxLayout()
         body.addLayout(self.chart,1)
         self.params = QTextBrowser()
@@ -115,7 +145,17 @@ class MagFitPage(QWidget):
         for w in (self.start,self.end):
             w.valueChanged.connect(self.invalidate)
 
+    def focus_peak(self):
+        time, first, last = self.peak_window
+        self.bar.push_current()
+        self.canvas.figure.axes[0].set_xlim(max(first,time-5),min(last,time+5))
+        self.peak_mark.set_visible(True)
+        self.canvas.draw_idle()
+
     def invalidate(self,*args):
+        self.why.setChecked(False)
+        self.why.hide()
+        self.peak_btn.hide()
         self.summary.hide()
         self.serial += 1
         self.result.show()
@@ -210,17 +250,18 @@ class MagFitPage(QWidget):
         protection, _ = data.get('decision') or protection_assessment(data,source)
         if protection == 'KARAR İÇİN VERİ YETERSİZ':
             protection = 'Değişim gerekliliği bu kayıttan belirlenemedi.'
-        model = data['model']
-        if model is None or source.startswith('VIBE'):
-            motor = 'Bu kayıttan motor etkisi doğrulanamadı.'
-        elif model[3] < .8 * model[2]:
-            motor = f'{source} ile pusula sapması arasında ilişki görüldü.'
-        else:
-            motor = f'{source} ile güçlü bir ilişki görülmedi.'
-        deviation = f'{status} · {peak_description(data,self.log)}'
+        motor, degree, basis = motor_summary(data)
+        calibration = ('Pusula kalibrasyonunun kontrol edilmesi iyi olur.' if status=='BELİRGİN SAPMA'
+                       else 'Bu ölçümler kalibrasyon gerekliliğini göstermiyor.' if status=='İYİ UYUM'
+                       else 'Bu kayıttan kalibrasyon gerekliliği belirlenemedi.')
+        peak = peak_description(data,self.log)
+        self.result.setText('\n'.join(filter(None,[f'Kaynak: {source}' if source else '',peak,basis,*data['notes']])))
+        self.why.show()
         color = {'İYİ UYUM':'#126448','İNCELEYİN':'#824a08','BELİRGİN SAPMA':'#932d36'}.get(status,'#435267')
         self.summary.setStyleSheet(f'background:{color}; color:white; padding:10px; font-size:11pt; font-weight:600')
-        self.summary.setText(result_card(deviation, motor, protection))
+        self.summary.setText(f'<b>{escape(motor)}</b><br>Etki derecesi: {degree} (tahmini)<br>'
+                             f'Kalibrasyon: {escape(calibration)}<br>Manyetik koruma: {escape(protection)}<br>'
+                             f'Pusula sapması: {escape(peak)}')
         self.summary.show()
         fig = self.canvas.figure
         for selector in getattr(self,'spans',[]):
@@ -261,6 +302,12 @@ class MagFitPage(QWidget):
             ax.set_title(ax.get_title(loc='left')+'  |  '+caption,loc='left',fontsize=8,wrap=True)
         if t.max()>t.min():
             axes[0].set_xlim(t.min(),t.max())
+        valid = np.flatnonzero(np.isfinite(data['residual']))
+        if valid.size and t.max()>t.min():
+            peak_time = t[valid[np.argmax(data['residual'][valid])]]
+            self.peak_window = (peak_time,t.min(),t.max())
+            self.peak_mark = axes[-1].axvline(peak_time,color='#a52a2a',ls='--',visible=False)
+            self.peak_btn.show()
         self.canvas.show()
         self.bar.show()
         self.canvas.draw_idle()

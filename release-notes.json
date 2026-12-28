@@ -1,5 +1,5 @@
 {
- "tr": "1.1.47 sürümünde MagFit sonuçları üç başlık altında gösterilir.\n\n1. Pusula sapması ve tepe zamanı\nÖlçülen pusula sapması ve sapmanın en yüksek değere ulaştığı zaman gösterilir. GPS zamanı mevcutsa tepe zamanı UTC olarak gösterilir.\n\n2. Motor etkisi\nMotorların pusula ölçümleri üzerindeki etkisi gösterilir.\n\n3. Manyetik koruma kararı\nManyetik korumaya ilişkin karar gösterilir.",
- "en": "In 1.1.47, MagFit presents its results under three headings.\n\n1. Compass deviation and peak time\nShows the measured compass deviation and when it peaked. The peak time is shown in UTC when GPS time is available.\n\n2. Motor influence\nShows the effect of the motors on compass readings.\n\n3. Magnetic protection decision\nShows the decision on magnetic protection.",
- "ar": "يعرض MagFit في الإصدار 1.1.47 نتائجه تحت ثلاثة عناوين.\n\n1. انحراف البوصلة ووقت الذروة\nيعرض الانحراف المقاس للبوصلة والوقت الذي بلغ فيه أقصى قيمة. يُعرض وقت الذروة بالتوقيت العالمي المنسق (UTC) عند توفر توقيت GPS.\n\n2. تأثير المحركات\nيعرض تأثير المحركات على قراءات البوصلة.\n\n3. قرار الحماية المغناطيسية\nيعرض القرار المتعلق بالحماية المغناطيسية."
+ "tr": "1.1.48: MagFit sonuçları sade bir dille açıklanıyor. Ayrıntıları açarak dayanakları görebilir ve grafiklerde doğrudan tepe noktasına gidebilirsiniz.",
+ "en": "1.1.48: MagFit results are explained in plain language. Expand the supporting evidence and jump directly to the peak in charts.",
+ "ar": "1.1.48: تُشرح نتائج MagFit بلغة مبسطة. يمكنك توسيع قسم الأدلة الداعمة والانتقال مباشرةً إلى نقطة الذروة في الرسوم البيانية."
 }

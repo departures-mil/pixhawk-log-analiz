@@ -16,3 +16,13 @@ class TestResultCard(unittest.TestCase):
         text = peak_description(dict(residual=[np.nan]),None)
         self.assertIn('bulunmuyor',text)
         self.assertEqual(result_card(text,'a','b').count('<b>'),3)
+
+    def test_degree_needs_supported_model(self):
+        from app.ui.magfit import motor_summary
+        data=dict(source='BAT.Curr', x=np.tile([0.,20.],100),ref=np.tile([500.,0.,0.],(200,1)),residual=np.ones(200), model=None)
+        self.assertEqual(motor_summary(data)[1],'Belirlenemedi')
+        for slope, expected in [(1,'Az'),(5,'Orta'),(10,'Çok')]:
+            data['model']=(0,np.array([slope,0,0]),60,20)
+            self.assertEqual(motor_summary(data)[1],expected)
+        data['model']=(0,np.array([10,0,0]),60,59)
+        self.assertEqual(motor_summary(data)[1],'Belirlenemedi')
