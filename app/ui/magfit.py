@@ -1,10 +1,38 @@
 """Local-only compass workbench."""
 from pathlib import Path
+from datetime import datetime, timezone
+from html import escape
 import numpy as np
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,
     QDoubleSpinBox,QTabWidget,QTextBrowser,QFileDialog,QScrollArea)
 from ..core import magfit as mf
 from .common import run_bg
+
+def result_card(deviation, motor, protection):
+    rows = [('Pusula sapması ve zamanı', deviation), ('Motorun etkisi', motor),
+            ('Manyetik koruma değişimi', protection)]
+    return '<br>'.join(f'<b>{title}</b> — {escape(value)}' for title,value in rows)
+
+
+def peak_description(data, log):
+    residual = data['residual']
+    valid = np.flatnonzero(np.isfinite(residual))
+    if not valid.size:
+        return 'Referansla karşılaştırılabilir pusula ölçümü bulunmuyor.'
+    index = valid[np.argmax(residual[valid])]
+    elapsed = float(data['t'][index])
+    milliseconds = round(elapsed * 1000)
+    minutes, rest = divmod(milliseconds, 60000)
+    seconds, fraction = divmod(rest, 1000)
+    stamp = log.unix_at(elapsed)
+    clock = 'GPS saati kaydedilmemiş'
+    if stamp is not None and np.isfinite(stamp):
+        try:
+            clock = datetime.fromtimestamp(stamp,timezone.utc).isoformat(sep=' ',timespec='milliseconds').replace('+00:00',' UTC')
+        except (OverflowError, OSError, ValueError):
+            pass
+    return f'En büyük fark {residual[index]:.1f} mG · logda {minutes} dk {seconds:02d},{fraction:03d} sn · {clock}'
+
 
 GUIDE = """
 <h2>1 · Ölçümü doğrula</h2>
@@ -145,6 +173,9 @@ class MagFitPage(QWidget):
         if self.log is None:
             return
         self.invalidate()
+        if not self.mag.count():
+            self.show_unavailable('Bu logda üç eksenli pusula ölçümü bulunmuyor.')
+            return
         if self.start.value()>=self.end.value():
             self.result.setText('Bitiş başlangıçtan sonra olmalı.')
             return
@@ -153,7 +184,14 @@ class MagFitPage(QWidget):
         self.result.setText('Alan ve yük ilişkisi hesaplanıyor…')
         run_bg(lambda:mf.analyze_selection(*args),
                on_done=lambda data:self.render_data(data) if token==self.serial else None,
-               on_fail=lambda e:self.result.setText(str(e)) if token==self.serial else None)
+               on_fail=lambda e:self.show_unavailable(e) if token==self.serial else None)
+
+    def show_unavailable(self, reason):
+        self.result.hide()
+        self.summary.setStyleSheet('background:#435267;color:white;padding:10px;font-size:11pt')
+        self.summary.setText(result_card(str(reason), 'Motor etkisi ölçülemedi.',
+                                         'Değişim gerekliliği belirlenemedi.'))
+        self.summary.show()
 
     def render_data(self,data):
         from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg,NavigationToolbar2QT
@@ -169,24 +207,20 @@ class MagFitPage(QWidget):
         from ..core.chart_status import compass_status, protection_assessment
         source = data['source']
         status, _, _, captions = compass_status(data,source)
-        protection, action = data.get('decision') or protection_assessment(data,source)
+        protection, _ = data.get('decision') or protection_assessment(data,source)
         if protection == 'KARAR İÇİN VERİ YETERSİZ':
-            protection = 'Koruma değişimi gerekliliği bu kayıttan belirlenemedi.'
-            if source and not source.endswith('.Curr') and data['model'] is not None:
-                before, after = data['model'][2:]
-                action = f'{source} ile sapma arasında ilişki görüldü.' if after < .8*before else f'{source} ile güçlü bir ilişki görülmedi.'
-            else:
-                action = 'Motor akımına bağlı etki doğrulanamadı.'
+            protection = 'Değişim gerekliliği bu kayıttan belirlenemedi.'
+        model = data['model']
+        if model is None or source.startswith('VIBE'):
+            motor = 'Bu kayıttan motor etkisi doğrulanamadı.'
+        elif model[3] < .8 * model[2]:
+            motor = f'{source} ile pusula sapması arasında ilişki görüldü.'
         else:
-            action = action.split('Önce ')[0].split('İkinci pusulayı')[0].strip()
-        good = np.isfinite(data['residual'])
-        peak = ''
-        if good.any():
-            i = np.nanargmax(data['residual'])
-            peak = f" • En büyük fark {data['residual'][i]:.0f} mG, T+{data['t'][i]:.1f} s"
+            motor = f'{source} ile güçlü bir ilişki görülmedi.'
+        deviation = f'{status} · {peak_description(data,self.log)}'
         color = {'İYİ UYUM':'#126448','İNCELEYİN':'#824a08','BELİRGİN SAPMA':'#932d36'}.get(status,'#435267')
         self.summary.setStyleSheet(f'background:{color}; color:white; padding:10px; font-size:11pt; font-weight:600')
-        self.summary.setText(f'Manyetik koruma • {protection}\n{action}\nPusula • {status}{peak}')
+        self.summary.setText(result_card(deviation, motor, protection))
         self.summary.show()
         fig = self.canvas.figure
         for selector in getattr(self,'spans',[]):
