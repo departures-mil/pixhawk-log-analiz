@@ -13,7 +13,7 @@ def test_topbar_order(win):
     al = tb.al
     ws = [al.itemAt(i).widget() for i in range(al.count()) if al.itemAt(i).widget() is not None]
     assert ws.pop(0) is tb.more
-    quick = [win.q_open, win.q_companion, win.q_info, win.q_cut, win.q_solve, win.q_rep,
+    quick = [win.q_open, win.q_telemetry, win.q_companion, win.q_info, win.q_cut, win.q_solve, win.q_rep,
              win.q_find, win.q_settings]
     assert ws[:len(quick)] == quick
     rest = ws[len(quick):]

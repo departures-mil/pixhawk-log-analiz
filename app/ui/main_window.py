@@ -419,13 +419,14 @@ class MainWindow(FcWindow):
         self.q_find = fbutton('', 'icon-btn', icon='search', role='muted')
         self.q_settings = fbutton('', 'icon-btn', icon='settings', role='muted', slot=lambda: self.goto('settings'))
         self.q_open = fbutton('📂', 'icon-btn', slot=lambda: self.pick_log())
+        self.q_telemetry = fbutton('📡', 'icon-btn', slot=self.open_telemetry)
         self.q_info = fbutton('✈', 'icon-btn', slot=lambda: self.edit_flight_info())
         self.q_solve = fbutton('🩺', 'icon-btn', slot=lambda: self.goto('solver'))
         self.q_rep = fbutton('📄', 'icon-btn', slot=lambda: self.export_report())
         self.q_cut = fbutton('✂', 'icon-btn', slot=lambda: self.cut_log())
         self.q_companion = fbutton('⇄', 'icon-btn', slot=self.open_companion)
         quick = {
-            'open': self.q_open, 'companion': self.q_companion, 'flight_info': self.q_info,
+            'open': self.q_open, 'telemetry': self.q_telemetry, 'companion': self.q_companion, 'flight_info': self.q_info,
             'cut': self.q_cut, 'solver': self.q_solve, 'report': self.q_rep,
             'find': self.q_find, 'settings': self.q_settings,
         }
@@ -450,7 +451,7 @@ class MainWindow(FcWindow):
     def build(self):
         self.setWindowTitle(t('app'))
         self.brand_name.setText(t('app')); self.brand_tag.setText(fi18n.t('px.tag'))
-        for b, key in ((self.q_open, 'open_log'), (self.q_info, 'fi_title'),
+        for b, key in ((self.q_open, 'open_log'), (self.q_telemetry, 'tel_title'), (self.q_info, 'fi_title'),
                        (self.q_solve, 'nav_solver'), (self.q_companion, 'nav_mp_companion'),
                        (self.q_rep, 'export'), (self.q_cut, 'cut_tip'), (self.q_find, 'toolbar_find'),
                        (self.q_settings, 'nav_settings'), (self.topbar.more, 'toolbar_more')):
@@ -559,6 +560,16 @@ class MainWindow(FcWindow):
                 self.show()
 
     # ------------------------------------------------------------ log açma
+    def open_telemetry(self):
+        from .telemetry import TelemetryDialog
+        dialog = TelemetryDialog(self)
+        try:
+            if dialog.exec() and dialog.path:
+                self.open_log(dialog.path)
+        finally:
+            dialog.stop()
+            dialog.deleteLater()
+
     def pick_log(self):
         p, _ = QFileDialog.getOpenFileName(self, t('open_log'), '', 'Pixhawk log (*.bin *.BIN *.tlog *.log);;All (*.*)')
         if p: self.open_log(p)

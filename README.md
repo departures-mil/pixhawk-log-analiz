@@ -3,6 +3,12 @@
 Pixhawk / ArduPilot **.BIN** (DataFlash) ve **.tlog** uçuş loglarını analiz eden, öğretici kalitede Windows masaüstü programı.
 Türkçe · English · العربية (sağdan sola).
 
+## USB, standart telemetri ve RFD ile kayıt
+
+Yer modemini laptopa USB ile, eşleşmiş diğer modemi Pixhawk’ın MAVLink yayını yapan TELEM portuna bağlayın. Doğrudan kablolu kullanımda Pixhawk’ı USB ile laptopa takın. Mission Planner aynı COM portunu kullanıyorsa önce oradaki bağlantıyı kapatın.
+
+Üst çubukta 📡 **Telemetri bağlantısı** düğmesini açın (dar pencerede **Diğer** menüsünde). Profil ve COM portunu seçin. Standart telemetri ve RFD için başlangıç hızı 57600, doğrudan USB için 115200 baud’dur. Hızı cihazın yapılandırılmış seri hızına göre değiştirebilirsiniz. **Bağlan ve kaydet** ile kayıt başlar. Uygulama araçtan kalp atışı aldığında **Pixhawk bağlı** yazar. Paket sayacı ilerlerken **Kaydı bitir ve analiz et** ile kaydı mevcut analiz ekranına aktarın. Kayıtlar Belgeler klasörünün altında `Pixhawk/Telemetry` içine zaman damgalı `.tlog` olarak yazılır.
+
 ## Öne çıkanlar
 - **Kırım / sorunlu / normal uçuş kararı**, kanıtlarıyla birlikte
 - **Kök neden motoru** (GPS, EKF, batarya, radyo, stall, titreşim, pusula, güç, kontrol, motor/ESC/pervane) ve olay zinciri, nasıl önlenir

@@ -3,6 +3,7 @@ psutil>=7.2,<8; sys_platform == "win32"
 matplotlib>=3.8
 numpy>=1.26
 pymavlink>=2.4.41
+pyserial>=3.5
 python-docx>=1.1
 reportlab>=4.0
 qrcode>=7.4

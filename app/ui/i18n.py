@@ -300,3 +300,19 @@ from .i18n19 import U19 as _U19  # noqa: E402
 U.update(_U19)
 U['nav_magfit'] = ('MagFit · Motor ve Pusula', 'MagFit · Motor & Compass', 'MagFit · المحرك والبوصلة')
 U['nav_mp_companion'] = ('Mission Planner ile Beraber Aç', 'Open with Mission Planner', 'افتح مع Mission Planner')
+U.update({
+    'tel_title': ('Telemetri bağlantısı', 'Telemetry connection', 'اتصال القياس عن بعد'),
+    'tel_radio': ('Standart telemetri (SiK tipi)', 'Standard telemetry (SiK type)', 'قياس عن بعد قياسي (نوع SiK)'),
+    'tel_link': ('Bağlantı', 'Connection', 'الاتصال'),
+    'tel_port': ('Seri port', 'Serial port', 'المنفذ التسلسلي'),
+    'tel_refresh': ('Portları yenile', 'Refresh ports', 'تحديث المنافذ'),
+    'tel_empty': ('Modemi veya Pixhawk’ı USB ile takıp portları yenile.', 'Plug in the modem or Pixhawk and refresh ports.', 'صِل المودم أو Pixhawk ثم حدّث المنافذ.'),
+    'tel_connect': ('Bağlan ve kaydet', 'Connect and record', 'اتصال وتسجيل'),
+    'tel_wait': ('Port açık. Pixhawk kalp atışı bekleniyor…', 'Port open. Waiting for Pixhawk heartbeat…', 'المنفذ مفتوح. بانتظار نبضة Pixhawk…'),
+    'tel_check': ('Pixhawk yanıtı bekleniyor. Portu, seri hızı ve TELEM bağlantısını kontrol et.', 'Waiting for Pixhawk. Check port, baud rate and TELEM connection.', 'بانتظار Pixhawk. تحقق من المنفذ والسرعة واتصال TELEM.'),
+    'tel_ok': ('Pixhawk bağlı', 'Pixhawk connected', 'Pixhawk متصل'),
+    'tel_lost': ('Pixhawk kalp atışı kesildi. Bağlantı bekleniyor…', 'Heartbeat lost. Waiting for link…', 'انقطعت النبضة. بانتظار الاتصال…'),
+    'tel_count': ('Kaydedilen MAVLink paketi · {n}', 'MAVLink packets recorded · {n}', 'حزم MAVLink المسجلة · {n}'),
+    'tel_error': ('Seri port veya kayıt hatası · {error}', 'Serial port or recording error · {error}', 'خطأ في المنفذ أو التسجيل · {error}'),
+    'tel_analyze': ('Kaydı bitir ve analiz et', 'Finish recording and analyze', 'إنهاء التسجيل والتحليل'),
+})
