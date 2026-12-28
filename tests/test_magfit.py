@@ -16,6 +16,20 @@ class TestMagfit(unittest.TestCase):
         L.msgs['BAT']=Series(t=t,Curr=self.x)
         L.msgs['MAG']=Series(t=t,**dict(zip(['MagX','MagY','MagZ'],(field+self.x[:,None]*[1,-2,3]).T)))
 
+    def test_auto_skips_static_current(self):
+        from app.core.magfit import analyze_selection, AUTO_SOURCE
+        self.log.msgs['CTUN'] = Series(t=self.log.s('BAT').t,ThO=self.x.copy())
+        self.x[:] = 0
+        data = analyze_selection(self.log,'MAG',AUTO_SOURCE,0,60)
+        self.assertEqual(data['source'],'CTUN.ThO')
+
+    def test_auto_without_motor_data(self):
+        from app.core.magfit import analyze_selection, AUTO_SOURCE
+        self.x[:] = 0
+        data = analyze_selection(self.log,'MAG',AUTO_SOURCE,0,60)
+        self.assertEqual(data['source'],'')
+        self.assertTrue(np.isfinite(data['residual']).all())
+
     def test_fit(self):
         data = analyze(self.log,'MAG','BAT.Curr',0,60)
         np.testing.assert_allclose(data['model'][1],[-1,2,-3],atol=1e-6)

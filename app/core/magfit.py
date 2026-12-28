@@ -131,3 +131,63 @@ def analyze(log,mag,source,start,end):
         test = good[len(good)*2//3:]
         preview[test] = np.linalg.norm(ref[test]-xyz[test]-model[0]-x[test,None]*model[1],axis=1)
     return dict(preview=preview,t=t,xyz=xyz,norm=norm,x=x,ref=ref,residual=residual,model=model,notes=notes)
+
+AUTO_SOURCE = 'Otomatik'
+
+
+def analyze_selection(log, mag, source, start, end):
+    """Choose by sensor type, overlap and usable variation, independent of anomaly size."""
+    from .chart_status import protection_assessment
+    if source != AUTO_SOURCE:
+        data = analyze(log, mag, source, start, end)
+        data['source'] = source
+        return data
+    times = log.s(mag).t
+    times = times[(times >= start) & (times <= end)]
+    ranked = []
+    for key in sources(log):
+        group, column = key.rsplit('.',1)
+        if group.startswith('VIBE') or not len(times):
+            continue
+        values = sample(log.s(group),column,times)
+        valid = values[np.isfinite(values)]
+        if len(valid) < 30:
+            continue
+        low, high = np.percentile(valid,[5,95])
+        minimum = 1. if column == 'Curr' or group.startswith('RPM') else .01
+        if high-low < minimum:
+            continue
+        priority = 0 if column == 'Curr' else 1 if group.startswith('RPM') else 2
+        ranked.append((priority,-len(valid),key))
+    fallback = None
+    for priority, _, key in sorted(ranked):
+        data = analyze(log, mag, key, start, end)
+        data['source'] = key
+        if priority == 0:
+            # Exclude ground/disarmed periods from the maintenance decision when logged.
+            boundaries = sorted((float(t),bool(state)) for t,state in log.arm)
+            boundaries = [item for i,item in enumerate(boundaries) if i == 0 or item[1] != boundaries[i-1][1]]
+            periods = [(max(start,t),min(end,boundaries[i+1][0] if i+1<len(boundaries) else end))
+                       for i,(t,state) in enumerate(boundaries) if state]
+            for a,b in sorted(periods,key=lambda v:v[1]-v[0],reverse=True):
+                if b-a < 60:
+                    continue
+                try:
+                    segment = analyze(log,mag,key,a,b)
+                except ValueError:
+                    continue
+                decision = protection_assessment(segment,key)
+                if decision[0] != 'KARAR İÇİN VERİ YETERSİZ':
+                    data['decision'] = (decision[0],f'T+{a:.0f}–{b:.0f} s • '+decision[1])
+                    return data
+            if not boundaries and protection_assessment(data,key)[0] != 'KARAR İÇİN VERİ YETERSİZ':
+                return data
+            if boundaries:
+                data['decision'] = ('KARAR İÇİN VERİ YETERSİZ','')
+        if fallback is None or (fallback['model'] is None and data['model'] is not None):
+            fallback = data
+    if fallback is not None:
+        return fallback
+    data = analyze(log,mag,'',start,end)
+    data['source'] = ''
+    return data

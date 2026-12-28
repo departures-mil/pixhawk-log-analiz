@@ -90,6 +90,7 @@ class MagFitPage(QWidget):
     def invalidate(self,*args):
         self.summary.hide()
         self.serial += 1
+        self.result.show()
         self.result.setText('Aralığı incele ile yeniden hesaplayın.')
         if self.canvas:
             self.canvas.hide()
@@ -129,7 +130,7 @@ class MagFitPage(QWidget):
         self.mag.clear()
         self.source.clear()
         self.mag.addItems(mf.instances(log,'MAG'))
-        self.source.addItems(mf.sources(log))
+        self.source.addItems([mf.AUTO_SOURCE,*mf.sources(log)])
         self.params.setPlainText('Kayıttaki değerler • Salt okunur\n\n'+
             ('\n'.join(f'{k}    {v}' for k,v in sorted(log.params.items()) if k.startswith(('COMPASS_','EK3_SRC','BATT_MONITOR'))) or 'Parametre kaydı bulunamadı.'))
         self.reset()
@@ -150,7 +151,7 @@ class MagFitPage(QWidget):
         token = self.serial
         args = (self.log,self.mag.currentText(),self.source.currentText(),self.start.value(),self.end.value())
         self.result.setText('Alan ve yük ilişkisi hesaplanıyor…')
-        run_bg(lambda:mf.analyze(*args),
+        run_bg(lambda:mf.analyze_selection(*args),
                on_done=lambda data:self.render_data(data) if token==self.serial else None,
                on_fail=lambda e:self.result.setText(str(e)) if token==self.serial else None)
 
@@ -164,13 +165,28 @@ class MagFitPage(QWidget):
             self.bar = NavigationToolbar2QT(self.canvas,self,coordinates=False)
             self.chart.addWidget(self.bar)
             self.chart.addWidget(self.canvas,1)
-        self.result.setText('\n'.join(data['notes'])+'\nİlişki tek başına nedeni göstermez. Grafikte sürükleyerek zaman aralığı seçin.')
+        self.result.hide()
         from ..core.chart_status import compass_status, protection_assessment
-        status, evidence, motor, captions = compass_status(data,self.source.currentText())
+        source = data['source']
+        status, _, _, captions = compass_status(data,source)
+        protection, action = data.get('decision') or protection_assessment(data,source)
+        if protection == 'KARAR İÇİN VERİ YETERSİZ':
+            protection = 'Koruma değişimi gerekliliği bu kayıttan belirlenemedi.'
+            if source and not source.endswith('.Curr') and data['model'] is not None:
+                before, after = data['model'][2:]
+                action = f'{source} ile sapma arasında ilişki görüldü.' if after < .8*before else f'{source} ile güçlü bir ilişki görülmedi.'
+            else:
+                action = 'Motor akımına bağlı etki doğrulanamadı.'
+        else:
+            action = action.split('Önce ')[0].split('İkinci pusulayı')[0].strip()
+        good = np.isfinite(data['residual'])
+        peak = ''
+        if good.any():
+            i = np.nanargmax(data['residual'])
+            peak = f" • En büyük fark {data['residual'][i]:.0f} mG, T+{data['t'][i]:.1f} s"
         color = {'İYİ UYUM':'#126448','İNCELEYİN':'#824a08','BELİRGİN SAPMA':'#932d36'}.get(status,'#435267')
         self.summary.setStyleSheet(f'background:{color}; color:white; padding:10px; font-size:11pt; font-weight:600')
-        protection, action = protection_assessment(data,self.source.currentText())
-        self.summary.setText(f'Manyetik koruma • {protection}\n{action}\n\nPusula • {status}\n{evidence}\nMotor • {motor}')
+        self.summary.setText(f'Manyetik koruma • {protection}\n{action}\nPusula • {status}{peak}')
         self.summary.show()
         fig = self.canvas.figure
         for selector in getattr(self,'spans',[]):
@@ -198,7 +214,7 @@ class MagFitPage(QWidget):
         axes[1].plot(t,np.linalg.norm(data['ref'],axis=1),'k--',lw=1)
         axes[1].set_title('Toplam alan • mG',fontsize=10,loc='left')
         axes[2].plot(t,data['x'],color='#7850a8')
-        src = self.source.currentText()
+        src = data['source']
         unit = 'A' if src.endswith('.Curr') else 'm/s²' if src.startswith('VIBE') else 'dev/dk' if src.startswith('RPM') else 'log ölçeği'
         axes[2].set_title((src+' • '+unit) if src else 'Yük kaydı yok',fontsize=10,loc='left')
         axes[3].plot(t,data['residual'],color='#cc571a')
