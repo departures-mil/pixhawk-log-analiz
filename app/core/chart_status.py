@@ -58,3 +58,49 @@ def chart_status(analysis, key):
     if verdict:
         return 'TÜM KAYIT · '+texts.T('v_'+texts.vkey(verdict),'tr')+' · Bu grafikte olay anını yakınlaştırıp önceki ölçümlerle karşılaştırın.'
     return 'VERİ YETERSİZ · Bu görünüm için doğrulanmış durum değerlendirmesi yok.'
+
+def protection_assessment(data, source):
+    """Maintenance triage for the selected compass and interval."""
+    load = data['x']
+    field = np.linalg.norm(data['ref'], axis=1)
+    valid = np.isfinite(load) & np.isfinite(data['residual']) & (field > 0)
+    insufficient = 'KARAR İÇİN VERİ YETERSİZ'
+    if not source.endswith('.Curr'):
+        return insufficient, 'İtki sisteminin akımını ölçen BAT kanalını seçin. Gaz, devir ve titreşim grafikleri ek ipucu verir.'
+    if valid.sum() < 150 or valid.mean() < .8 or data['model'] is None:
+        return insufficient, 'Geçerli akım, GPS ve yönelim içeren, dönüşlü ve farklı güç seviyelerinde kaydedilmiş bir uçuş bölümü seçin.'
+    time = data['t'][valid]
+    current = load[valid]
+    low, high = np.percentile(current,[20,80])
+    if high-low < max(1.,.1*np.percentile(abs(current),95)):
+        return insufficient, 'Akım değişimi çok küçük. Doğru batarya kanalını ve akım ölçümünü kontrol edin.'
+    # Independent low-to-high excursions, each plateau at least one second.
+    consecutive = 0
+    ready = False
+    last_band = 0
+    begin = time[0]
+    for index,(stamp,amps) in enumerate(zip(time,current)):
+        band = 1 if amps>=high else -1 if amps<=low else 0
+        if index and stamp-time[index-1]>1.:
+            ready = False
+            last_band = 0
+        if band != last_band:
+            begin = stamp
+            last_band = band
+        if stamp-begin >= 1.:
+            if band==-1:
+                ready = True
+            elif band==1 and ready:
+                consecutive += 1
+                ready = False
+    if consecutive < 2:
+        return insufficient, 'Seçimde iki ayrı düşükten yüksek akıma geçiş doğrulanamadı. Başka bir kayıt veya daha geniş aralık seçin.'
+    _, slope, before, after = data['model']
+    span = (high-low)*np.linalg.norm(slope)/np.median(field[valid])
+    error = data['residual'][valid]/field[valid]
+    evidence = f'{consecutive} yük artışı • {low:.1f}–{high:.1f} A • kontrol bölümünde hata {before:.0f} → {after:.0f} mG. '
+    if span>=.15 and after<=.8*before and before-after>=.05*np.median(field[valid]):
+        return 'KORUMA DÜZENİNİ İNCELETİN', evidence+'Önce pusula konumu ve akım kablolarının güzergâhı incelensin. Başka bir uçuşta aynı bulgu tekrarlanırsa koruma değişikliğini bakım sorumlusuyla değerlendirin.'
+    if np.percentile(error,95)<.30 and span<.10:
+        return 'DEĞİŞİM İÇİN BULGU YOK', evidence+'Bu pusula ve yük aralığında koruma değişikliği gerektiren bir belirti görülmedi.'
+    return 'NEDENİ DOĞRULAYIN', evidence+'Sapma ile motor yükü arasındaki bağ kesinleşmedi. İkinci pusulayı, yönelim kaydını ve kalibrasyonu karşılaştırın.'

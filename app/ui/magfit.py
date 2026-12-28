@@ -10,7 +10,7 @@ GUIDE = """
 <h2>1 · Ölçümü doğrula</h2>
 <p>Önceden kaydedilmiş, normal pusula kalibrasyonu yapılmış bir uçuş seç. Birkaç dakikalık, farklı yönlerde tam dönüşler ve değişken güç içeren bölümü incele. Yerde taşımayı, çarpmayı ve veri kopmalarını dışarıda bırak. Başlangıç ve bitiş log başından itibaren saniyedir.</p>
 <p>Her MAG sensörünü ayrı seç. MAG[0] her zaman etkin pusula olmayabilir. XKF4.PI etkin EKF hattını, o hattaki XKFS.MI kullanılan pusulayı gösterir. Sensörleri aynı zaman aralığında karşılaştır.</p>
-<p>Durum kartı seçilen aralıkta vektör farkını beklenen alana böler. Uygulamanın tarama ölçütünde fark %30’u aşıyorsa bu örnek işaretlenir. İşaretli örnek oranı %25 ve üzeriyse belirgin sapma, %5 ve üzeriyse inceleme önerilir. Tek örnekte %60 üzeri fark da inceleme gerektirir. Bunlar uçuşa elverişlilik sınırı değildir.</p><h2>2 · Kaynağı ayır</h2>
+<p>Durum kartı seçilen aralıkta vektör farkını beklenen alana böler. Uygulamanın tarama ölçütünde fark %30’u aşıyorsa bu örnek işaretlenir. İşaretli örnek oranı %25 ve üzeriyse belirgin sapma, %5 ve üzeriyse inceleme önerilir. Tek örnekte %60 üzeri fark da inceleme gerektirir. Bunlar uçuşa elverişlilik sınırı değildir.</p><p><b>Manyetik koruma kararı</b> seçili pusula, ölçülen akım ve seçili aralık için bakım ön değerlendirmesidir. En az iki ayrı yük artışı aranır. Güçlü ilişki için uygulama, yük aralığında alanın en az %15’i kadar değişim ve ayrı kontrol bölümünde hatada en az %20 azalma arar. Bunlar uygulamanın tarama ölçütleridir. Log koruyucunun fiziksel durumunu ölçmez. Değişim kararı için bağımsız uçuş ve fiziksel bakım kontrolü gerekir.</p><h2>2 · Kaynağı ayır</h2>
 <p><b>Elektrikli araç</b> • İtki hattını gerçekten ölçen BAT.Curr kanalını seç. Akım artarken beklenen alanla fark tekrar tekrar büyüyorsa pusulayı, ESC ve akım taşıyan kabloları, artı ve eksi hatların güzergâhını kontrol et. Fiziksel yerleşimi düzeltip yeniden değerlendir.</p>
 <p><b>Benzinli araç</b> • CTUN.ThO gaz çıkışını, RPM devri, VIBE gövde titreşimini gösterir. Ayrı CDI bataryası ana akım sensöründe görünmeyebilir. Ateşleme ünitesi, buji kablosu, alternatör ve pusula montajını incele. Yalnız gaz ilişkisi mekanik ve manyetik nedenleri ayıramaz.</p>
 <p><b>VTOL</b> • Dikey uçuş ile sabit kanat seyir bölümlerini ayrı seç. Aynı toplam akımda farklı motorlar çalışabilir. Tek katsayı iki bölümü de açıklamayabilir.</p>
@@ -165,11 +165,12 @@ class MagFitPage(QWidget):
             self.chart.addWidget(self.bar)
             self.chart.addWidget(self.canvas,1)
         self.result.setText('\n'.join(data['notes'])+'\nİlişki tek başına nedeni göstermez. Grafikte sürükleyerek zaman aralığı seçin.')
-        from ..core.chart_status import compass_status
+        from ..core.chart_status import compass_status, protection_assessment
         status, evidence, motor, captions = compass_status(data,self.source.currentText())
         color = {'İYİ UYUM':'#126448','İNCELEYİN':'#824a08','BELİRGİN SAPMA':'#932d36'}.get(status,'#435267')
         self.summary.setStyleSheet(f'background:{color}; color:white; padding:10px; font-size:11pt; font-weight:600')
-        self.summary.setText(f'Pusula • {status}\n{evidence}\nMotor • {motor}')
+        protection, action = protection_assessment(data,self.source.currentText())
+        self.summary.setText(f'Manyetik koruma • {protection}\n{action}\n\nPusula • {status}\n{evidence}\nMotor • {motor}')
         self.summary.show()
         fig = self.canvas.figure
         for selector in getattr(self,'spans',[]):
