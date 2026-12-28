@@ -29,12 +29,15 @@ def main():
     # Tek örnek: program açıksa dosyayı mevcut pencereye gönder
     from PySide6.QtNetwork import QLocalServer, QLocalSocket
     sname = 'PixhawkLogAnaliz-' + (os.environ.get('USERNAME') or os.environ.get('USER') or 'u')
-    if companion_dev:
+    magdev = '--magfit' in sys.argv and not getattr(sys,'frozen',False)
+    if magdev:
+        sname += '-MagFit-dev'
+    elif companion_dev:
         sname += '-MP-dev'
     sock = QLocalSocket(); sock.connectToServer(sname)
     if sock.waitForConnected(300):
         request = ('bundle:' + bundle if bundle else 'mp-companion:' if companion else
-                   'apply-update:' if apply_update else files[0] if files else '')
+                   'apply-update:' if apply_update else 'magfit:' if magdev and not files else files[0] if files else '')
         sock.write((request + '\n').encode('utf-8')); sock.flush(); sock.waitForBytesWritten(1000); sock.disconnectFromServer()
         return
     QLocalServer.removeServer(sname)
@@ -44,7 +47,7 @@ def main():
     crash.install()                       # yerel kayıt; fccore.crash bunu sarar (kabuk.init)
     settings = Settings()
     from app.ui import kabuk
-    core = kabuk.init(app, settings, auto_update=not companion_dev and bool(settings.get('auto_update_check', True)))
+    core = kabuk.init(app, settings, auto_update=not magdev and not companion_dev and bool(settings.get('auto_update_check', True)))
     from app.ui.main_window import MainWindow
     from app.ui import ajan
     ajan.kur()
@@ -63,7 +66,9 @@ def main():
     w.apply_role(); w.show_start()
     kabuk.after_show(core, w)
     ajan.baslat(app, w)
-    if companion:
+    if '--magfit' in sys.argv:
+        w.goto('magfit')
+    elif companion:
         w.open_companion()
     if apply_update:
         from PySide6.QtCore import QTimer

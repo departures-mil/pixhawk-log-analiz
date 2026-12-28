@@ -13,6 +13,7 @@ from .common import label, button, run_bg, error, info, open_path, app_icon
 from . import pages_a as PA, pages_b as PB, pages_c as PC, pages_p as PP, pages_s as PS, pages_v as PV, pages_q as PQ, pages_g as PG, pages_m as PM, pages_t as PT, pages_l as PL
 from .settings_page import SettingsPage
 from .mission_companion import MissionCompanionPage
+from .magfit import MagFitPage
 from ..core.settings import Settings
 from ..core.archive import Archive, file_uid
 from ..core.advisor import Usage
@@ -20,6 +21,7 @@ from ..core.paths import data_dir
 
 NAV = [('analysis', '🔎', 'nav_analysis', PA.AnalysisPage),
        ('mp_companion', '⇄', 'nav_mp_companion', MissionCompanionPage),
+       ('magfit', '🧲', 'nav_magfit', MagFitPage),
        ('solver', '🩺', 'nav_solver', PS.SolverPage), ('charts', '📈', 'nav_charts', PA.ChartsPage),
        ('map', '🗺', 'nav_map', PA.MapPage), ('logbrowser', '🧭', 'nav_logbrowser', PG.LogBrowserPage), ('custom', '📐', 'nav_custom', PV.CustomChartPage),
        ('video', '🎞', 'nav_video', PV.VideoPage), ('timeline', '🕒', 'nav_timeline', PA.TimelinePage),
@@ -256,6 +258,9 @@ class MainWindow(FcWindow):
         if p.startswith('bundle:'):
             from .paketler_ui import run_import
             run_import(self, p[7:]); return
+        if p == 'magfit:':
+            self.goto('magfit')
+            return
         if p == 'mp-companion:':
             self.open_companion()
             return

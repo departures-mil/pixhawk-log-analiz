@@ -1,6 +1,7 @@
 """Sürüm notları ("Neler yeni" + release-notes.json). Yeni sürümde EN ÜSTE eklenir; tr/en/ar zorunlu."""
 
 NEWS = [
+    {'v': '1.1.44', 'tr': 'Pixhawk Log Analiz’de çevrimdışı MagFit ile motor ve pusula verilerini karşılaştırabilir, kalibrasyon kılavuzunu izleyebilirsiniz.', 'en': 'Pixhawk Log Analiz adds offline MagFit for comparing motor and compass data, along with a calibration guide.', 'ar': 'يتيح Pixhawk Log Analiz استخدام MagFit دون اتصال بالإنترنت لمقارنة بيانات المحركات والبوصلة، ويضم دليلًا للمعايرة.'},
     {'v': '1.1.43', 'tr': 'Pusula grafiğinde EKF’nin seçtiği pusulayı manyetik alan ve batarya akımıyla aynı zaman ekseninde izleyebilirsiniz.', 'en': 'The compass chart now shows the compass selected by the EKF alongside magnetic field strength and battery current.', 'ar': 'يعرض مخطط البوصلة البوصلة التي اختارها مرشح EKF مع شدة المجال المغناطيسي وتيار البطارية.'},
     {'v': '1.1.42', 'tr': 'Yeni sürüm bulunduğunda açılışta güncelleme veya erteleme seçeneği gösterilir.', 'en': 'Choose to install or defer a new update at startup.', 'ar': 'اختر تثبيت التحديث الجديد أو تأجيله عند بدء التشغيل.'},
     {'v': '1.1.41',
